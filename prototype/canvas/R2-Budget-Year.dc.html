@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Routeprint — round 2, budget year</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/be5a93aec4ded9183bae288c67fde9e0">
+<link rel="stylesheet" href="/_blob/b6c2088265609ca4073c7aa8a31a41c9">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="rp" style="font-family: Inter, system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column">
+<div class="rp-proto">Round 2 · A · Budget year · mock data, proposed D3 budget (to verify)</div>
+<header class="rp-header">
+<div class="rp-wrap rp-header-in">
+<a class="rp-brand" href="#">
+<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="5" cy="19" r="3" stroke="currentColor" stroke-width="2"></circle><circle cx="21" cy="7" r="3" stroke="currentColor" stroke-width="2"></circle><path d="M7.5 17C10 10 14 8.5 18.3 8.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"></path></svg>
+<span>Routeprint</span>
+</a>
+<span class="rp-trust" style="margin-inline-start: auto">{{routeLine}}</span>
+</div>
+</header>
+
+<main class="rp-wrap" style="flex: 1 0 auto; padding-block: 32px; display: flex; flex-direction: column; gap: 28px">
+
+<section class="by-hero" aria-label="Result">
+<h1>This flight uses your climate budget until <mark>{{untilText}}</mark>.</h1>
+<p class="by-sub">{{subText}}</p>
+
+<div class="by-year" role="img" aria-label="{{yearAria}}">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="12">
+<div class="by-month">
+<div class="by-cell">
+<div class="by-fill" style="{{m.fillStyle}}"></div>
+<div class="by-ref" style="{{m.refStyle}}"></div>
+</div>
+<span class="by-mlabel">{{m.name}}</span>
+</div>
+</sc-for>
+</div>
+<div class="by-legend">
+<span><span class="by-key" style="background: var(--rp-cat-1)"></span>This flight: {{kgText}} CO2e</span>
+<span><span class="by-key" style="border: 2px dashed var(--rp-ink-3)"></span>Your trip as first planned: until {{baseUntil}}</span>
+<span>An average person worldwide emits this much in {{avgWeeks}}.</span>
+<sc-if value="{{overYear}}" hint-placeholder-val="{{ false }}"><span class="by-over">{{overText}}</span></sc-if>
+</div>
+</section>
+
+<section class="rp-card rp-stack" style="gap: 16px" aria-label="Try instead">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between">
+<h2 class="rp-card-title">Try instead</h2>
+<span class="by-delta">{{deltaText}}</span>
+</div>
+<div class="by-try">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+<div class="by-group">
+<span class="rp-label">{{g.label}}</span>
+<div class="rp-seg" role="group" aria-label="{{g.label}}">
+<sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.text}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<p class="rp-trust">Stop and newer-aircraft values are examples in this prototype.</p>
+</section>
+
+<section class="rp-stack" style="gap: 10px" aria-label="Where it comes from">
+<div class="by-parts">
+<span><b>{{p.fuel}} kg</b> fuel burned</span>
+<span><b>{{p.prod}} kg</b> producing the fuel</span>
+<span><b>{{p.non}} kg</b> contrails and other high-altitude effects</span>
+<span>aircraft and airports: not counted yet</span>
+</div>
+<details class="by-src">
+<summary>Where do these numbers come from?</summary>
+<p>The yearly budget is a fair per-person share of what the world can still emit while staying within 1.5 °C: 2.5 t CO2e per person per year by 2030 (Hot or Cool Institute, "1.5-Degree Lifestyles"; proposed reference, to verify). The flight is Google TIM's typical figure for Prague → New York JFK plus high-altitude effects at the UK Government's central factor. The world average is 6.6 t CO2e per person per year (EDGAR 2025, 2024 data).</p>
+</details>
+</section>
+
+</main>
+<footer class="rp-footer">
+<div class="rp-wrap rp-footer-in">
+<span>Methodology 2026.1 · data version 2026.4 · No offsets · No tracking</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+var TIM = { Y: 417.5, W: 579.6, J: 1434.2, F: 1763.9 };
+var TTW_SHARE = 3.1894 / 3.8359;
+var BUDGET = 2500;
+var WORLD = 6600;
+var MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+var MNAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var BASE = { cabin: 'Y', ret: false, via: false, newer: false, mult: 1.7 };
+
+function calc(o) {
+  var wtw = TIM[o.cabin] * (o.via ? 1.08 : 1) * (o.newer ? 0.85 : 1);
+  var ttw = wtw * TTW_SHARE;
+  var k = o.ret ? 2 : 1;
+  return { fuel: ttw * k, prod: (wtw - ttw) * k, non: ttw * (o.mult - 1) * k, total: (wtw + ttw * (o.mult - 1)) * k };
+}
+function days(kg) {
+  return Math.round(kg / BUDGET * 365);
+}
+function dateOf(day) {
+  var d = Math.min(day, 365);
+  var i = 0;
+  while (d > MDAYS[i]) {
+    d -= MDAYS[i];
+    i++;
+  }
+  return d + ' ' + MNAMES[i];
+}
+function fmt(kg) {
+  var r = Math.round(kg / 10) * 10;
+  return r >= 1000 ? (Math.round(r / 100) / 10) + ' t' : r + ' kg';
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cabin: 'Y', ret: false, via: false, newer: false, mult: 1.7 };
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var c = calc(s);
+    var base = calc(BASE);
+    var d = days(c.total);
+    var bd = days(base.total);
+    var start = 0;
+    var months = MDAYS.map(function (len, i) {
+      var f = Math.max(0, Math.min(1, (d - start) / len));
+      var rf = Math.max(0, Math.min(1, (bd - start) / len));
+      start += len;
+      return {
+        name: MNAMES[i].slice(0, 3),
+        fillStyle: 'width: ' + (f * 100).toFixed(1) + '%',
+        refStyle: 'width: ' + (rf * 100).toFixed(1) + '%; display: ' + (rf > 0 && rf < 1 ? 'block' : 'none')
+      };
+    });
+    var set = function (patch) {
+      return function () {
+        self.setState(patch);
+      };
+    };
+    var opt = function (text, key, val) {
+      var patch = {};
+      patch[key] = val;
+      return { text: text, on: s[key] === val, pick: set(patch) };
+    };
+    var dd = d - bd;
+    var weeks = Math.round(c.total / WORLD * 52);
+    return {
+      routeLine: 'Prague (PRG) ' + (s.ret ? '⇄' : '→') + ' New York (JFK) · ' + (s.ret ? 'Return' : 'One way'),
+      untilText: d > 365 ? 'the end of the year, and beyond' : dateOf(d),
+      subText: fmt(c.total) + ' CO2e per passenger. A fair share for staying within 1.5 °C is 2.5 t per person for the whole of 2030.',
+      yearAria: 'Calendar of 2030: this flight fills it up to ' + (d > 365 ? 'the whole year' : dateOf(d)),
+      months: months,
+      kgText: fmt(c.total),
+      baseUntil: dateOf(bd),
+      avgWeeks: weeks <= 1 ? 'about a week' : 'about ' + weeks + ' weeks',
+      overYear: d > 365,
+      overText: '+' + (d - 365) + ' days into the next year',
+      deltaText: dd === 0 ? 'Your trip as first planned' : (dd > 0 ? '+' : '−') + Math.abs(dd) + ' days compared with your trip as first planned',
+      groups: [
+        { label: 'Cabin', opts: [opt('Economy', 'cabin', 'Y'), opt('Premium', 'cabin', 'W'), opt('Business', 'cabin', 'J')] },
+        { label: 'Trip', opts: [opt('One way', 'ret', false), opt('Return', 'ret', true)] },
+        { label: 'Route', opts: [opt('Direct', 'via', false), opt('Stop in FRA', 'via', true)] },
+        { label: 'Aircraft', opts: [opt('Typical', 'newer', false), opt('Newer type', 'newer', true)] },
+        { label: 'High-altitude effects', opts: [opt('CO2 only', 'mult', 1), opt('Recommended', 'mult', 1.7), opt('High', 'mult', 3)] }
+      ],
+      p: { fuel: Math.round(c.fuel), prod: Math.round(c.prod), non: Math.round(c.non) }
+    };
+  }
+}
+</script>
+</body>
+</html>

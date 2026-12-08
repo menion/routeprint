@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Routeprint — round 2, one ruler</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/be5a93aec4ded9183bae288c67fde9e0">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+.ru-head h1{font-size:40px;line-height:1.1;letter-spacing:-0.025em;font-weight:750;margin:0}
+.ru-head p{font-size:17px;color:var(--rp-ink-2);margin:8px 0 0}
+.ru-card{padding:28px 32px 20px}
+.ru-scale{position:relative;height:280px;margin:10px 8px 0}
+.ru-track{position:absolute;inset-inline:0;top:110px;height:10px;border-radius:999px;background:var(--rp-surface-2)}
+.ru-band{position:absolute;top:96px;height:38px;border-radius:10px;background:var(--rp-accent-soft);border:1px solid var(--rp-accent);transition:left 380ms ease,width 380ms ease}
+.ru-tick{position:absolute;top:120px;width:1px;height:5px;background:var(--rp-border-control)}
+.ru-ticklabel{position:absolute;top:124px;transform:translateX(-50%);font-size:12px;color:var(--rp-ink-3);font-variant-numeric:tabular-nums}
+.ru-budget{position:absolute;top:20px;bottom:40px;width:0;border-inline-start:3px solid var(--rp-cat-3)}
+.ru-budget span{position:absolute;top:-4px;inset-inline-start:8px;font-size:13px;font-weight:650;white-space:nowrap;color:var(--rp-ink)}
+.ru-now{position:absolute;top:84px;width:0;transition:left 380ms ease}
+.ru-dot{position:absolute;top:16px;width:30px;height:30px;margin-inline-start:-15px;border-radius:50%;background:var(--rp-accent);border:4px solid var(--rp-surface);box-shadow:0 2px 8px rgba(20,36,58,.3)}
+.ru-nowlabel{position:absolute;top:-38px;transform:translateX(-50%);white-space:nowrap;font-weight:750;font-size:22px;font-variant-numeric:tabular-nums}
+.ru-ghost{position:absolute;top:104px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer;color:var(--rp-ink-2);font:inherit}
+.ru-ghost .c{width:22px;height:22px;border-radius:50%;border:2px solid var(--rp-ink-3);background:var(--rp-surface)}
+.ru-ghost:hover .c,.ru-ghost:focus-visible .c{border-color:var(--rp-accent)}
+.ru-ghost .l{font-size:12px;line-height:1.25;text-align:center;white-space:nowrap;background:var(--rp-surface);padding:2px 4px;border-radius:4px}
+.ru-ghost.on .c{background:var(--rp-accent-soft);border-color:var(--rp-accent)}
+.ru-ghost.on .l{color:var(--rp-ink);font-weight:650}
+.ru-key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--rp-ink-2);margin-top:8px}
+.ru-key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-inline-end:6px}
+</style>
+</helmet>
+<div class="rp" style="font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+<div class="rp-proto">Round 2 · C · One ruler · mock data, proposed D3 budget (to verify)</div>
+<main class="rp-wrap" style="padding-block: 32px; display: flex; flex-direction: column; gap: 22px">
+
+<div class="ru-head">
+<span class="rp-trust">Prague (PRG) → New York (JFK) · {{optName}}</span>
+<h1>{{headline}}</h1>
+<p>{{sub}}</p>
+</div>
+
+<section class="rp-card ru-card" aria-label="Everything on one scale">
+<div class="ru-scale" role="group" aria-label="Your flight, its range, alternatives and your yearly budget on one scale">
+<div class="ru-track"></div>
+<div class="ru-band" style="{{bandStyle}}" aria-hidden="true"></div>
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="6">
+<span class="ru-tick" style="{{t.pos}}" aria-hidden="true"></span>
+<span class="ru-ticklabel" style="{{t.pos}}" aria-hidden="true">{{t.label}}</span>
+</sc-for>
+<div class="ru-budget" style="{{budgetStyle}}"><span>Your 2030 year: 2.5 t</span></div>
+<sc-for list="{{ghosts}}" as="g" hint-placeholder-count="5">
+<button type="button" class="ru-ghost {{g.cls}}" style="{{g.pos}}" aria-pressed="{{g.on}}" aria-label="{{g.aria}}" onClick="{{g.pick}}"><span class="c"></span><span class="l" style="{{g.lane}}">{{g.label}}</span></button>
+</sc-for>
+<div class="ru-now" style="{{nowStyle}}" aria-hidden="true"><span class="ru-nowlabel">{{nowLabel}}</span><span class="ru-dot"></span></div>
+</div>
+<div class="ru-key">
+<span><i style="background: var(--rp-accent)"></i>Your choice</span>
+<span><i style="background: var(--rp-accent-soft); border: 1px solid var(--rp-accent)"></i>Range: CO2 only to high estimate</span>
+<span><i style="border: 2px solid var(--rp-ink-3); border-radius: 50%"></i>Alternatives — tap one</span>
+<span><i style="background: var(--rp-cat-3)"></i>Fair yearly 1.5 °C budget per person</span>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end">
+<div class="rp-field">
+<span class="rp-label" id="ru-m">High-altitude effects</span>
+<div class="rp-seg" role="group" aria-labelledby="ru-m" style="width: auto">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="padding: 0 14px">{{m.label}}</button>
+</sc-for>
+</div>
+</div>
+<p class="rp-trust" style="flex: 1 1 320px">One picture answers four questions: how much, how sure, what if, and how much is too much. Stop and newer-aircraft values are examples.</p>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+var TIM = { Y: 417.5, W: 579.6, J: 1434.2 };
+var SHARE = 3.1894 / 3.8359;
+var OPTIONS = [
+  { id: 'base', name: 'Economy, direct', label: 'Your trip', wtw: TIM.Y },
+  { id: 'newer', name: 'Newer aircraft (example)', label: 'Newer aircraft', wtw: TIM.Y * 0.85 },
+  { id: 'via', name: 'Stop in Frankfurt (example)', label: 'Stop in FRA', wtw: TIM.Y * 1.08 },
+  { id: 'prem', name: 'Premium economy', label: 'Premium', wtw: TIM.W },
+  { id: 'bus', name: 'Business', label: 'Business', wtw: TIM.J }
+];
+function total(wtw, m) {
+  return wtw + wtw * SHARE * (m - 1);
+}
+function fmt(kg) {
+  var r = Math.round(kg / 10) * 10;
+  return r >= 1000 ? (Math.round(r / 100) / 10) + ' t' : r + ' kg';
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { opt: 'base', mult: 1.7 };
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var cur = OPTIONS.filter(function (o) { return o.id === s.opt; })[0];
+    var max = 3000;
+    var pos = function (kg) {
+      return 'left: ' + (Math.min(kg, max) / max * 100).toFixed(2) + '%';
+    };
+    var t = total(cur.wtw, s.mult);
+    var lo = total(cur.wtw, 1);
+    var hi = total(cur.wtw, 3);
+    var ticks = [0, 500, 1000, 1500, 2000, 2500, 3000].map(function (k) {
+      return { pos: pos(k), label: k === 0 ? '0' : fmt(k) };
+    });
+    var lanes = ['top: 56px', 'top: 92px', 'top: 128px'];
+    var sorted = OPTIONS.map(function (o) { return { o: o, v: total(o.wtw, s.mult) }; })
+      .sort(function (a, b) { return a.v - b.v; });
+    var ghosts = sorted.map(function (x, i) {
+      var on = x.o.id === s.opt;
+      return {
+        pos: pos(x.v), lane: 'position: absolute; transform: translateX(-50%); left: 50%; ' + lanes[i % 3],
+        label: x.o.label + ' · ' + fmt(x.v), cls: on ? 'on' : '', on: on,
+        aria: x.o.name + ', ' + fmt(x.v),
+        pick: function () { self.setState({ opt: x.o.id }); }
+      };
+    });
+    var mode = function (label, m) {
+      return { label: label, on: s.mult === m, pick: function () { self.setState({ mult: m }); } };
+    };
+    return {
+      optName: cur.name,
+      headline: fmt(t) + ' CO2e — ' + Math.round(t / 2500 * 100) + ' % of a fair yearly budget',
+      sub: 'Somewhere between ' + fmt(lo) + ' and ' + fmt(hi) + ', depending on how contrails and other high-altitude effects are counted.',
+      bandStyle: 'left: ' + (lo / max * 100).toFixed(2) + '%; width: ' + ((Math.min(hi, max) - lo) / max * 100).toFixed(2) + '%',
+      ticks: ticks,
+      budgetStyle: pos(2500),
+      ghosts: ghosts,
+      nowStyle: pos(t),
+      nowLabel: fmt(t),
+      modes: [mode('CO2 only', 1), mode('Recommended', 1.7), mode('High', 3)]
+    };
+  }
+}
+</script>
+</body>
+</html>

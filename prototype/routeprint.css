@@ -12,6 +12,8 @@
   --rp-accent: #2f5e8c;
   --rp-accent-hover: #244b72;
   --rp-accent-soft: #dce8f4;
+  --rp-accent-strong: #2f5e8c;
+  --rp-accent-strong-hover: #244b72;
   --rp-on-accent: #ffffff;
   --rp-cat-1: #4f7fb0;
   --rp-cat-2: #9dbbd9;
@@ -58,7 +60,9 @@
   --rp-accent: #8fb5dd;
   --rp-accent-hover: #a9c7e6;
   --rp-accent-soft: #22385a;
-  --rp-on-accent: #0f1a2a;
+  --rp-accent-strong: #4a78a8;
+  --rp-accent-strong-hover: #3d6fa3;
+  --rp-on-accent: #ffffff;
   --rp-cat-1: #6e9bcb;
   --rp-cat-2: #a9c4e0;
   --rp-cat-3: #c8ae7c;
@@ -144,12 +148,16 @@
 .rp-suggest span { font-size: var(--rp-t-xs); color: var(--rp-ink-3); }
 .rp-seg { display: inline-flex; border: 1px solid var(--rp-border-control); border-radius: var(--rp-radius-sm); padding: 3px; background: var(--rp-surface-2); gap: 2px; width: 100%; }
 .rp-seg button { flex: 1 1 0; border: 0; background: transparent; border-radius: 5px; min-height: 36px; padding: 0 var(--rp-s2); cursor: pointer; font-size: var(--rp-t-sm); font-weight: 500; color: var(--rp-ink-2); transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
-.rp-seg button[aria-pressed="true"] { background: var(--rp-surface); color: var(--rp-ink); box-shadow: inset 0 0 0 1.5px var(--rp-accent); font-weight: 600; }
+.rp .rp-seg button[aria-pressed="true"] { background: var(--rp-accent-strong); color: var(--rp-on-accent); box-shadow: none; font-weight: 650; }
+.rp .rp-seg button[aria-pressed="false"]:hover { background: var(--rp-surface); color: var(--rp-ink); }
+/* dark fill alone is just under 3:1 against the track (WCAG 1.4.11), the ring keeps the state visible */
+.rp.rp-dark .rp-seg button[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--rp-accent); }
 
 .rp-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--rp-s2); min-height: 44px; padding: 0 var(--rp-s4); border-radius: var(--rp-radius-sm); border: 1px solid transparent; font-weight: 600; font-size: var(--rp-t-md); cursor: pointer; text-decoration: none; white-space: nowrap; }
-.rp-btn-primary { background: var(--rp-accent); color: var(--rp-on-accent); }
-.rp a.rp-btn-primary { color: var(--rp-on-accent); }
-.rp-btn-primary:hover, .rp a.rp-btn-primary:hover { background: var(--rp-accent-hover); color: var(--rp-on-accent); }
+/* .rp prefix: beats ".rp button { color: inherit }", so the label stays white in both themes */
+.rp .rp-btn-primary { background: var(--rp-accent-strong); color: var(--rp-on-accent); }
+.rp .rp-btn-primary:hover:not(:disabled) { background: var(--rp-accent-strong-hover); color: var(--rp-on-accent); }
+.rp .rp-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 .rp-btn-ghost { background: transparent; border-color: var(--rp-border); color: var(--rp-ink); }
 .rp a.rp-btn-ghost { color: var(--rp-ink); }
 .rp-btn-ghost:hover { background: var(--rp-surface-2); }
@@ -182,9 +190,9 @@
 .rp-switch-wrap { display: flex; flex-direction: column; gap: var(--rp-s1); }
 .rp-switch { display: flex; flex-wrap: wrap; gap: 6px; }
 .rp-switch-opt { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--rp-border); border-radius: 999px; padding: 4px 6px 4px 12px; background: var(--rp-surface); }
-.rp-switch-opt.is-on { background: var(--rp-accent-soft); border-color: var(--rp-accent); }
+.rp .rp-switch-opt.is-on { background: var(--rp-accent-strong); border-color: var(--rp-accent-strong); }
 .rp-switch-opt > button:first-child { border: 0; background: transparent; cursor: pointer; font-size: var(--rp-t-sm); font-weight: 500; color: var(--rp-ink-2); min-height: 32px; padding: 0; }
-.rp-switch-opt.is-on > button:first-child { color: var(--rp-ink); font-weight: 600; }
+.rp .rp-switch-opt.is-on > button:first-child { color: var(--rp-on-accent); font-weight: 650; }
 
 .rp-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--rp-surface-2); }
 .rp-bar-seg { height: 100%; transition: flex-basis 380ms cubic-bezier(.2, .7, .2, 1); flex-grow: 0; flex-shrink: 0; }

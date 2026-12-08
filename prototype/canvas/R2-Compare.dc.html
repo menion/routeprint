@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Routeprint — round 2, compare options</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/be5a93aec4ded9183bae288c67fde9e0">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+.co-head h1{font-size:36px;line-height:1.15;letter-spacing:-0.02em;font-weight:750;margin:0}
+.co-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.co-card{display:flex;flex-direction:column;gap:8px;text-align:start;padding:16px;border-radius:12px;border:1px solid var(--rp-border-control);background:var(--rp-surface);cursor:pointer;font:inherit;color:var(--rp-ink);min-height:190px;transition:transform 160ms ease,box-shadow 160ms ease}
+.co-card:hover{transform:translateY(-2px);box-shadow:var(--rp-shadow)}
+.co-card[aria-pressed="true"]{border-color:var(--rp-accent);box-shadow:inset 0 0 0 2px var(--rp-accent)}
+.co-name{font-size:14px;font-weight:650}
+.co-val{font-size:30px;font-weight:750;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.co-bar{height:8px;border-radius:999px;background:var(--rp-surface-2);overflow:hidden}
+.co-bar span{display:block;height:100%;border-radius:999px;background:var(--rp-cat-1)}
+.co-meta{font-size:13px;color:var(--rp-ink-2);margin-top:auto}
+.co-tags{display:flex;gap:6px;flex-wrap:wrap;min-height:20px}
+.co-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:2px 6px;background:var(--rp-accent-soft);color:var(--rp-ink)}
+.co-soon{border:1px dashed var(--rp-border-control);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;color:var(--rp-ink-3);font-size:14px;min-height:190px}
+.co-detail{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.co-parts{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.co-parts div{display:flex;justify-content:space-between;border-bottom:1px solid var(--rp-border);padding-bottom:6px}
+@media (max-width:860px){.co-detail{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div class="rp" style="font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+<div class="rp-proto">Round 2 · D · Compare options · mock data, proposed D3 budget (to verify)</div>
+<main class="rp-wrap" style="padding-block: 32px; display: flex; flex-direction: column; gap: 22px">
+
+<div class="co-head" style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between">
+<div>
+<span class="rp-trust">Prague (PRG) → New York (JFK) · one way, 1 passenger</span>
+<h1>Your trip, and the ways it could change</h1>
+</div>
+<div class="rp-field">
+<span class="rp-label" id="co-m">High-altitude effects</span>
+<div class="rp-seg" role="group" aria-labelledby="co-m" style="width: auto">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="padding: 0 14px">{{m.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div class="co-grid" role="group" aria-label="Options, lowest emissions first">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="5">
+<button type="button" class="co-card" aria-pressed="{{c.on}}" onClick="{{c.pick}}">
+<span class="co-tags"><sc-for list="{{c.tags}}" as="t" hint-placeholder-count="1"><span class="co-tag">{{t}}</span></sc-for></span>
+<span class="co-name">{{c.name}}</span>
+<span class="co-val">{{c.value}}</span>
+<span class="co-bar" aria-hidden="true"><span style="{{c.bar}}"></span></span>
+<span class="co-meta">{{c.meta}}</span>
+</button>
+</sc-for>
+<div class="co-soon"><b style="color: var(--rp-ink-2)">Train or bus</b><span>Comes with the rail comparison (phase 3). This is where a 14-hour train would sit next to the flight, with time and price.</span></div>
+</div>
+
+<section class="rp-card co-detail" aria-label="Selected option">
+<div class="rp-stack" style="gap: 10px">
+<h2 class="rp-card-title">{{sel.name}}</h2>
+<p style="font-size: 18px; margin: 0">{{sel.sentence}}</p>
+<p class="rp-trust">{{sel.delta}}</p>
+</div>
+<div class="co-parts">
+<div><span>Fuel burned</span><b>{{sel.fuel}} kg</b></div>
+<div><span>Producing the fuel</span><b>{{sel.prod}} kg</b></div>
+<div><span>High-altitude effects</span><b>{{sel.non}} kg</b></div>
+<div style="color: var(--rp-ink-3)"><span>Aircraft and airports</span><span>not counted yet</span></div>
+</div>
+</section>
+
+<p class="rp-trust">Bars show the share of a fair yearly 1.5 °C budget (2.5 t per person, 2030). Stop and newer-aircraft values are examples. Idea: the same cards later hold real flight offers and trains (phases 5–6).</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+var TIM = { Y: 417.5, W: 579.6, J: 1434.2 };
+var SHARE = 3.1894 / 3.8359;
+var OPTIONS = [
+  { id: 'base', name: 'Your trip: economy, direct', wtw: TIM.Y, tags: ['your trip'] },
+  { id: 'newer', name: 'Newer aircraft', wtw: TIM.Y * 0.85, tags: ['example'] },
+  { id: 'via', name: 'With a stop in Frankfurt', wtw: TIM.Y * 1.08, tags: ['example'] },
+  { id: 'prem', name: 'Premium economy', wtw: TIM.W, tags: [] },
+  { id: 'bus', name: 'Business class', wtw: TIM.J, tags: [] }
+];
+var MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+var MNAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function untilOf(kg) {
+  var day = Math.round(kg / 2500 * 365);
+  return day > 365 ? 'the end of the year, and beyond' : dateOf(day);
+}
+function dateOf(day) {
+  var d = Math.min(day, 365);
+  var i = 0;
+  while (d > MDAYS[i]) {
+    d -= MDAYS[i];
+    i++;
+  }
+  return d + ' ' + MNAMES[i];
+}
+function fmt(kg) {
+  var r = Math.round(kg / 10) * 10;
+  return r >= 1000 ? (Math.round(r / 100) / 10) + ' t' : r + ' kg';
+}
+function parts(wtw, m) {
+  var ttw = wtw * SHARE;
+  return { fuel: ttw, prod: wtw - ttw, non: ttw * (m - 1), total: wtw + ttw * (m - 1) };
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { opt: 'base', mult: 1.7 };
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var base = parts(TIM.Y, s.mult).total;
+    var list = OPTIONS.map(function (o) { return { o: o, p: parts(o.wtw, s.mult) }; })
+      .sort(function (a, b) { return a.p.total - b.p.total; });
+    var cards = list.map(function (x) {
+      var pct = Math.round(x.p.total / 2500 * 100);
+      return {
+        name: x.o.name, tags: x.o.tags, value: fmt(x.p.total),
+        bar: 'width: ' + Math.min(100, pct) + '%',
+        meta: pct + ' % of a yearly budget · until ' + untilOf(x.p.total),
+        on: x.o.id === s.opt,
+        pick: function () { self.setState({ opt: x.o.id }); }
+      };
+    });
+    var sx = list.filter(function (x) { return x.o.id === s.opt; })[0];
+    var diff = sx.p.total - base;
+    var mode = function (label, m) {
+      return { label: label, on: s.mult === m, pick: function () { self.setState({ mult: m }); } };
+    };
+    return {
+      modes: [mode('CO2 only', 1), mode('Recommended', 1.7), mode('High', 3)],
+      cards: cards,
+      sel: {
+        name: sx.o.name,
+        sentence: fmt(sx.p.total) + ' CO2e per passenger: your fair 1.5 °C budget for 2030 would last until ' + untilOf(sx.p.total) + '.',
+        delta: Math.abs(diff) < 1 ? 'This is your trip as planned.' : (diff > 0 ? '+' : '−') + fmt(Math.abs(diff)) + ' compared with your trip (' + (diff > 0 ? '+' : '−') + Math.round(Math.abs(diff) / base * 100) + ' %).',
+        fuel: Math.round(sx.p.fuel), prod: Math.round(sx.p.prod), non: Math.round(sx.p.non)
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -137,7 +137,7 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW, non-CO2 1.7 on 
 | Element | Rule |
 |---|---|
 | Headline number | Default methodology, two significant figures, unit and per-passenger scope always stated |
-| Meaning line | One plain sentence comparing the number with a sourced reference point (needs D3) |
+| Meaning line | One plain sentence comparing the number with the yearly 1.5 °C personal budget (D3, proposed); above 100 % it says how many yearly budgets the trip takes |
 | Range | Low–high from the switchable assumptions, shown next to the headline, never hidden |
 | Assumption switch | Three short labels — "CO2 only · Recommended · High" — the full explanation behind each "?" |
 | Breakdown bar | Stacked by scope layer (fuel burn, fuel production, non-CO2). Until phase 2, the legend lists "Aircraft and airport life cycle — not counted yet" with a "?", and no bar segment, so the full scope is visible without implying a number |
@@ -209,6 +209,22 @@ Comparisons are easy to get wrong and easy to use for manipulation, so:
 - No vague equivalents ("= 3 trees") unless they come from a cited, defensible calculation.
 - Reference points are methodology parameters too, so they are versioned and translatable.
 
+Proposed reference points (D3), example Prague → New York, one way, 660 kg:
+
+| Use | Reference point | Value | Source | Example |
+|---|---|---|---|---|
+| Meaning line and first bar | Yearly personal budget compatible with 1.5 °C, 2030 | 2.5 t CO2e per person (1.4 t 2040, 0.7 t 2050) | Hot or Cool Institute, "1.5-Degree Lifestyles" (equal per-capita share of the IPCC 1.5 °C budget) | "about a quarter of one person's yearly budget" (26 %) |
+| Bar | Average person worldwide, per year | 6.6 t CO2e (all greenhouse gases, excluding land use) | EDGAR (EU JRC) 2025 report, 2024 data | 10 % |
+| Bar | Driving alone in an average car | ≈ 0.17 kg CO2e per km | UK Government GHG conversion factors 2025 | roughly 3,000–4,000 km |
+| Later | Average person in the visitor's country (from the page locale, never from IP) | per country | EDGAR | — |
+
+- Each bar's "?" states its scope honestly: country averages count emissions where they occur and
+  exclude aviation's high-altitude effects, while the flight number includes them.
+- Before these become parameters: confirm whether Hot or Cool's 2025 report ("A Climate for
+  Sufficiency") changed the targets; confirm the EDGAR licence; take the exact car factor from the
+  official UK spreadsheet on the same basis as the flight (fuel burned plus fuel production).
+- Not used: trees, phone charges, meals — values vary too much to be defensible.
+
 ## Map
 
 - MapLibre GL with self-hosted OpenStreetMap tiles (architecture A8), calm and low-contrast base
@@ -276,7 +292,7 @@ number on the site.
 |---|---|---|
 | D1 | Default display: one-way or return? | **Decided: one way** as the default; return is one tap away and doubles the trip |
 | D2 | Headline unit for long trips: kg or t? | kg below 1,000, t above, consistently. Round to two significant figures first, then pick the unit (995 kg → "1 t"). A range uses the unit of its upper end ("420 kg – 1.1 t" becomes "0.42 – 1.1 t") |
-| D3 | Which context reference points? | **Priority:** they also feed the meaning line under the headline, the part common users need most. Decide with the methodology work; each must be sourced |
+| D3 | Which context reference points? | **Proposed** (see "Context and comparisons"): 1.5 °C personal budget 2.5 t for the meaning line; bars for the global average person (6.6 t) and average-car kilometres; the visitor's country later. Three values to verify at source before they become parameters |
 | D4 | High-estimate label for non-CO2 3.0 | **Decided: "High"** as the short switch label; the full wording sits behind its "?" |
 | D5 | Logo, typeface and exact colour tokens | Direction set (blue, pastel, calm); finalise after the clickable prototype |
 | D6 | Page structure for the calculator | **Decided: B** (after the prototype, 2026-11-14). Landing with intro + From → To + CTA, leading to a separate planner page with result, map and levers. The user is not overwhelmed at the start; the landing stays fast and map-free; the planner page is the share target. |

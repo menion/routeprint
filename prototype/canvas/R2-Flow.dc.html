@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Routeprint — round 2, combined flow</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/be5a93aec4ded9183bae288c67fde9e0">
+<link rel="stylesheet" href="/_blob/b6c2088265609ca4073c7aa8a31a41c9">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="rp" style="font-family: Inter, system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column">
+<div class="rp-proto">Round 2 · Combined flow · landing → planner → share · mock data for Prague → New York, proposed D3 budget (to verify)</div>
+
+<header class="rp-header">
+<div class="rp-wrap rp-header-in">
+<a class="rp-brand" href="#" onClick="{{goHome}}">
+<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="5" cy="19" r="3" stroke="currentColor" stroke-width="2"></circle><circle cx="21" cy="7" r="3" stroke="currentColor" stroke-width="2"></circle><path d="M7.5 17C10 10 14 8.5 18.3 8.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"></path></svg>
+<span>Routeprint</span>
+</a>
+<div style="margin-inline-start: auto; display: flex; align-items: center; gap: 6px">
+<nav class="rp-nav {{navClass}}" aria-label="Main">
+<a class="is-active" href="#" onClick="{{goHome}}" aria-current="page">Calculator</a>
+<a href="#how">How it works</a>
+<a href="#learn">Learn</a>
+<a href="#about">About</a>
+</nav>
+<button class="rp-lang" type="button" aria-label="Language: English" style="min-height: 40px; min-width: 44px">EN</button>
+<button class="rp-menu-btn" type="button" aria-label="Menu" aria-expanded="{{menu}}" onClick="{{toggleMenu}}">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+</button>
+</div>
+</div>
+</header>
+
+<main style="flex: 1 0 auto">
+
+<sc-if value="{{isLanding}}" hint-placeholder-val="{{ true }}">
+<section class="rp-wrap rp-hero">
+<h1>How much does your flight really warm the climate?</h1>
+<p>One honest number for your trip, with every step shown and the open questions kept in view.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{showSummary}}" hint-placeholder-val="{{ false }}">
+<section class="rp-wrap" style="margin-top: 16px" aria-label="Your trip">
+<div class="rp-card rp-summary">
+<div class="rp-summary-route"><strong>{{routeText}}</strong><span>{{metaText}}</span></div>
+<button class="rp-btn rp-btn-ghost" type="button" onClick="{{editTrip}}">Edit trip</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
+<section class="rp-wrap" style="margin-top: 12px" aria-label="Trip">
+<form class="rp-card" onSubmit="{{submit}}">
+<div class="rp-form-main">
+<div class="rp-field">
+<label for="fl-from">From</label>
+<input id="fl-from" class="rp-input" type="text" list="fl-airports" autocomplete="off" value="{{fromQ}}" onChange="{{onFrom}}" placeholder="City or airport">
+</div>
+<div class="rp-field">
+<label for="fl-to">To</label>
+<input id="fl-to" class="rp-input" type="text" list="fl-airports" autocomplete="off" value="{{toQ}}" onChange="{{onTo}}" placeholder="City or airport">
+</div>
+<div class="rp-field rp-form-cta">
+<button class="rp-btn rp-btn-primary" type="submit" disabled="{{ctaDisabled}}">{{ctaLabel}}</button>
+</div>
+</div>
+<datalist id="fl-airports">
+<option value="Prague (PRG)"></option>
+<option value="New York (JFK)"></option>
+<option value="Frankfurt (FRA)"></option>
+<option value="London (LHR)"></option>
+<option value="Paris (CDG)"></option>
+<option value="Vienna (VIE)"></option>
+</datalist>
+<div class="rp-form-sub">
+<div class="rp-field">
+<span class="rp-label" id="fl-trip">Trip</span>
+<div class="rp-seg" role="group" aria-labelledby="fl-trip">
+<button type="button" aria-pressed="{{tripOne}}" onClick="{{setOne}}">One way</button>
+<button type="button" aria-pressed="{{tripRet}}" onClick="{{setRet}}">Return</button>
+</div>
+</div>
+<div class="rp-field">
+<span class="rp-label" id="fl-cabin">Cabin</span>
+<div class="rp-seg" role="group" aria-labelledby="fl-cabin">
+<sc-for list="{{cabinOpts}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.text}}</button>
+</sc-for>
+</div>
+</div>
+<div class="rp-field">
+<label for="fl-pax">Passengers</label>
+<select id="fl-pax" class="rp-select" value="{{paxStr}}" onChange="{{onPax}}" style="min-height: 40px">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+</select>
+</div>
+</div>
+</form>
+<sc-if value="{{isLanding}}" hint-placeholder-val="{{ true }}">
+<p class="rp-trust" style="margin-top: 8px">Open methodology · No offsets · No tracking</p>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isPlanner}}" hint-placeholder-val="{{ false }}">
+<section class="rp-wrap" style="padding-block: 20px; display: flex; flex-direction: column; gap: 16px" aria-label="Result">
+
+<sc-if value="{{notMock}}" hint-placeholder-val="{{ false }}">
+<p class="fl-note">This prototype has data for Prague → New York only, so the numbers below are for that route.</p>
+</sc-if>
+
+<div class="rp-row rp-plan">
+
+<div class="rp-main-col">
+
+<div class="rp-card rp-stack rp-o-result by-hero" style="gap: 12px">
+<h1>This flight uses your climate budget until <mark>{{untilText}}</mark>.</h1>
+<p class="by-sub" style="margin-top: 0">{{subText}}</p>
+<div class="by-year" role="img" aria-label="{{yearAria}}" style="margin-top: 8px">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="12">
+<div class="by-month">
+<div class="by-cell"><div class="by-fill" style="{{m.fill}}"></div><div class="by-ref" style="{{m.ref}}"></div></div>
+<span class="by-mlabel">{{m.name}}</span>
+</div>
+</sc-for>
+</div>
+<div class="by-legend" style="margin-top: 0">
+<span><span class="by-key" style="background: var(--rp-cat-1)"></span>This flight: {{kgText}} CO2e</span>
+<sc-if value="{{changed}}" hint-placeholder-val="{{ false }}"><span><span class="by-key" style="border: 2px dashed var(--rp-ink)"></span>Your trip as entered: until {{baseUntil}} · <button class="rp-link-btn" type="button" onClick="{{resetTrip}}">back to it</button></span></sc-if>
+<sc-if value="{{overYear}}" hint-placeholder-val="{{ false }}"><span class="by-over">{{overText}}</span></sc-if>
+</div>
+<div class="rp-field">
+<span class="rp-label" id="fl-mode">Contrails and other high-altitude effects</span>
+<div class="rp-seg" role="group" aria-labelledby="fl-mode" style="width: auto; align-self: flex-start">
+<sc-for list="{{modes}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="padding: 0 14px">{{o.text}}</button>
+</sc-for>
+</div>
+</div>
+<div class="rp-actions">
+<button class="rp-btn rp-btn-ghost" type="button" aria-expanded="{{explain}}" onClick="{{toggleExplain}}">{{explainLabel}}</button>
+<button class="rp-btn rp-btn-primary" type="button" onClick="{{openShare}}">Share</button>
+</div>
+</div>
+
+<sc-if value="{{explain}}" hint-placeholder-val="{{ false }}">
+<section class="rp-card rp-stack rp-o-explain" style="gap: 12px" aria-label="How it is calculated">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between">
+<h2 style="font-size: 18px; margin: 0">How this number is calculated</h2>
+<span class="rp-badge">Methodology 2026.1</span>
+</div>
+<div class="fl-steps">
+<div><span>Fuel burned, your share</span><b>{{p.fuel}} kg</b></div>
+<div><span>Producing the fuel</span><b>{{p.prod}} kg</b></div>
+<div><span>Contrails and other high-altitude effects (× {{p.factor}} of fuel CO2)</span><b>{{p.non}} kg</b></div>
+<div style="color: var(--rp-ink-3)"><span>Aircraft and airports</span><span>not counted yet</span></div>
+<div><span><b>Total per passenger</b></span><b>{{p.total}} kg</b></div>
+</div>
+<p class="rp-trust" style="margin: 0">{{rangeText}} Sources: Google TIM 2026 per-class figure for this route; EEA 2023 fuel model; UK Government high-altitude factor; yearly budget: Hot or Cool Institute (to verify).</p>
+</section>
+</sc-if>
+
+</div>
+
+<div class="rp-side-col">
+
+<div class="rp-card rp-stack rp-o-map" style="gap: 10px">
+<h2 class="rp-card-title">Route</h2>
+<div class="rp-map">
+<svg viewBox="0 0 800 500" role="img" aria-label="{{mapAria}}">
+<g stroke="var(--rp-border)" stroke-width="1">
+<path d="M31 0V500M92 0V500M154 0V500M215 0V500M277 0V500M338 0V500M400 0V500M462 0V500M523 0V500M585 0V500M646 0V500M708 0V500M769 0V500"></path>
+<path d="M0 83H800M0 187H800M0 291H800M0 395H800"></path>
+</g>
+<text x="330" y="360" font-size="18" fill="var(--rp-ink-3)" font-family="Inter, sans-serif" letter-spacing="3">ATLANTIC OCEAN</text>
+<sc-if value="{{via}}" hint-placeholder-val="{{ false }}">
+<path class="rp-map-arc" pathLength="1" d="M131 285 Q 384 30 637 187" fill="none" stroke="var(--rp-accent)" stroke-width="3.5" stroke-linecap="round"></path>
+<path class="rp-map-arc" pathLength="1" d="M637 187 Q 655 176 672 186" fill="none" stroke="var(--rp-accent)" stroke-width="3.5" stroke-linecap="round"></path>
+<circle cx="637" cy="187" r="6" fill="var(--rp-surface)" stroke="var(--rp-accent)" stroke-width="3"></circle>
+<text x="600" y="160" font-size="17" font-weight="700" fill="var(--rp-ink)" font-family="Inter, sans-serif">FRA</text>
+</sc-if>
+<sc-if value="{{direct}}" hint-placeholder-val="{{ true }}">
+<path class="rp-map-arc" pathLength="1" d="M131 285 Q 401 15 672 186" fill="none" stroke="var(--rp-accent)" stroke-width="3.5" stroke-linecap="round"></path>
+</sc-if>
+<circle cx="131" cy="285" r="7" fill="var(--rp-surface)" stroke="var(--rp-accent)" stroke-width="3"></circle>
+<circle cx="672" cy="186" r="7" fill="var(--rp-surface)" stroke="var(--rp-accent)" stroke-width="3"></circle>
+<text x="120" y="320" font-size="20" font-weight="700" fill="var(--rp-ink)" font-family="Inter, sans-serif">JFK</text>
+<text x="652" y="222" font-size="20" font-weight="700" fill="var(--rp-ink)" font-family="Inter, sans-serif">PRG</text>
+</svg>
+</div>
+<p class="rp-map-cap">{{distanceText}}</p>
+</div>
+
+<div class="rp-card rp-stack rp-o-levers" style="gap: 6px">
+<h2 class="rp-card-title">What changes this</h2>
+<ul class="rp-levers">
+<sc-for list="{{levers}}" as="lv" hint-placeholder-count="5">
+<li class="rp-lever">
+<div class="rp-lever-name"><span>{{lv.name}}</span><sc-if value="{{lv.example}}" hint-placeholder-val="{{ false }}"><span class="rp-example">example</span></sc-if></div>
+<span class="rp-lever-delta {{lv.cls}}">{{lv.value}}</span>
+<span class="rp-lever-kg">{{lv.pct}}</span>
+<button class="rp-chev" type="button" aria-label="{{lv.goLabel}}" onClick="{{lv.go}}">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</li>
+</sc-for>
+</ul>
+<p class="rp-trust" style="margin: 0">Tap an arrow to try it. Train or bus come with the rail comparison (phase 3).</p>
+</div>
+
+<div class="rp-card rp-stack rp-o-context" style="gap: 6px">
+<h2 class="rp-card-title">In context</h2>
+<sc-for list="{{ctx}}" as="r" hint-placeholder-count="3">
+<div class="rp-ctx-row">
+<span>{{r.label}}</span>
+<span class="rp-ctx-bar"><span style="{{r.bar}}"></span></span>
+<span class="rp-ctx-val">{{r.value}}</span>
+</div>
+</sc-for>
+<p class="rp-trust" style="margin: 0">Budget: Hot or Cool Institute, 2030 target (to verify). World average: EDGAR 2025, 2024 data.</p>
+</div>
+
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isLanding}}" hint-placeholder-val="{{ true }}">
+<section class="rp-wrap" style="margin-top: 28px" aria-label="Why Routeprint">
+<div class="rp-points">
+<div class="rp-point"><div><h3>A range, not a guess</h3><p>One headline number, plus how much it moves with the open science questions.</p></div></div>
+<div class="rp-point"><div><h3>Every number explained</h3><p>Tap any ? to see where a number comes from, down to the source.</p></div></div>
+<div class="rp-point"><div><h3>Independent</h3><p>No offsets, no ads, no tracking. Open methodology and code on GitHub.</p></div></div>
+</div>
+</section>
+</sc-if>
+
+</main>
+
+<footer class="rp-footer">
+<div class="rp-wrap rp-footer-in">
+<span>Methodology 2026.1 · data version 2026.4 · No offsets · No tracking</span>
+</div>
+</footer>
+
+<sc-if value="{{share}}" hint-placeholder-val="{{ false }}">
+<div class="fl-scrim" onClick="{{scrimClick}}" onKeyDown="{{scrimKey}}">
+<div class="fl-modal" role="dialog" aria-modal="true" aria-label="Share this result">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="font-size: 18px; margin: 0">Share this result</h2>
+<button class="rp-pop-close" type="button" aria-label="Close" onClick="{{closeShare}}" style="position: static">×</button>
+</div>
+<div class="fl-ticket" role="group" aria-label="Preview image for the shared link">
+<div class="m">
+<span class="rp-card-title">Routeprint · climate pass</span>
+<span class="fl-codes fl-mono">{{codes}}</span>
+<span style="font-size: 14px; color: var(--rp-ink-2)">{{metaText}}</span>
+<span class="fl-mono" style="font-size: 22px; font-weight: 600">{{kgText}} CO2e</span>
+</div>
+<div class="s">
+<span class="rp-card-title">Of a 2030 year</span>
+<span class="fl-mono" style="font-size: 40px; font-weight: 600">{{pct}}</span>
+<span style="font-size: 13px; color: var(--rp-ink-2)">budget used until {{untilText}}</span>
+</div>
+</div>
+<sc-if value="{{notMock}}" hint-placeholder-val="{{ false }}">
+<p class="fl-note" style="margin: 0">This prototype has data for Prague → New York only, so the card shows that route's numbers.</p>
+</sc-if>
+<p class="rp-trust" style="margin: 0">This card is the preview image in chat apps and social media. The link reproduces this result:</p>
+<div class="fl-url fl-mono">{{url}}</div>
+<button class="rp-btn rp-btn-primary" type="button" onClick="{{copy}}">{{copyLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1600}}'>
+var TIM = { Y: 417.5, W: 579.6, J: 1434.2 };
+var CABIN = { Y: 'Economy', W: 'Premium economy', J: 'Business' };
+var SHARE = 3.1894 / 3.8359;
+var BUDGET = 2500;
+var WORLD = 6600;
+var MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+var MNAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+function parts(t, mult) {
+  var wtw = TIM[t.cabin] * (t.via ? 1.08 : 1) * (t.newer ? 0.85 : 1);
+  var ttw = wtw * SHARE;
+  var k = t.ret ? 2 : 1;
+  return { fuel: ttw * k, prod: (wtw - ttw) * k, non: ttw * (mult - 1) * k, total: (wtw + ttw * (mult - 1)) * k };
+}
+function days(kg) {
+  return Math.round(kg / BUDGET * 365);
+}
+function dateOf(day) {
+  var d = Math.max(1, Math.min(day, 365));
+  var i = 0;
+  while (d > MDAYS[i]) {
+    d -= MDAYS[i];
+    i++;
+  }
+  return d + ' ' + MNAMES[i];
+}
+function fmt(kg) {
+  var r = Math.round(kg / 10) * 10;
+  return r >= 1000 ? (Math.round(r / 100) / 10) + ' t' : r + ' kg';
+}
+function code(q) {
+  var m = /\(([A-Za-z]{3})\)/.exec(q || '');
+  return m ? m[1].toUpperCase() : (q || '').trim().slice(0, 3).toUpperCase();
+}
+function city(q) {
+  return (q || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+}
+function tripOf(s) {
+  return { cabin: s.cabin, ret: s.ret, via: s.via, newer: s.newer };
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      screen: 'landing', editing: false, explain: false, share: false, copied: false,
+      fromQ: 'Prague (PRG)', toQ: 'New York (JFK)', cabin: 'Y', ret: false, pax: 1,
+      via: false, newer: false, mult: 1.7, base: null, menu: false
+    };
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var set = function (patch) {
+      return function () {
+        self.setState(patch);
+      };
+    };
+    var isLanding = s.screen === 'landing';
+    var trip = tripOf(s);
+    var c = parts(trip, s.mult);
+    var base = s.base || trip;
+    var bc = parts(base, s.mult);
+    var d = days(c.total);
+    var bd = days(bc.total);
+    var changed = JSON.stringify(base) !== JSON.stringify(trip);
+    var from = code(s.fromQ);
+    var to = code(s.toQ);
+
+    var start = 0;
+    var months = MDAYS.map(function (len, i) {
+      var f = Math.max(0, Math.min(1, (d - start) / len));
+      var rf = Math.max(0, Math.min(1, (bd - start) / len));
+      var hasRef = changed && bd > start && (bd <= start + len || i === 11);
+      start += len;
+      return {
+        name: MNAMES[i].slice(0, 3),
+        fill: 'width: ' + (f * 100).toFixed(1) + '%',
+        ref: 'width: ' + (rf * 100).toFixed(1) + '%; display: ' + (hasRef ? 'block' : 'none')
+      };
+    });
+
+    var variants = [];
+    ['Y', 'W', 'J'].forEach(function (k) {
+      if (k !== s.cabin) {
+        variants.push({ name: CABIN[k] + ' class', patch: { cabin: k }, example: false });
+      }
+    });
+    variants.push(s.via ? { name: 'Fly direct', patch: { via: false }, example: true } : { name: 'One stop via Frankfurt', patch: { via: true }, example: true });
+    variants.push(s.newer ? { name: 'Typical aircraft', patch: { newer: false }, example: true } : { name: 'Newer aircraft', patch: { newer: true }, example: true });
+    variants.push(s.ret ? { name: 'One way only', patch: { ret: false }, example: false } : { name: 'As a return trip', patch: { ret: true }, example: false });
+    var levers = variants.map(function (v) {
+      var tot = parts(Object.assign({}, trip, v.patch), s.mult).total;
+      return { v: v, tot: tot, pct: (tot - c.total) / c.total * 100 };
+    }).sort(function (a, b) {
+      return Math.abs(b.pct) - Math.abs(a.pct);
+    }).map(function (x) {
+      var p = Math.round(x.pct);
+      return {
+        name: x.v.name, example: x.v.example, value: fmt(x.tot),
+        pct: (p > 0 ? '+' : '−') + Math.abs(p) + ' %', cls: p > 0 ? 'is-up' : 'is-down',
+        go: set(x.v.patch), goLabel: 'Try: ' + x.v.name.toLowerCase()
+      };
+    });
+
+    var worldMax = Math.max(WORLD, c.total);
+    var ctx = [
+      { label: 'This flight', value: fmt(c.total), bar: 'width: ' + (c.total / worldMax * 100).toFixed(1) + '%; background: var(--rp-cat-1)' },
+      { label: 'Your fair yearly budget, 2030', value: '2.5 t', bar: 'width: ' + (BUDGET / worldMax * 100).toFixed(1) + '%; background: var(--rp-cat-3)' },
+      { label: 'Average person worldwide, per year', value: '6.6 t', bar: 'width: ' + (WORLD / worldMax * 100).toFixed(1) + '%; background: var(--rp-ink-3)' }
+    ];
+
+    var codes = s.via ? from + ' → FRA → ' + to : from + (s.ret ? ' ⇄ ' : ' → ') + to;
+    var leg = function (a, b) {
+      var shortHaul = a === 'FRA' ? b === 'PRG' : (b === 'FRA' && a === 'PRG');
+      return a + '-' + b + (s.newer ? (shortHaul ? ':A20N' : ':A359') : '');
+    };
+    var legs = s.via ? leg(from, 'FRA') + ',' + leg('FRA', to) : leg(from, to);
+    if (s.ret) {
+      legs += ',' + (s.via ? leg(to, 'FRA') + ',' + leg('FRA', from) : leg(to, from));
+    }
+    var q = 'legs=' + legs + (s.cabin !== 'Y' ? '&cabin=' + s.cabin : '') + (s.pax > 1 ? '&pax=' + s.pax : '') + (s.mult !== 1.7 ? '&nonco2=' + s.mult : '') + '&m=2026.1&d=2026.4';
+    var lo = parts(trip, 1).total;
+    var hi = parts(trip, 3).total;
+    var mode = function (text, m) {
+      return { text: text, on: s.mult === m, pick: set({ mult: m }) };
+    };
+    var submit = function (e) {
+      if (e) {
+        e.preventDefault();
+      }
+      self.setState({ screen: 'planner', editing: false, base: tripOf(self.state), explain: false });
+    };
+    var pt = { fuel: Math.round(c.fuel), prod: Math.round(c.prod), non: Math.round(c.non) };
+
+    return {
+      isLanding: isLanding,
+      isPlanner: !isLanding,
+      showSummary: !isLanding && !s.editing,
+      showForm: isLanding || s.editing,
+      goHome: function (e) {
+        e.preventDefault();
+        self.setState({ screen: 'landing', editing: false, share: false });
+      },
+      editTrip: set({ editing: true }),
+      submit: submit,
+      ctaLabel: isLanding ? 'See the impact' : 'Update',
+      ctaDisabled: !from || !to || from === to,
+      fromQ: s.fromQ, toQ: s.toQ,
+      onFrom: function (e) {
+        self.setState({ fromQ: e.target.value });
+      },
+      onTo: function (e) {
+        self.setState({ toQ: e.target.value });
+      },
+      tripOne: !s.ret, tripRet: s.ret,
+      setOne: set({ ret: false }), setRet: set({ ret: true }),
+      cabinOpts: ['Y', 'W', 'J'].map(function (k) {
+        return { text: k === 'W' ? 'Premium' : CABIN[k], on: s.cabin === k, pick: set({ cabin: k }) };
+      }),
+      paxStr: String(s.pax),
+      onPax: function (e) {
+        self.setState({ pax: parseInt(e.target.value, 10) || 1 });
+      },
+      routeText: (city(s.fromQ) || from) + (s.via ? ' → Frankfurt → ' : (s.ret ? ' ⇄ ' : ' → ')) + (city(s.toQ) || to),
+      metaText: (s.ret ? 'Return' : 'One way') + ' · ' + CABIN[s.cabin] + ' · ' + (s.pax === 1 ? '1 passenger' : s.pax + ' passengers') + (s.newer ? ' · newer aircraft' : ''),
+      notMock: !(from === 'PRG' && to === 'JFK'),
+      untilText: d > 365 ? 'the end of the year, and beyond' : dateOf(d),
+      subText: fmt(c.total) + ' CO2e per passenger' + (s.pax > 1 ? ' (' + fmt(c.total * s.pax) + ' for all ' + s.pax + ')' : '') + '. A fair share for staying within 1.5 °C is 2.5 t per person for the whole of 2030.',
+      yearAria: 'Calendar of 2030: this flight fills it up to ' + (d > 365 ? 'the whole year' : dateOf(d)),
+      months: months,
+      kgText: fmt(c.total),
+      changed: changed,
+      baseUntil: bd > 365 ? 'the end of the year, and beyond' : dateOf(bd),
+      resetTrip: function () {
+        self.setState(Object.assign({}, base));
+      },
+      overYear: d > 365,
+      overText: '+' + (d - 365) + ' days into the next year',
+      modes: [mode('CO2 only', 1), mode('Recommended', 1.7), mode('High', 3)],
+      explain: s.explain,
+      explainLabel: s.explain ? 'Hide calculation' : 'How is this calculated?',
+      toggleExplain: set({ explain: !s.explain }),
+      rangeText: 'Range ' + fmt(lo) + ' (CO2 only) to ' + fmt(hi) + ' (high estimate).',
+      p: { fuel: pt.fuel, prod: pt.prod, non: pt.non, total: pt.fuel + pt.prod + pt.non, factor: (s.mult - 1).toFixed(1) },
+      via: s.via,
+      direct: !s.via,
+      mapAria: s.via ? 'Map: Prague to New York JFK with a stop in Frankfurt' : 'Map: great-circle route from Prague to New York JFK',
+      distanceText: s.via ? 'Illustrative map. The stop adds distance and an extra take-off and landing (example factor).' : 'Illustrative map · 6,550 km great-circle, about 6,880 km flown.',
+      levers: levers,
+      ctx: ctx,
+      share: s.share,
+      openShare: set({ share: true, copied: false }),
+      closeShare: set({ share: false }),
+      scrimClick: function (e) {
+        if (e.target === e.currentTarget) {
+          self.setState({ share: false });
+        }
+      },
+      scrimKey: function (e) {
+        if (e.key === 'Escape') {
+          self.setState({ share: false });
+        }
+      },
+      navClass: s.menu ? 'is-open' : '',
+      menu: !!s.menu,
+      toggleMenu: set({ menu: !s.menu }),
+      codes: codes,
+      pct: Math.round(c.total / BUDGET * 100) + ' %',
+      url: 'routeprint.org/en/flight?' + q,
+      copyLabel: s.copied ? 'Link copied' : 'Copy link',
+      copy: set({ copied: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

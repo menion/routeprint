@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Routeprint — round 2, boarding pass</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/be5a93aec4ded9183bae288c67fde9e0">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+.bp-stage{display:flex;flex-direction:column;align-items:center;gap:18px;padding:40px 24px}
+.bp-ticket{display:flex;width:100%;max-width:980px;background:var(--rp-surface);border:1px solid var(--rp-border);border-radius:18px;box-shadow:0 10px 40px rgba(20,36,58,.12);position:relative;flex-wrap:wrap}
+.bp-main{flex:999 1 560px;padding:28px 32px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.bp-stub{flex:1 1 260px;padding:28px 28px;display:flex;flex-direction:column;gap:14px;border-inline-start:2px dashed var(--rp-border);background:var(--rp-surface-2);border-radius:0 18px 18px 0;position:relative}
+.bp-stub::before,.bp-stub::after{content:"";position:absolute;inset-inline-start:-13px;width:24px;height:24px;border-radius:50%;background:var(--rp-bg);border:1px solid var(--rp-border)}
+.bp-stub::before{top:-13px}
+.bp-stub::after{bottom:-13px}
+.bp-mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.bp-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rp-ink-3);font-weight:600}
+.bp-route{display:flex;align-items:center;gap:22px}
+.bp-code{font-size:64px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.bp-city{font-size:14px;color:var(--rp-ink-2)}
+.bp-plane{flex:1;display:flex;align-items:center;gap:8px;color:var(--rp-accent)}
+.bp-plane span{flex:1;border-top:2px dotted var(--rp-border-control)}
+.bp-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bp-field b{display:block;font-size:15px;font-weight:600;color:var(--rp-ink)}
+.bp-lines{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--rp-border-control);padding-top:16px;font-size:15px}
+.bp-line{display:flex;gap:8px;align-items:baseline}
+.bp-line i{flex:1;border-bottom:2px dotted var(--rp-border);transform:translateY(-4px)}
+.bp-line.muted{color:var(--rp-ink-3)}
+.bp-total{font-size:22px;font-weight:600;border-top:2px solid var(--rp-ink);padding-top:10px;margin-top:4px}
+.bp-share{font-size:52px;font-weight:600;line-height:1;letter-spacing:-.03em}
+.bp-switch{display:flex;flex-direction:column;gap:6px}
+.bp-switch button{display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--rp-border-control);border-radius:8px;background:var(--rp-surface);cursor:pointer;font:inherit;font-size:14px;color:var(--rp-ink-2)}
+.bp-switch button[aria-pressed="true"]{border-color:var(--rp-accent);box-shadow:inset 0 0 0 1px var(--rp-accent);color:var(--rp-ink);font-weight:600}
+.bp-caption{font-size:13px;color:var(--rp-ink-3);max-width:70ch;text-align:center}
+@media (max-width:600px){.bp-code{font-size:44px}.bp-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.bp-stub{border-inline-start:0;border-top:2px dashed var(--rp-border);border-radius:0 0 18px 18px}}
+</style>
+</helmet>
+<div class="rp" style="font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+<div class="rp-proto">Round 2 · B · Boarding pass · mock data, proposed D3 budget (to verify)</div>
+<div class="bp-stage">
+
+<article class="bp-ticket" aria-label="Climate pass for this flight">
+<div class="bp-main">
+<div class="bp-kicker">Routeprint · climate pass</div>
+<div class="bp-route">
+<div><div class="bp-code bp-mono">PRG</div><div class="bp-city">Prague</div></div>
+<div class="bp-plane" aria-hidden="true"><span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 13l7-1 4-8h2l-2 8 5-1 2-3h1.5l-1 5 1 5H22l-2-3-5-1 2 8h-2l-4-8-7-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg><span></span></div>
+<div style="text-align: end"><div class="bp-code bp-mono">JFK</div><div class="bp-city">New York</div></div>
+</div>
+<div class="bp-fields">
+<div class="bp-field"><span class="bp-kicker">Class</span><b>Economy</b></div>
+<div class="bp-field"><span class="bp-kicker">Trip</span><b>One way</b></div>
+<div class="bp-field"><span class="bp-kicker">Flown</span><b class="bp-mono">≈ 6,880 km</b></div>
+<div class="bp-field"><span class="bp-kicker">Aircraft</span><b>Typical, long-haul</b></div>
+</div>
+<div class="bp-lines bp-mono">
+<div class="bp-line"><span>Fuel burned</span><i></i><span>{{fuel}} kg</span></div>
+<div class="bp-line"><span>Producing the fuel</span><i></i><span>{{prod}} kg</span></div>
+<div class="bp-line"><span>High-altitude effects</span><i></i><span>{{non}} kg</span></div>
+<div class="bp-line muted"><span>Aircraft and airports</span><i></i><span>not counted yet</span></div>
+<div class="bp-line bp-total"><span>Total, per passenger</span><i></i><span>{{total}} CO2e</span></div>
+</div>
+</div>
+
+<aside class="bp-stub" aria-label="In context">
+<div class="bp-kicker">Of your 2030 year</div>
+<div class="bp-share bp-mono">{{pct}}</div>
+<div style="font-size: 14px; color: var(--rp-ink-2)">Your fair 1.5 °C budget, 2.5 t, is used up until <b style="color: var(--rp-ink)">{{until}}</b>.</div>
+<div class="bp-kicker" style="margin-top: 6px">Count high-altitude effects</div>
+<div class="bp-switch" role="group" aria-label="High-altitude effects">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}"><span>{{m.label}}</span><span class="bp-mono">{{m.value}}</span></button>
+</sc-for>
+</div>
+<button class="rp-btn rp-btn-primary" type="button" onClick="{{share}}" style="margin-top: auto">{{shareLabel}}</button>
+</aside>
+</article>
+
+<p class="bp-caption">Idea: the result is a ticket you would actually post. The same card is the per-result preview image for chat apps and social media, so a shared link already shows the number and its meaning.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+var WTW = 417.5;
+var TTW = WTW * 3.1894 / 3.8359;
+var MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+var MNAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function dateOf(day) {
+  var d = Math.min(day, 365);
+  var i = 0;
+  while (d > MDAYS[i]) {
+    d -= MDAYS[i];
+    i++;
+  }
+  return d + ' ' + MNAMES[i];
+}
+function fmt(kg) {
+  var r = Math.round(kg / 10) * 10;
+  return r >= 1000 ? (Math.round(r / 100) / 10) + ' t' : r + ' kg';
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mult: 1.7, shared: false };
+  }
+
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var total = function (m) {
+      return WTW + TTW * (m - 1);
+    };
+    var t = total(s.mult);
+    var mode = function (label, m) {
+      return {
+        label: label, value: fmt(total(m)), on: s.mult === m,
+        pick: function () {
+          self.setState({ mult: m });
+        }
+      };
+    };
+    return {
+      fuel: Math.round(TTW),
+      prod: Math.round(WTW - TTW),
+      non: Math.round(TTW * (s.mult - 1)),
+      total: fmt(t),
+      pct: Math.round(t / 2500 * 100) + ' %',
+      until: dateOf(Math.round(t / 2500 * 365)),
+      modes: [mode('CO2 only', 1), mode('Recommended', 1.7), mode('High', 3)],
+      shareLabel: s.shared ? 'Link copied' : 'Share this pass',
+      share: function () {
+        self.setState({ shared: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

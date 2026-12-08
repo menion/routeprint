@@ -12,7 +12,14 @@
     "B-Landing-Desktop-Dark.dc.html": { "x": 0, "y": 2800, "w": 1280, "h": 900, "title": "Landing · Desktop · Dark", "expand": "fill", "is_interactive": true },
     "B-Planner-Desktop-Dark.dc.html": { "x": 1360, "y": 2800, "w": 1280, "h": 1500, "title": "Planner · Desktop · Dark", "expand": "fill", "is_interactive": true },
     "B-Landing-Mobile-Dark.dc.html": { "x": 2720, "y": 2800, "w": 375, "h": 1400, "title": "Landing · Mobile · Dark", "is_interactive": true },
-    "B-Planner-Mobile-Dark.dc.html": { "x": 3175, "y": 2800, "w": 375, "h": 2400, "title": "Planner · Mobile · Dark", "is_interactive": true }
+    "B-Planner-Mobile-Dark.dc.html": { "x": 3175, "y": 2800, "w": 375, "h": 2400, "title": "Planner · Mobile · Dark", "is_interactive": true },
+    "R2-Budget-Year.dc.html": { "x": 0, "y": 5600, "w": 1280, "h": 1100, "title": "R2 · A · Budget year", "expand": "fill", "is_interactive": true },
+    "R2-Boarding-Pass.dc.html": { "x": 1360, "y": 5600, "w": 1280, "h": 1100, "title": "R2 · B · Boarding pass", "expand": "fill", "is_interactive": true },
+    "R2-Ruler.dc.html": { "x": 2720, "y": 5600, "w": 1280, "h": 1000, "title": "R2 · C · One ruler", "expand": "fill", "is_interactive": true },
+    "R2-Compare.dc.html": { "x": 4080, "y": 5600, "w": 1280, "h": 1100, "title": "R2 · D · Compare options", "expand": "fill", "is_interactive": true },
+    "R2-Budget-Year-Mobile.dc.html": { "x": 5440, "y": 5600, "w": 390, "h": 1700, "title": "R2 · A · Budget year · Mobile", "is_interactive": true },
+    "R2-Flow.dc.html": { "x": 0, "y": 7700, "w": 1280, "h": 1600, "title": "R2 · Flow · Desktop (landing → planner → share)", "expand": "fill", "is_interactive": true },
+    "R2-Flow-Mobile.dc.html": { "x": 1360, "y": 7700, "w": 390, "h": 2600, "title": "R2 · Flow · Mobile", "is_interactive": true }
   },
   "order": [
     "Main.dc.html",
@@ -22,13 +29,25 @@
     "B-Landing-Desktop-Dark.dc.html",
     "B-Planner-Desktop-Dark.dc.html",
     "B-Landing-Mobile-Dark.dc.html",
-    "B-Planner-Mobile-Dark.dc.html"
+    "B-Planner-Mobile-Dark.dc.html",
+    "R2-Budget-Year.dc.html",
+    "R2-Boarding-Pass.dc.html",
+    "R2-Ruler.dc.html",
+    "R2-Compare.dc.html",
+    "R2-Budget-Year-Mobile.dc.html",
+    "R2-Flow.dc.html",
+    "R2-Flow-Mobile.dc.html"
   ],
   "notes": {
     "titleLight": { "x": 0, "y": -300, "text": "Landing page + separate planner — light theme", "kind": "title1", "maxW": 3550 },
     "titleDark": { "x": 0, "y": 2500, "text": "Landing page + separate planner — dark theme", "kind": "title1", "maxW": 3550 },
+    "titleFlow": { "x": 0, "y": 7400, "text": "Round 2 — combined flow: landing → planner → share", "kind": "title1", "maxW": 1750 },
+    "flowHow": { "x": 1830, "y": 7700, "w": 440, "size": "m", "fill": "blue", "text": "Combined flow (Play)\n\n• Type From and To (suggestions offered), pick trip, cabin, passengers, then \"See the impact\".\n• The planner keeps what you typed: budget year (A) on the left; on the right the side panel from round 1 (route map, what changes this, in context). Tap an arrow to try an option; the dashed line shows your trip as entered, with \"back to it\".\n• \"Edit trip\" opens the same form in place. \"How is this calculated?\" shows the steps.\n• \"Share\" shows the link preview card (B) and the URL that reproduces the result (the aircraft choice travels as a :TYPE leg suffix).\n• The logo goes back to the landing page.\n\nSelected segment and switch buttons are filled blue with white text (round 1 and the flow; experiments B and D keep their own outline style)." },
+    "titleR2": { "x": 0, "y": 5300, "text": "Round 2 — experiments for the planner result", "kind": "title1", "maxW": 5830 },
     "howto": { "x": 3700, "y": 0, "w": 420, "size": "m", "fill": "blue", "text": "How to use this prototype\n\n• Press Play on any artboard: the switch, trip type, cabin, aircraft, + Add stop, ? popovers, Share, theme switch and the calculation view all work.\n• \"See the impact\" on a landing page opens the matching planner; the logo leads back. On the planner, \"Edit trip\" opens the full form.\n• Tweaks on Main: page, theme, shared-old-link notice, unknown-airport error state, calculation view open.\n\nMock data: Prague ⇄ New York JFK. Per-class figures from Google TIM (one way: economy 417.5, premium 579.6, business 1,434.2, first 1,763.9 kg). The stop factor and per-aircraft values are marked as examples." },
-    "decide": { "x": 3700, "y": 860, "w": 420, "size": "m", "fill": "green", "text": "Decision D6 (2026-11-14): landing page + separate planner.\n\nThe user is not overwhelmed at the start; the landing stays fast and map-free; the planner page is the share target." }
+    "decide": { "x": 3700, "y": 860, "w": 420, "size": "m", "fill": "green", "text": "Decision D6 (2026-11-14): landing page + separate planner.\n\nThe user is not overwhelmed at the start; the landing stays fast and map-free; the planner page is the share target." },
+    "r2critique": { "x": 5910, "y": 5600, "w": 460, "size": "m", "fill": "orange", "text": "Round 2: what the current planner gets wrong\n\n• kg CO2e means nothing to most people; meaning sits in a dashed placeholder.\n• Five ideas compete in the first card: number, range, switch, breakdown bar, note.\n• The range and the 3-way switch are abstract; people must understand non-CO2 to use it.\n• The options list (the part you can act on) is in the side column, below the map.\n• The map is decoration for a single flight.\n\nEach experiment answers one of these. All use the proposed D3 budget: 2.5 t CO2e per person per year (2030), still to verify." },
+    "r2ideas": { "x": 5910, "y": 6300, "w": 460, "size": "m", "fill": "purple", "text": "A · Budget year: the result as days of your 2030 climate year (\"until 6 April\").\nB · Boarding pass: the result as an itemised ticket, made to be shared.\nC · One ruler: number, range, options and budget on a single scale. Rejected (too complicated), kept for the record.\nD · Compare options: the trip and its alternatives as cards, like a booking site.\n\nAll interactive: press Play." }
   },
   "designSystems": []
 }
