@@ -63,10 +63,10 @@ Initial flight parameters (v1):
 | Distance correction | route/country factor, else 1.052 | great-circle (1.0) | Teoh et al., ADS-B flight tracks (Zenodo record 8369564) |
 | Non-CO2 multiplier | **1.7** | 1.0 (CO2 only: excludes non-CO2), 3.0 (high) | 1.7: UK Government. 3.0: Lee et al. 2021, net aviation ERF ÷ CO2 ERF (100.9 / 34.3 ≈ 2.9). Teoh et al. 2024 argues for lower contrail values |
 | Default aircraft per distance band | **proposed:** Airbus A320 (ceo) below 3,700 km flown (end of its simulated range); Boeing 787-9 from 3,700 km | candidates to test: B737-800, A320neo; A330-300, B777-300ER, A350-900 | Own choice, calibrated against Google TIM (A9); all candidates are covered by the Poll–Schumann model in pycontrails |
-| Seats per aircraft and cabin | typical two-class layout per type | — | Manufacturer typical layouts, cited per type |
+| Seats per aircraft and cabin | **placeholder:** pycontrails seat count, split 92 / 8 % economy / business on narrow-bodies and 73 / 8 / 19 % economy / premium / business on wide-bodies | — | Target: manufacturer typical layouts, cited per type |
 | Cabin class weights | seat-area ratio per cabin class: narrow-body 1 / 1 / 1.5 / 1.5, wide-body 1 / 1.5 / 4 / 5 (economy / premium / business / first) | — | IATA RP 1726, as documented in the Google TIM README |
 | Load factor | 84.5 % global default; published regional averages where available | — | ICAO / IATA published averages; US: BTS T-100 (public domain); 84.5 % default as used by Google TIM (FRED) |
-| Cargo share | cargo mass fraction per route type | — | BTS-derived, as Google TIM does (to verify) |
+| Passenger share of fuel | **placeholder:** 1.0 for both body types; the rule is the passenger share of the payload mass | — | Target: cargo mass fraction per route type, BTS-derived, as Google TIM does (to verify) |
 
 The non-CO2 default is provisional and will be revisited during the methodology work (see A6).
 
@@ -88,9 +88,9 @@ The non-CO2 default is provisional and will be revisited during the methodology 
   no open dataset makes the result depend on it.
 - Flight fuel = LTO (take-off and landing, fixed per flight per aircraft type) + CCD (climb, cruise,
   descent, per distance band, interpolated), the same split as EEA Tier 3. Both are separate trace
-  steps, so the short-flight effect is visible in the explain view. Past the aircraft's simulated
-  range the CCD value is extrapolated from the last two bands and the trace step is flagged
-  `beyondRange`.
+  steps, so the short-flight effect is visible in the explain view. Outside the aircraft's table
+  (below 125 NM or past its simulated range) the CCD value is extrapolated from the two nearest
+  bands and the trace step is flagged `extrapolated`.
 - Aircraft: an optional aircraft type per leg; without it, the documented default aircraft for the
   distance band. The choice is a trace step. Google TIM's typical figure for the route is shown
   next to the result as an independent comparison, never used as input (section 4).
@@ -177,14 +177,18 @@ use, forbids comparing fuel efficiency between aircraft models and requires writ
 otherwise, which rules out a public repository and the aircraft what-if. FEAT (BADA-based) carries
 the same restriction. The fuel tables are therefore simulated with the openly licensed Poll–Schumann
 model (`data-pipeline/fuel/`, Python, writes `data/aircraft.json` until the full pipeline
-exists): standard mission per type (ISA, no wind, design Mach); payload = the pycontrails seat
+exists): standard mission per type (ISA, no wind, design Mach, the cruise level that burns the
+least fuel among those the aircraft can hold at its weight); payload = the pycontrails seat
 count at the methodology load factor plus belly cargo at the pycontrails global hold load factor
-by distance (Dray et al.); LTO = fuel below 3,000 ft plus ICAO taxi and take-off times. Because the
-tables include cargo, `passengerShare` must be the passenger share of that payload (about 0.73 on a
-B787-9 at PRG–JFK distance, about 0.99 on narrow-bodies); it is still a 1.0 placeholder, which
-charges long-haul passengers about 5 % too much. First check: PRG–JFK on the B787-9 is −4 % / +4 %
-/ +12 % against TIM (economy / premium / business), before the cargo share and per-type seat
-layouts are sourced.
+by distance (Dray et al.); LTO = fuel below 3,000 ft plus ICAO taxi and take-off times.
+
+The tables include cargo, so fuel is to be split by payload mass, the rule Google TIM uses:
+`passengerShare` becomes the passenger share of that payload (about 0.73 on a B787-9 at PRG–JFK
+distance, about 0.99 on narrow-bodies). It is still a 1.0 placeholder, which charges long-haul
+passengers about 37 % too much. PRG–JFK on the B787-9 is −4 % / +4 % / +12 % against TIM (economy
+/ premium / business) with the placeholder and would be about −30 % / −24 % / −18 % at 0.73, so
+the present match is not evidence of accuracy. The cargo share and the per-type seat layouts are
+to be sourced together, then calibrated.
 
 Owning the engine is what makes the trace and switchable assumptions possible; TIM is the
 independent check, shown to users and enforced in CI.
@@ -321,4 +325,4 @@ files, and use no host-specific APIs in the app code.
 | A6 | Non-CO2 application | Multiplier on TTW CO2; on WTW; per-effect model (ATP-DEC) | Multiplier on TTW for v1; per-effect model as a later methodology version |
 | A7 | Independence vs. offer integrations (phase 5+) | Plain links out to booking sites; affiliate partnerships; no booking links at all | Plain links out by default. If a flight or rail API is only available under affiliate terms: disclose it on the page, and keep ranking rules public and commission-blind. Decide before phase 5. |
 | A8 | Map tiles | Self-hosted PMTiles (OpenStreetMap extract) on Firebase Hosting; OSMF vector tile service; commercial provider | **Decided: self-hosted PMTiles** (2026-11-14). Keeps "no tracking" true (no third-party tile host), no dependency on a best-effort community service. Storage and extract size to check. |
-| A9 | Result when no aircraft is chosen | Own default aircraft per distance band, Google TIM as comparison; Google TIM figure as headline with an illustrative breakdown | **Decided: own default per band** (2026-11-14). The trace then always sums to the headline; TIM stays an independent check. **Proposed reference types:** A320 (ceo) below 3,700 km flown, B787-9 above — mainstream current aircraft, not the newest, so the default does not flatter. **Calibration rule:** per band, keep the candidate whose results best match Google TIM's per-class figures over a fixed route sample (TIM reflects the fleet actually flying); split the band or move the boundary if no single type fits. The boundary moved from 4,500 to 3,700 km (2026-12-25) so the default never leaves the A320's simulated range. A regional band (ATR 72, Dash 8-400, E195) for flights under ~600 km is added with the rail comparison (phase 3). |
+| A9 | Result when no aircraft is chosen | Own default aircraft per distance band, Google TIM as comparison; Google TIM figure as headline with an illustrative breakdown | **Decided: own default per band** (2026-11-14). The trace then always sums to the headline; TIM stays an independent check. **Proposed reference types:** A320 (ceo) below 3,700 km flown, B787-9 above — mainstream current aircraft, not the newest, so the default does not flatter. **Calibration rule:** per band, keep the candidate whose results best match Google TIM's per-class figures over a fixed route sample (TIM reflects the fleet actually flying); split the band or move the boundary if no single type fits. The boundary moved from 4,500 to 3,700 km (2026-12-25) so the default never leaves the A320's simulated range. **Known limits:** at the boundary economy drops from 457 to 333 kg and business rises from 686 to 1,334 kg per passenger, because the two types differ in size and cabin weights; calibrate routes on both sides once the seat layouts are sourced. The B787-9 is simulated up to 12,038 km flown (about 11,443 km great-circle); longer flights, e.g. SIN–JFK, are extrapolated and flagged in the trace. A regional band (ATR 72, Dash 8-400, E195) for flights under ~600 km is added with the rail comparison (phase 3). |

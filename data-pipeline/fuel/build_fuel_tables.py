@@ -2,9 +2,11 @@
 
 Simulates a standard flight per type and distance with the Poll-Schumann aircraft performance
 model in pycontrails: ISA atmosphere, no wind, fixed climb and descent rates, cruise at the
-type's design Mach number. Payload: the pycontrails seat count at PASSENGER_LOAD_FACTOR plus belly
-cargo at the pycontrails global hold load factor by distance (Dray et al.). Fuel below 3,000 ft,
-plus taxi and the take-off roll, is the LTO part; the rest is CCD, the same split as EEA Tier 3.
+type's design Mach number, at the level that burns the least fuel for the stage among those the
+aircraft can hold at its weight. Payload: the pycontrails seat count at PASSENGER_LOAD_FACTOR plus
+belly cargo at the pycontrails global hold load factor by distance (Dray et al.). Fuel below
+3,000 ft, plus taxi and the take-off roll, is the LTO part; the rest is CCD, the same split as
+EEA Tier 3.
 Run: python build_fuel_tables.py OUT.json
 """
 
@@ -18,9 +20,10 @@ import pandas as pd
 import pycontrails
 from pycontrails import Flight
 from pycontrails.models.ps_model import PSFlight
+from pycontrails.models.ps_model import ps_operational_limits as limits
 from pycontrails.physics import jet, units
 
-# Aircraft to export: ICAO type, body, nominal cruise level (ft).
+# Aircraft to export: ICAO type, body, highest cruise level tried (ft).
 TYPES = {
     'A320': ('narrow', 35000),
     'A20N': ('narrow', 35000),
@@ -53,6 +56,7 @@ DESCENT_FPM = (750.0, 1800.0)
 LOW_TAS_MS = 135.0
 LOW_ALT_FT = 10000.0
 MIN_CRUISE_FT = 15000.0
+CRUISE_STEP_FT = 2000.0
 DT_S = 20.0
 # Same value as loadFactor in methodology 2026.1; recorded in the output file.
 PASSENGER_LOAD_FACTOR = 0.845
@@ -76,18 +80,16 @@ def ramp(cruise_ft: float, cruise_tas: float, fpm: tuple[float, float]) -> Profi
     return Profile(alt, tas)
 
 
-def mission(distance_m: float, cruise_ft: float, mach: float) -> Profile:
-    """Altitude and true airspeed per step for a flight of the given ground distance."""
-    while True:
-        cruise_tas = units.mach_number_to_tas(mach, units.m_to_T_isa(units.ft_to_m(cruise_ft)))
-        climb = ramp(cruise_ft, cruise_tas, CLIMB_FPM)
-        descent = ramp(cruise_ft, cruise_tas, DESCENT_FPM)
-        # The landing point has no segment after it, so its speed covers no distance.
-        used = (climb.tas_ms.sum() + descent.tas_ms[1:].sum()) * DT_S
-        if used <= distance_m or cruise_ft <= MIN_CRUISE_FT:
-            break
-        cruise_ft -= 2000.0
-    n_cruise = max(0, int(round((distance_m - used) / (cruise_tas * DT_S))))
+def mission(distance_m: float, cruise_ft: float, mach: float) -> Profile | None:
+    """Altitude and true airspeed per step, or None if climb and descent exceed the distance."""
+    cruise_tas = units.mach_number_to_tas(mach, units.m_to_T_isa(units.ft_to_m(cruise_ft)))
+    climb = ramp(cruise_ft, cruise_tas, CLIMB_FPM)
+    descent = ramp(cruise_ft, cruise_tas, DESCENT_FPM)
+    # The landing point has no segment after it, so its speed covers no distance.
+    used = (climb.tas_ms.sum() + descent.tas_ms[1:].sum()) * DT_S
+    if used > distance_m:
+        return None
+    n_cruise = int(round((distance_m - used) / (cruise_tas * DT_S)))
     alt = np.concatenate([
         climb.altitude_ft, np.full(n_cruise, cruise_ft), descent.altitude_ft[::-1],
     ])
@@ -95,9 +97,18 @@ def mission(distance_m: float, cruise_ft: float, mach: float) -> Profile:
     return Profile(alt, tas)
 
 
+def best_level(model: PSFlight, icao: str, distance_nm: float, max_ft: float) -> dict | None:
+    """The stage flown at its most fuel-efficient level, or None if no level is flyable."""
+    levels = np.arange(max_ft, MIN_CRUISE_FT - 1.0, -CRUISE_STEP_FT)
+    flown = [simulate(model, icao, distance_nm, float(level)) for level in levels]
+    return min((f for f in flown if f), key=lambda f: f['ltoKg'] + f['ccdKg'], default=None)
+
+
 def simulate(model: PSFlight, icao: str, distance_nm: float, cruise_ft: float) -> dict | None:
     params = model.aircraft_engine_params[icao]
-    profile = mission(distance_nm * 1852.0, min(cruise_ft, params.fl_max * 100.0), params.m_des)
+    profile = mission(distance_nm * 1852.0, cruise_ft, params.m_des)
+    if profile is None:
+        return None
     # March east along the equator at the true airspeed (no wind, so ground speed = TAS).
     step_m = np.concatenate([[0.0], profile.tas_ms[:-1] * DT_S])
     lon = units.m_to_longitude_distance(np.cumsum(step_m), 0.0)
@@ -117,14 +128,19 @@ def simulate(model: PSFlight, icao: str, distance_nm: float, cruise_ft: float) -
     # pycontrails caps the take-off mass at MTOW, so reaching it means the stage is out of range.
     if takeoff_mass >= params.amass_mtow - 1.0:
         return None
+    # Too heavy for the level at the start of cruise.
+    if out['aircraft_mass'][profile.altitude_ft.argmax()] > limits.max_allowable_aircraft_mass(
+        units.ft_to_pl(cruise_ft) * 100.0, params.m_des, params.m_des, params.c_l_do,
+        params.wing_surface_area, params.amass_mtow,
+    ):
+        return None
     burn = np.nan_to_num(np.asarray(out['fuel_burn']))
     low = below_ceiling_share(profile.altitude_ft)
     ground_kg = (params.ff_idle_sls * TAXI_MIN + params.ff_max_sls * TAKEOFF_MIN) * 60.0
     return {
         'ltoKg': float((burn * low).sum()) + ground_kg,
         'ccdKg': float((burn * (1.0 - low)).sum()),
-        'takeoffMassKg': takeoff_mass,
-        'cruiseFt': float(profile.altitude_ft.max()),
+        'cruiseFt': cruise_ft,
     }
 
 
@@ -157,12 +173,14 @@ def main(out_path: str) -> None:
     for icao, (body, cruise_ft) in TYPES.items():
         params = model.aircraft_engine_params[icao]
         rows = []
+        levels = []
         lto = None
         for nm in STAGES_NM:
-            r = simulate(model, icao, nm, cruise_ft)
+            r = best_level(model, icao, nm, min(cruise_ft, params.fl_max * 100.0))
             if r is None:
                 break
             rows.append([nm, round(r['ccdKg'], 1)])
+            levels.append(round(r['cruiseFt'] / 100))
             # LTO depends only weakly on stage length (take-off mass); keep the 500 NM value.
             if nm == 500:
                 lto = round(r['ltoKg'], 1)
@@ -175,9 +193,10 @@ def main(out_path: str) -> None:
             'ltoFuelKg': lto,
             'ccdFuelKg': rows,
             'seats': seats(icao, body),
+            'seatsSource': 'placeholder',
             'source': 'pycontrails-ps',
         }
-        print(icao, 'LTO', lto, 'CCD', rows[:3], '... up to', rows[-1][0], 'NM', file=sys.stderr)
+        print(icao, 'LTO', lto, 'up to', rows[-1][0], 'NM, FL', levels, file=sys.stderr)
     with open(out_path, 'w', encoding='utf-8') as f:
         text = json.dumps({
             'generator': f'pycontrails {pycontrails.__version__} PSFlight',

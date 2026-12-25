@@ -3,6 +3,7 @@ import { ccdFuelKg } from './fuel.js';
 import { CABINS } from './types.js';
 import type {
   Aircraft,
+  Alternative,
   Cabin,
   FlightLeg,
   Methodology,
@@ -21,7 +22,7 @@ export function calculate(trip: Trip, m: Methodology, data: ReferenceData): Resu
   if (trip.legs.length === 0) {
     throw new Error('Trip has no legs');
   }
-  if (!Number.isInteger(trip.passengers) || trip.passengers < 1) {
+  if (!Number.isSafeInteger(trip.passengers) || trip.passengers < 1) {
     throw new Error(`Invalid passenger count: ${trip.passengers}`);
   }
   if (!CABINS.includes(trip.cabin)) {
@@ -47,11 +48,19 @@ export function calculate(trip: Trip, m: Methodology, data: ReferenceData): Resu
     nonCo2: nonCo2(m.nonCo2.value),
     total: withNonCo2(m.nonCo2.value),
   };
+  const byValue = [...m.nonCo2.alternatives].sort((a, b) => a.value - b.value);
+  const low = byValue[0]!;
+  const high = byValue[byValue.length - 1]!;
+  const rangeStep = (id: string, bound: Alternative): TraceStep => {
+    return { id, value: withNonCo2(bound.value), unit: 'kg CO2e', sources: [bound.source] };
+  };
   trace.push(
     { id: 'combustion', value: combustion, unit: 'kg CO2', sources: [m.fuelCo2.source] },
     { id: 'production', value: production, unit: 'kg CO2e', sources: [m.fuelWtt.source] },
     { id: 'nonCo2', value: perPassenger.nonCo2, unit: 'kg CO2e', sources: [m.nonCo2.source] },
     { id: 'total', value: perPassenger.total, unit: 'kg CO2e', sources: [] },
+    rangeStep('rangeLow', low),
+    rangeStep('rangeHigh', high),
   );
 
   return {
@@ -59,7 +68,7 @@ export function calculate(trip: Trip, m: Methodology, data: ReferenceData): Resu
     data: data.version,
     perPassenger,
     trip: scale(perPassenger, trip.passengers),
-    range: { low: withNonCo2(m.nonCo2.low), high: withNonCo2(m.nonCo2.high) },
+    range: { low: withNonCo2(low.value), high: withNonCo2(high.value) },
     trace,
   };
 }
@@ -86,10 +95,14 @@ function flightLegFuelPerPax(
   const ltoKg = aircraft.ltoFuelKg;
   const flownNm = flownKm / KM_PER_NM;
   const ccdKg = ccdFuelKg(aircraft, flownNm);
-  const beyondRange = flownNm > aircraft.ccdFuelKg[aircraft.ccdFuelKg.length - 1]![0];
+  const table = aircraft.ccdFuelKg;
+  const extrapolated = flownNm < table[0]![0] || flownNm > table[table.length - 1]![0];
   const fuelKg = ltoKg + ccdKg;
   const pricedCabin = cabinOnBoard(aircraft, cabin);
-  const share = paxShare(aircraft, pricedCabin, m);
+  const cabinWeight = m.cabinWeights.value[aircraft.body][pricedCabin];
+  const seats = weightedSeats(aircraft, m);
+  const passengerShare = m.passengerShare.value[aircraft.body];
+  const share = passengerShare * cabinWeight / (seats * m.loadFactor.value);
   const step = (id: string, value: number | string, unit: string, sources: string[]): void => {
     trace.push({ id, leg: index, value, unit, sources });
   };
@@ -111,28 +124,28 @@ function flightLegFuelPerPax(
     value: ccdKg,
     unit: 'kg',
     sources: [aircraft.source],
-    ...(beyondRange ? { beyondRange: true } : {}),
+    ...(extrapolated ? { extrapolated: true } : {}),
   });
   trace.push({
     id: 'cabin',
     leg: index,
     value: pricedCabin,
     unit: '',
-    sources: [aircraft.source],
+    sources: [aircraft.seatsSource],
     ...(pricedCabin === cabin ? {} : { fallback: true }),
   });
-  step('passengerShare', share, 'fraction', [
-    m.loadFactor.source,
-    m.passengerShare.source,
-    m.cabinWeights.source,
-  ]);
+  step('cabinWeight', cabinWeight, m.cabinWeights.unit, [m.cabinWeights.source]);
+  step('weightedSeats', seats, 'economy seats', [aircraft.seatsSource, m.cabinWeights.source]);
+  step('loadFactor', m.loadFactor.value, m.loadFactor.unit, [m.loadFactor.source]);
+  step('passengerShare', passengerShare, m.passengerShare.unit, [m.passengerShare.source]);
+  step('fuelShare', share, 'fraction of fuel per passenger', []);
   step('fuelPerPassenger', fuelKg * share, 'kg', []);
   return fuelKg * share;
 }
 
 function pickAircraft(leg: FlightLeg, flownKm: number, m: Methodology, data: ReferenceData): Aircraft {
   const icao = leg.aircraft
-    ?? m.defaultAircraft.value.find((band) => band.belowKm === null || flownKm < band.belowKm)?.aircraft;
+    || m.defaultAircraft.value.find((band) => band.belowKm === null || flownKm < band.belowKm)?.aircraft;
   const aircraft = icao ? own(data.aircraft, icao) : undefined;
   if (!aircraft) {
     throw new Error(`No fuel data for aircraft ${icao ?? '(no default band)'}`);
@@ -149,17 +162,15 @@ function cabinOnBoard(aircraft: Aircraft, cabin: Cabin): Cabin {
 }
 
 /**
- * Fraction of the flight's fuel carried by one passenger in the given cabin: the passenger share
- * of the fuel, divided over the occupied seats weighted by the seat area of each cabin.
+ * Seats on board, each counted by its seat area relative to an economy seat.
  */
-function paxShare(aircraft: Aircraft, cabin: Cabin, m: Methodology): number {
+function weightedSeats(aircraft: Aircraft, m: Methodology): number {
   const weights = m.cabinWeights.value[aircraft.body];
-  let weightedSeats = 0;
-  for (const [c, seats] of Object.entries(aircraft.seats) as [Cabin, number][]) {
-    weightedSeats += seats * weights[c];
+  let total = 0;
+  for (const [cabin, seats] of Object.entries(aircraft.seats) as [Cabin, number][]) {
+    total += seats * weights[cabin];
   }
-  return m.passengerShare.value[aircraft.body] * weights[cabin]
-    / (weightedSeats * m.loadFactor.value);
+  return total;
 }
 
 /**

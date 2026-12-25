@@ -30,7 +30,16 @@ export interface Parameter<T = number> {
   value: T;
   unit: string;
   source: string;
+  /** Why this value, in one line. */
+  rationale: string;
   ref?: string;
+}
+
+/** Another published or possible value of a parameter. */
+export interface Alternative {
+  value: number;
+  label: string;
+  source: string;
 }
 
 export interface Methodology {
@@ -38,8 +47,9 @@ export interface Methodology {
   fuelCo2: Parameter;
   fuelWtt: Parameter;
   earthRadiusKm: Parameter;
-  distanceFactor: Parameter;
-  nonCo2: Parameter & { low: number; high: number };
+  distanceFactor: Parameter & { alternatives: Alternative[] };
+  /** The lowest and highest alternatives give the result's range. */
+  nonCo2: Parameter & { alternatives: Alternative[] };
   loadFactor: Parameter;
   /** Share of the flight's fuel allocated to passengers (the rest to belly cargo), per body type. */
   passengerShare: Parameter<Record<BodyType, number>>;
@@ -60,6 +70,8 @@ export interface Aircraft {
   /** Climb, cruise and descent fuel by flown stage length: [nautical miles, kg], ascending. */
   ccdFuelKg: [number, number][];
   seats: Partial<Record<Cabin, number>>;
+  seatsSource: string;
+  /** Source of the fuel figures. */
   source: string;
 }
 
@@ -80,8 +92,8 @@ export interface TraceStep {
   sources: string[];
   /** True when a documented default replaced a missing input. */
   fallback?: boolean;
-  /** True when the distance is past the aircraft's simulated range: the value is extrapolated. */
-  beyondRange?: boolean;
+  /** True when the distance is outside the aircraft's fuel table, at either end. */
+  extrapolated?: boolean;
 }
 
 export interface Totals {

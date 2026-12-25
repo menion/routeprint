@@ -48,7 +48,8 @@ describe('ccdFuelKg', () => {
   });
 
   it('never returns negative fuel', () => {
-    expect(ccdFuelKg(a320, 0)).toBeGreaterThanOrEqual(0);
+    const steep = { ...a320, ccdFuelKg: [[100, 100], [200, 1000]] as [number, number][] };
+    expect(ccdFuelKg(steep, 0)).toBe(0);
   });
 });
 
@@ -64,7 +65,7 @@ describe('calculate', () => {
 
     expect(stepValue(r, 'greatCircle')).toBeCloseTo(gc, 9);
     expect(stepValue(r, 'flownDistance')).toBeCloseTo(flown, 9);
-    expect(stepValue(r, 'passengerShare')).toBeCloseTo(share, 12);
+    expect(stepValue(r, 'fuelShare')).toBeCloseTo(share, 12);
     expect(r.perPassenger.combustion).toBeCloseTo(combustion, 9);
     expect(r.perPassenger.production).toBeCloseTo(production, 9);
     expect(r.perPassenger.nonCo2).toBeCloseTo(combustion * 0.7, 9);
@@ -133,10 +134,23 @@ describe('calculate', () => {
     const r = calculate(trip([['PRG', 'JFK']]), m, data);
     const ids = r.trace.filter((s) => s.leg === 0).map((s) => s.id);
     expect(ids).toEqual([
-      'greatCircle', 'flownDistance', 'aircraft', 'fuelLto', 'fuelCcd', 'cabin', 'passengerShare',
-      'fuelPerPassenger',
+      'greatCircle', 'flownDistance', 'aircraft', 'fuelLto', 'fuelCcd', 'cabin', 'cabinWeight',
+      'weightedSeats', 'loadFactor', 'passengerShare', 'fuelShare', 'fuelPerPassenger',
     ]);
     expect(stepValue(r, 'fuelLto')).toBe(b789.ltoFuelKg);
+  });
+
+  it('gives enough in the trace to recompute the fuel per passenger and the range', () => {
+    const r = calculate(trip([['PRG', 'JFK']], 'business'), m, data);
+    const value = (id: string) => stepValue(r, id);
+    const share = value('passengerShare') * value('cabinWeight')
+      / (value('weightedSeats') * value('loadFactor'));
+    const bound = (id: string) => r.trace.find((s) => s.id === id)!;
+
+    expect(value('fuelPerPassenger')).toBeCloseTo((value('fuelLto') + value('fuelCcd')) * share, 9);
+    expect(bound('rangeLow').value).toBe(r.range.low);
+    expect(bound('rangeHigh').value).toBe(r.range.high);
+    expect(bound('rangeHigh').sources).toEqual(['lee-2021']);
   });
 
   it('prices a missing cabin as the nearest lower cabin on board and marks the fallback', () => {
@@ -149,19 +163,29 @@ describe('calculate', () => {
     expect(first.perPassenger.total).toBe(business.perPassenger.total);
   });
 
-  it('marks fuel past the aircraft table as beyond range', () => {
+  it('marks fuel outside the aircraft table, at either end, as extrapolated', () => {
     const inRange = calculate(trip([['PRG', 'FRA']]), m, data);
     const pastRange = calculate(trip([['PRG', 'JFK', 'A320']]), m, data);
     const ccd = (r: typeof inRange) => r.trace.find((s) => s.id === 'fuelCcd')!;
 
-    expect(ccd(inRange).beyondRange).toBeUndefined();
-    expect(ccd(pastRange).beyondRange).toBe(true);
+    const belowTable = calculate(trip([['EQA', 'EQB']]), m, data);
+
+    expect(ccd(inRange).extrapolated).toBeUndefined();
+    expect(ccd(pastRange).extrapolated).toBe(true);
+    expect(ccd(belowTable).extrapolated).toBe(true);
+  });
+
+  it('treats an empty aircraft code as not chosen', () => {
+    const t = trip([['PRG', 'JFK']]);
+    t.legs[0]!.aircraft = '';
+    expect(calculate(t, m, data)).toEqual(calculate(trip([['PRG', 'JFK']]), m, data));
   });
 
   it('rejects invalid input', () => {
     expect(() => calculate(trip([]), m, data)).toThrow('no legs');
     expect(() => calculate(trip([['PRG', 'XXX']]), m, data)).toThrow('Unknown airport');
     expect(() => calculate(trip([['PRG', 'JFK']], 'economy', 0), m, data)).toThrow('passenger');
+    expect(() => calculate(trip([['PRG', 'JFK']], 'economy', 1e308), m, data)).toThrow('passenger');
     expect(() => calculate(trip([['PRG', 'JFK', 'ZZZZ']]), m, data)).toThrow('No fuel data');
     expect(() => calculate(trip([['PRG', 'JFK', 'constructor']]), m, data)).toThrow('No fuel data');
     expect(() => calculate(trip([['constructor', 'JFK']]), m, data)).toThrow('Unknown airport');

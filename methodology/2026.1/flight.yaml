@@ -8,46 +8,56 @@ fuelCo2:
   unit: kg CO2 / kg fuel
   source: tim-readme
   ref: ISO 14083 LHV x CORSIA carbon intensity, tank-to-wake
+  rationale: Same factor as Google TIM, so the comparison is like for like.
 
 fuelWtt:
   value: 0.6465
   unit: kg CO2e / kg fuel
   source: tim-readme
   ref: CORSIA life-cycle value, well-to-tank
+  rationale: Same factor as Google TIM, so the comparison is like for like.
 
 earthRadiusKm:
   value: 6371.0088
   unit: km
   source: iugg-mean-radius
+  rationale: Standard mean radius for a spherical great-circle distance.
 
 distanceFactor:
   value: 1.052
   unit: flown / great-circle
   source: teoh-adsb-distance
   ref: Zenodo record 8369564, global mean; route factors replace it when available
+  rationale: Aircraft fly detours; measured from ADS-B flight tracks.
+  alternatives:
+    - { value: 1.0, label: Great-circle distance, source: routeprint-methodology }
 
 nonCo2:
   value: 1.7
-  low: 1.0
-  high: 3.0
   unit: multiplier on tank-to-wake CO2
   source: uk-desnz-2025
-  ref: "high: Lee et al. 2021, net aviation ERF / CO2 ERF (100.9 / 34.3)"
+  rationale: Central value of an official national methodology; provisional (A6).
+  alternatives:
+    - { value: 1.0, label: CO2 only, source: routeprint-methodology }
+    # Net aviation ERF / CO2 ERF = 100.9 / 34.3, rounded.
+    - { value: 3.0, label: High, source: lee-2021 }
 
 loadFactor:
   value: 0.845
   unit: fraction of seats occupied
   source: tim-readme
+  rationale: Global default Google TIM uses where route data is missing.
 
-# PLACEHOLDER: the fuel tables include belly cargo (data/aircraft.json), so this must become the
-# passenger share of the payload (about 0.73 wide-body long-haul, 0.99 narrow-body); until it is
-# sourced, passengers carry all fuel.
+# PLACEHOLDER: the fuel tables include belly cargo (data/aircraft.json). Fuel is to be split by
+# payload mass, about 0.73 wide-body long-haul and 0.99 narrow-body, so 1.0 charges long-haul
+# passengers about 37 % too much. To be sourced together with the seat layouts.
 passengerShare:
   value:
     narrow: 1.0
     wide: 1.0
   unit: fraction of fuel allocated to passengers
   source: placeholder
+  rationale: Passengers carry all fuel until the cargo share is sourced.
 
 cabinWeights:
   value:
@@ -56,6 +66,7 @@ cabinWeights:
   unit: seat-area ratio
   source: iata-rp-1726
   ref: as documented in the Google TIM README
+  rationale: A larger seat takes a larger share of the cabin, so of the fuel.
 
 defaultAircraft:
   value:
@@ -64,3 +75,4 @@ defaultAircraft:
   unit: ICAO type by flown distance
   source: routeprint-a9
   ref: docs/architecture.md A9, to calibrate against Google TIM
+  rationale: Mainstream current aircraft, each within its simulated range up to 12,038 km flown.

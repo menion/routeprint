@@ -161,7 +161,7 @@ engine trace; one row per step, in calculation order:
 - Fuel is always shown as its two phases, so the short-flight effect is visible: the fixed
   take-off and landing fuel is spread over fewer kilometres, and the climb is a larger share of a
   short trip. A short panel under the steps shows fuel per km at three distances for one aircraft
-  (e.g. Boeing 787-9: 8.1 kg/km at 926 km, 5.9 kg/km at 9,260 km).
+  (e.g. Boeing 787-9: 7.5 kg/km at 926 km, 6.1 kg/km at 9,260 km).
 - Each source links to the Sources page entry and, where possible, the exact table or page.
 - A "Methodology version 2026.1" badge links to the methodology page and changelog.
 - Copy-as-text and CSV export (low priority; researchers also have the GitHub source).
