@@ -1,0 +1,12 @@
+{
+  "name": "routeprint",
+  "private": true,
+  "license": "Apache-2.0",
+  "workspaces": [
+    "engine"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces",
+    "typecheck": "npm run typecheck --workspaces"
+  }
+}

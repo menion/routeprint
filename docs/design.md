@@ -152,8 +152,8 @@ engine trace; one row per step, in calculation order:
 |---|---|---|
 | Great-circle distance PRG → JFK | 6,550 km | Haversine on OurAirports coordinates |
 | Route distance correction | × 1.05 | Teoh et al., ADS-B flight tracks, route factor |
-| Fuel: take-off and landing (LTO, fixed per flight) | … kg | EEA Guidebook 2023, LTO table |
-| Fuel: climb, cruise and descent (CCD, by distance) | … kg | EEA Guidebook 2023, CCD table, interpolated |
+| Fuel: take-off and landing (LTO, fixed per flight) | … kg | Poll–Schumann model (pycontrails), aircraft table |
+| Fuel: climb, cruise and descent (CCD, by distance) | … kg | Poll–Schumann model (pycontrails), interpolated |
 | Fuel per passenger (seats, load factor, cabin weight) | … kg | Methodology parameters, each cited |
 | … | … | … |
 | Comparison: Google TIM typical for this route | … kg | Google TIM 2026 (CC BY-SA 4.0); independent, not an input |

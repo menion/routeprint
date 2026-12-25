@@ -124,8 +124,10 @@ Nobody currently does these:
 
 ### Suggested foundation
 
-Superseded in part by [architecture.md](architecture.md) section 4: Routeprint runs its own EEA Tier
-3 engine (needed for the step-by-step trace), and Google TIM is the comparison and CI cross-check.
+Superseded in part by [architecture.md](architecture.md) section 4: Routeprint runs its own engine
+(needed for the step-by-step trace) on open fuel tables from the Poll–Schumann model, because the
+EEA Tier 3 data's EUROCONTROL licence forbids that use; Google TIM is the comparison and CI
+cross-check.
 
 - **Google TIM as reference:** open methodology, free API, aircraft-specific, ICCT-governed.
   Licence: repository CC BY 4.0; API figures CC BY-SA 4.0 (share-alike).

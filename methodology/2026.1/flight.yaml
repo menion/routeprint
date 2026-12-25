@@ -1,0 +1,66 @@
+# Flight parameters, methodology 2026.1 (draft). Every value cites a source id; the bibliography
+# (sources/, CSL-JSON) is not created yet.
+# Changing any value that alters an output requires a new methodology version.
+version: "2026.1"
+
+fuelCo2:
+  value: 3.1894
+  unit: kg CO2 / kg fuel
+  source: tim-readme
+  ref: ISO 14083 LHV x CORSIA carbon intensity, tank-to-wake
+
+fuelWtt:
+  value: 0.6465
+  unit: kg CO2e / kg fuel
+  source: tim-readme
+  ref: CORSIA life-cycle value, well-to-tank
+
+earthRadiusKm:
+  value: 6371.0088
+  unit: km
+  source: iugg-mean-radius
+
+distanceFactor:
+  value: 1.052
+  unit: flown / great-circle
+  source: teoh-adsb-distance
+  ref: Zenodo record 8369564, global mean; route factors replace it when available
+
+nonCo2:
+  value: 1.7
+  low: 1.0
+  high: 3.0
+  unit: multiplier on tank-to-wake CO2
+  source: uk-desnz-2025
+  ref: "high: Lee et al. 2021, net aviation ERF / CO2 ERF (100.9 / 34.3)"
+
+loadFactor:
+  value: 0.845
+  unit: fraction of seats occupied
+  source: tim-readme
+
+# PLACEHOLDER: the fuel tables include belly cargo (data/aircraft.json), so this must become the
+# passenger share of the payload (about 0.73 wide-body long-haul, 0.99 narrow-body); until it is
+# sourced, passengers carry all fuel.
+passengerShare:
+  value:
+    narrow: 1.0
+    wide: 1.0
+  unit: fraction of fuel allocated to passengers
+  source: placeholder
+
+cabinWeights:
+  value:
+    narrow: { economy: 1, premium: 1, business: 1.5, first: 1.5 }
+    wide: { economy: 1, premium: 1.5, business: 4, first: 5 }
+  unit: seat-area ratio
+  source: iata-rp-1726
+  ref: as documented in the Google TIM README
+
+defaultAircraft:
+  value:
+    - { belowKm: 4500, aircraft: A320 }
+    - { belowKm: null, aircraft: B789 }
+  unit: ICAO type by flown distance
+  source: routeprint-a9
+  ref: docs/architecture.md A9, to calibrate against Google TIM
