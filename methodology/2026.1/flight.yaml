@@ -1,5 +1,5 @@
-# Flight parameters, methodology 2026.1 (draft). Every value cites a source id; the bibliography
-# (sources/, CSL-JSON) is not created yet.
+# Flight parameters, methodology 2026.1 (draft). Every value cites a source id from
+# sources/bibliography.json.
 # Changing any value that alters an output requires a new methodology version.
 version: "2026.1"
 

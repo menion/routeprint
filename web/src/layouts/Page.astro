@@ -28,6 +28,7 @@ const { locale, t } = useTranslations(Astro.currentLocale);
         }
       } catch {}
     </script>
+    <slot name="head" />
   </head>
   <body>
     <a class="rp-skip" href="#content">{t('skip')}</a>

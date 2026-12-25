@@ -1,3 +1,4 @@
+import { fetchJson } from './fetchJson';
 import { DATA_VERSION } from './versions';
 
 /** Columns of airports.json: code, name, city, country, rank (0 = large), other names. */
@@ -72,13 +73,7 @@ let loading: Promise<Airport[]> | undefined;
 
 /** Loads the search data once; a failed load is tried again on the next call. */
 export function loadAirports(locale: string): Promise<Airport[]> {
-  loading ??= fetch(`/data/${DATA_VERSION}/airports.json`, { signal: AbortSignal.timeout(20_000) })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`airports.json: HTTP ${response.status}`);
-      }
-      return response.json() as Promise<AirportRow[]>;
-    })
+  loading ??= fetchJson<AirportRow[]>(`/data/${DATA_VERSION}/airports.json`)
     .then((rows) => toAirports(rows, locale))
     .catch((error: unknown) => {
       loading = undefined;

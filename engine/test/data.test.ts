@@ -1,11 +1,19 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 import { KM_PER_NM } from '../src/index.js';
 import type { Parameter } from '../src/index.js';
 import { loadMethodology, shippedTables } from './fixtures.js';
 
 const aircraft = Object.values(shippedTables.aircraft);
 const m = loadMethodology('2026.1');
-const parameters = Object.entries(m).filter(([id]) => id !== 'version');
+
+function read(path: string): string {
+  return readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+}
+
+const context = parse(read('methodology/2026.1/context.yaml')) as Record<string, Parameter<unknown>>;
+const parameters = [...Object.entries(m).filter(([id]) => id !== 'version'), ...Object.entries(context)];
 
 describe('reference data and methodology invariants', () => {
   it.each(aircraft.map((a) => [a.icao, a] as const))('%s has a usable fuel table and seats', (_, a) => {
@@ -22,6 +30,22 @@ describe('reference data and methodology invariants', () => {
     const { value, unit, source, rationale } = p as Parameter<unknown>;
     expect(value).toBeDefined();
     [unit, source, rationale].forEach((text) => expect(text).toMatch(/\S/));
+  });
+
+  it('has every source in the bibliography, with a title and a link', () => {
+    const entries = JSON.parse(read('sources/bibliography.json')) as Record<string, string>[];
+    const listed = entries.map((entry) => entry['id']);
+    const text = read('methodology/2026.1/flight.yaml') + read('methodology/2026.1/context.yaml');
+    const used = [
+      ...[...text.matchAll(/\bsource: ([\w-]+)/g)].map((match) => match[1]!),
+      ...aircraft.flatMap((a) => [a.source, a.seatsSource]),
+    ];
+    expect([...new Set(used)].filter((id) => !listed.includes(id))).toEqual([]);
+    expect(new Set(listed).size).toBe(listed.length);
+    entries.forEach((entry) => {
+      expect(entry['title-short']).toMatch(/\S/);
+      expect(entry['URL']).toMatch(/^https:\/\//);
+    });
   });
 
   it.each([

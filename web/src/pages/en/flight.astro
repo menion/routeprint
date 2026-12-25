@@ -1,0 +1,21 @@
+---
+import Planner from '../../components/Planner';
+import { useTranslations } from '../../i18n';
+import Page from '../../layouts/Page.astro';
+import { DATA_VERSION, METHODOLOGY_VERSION } from '../../versions';
+
+const { locale, t } = useTranslations(Astro.currentLocale);
+const critical = [
+  `/data/methodology/${METHODOLOGY_VERSION}.json`,
+  `/data/${DATA_VERSION}/coords.json`,
+  `/data/${DATA_VERSION}/aircraft.json`,
+];
+---
+<Page title={t('planner.title')}>
+  <Fragment slot="head">
+    {critical.map((href) => <link rel="preload" as="fetch" href={href} crossorigin="anonymous">)}
+  </Fragment>
+  <div class="rp-wrap rp-planner">
+    <Planner client:load locale={locale} />
+  </div>
+</Page>

@@ -102,8 +102,8 @@ Planner page (desktop: two columns; mobile order in brackets):
 | One way · Economy · 1 passenger                               |
 +-------------------------------------+-------------------------+
 | (1) RESULT                          | (3) MAP                 |
-| 660 kg CO2e  per passenger, one way |                         |
-| [plain sentence giving meaning, D3] | (2) WHAT CHANGES THIS   |
+| [plain sentence giving meaning, D3] |                         |
+| 660 kg CO2e  per passenger, one way | (2) WHAT CHANGES THIS   |
 | Range 0.42 – 1.1 t …            (?) | Business   2.6 t +300%  |
 | [CO2 only | Recommended | High]     | One stop   710 kg +8%   |
 | ████████ ███ ██████  breakdown      | Newer type 560 kg −15%  |
@@ -137,9 +137,9 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
 
 | Element | Rule |
 |---|---|
-| Headline number | Default methodology, two significant figures, unit and per-passenger scope always stated |
-| Meaning line | One plain sentence comparing the number with the yearly 1.5 °C personal budget (D3); above 100 % it says how many yearly budgets the trip takes |
-| Range | Low–high from the switchable assumptions, shown next to the headline, never hidden |
+| Headline | One plain sentence comparing the number with the yearly 1.5 °C personal budget (D3); above 100 % it says how many yearly budgets the trip takes |
+| Number | Right below the headline: default methodology, two significant figures, unit and per-passenger scope always stated |
+| Range | Low–high from the switchable assumptions, shown next to the number, never hidden |
 | Assumption switch | Three short labels — "CO2 only · Recommended · High" — the full explanation behind each "?" |
 | Breakdown bar | Stacked by scope layer (fuel burn, fuel production, non-CO2). Until phase 2, the legend lists "Aircraft and airport life cycle — not counted yet" with a "?", and no bar segment, so the full scope is visible without implying a number |
 | Precision note | What was assumed because the user did not specify it, or because the reference aircraft has no such cabin (priced by seat area) |
@@ -175,8 +175,8 @@ result. Link format and versioning: [architecture.md](architecture.md), "Shareab
 - **Share button** next to the result: native share sheet on mobile (Web Share API), copy to
   clipboard with a short confirmation on desktop. The address bar always holds the same link, so
   copying it directly works too.
-- **Opening a shared link** shows the filled-in form, the result with the same assumption switch
-  position, and scrolls to the result. Nothing to click to see the number.
+- **Opening a shared link** shows the trip in the summary bar and the result with the same assumption
+  switch position. Nothing to click to see the number.
 - **Deep link to the explain view:** `#explain` opens the derivation directly, for citing in
   articles and discussions.
 - **Older methodology:** a calm notice, not a warning: "Calculated with methodology 2026.1. With

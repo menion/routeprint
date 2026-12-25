@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { calculate } from '../src/index.js';
+import { airportsFromCoords, calculate } from '../src/index.js';
 import type { Aircraft, Cabin, Methodology, ReferenceData, Result } from '../src/index.js';
 import { DATA_VERSION } from '../../web/src/versions.js';
 
@@ -58,10 +58,7 @@ export const syntheticData: ReferenceData = {
 /** The data the site ships. */
 export const shippedData: ReferenceData = {
   version: DATA_VERSION,
-  airports: Object.fromEntries(
-    Object.entries(readShipped<Record<string, [number, number]>>('coords.json'))
-      .map(([code, [lat, lon]]) => [code, { lat, lon }]),
-  ),
+  airports: airportsFromCoords(readShipped<Record<string, [number, number]>>('coords.json')),
   aircraft: shippedTables.aircraft,
 };
 
