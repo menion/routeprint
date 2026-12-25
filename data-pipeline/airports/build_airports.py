@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 URL = 'https://davidmegginson.github.io/ourairports-data/airports.csv'
-# Order of equally good search results: large airports first.
+# Airport size, large first: the search adds it to how well the name matches.
 RANK = {'large_airport': 0, 'medium_airport': 1}
 
 
