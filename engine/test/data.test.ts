@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { KM_PER_NM } from '../src/index.js';
 import type { Aircraft } from '../src/index.js';
 import { loadMethodology } from './fixtures.js';
 
@@ -28,5 +29,12 @@ describe('reference data and methodology invariants', () => {
     });
     const icaos = aircraft.map((a) => a.icao);
     bands.forEach((band) => expect(icaos).toContain(band.aircraft));
+  });
+
+  it('keeps every closed default band inside its aircraft\'s simulated range', () => {
+    for (const band of m.defaultAircraft.value.filter((b) => b.belowKm !== null)) {
+      const table = aircraft.find((a) => a.icao === band.aircraft)!.ccdFuelKg;
+      expect(band.belowKm! / KM_PER_NM).toBeLessThanOrEqual(table.at(-1)![0]);
+    }
   });
 });

@@ -59,7 +59,7 @@ cabinWeights:
 
 defaultAircraft:
   value:
-    - { belowKm: 4500, aircraft: A320 }
+    - { belowKm: 3700, aircraft: A320 }
     - { belowKm: null, aircraft: B789 }
   unit: ICAO type by flown distance
   source: routeprint-a9
