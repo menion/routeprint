@@ -1,5 +1,5 @@
 ---
-// Astro needs this page to redirect "/" to the default locale. In a static build only 301
-// redirects without a delay.
+// Astro needs this page to redirect "/" to the default locale. A static build writes a meta
+// refresh, and the default 302 gets a 2 s delay.
 return Astro.redirect('/en/', 301);
 ---

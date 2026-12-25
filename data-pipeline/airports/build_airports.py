@@ -1,7 +1,7 @@
 """Build the airport files of a data version from the OurAirports CSV (public domain).
 
 Keeps airports with an IATA code and scheduled service. coords.json is small and loads with the
-planner; airports.json adds what the search needs and loads when someone starts typing.
+planner; airports.json adds what the search needs and loads when a search field first gets focus.
 Input: https://davidmegginson.github.io/ourairports-data/airports.csv
 Run: python build_airports.py airports.csv YYYY-MM-DD(retrieved) web/public/data/<data-version>
 """
@@ -23,6 +23,19 @@ def write(path: Path, rows: list[str], brackets: str) -> None:
     """One airport per line keeps the files readable in diffs."""
     path.write_text(brackets[0] + '\n' + ',\n'.join(rows) + '\n' + brackets[1] + '\n',
                     encoding='utf-8', newline='\n')
+
+
+def city_and_other_names(row: dict[str, str]) -> tuple[str, str]:
+    """Moves a note in brackets from the city to the other names: "Ibiza (Eivissa)".
+
+    Drops province codes like "Venezia (VE)", notes the row has already and web addresses.
+    """
+    city, note = re.fullmatch(r'(.*?)\s*(?:\((.*)\))?', row['municipality']).groups()
+    others = [item.strip() for item in row['keywords'].split(',') if '://' not in item]
+    known = ' '.join([row['name'], city, *others]).lower()
+    if note and len(note) > 2 and note.lower() not in known:
+        others.append(note)
+    return city, ', '.join(filter(None, others))
 
 
 def main(source: str, retrieved: str, out: str) -> None:
@@ -47,12 +60,12 @@ def main(source: str, retrieved: str, out: str) -> None:
         + dump([round(float(row['latitude_deg']), 4), round(float(row['longitude_deg']), 4)])
         for row in airports
     ], '{}')
-    # Columns: code, name, city, country, rank, other names. The city drops notes in brackets,
-    # e.g. "Venezia (VE)".
+    # Columns: code, name, city, country, rank, other names.
     write(folder / 'airports.json', [
-        dump([row['iata_code'], row['name'], re.sub(r'\s*\(.*\)$', '', row['municipality']),
-              row['iso_country'], RANK.get(row['type'], 2), row['keywords']])
+        dump([row['iata_code'], row['name'], city, row['iso_country'], RANK.get(row['type'], 2),
+              others])
         for row in airports
+        for city, others in [city_and_other_names(row)]
     ], '[]')
     (folder / 'sources.json').write_text(json.dumps({'airports': {
         'name': 'OurAirports', 'url': URL, 'retrieved': retrieved,

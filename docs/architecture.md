@@ -207,7 +207,7 @@ flown by narrow- and wide-bodies.
   December; we give 100 kg. TIM uses the scheduled aircraft and a monthly load factor, and shows
   neither the type nor the seats.
 - **Very short flights run low:** PRG–FRA is 53 kg against 58 and 63 kg. The distance is not the
-  cause (TIM 2.0.0 uses 433 km, we use 427 km); airline seats, load and the fuel table remain.
+  cause (TIM 2.0.0 uses 433 km, we use 428 km); airline seats, load and the fuel table remain.
 - **From 3,700 to 4,500 km** the default is the B737-800. With the B787-9 the same three routes were
   16–29 % low in economy and 83–124 % high in business.
 - **Detour:** TIM 2.0.0 uses 1.01–1.07 × great-circle per route, we use a flat 1.052. In the Teoh et
@@ -349,7 +349,7 @@ files, and use no host-specific APIs in the app code.
 
 Partly in place: CI runs the typecheck, the site build, the tests (exact outputs, TIM comparison, a
 source for every parameter) and the REUSE check. Published worked examples, the methodology
-changelog and schema validation are planned.
+changelog, schema validation and the pseudo-locale test (design.md) are planned.
 
 - Golden tests against published worked examples (TIM fuel table, EASA FEL examples, ATP-DEC
   figures where reproducible), plus exact expected outputs per retained methodology version.

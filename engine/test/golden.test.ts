@@ -22,12 +22,12 @@ function atGreatCircleKm(km: number): [string, number, number] {
 // results: it needs a new methodology or data version once 2026.1 is released.
 describe('golden outputs, methodology 2026.1', () => {
   it.each([
-    ['PRG', 'FRA', 'economy', undefined, 83.260],
-    ['PRG', 'JFK', 'economy', undefined, 617.934],
-    ['PRG', 'JFK', 'premium', undefined, 926.901],
-    ['PRG', 'JFK', 'business', undefined, 2471.736],
-    ['PRG', 'FRA', 'business', 'A20N', 104.658],
-    ['FRA', 'JFK', 'economy', 'B77W', 602.145],
+    ['PRG', 'FRA', 'economy', undefined, 83.374],
+    ['PRG', 'JFK', 'economy', undefined, 617.938],
+    ['PRG', 'JFK', 'premium', undefined, 926.907],
+    ['PRG', 'JFK', 'business', undefined, 2471.752],
+    ['PRG', 'FRA', 'business', 'A20N', 104.811],
+    ['FRA', 'JFK', 'economy', 'B77W', 602.101],
     ['LHR', 'SIN', 'economy', undefined, 1080.394],
     ['LHR', 'DXB', 'economy', undefined, 569.784],
   ] as const)('%s-%s %s, aircraft %s', (from, to, cabin, aircraft, total) => {

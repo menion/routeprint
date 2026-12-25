@@ -45,6 +45,28 @@ const { t } = useTranslations(Astro.currentLocale);
     show();
   });
   systemDark.addEventListener('change', show);
+
+  /** Takes over a choice made in another tab or on a later page before going back. */
+  function restore(): void {
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme) {
+        root.dataset['theme'] = theme;
+      } else {
+        delete root.dataset['theme'];
+      }
+    } catch {
+      // Storage is blocked: keep the theme of this page.
+    }
+    show();
+  }
+
+  window.addEventListener('storage', restore);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      restore();
+    }
+  });
   show();
   button.hidden = false;
 </script>
