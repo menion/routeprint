@@ -59,7 +59,7 @@ describe('calculate', () => {
     const gc = 2 * Math.PI * 6371.0088 / 360;
     const flown = gc * 1.052;
     const fuel = 800 + ccdFuelKg(a320, flown / KM_PER_NM);
-    const share = 1 / ((144 + 12 * 1.5) * 0.845);
+    const share = 0.995 / ((144 + 12 * 1.5) * 0.83);
     const combustion = fuel * share * 3.1894;
     const production = fuel * share * 0.6465;
 
@@ -153,14 +153,23 @@ describe('calculate', () => {
     expect(bound('rangeHigh').sources).toEqual(['lee-2021']);
   });
 
-  it('prices a missing cabin as the nearest lower cabin on board and marks the fallback', () => {
+  it('prices a cabin the reference layout lacks by its seat area and marks it', () => {
+    const cabin = (r: ReturnType<typeof calculate>) => r.trace.find((s) => s.id === 'cabin')!;
+    const economy = calculate(trip([['PRG', 'JFK']]), m, data);
     const first = calculate(trip([['PRG', 'JFK']], 'first'), m, data);
-    const business = calculate(trip([['PRG', 'JFK']], 'business'), m, data);
-    const cabinStep = first.trace.find((s) => s.id === 'cabin')!;
 
-    expect(cabinStep.value).toBe('business');
-    expect(cabinStep.fallback).toBe(true);
-    expect(first.perPassenger.total).toBe(business.perPassenger.total);
+    expect(cabin(first).notInLayout).toBe(true);
+    expect(cabin(economy).notInLayout).toBeUndefined();
+    expect(first.perPassenger.total / economy.perPassenger.total).toBeCloseTo(5, 9);
+  });
+
+  it('takes the passenger share by body type and great-circle distance', () => {
+    const share = (to: string, aircraft: string) => {
+      return stepValue(calculate(trip([['PRG', to, aircraft]]), m, data), 'passengerShare');
+    };
+    expect(share('JFK', 'B789')).toBe(0.77);
+    expect(share('FRA', 'B789')).toBe(0.85);
+    expect(share('JFK', 'A320')).toBe(0.995);
   });
 
   it('marks fuel outside the aircraft table, at either end, as extrapolated', () => {

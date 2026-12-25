@@ -42,6 +42,9 @@ export interface Alternative {
   source: string;
 }
 
+/** Applies to distances below belowKm; the first match counts, null means no upper bound. */
+export type Band<T> = T & { belowKm: number | null };
+
 export interface Methodology {
   version: string;
   fuelCo2: Parameter;
@@ -51,11 +54,11 @@ export interface Methodology {
   /** The lowest and highest alternatives give the result's range. */
   nonCo2: Parameter & { alternatives: Alternative[] };
   loadFactor: Parameter;
-  /** Share of the flight's fuel allocated to passengers (the rest to belly cargo), per body type. */
-  passengerShare: Parameter<Record<BodyType, number>>;
+  /** Passengers' part of the payload mass (the rest is belly cargo), by great-circle distance. */
+  passengerShare: Parameter<Record<BodyType, Band<{ share: number }>[]>>;
   cabinWeights: Parameter<Record<BodyType, Record<Cabin, number>>>;
-  /** Default aircraft by flown distance: the first band whose upper bound exceeds the distance. */
-  defaultAircraft: Parameter<{ belowKm: number | null; aircraft: string }[]>;
+  /** Default aircraft by flown distance. */
+  defaultAircraft: Parameter<Band<{ aircraft: string }>[]>;
 }
 
 export type BodyType = 'narrow' | 'wide';
@@ -92,6 +95,8 @@ export interface TraceStep {
   sources: string[];
   /** True when a documented default replaced a missing input. */
   fallback?: boolean;
+  /** True when the aircraft's reference layout has no seats of this cabin. */
+  notInLayout?: boolean;
   /** True when the distance is outside the aircraft's fuel table, at either end. */
   extrapolated?: boolean;
 }

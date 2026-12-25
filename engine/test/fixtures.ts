@@ -1,16 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import type { Aircraft, Methodology, ReferenceData } from '../src/index.js';
+import { calculate } from '../src/index.js';
+import type { Aircraft, Cabin, Methodology, ReferenceData, Result } from '../src/index.js';
 
 export function loadMethodology(version: string): Methodology {
   const url = new URL(`../../methodology/${version}/flight.yaml`, import.meta.url);
   return parse(readFileSync(url, 'utf8')) as Methodology;
 }
 
-/** The aircraft tables shipped in data/aircraft.json. */
-export const shippedAircraft = JSON.parse(
+/** The generated data/aircraft.json. */
+export const shippedTables = JSON.parse(
   readFileSync(new URL('../../data/aircraft.json', import.meta.url), 'utf8'),
-).aircraft as Record<string, Aircraft>;
+) as { passengerLoadFactor: number; aircraft: Record<string, Aircraft> };
 
 /**
  * Synthetic aircraft with round numbers: tests check the engine's arithmetic, not real fuel data.
@@ -48,9 +49,34 @@ export const syntheticData: ReferenceData = {
   },
 };
 
-/** The shipped aircraft tables with the test airports. */
+/** The shipped aircraft tables with airports from OurAirports (public domain). */
 export const shippedData: ReferenceData = {
   version: 'shipped',
-  airports: syntheticData.airports,
-  aircraft: shippedAircraft,
+  airports: {
+    ...syntheticData.airports,
+    BOS: { lat: 42.3620, lon: -71.0079 },
+    CAI: { lat: 30.1115, lon: 31.3967 },
+    CDG: { lat: 49.0090, lon: 2.5541 },
+    DXB: { lat: 25.2498, lon: 55.3710 },
+    GRU: { lat: -23.4313, lon: -46.4700 },
+    HKG: { lat: 22.3118, lon: 113.9149 },
+    HND: { lat: 35.5497, lon: 139.7870 },
+    IST: { lat: 41.2749, lon: 28.7321 },
+    LAX: { lat: 33.9425, lon: -118.4080 },
+    LHR: { lat: 51.4707, lon: -0.4599 },
+    MAD: { lat: 40.4934, lon: -3.5722 },
+    ORD: { lat: 41.9786, lon: -87.9048 },
+    SIN: { lat: 1.3502, lon: 103.9940 },
+    TLV: { lat: 32.0114, lon: 34.8867 },
+  },
+  aircraft: shippedTables.aircraft,
 };
+
+/** One passenger on one leg with the shipped data. */
+export function shippedLeg(
+  m: Methodology, from: string, to: string, cabin: Cabin, aircraft?: string,
+): Result {
+  return calculate({
+    legs: [{ mode: 'flight', from, to, ...(aircraft ? { aircraft } : {}) }], passengers: 1, cabin,
+  }, m, shippedData);
+}

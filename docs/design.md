@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-11-14 (D1, D4, D6 decided; docs review applied). Owner: Menion.
+Status: draft, updated 2026-12-25 (D3 decided). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -39,8 +39,8 @@ emissions", not "non-CO2 ERF multiplier". Technical terms appear from layer 3 on
    significant figures (`420 kg`, not `417.5 kg`). Exact values live in the explain view.
 3. **Every number is referenced and verified** — headline, range, breakdown, lever deltas and
    comparisons alike. Each has a "?" icon with its derivation and source, never forced on the
-   user. Where an independent source exists, the popup also shows the cross-check (e.g. "Google
-   TIM: 418 kg — matches").
+   user. Where an independent source exists, the popup also shows the cross-check for the same scope
+   (e.g. "Fuel burned and produced: 390 kg. Google TIM 2.0: 420 kg, may include connections").
 4. **Assumptions are on the surface.** The non-CO2 choice is a visible control in plain words,
    not a footnote.
 5. **Neutral voice.** No guilt, no green-washing, no offset upsell. State facts and comparisons.
@@ -104,7 +104,7 @@ Planner page (desktop: two columns; mobile order in brackets):
 | (1) RESULT                          | (3) MAP                 |
 | 660 kg CO2e  per passenger, one way |                         |
 | [plain sentence giving meaning, D3] | (2) WHAT CHANGES THIS   |
-| Range 0.42 – 1.1 t …            (?) | Business   2.3 t +240%  |
+| Range 0.42 – 1.1 t …            (?) | Business   2.6 t +300%  |
 | [CO2 only | Recommended | High]     | One stop   710 kg +8%   |
 | ████████ ███ ██████  breakdown      | Newer type 560 kg −15%  |
 | [How is this calculated?] [Share]   |                         |
@@ -112,7 +112,8 @@ Planner page (desktop: two columns; mobile order in brackets):
 +-------------------------------------+-------------------------+
 ```
 
-Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW, non-CO2 1.7 on TTW):
+Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in November 2026, non-CO2
+1.7 on TTW):
 
 - Landing: From, To and the CTA in the main row; trip type, cabin and passengers in a smaller
   second row with defaults (one way, economy, 1), so the start is not overwhelming but nothing is
@@ -141,7 +142,7 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW, non-CO2 1.7 on 
 | Range | Low–high from the switchable assumptions, shown next to the headline, never hidden |
 | Assumption switch | Three short labels — "CO2 only · Recommended · High" — the full explanation behind each "?" |
 | Breakdown bar | Stacked by scope layer (fuel burn, fuel production, non-CO2). Until phase 2, the legend lists "Aircraft and airport life cycle — not counted yet" with a "?", and no bar segment, so the full scope is visible without implying a number |
-| Precision note | What was assumed because the user did not specify it |
+| Precision note | What was assumed because the user did not specify it, or because the reference aircraft has no such cabin (priced by seat area) |
 
 ## Explain view
 
@@ -154,9 +155,9 @@ engine trace; one row per step, in calculation order:
 | Route distance correction | × 1.05 | Teoh et al., ADS-B flight tracks, route factor |
 | Fuel: take-off and landing (LTO, fixed per flight) | … kg | Poll–Schumann model (pycontrails), aircraft table |
 | Fuel: climb, cruise and descent (CCD, by distance) | … kg | Poll–Schumann model (pycontrails), interpolated |
-| Fuel per passenger (seats, load factor, cabin weight) | … kg | Methodology parameters, each cited |
+| Fuel per passenger (passenger share, seats, load factor, cabin weight) | … kg | Methodology parameters, each cited |
 | … | … | … |
-| Comparison: Google TIM typical for this route | … kg | Google TIM 2026 (CC BY-SA 4.0); independent, not an input |
+| Comparison: Google TIM typical for this route | … kg | Google TIM (CC BY-SA 4.0); version 2, fuel burned and produced only, may include connections; independent, not an input (architecture.md A3) |
 
 - Fuel is always shown as its two phases, so the short-flight effect is visible: the fixed
   take-off and landing fuel is spread over fewer kilometres, and the climb is a larger share of a
@@ -193,11 +194,10 @@ Ranked by size of effect for this specific trip, not a fixed list. Candidate lev
   A320neo), not a claim about which aircraft fly the route
 - Return vs. one-way framing
 
-Each lever shows the resulting value and the change in percent ("Business class: 2.3 t, +240%"),
-with a "?" popup proving it: the two values
-compared, their source, and why they differ (e.g. business +240%: Google TIM per-class figures for
-this route, 1,434 kg vs. 417.5 kg, because a business seat takes several times the cabin area of an
-economy seat). "Read more" opens the full explain view for the alternative.
+Each lever shows the resulting value and the change in percent ("Business class: 2.5 t, +300%"),
+with a "?" popup proving it: the two values compared, their source, and why they differ (e.g.
+business +300%: 2,470 kg vs. 620 kg, because a business seat on a wide-body counts as four economy
+seats, IATA RP 1726; Google TIM as comparison). "Read more" opens the full explain view for the alternative.
 Rail alternatives appear here in phase 3.
 
 ## Context and comparisons

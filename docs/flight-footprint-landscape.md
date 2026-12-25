@@ -3,12 +3,12 @@
 A review of existing flight-footprint calculators, why their numbers diverge, and where Routeprint
 fits.
 
-Survey date: 2026-11-05, updated 2026-11-14. Owner: Menion. Project: Routeprint.
+Survey date: 2026-11-05, updated 2026-12-25. Owner: Menion. Project: Routeprint.
 
 **Verdict:** no existing site combines trustworthy sourcing, exposed assumptions and decision-oriented
-usability. The best data foundation (Google TIM) has a deliberately minimal UI and omits non-CO2
-effects; the best UX (offset sellers) is a payment funnel; the most comprehensive published method
-(ATP-DEC) has no public tool. There is a real gap.
+usability. The best data foundation (Google TIM) has a deliberately minimal UI and omits contrails;
+the best UX (offset sellers) is a payment funnel; the most comprehensive published method (ATP-DEC)
+has no public tool. There is a real gap.
 
 ## 1. What exists
 
@@ -45,15 +45,17 @@ convenient. That alone costs them credibility with a sceptical user.
 
 - EEA Tier 3 (Annex 1.A.3.a Aviation 2023) fuel burn, per aircraft type, LTO + CCD phases, with
   interpolation across distance bands and documented fallbacks for missing types.
-- Distance adjustment from ADS-B flight tracking (Teoh et al., Imperial College): route-level
-  factors, country-level fallback, +5.2% global default over great-circle.
+- Route adjustment from ADS-B flight tracking (Teoh et al., Imperial College), by route, then
+  country, then a global default: on the distance up to version 3 (+5.2% default), on the fuel since
+  4.0.0.
 - ISO 14083 lower heating value 43.1 MJ/kg, CORSIA carbon intensity → 3.1894 kg CO2e/kg TTW,
   0.6465 WTT, 3.8359 well-to-wake.
 - Repository and methodology CC BY 4.0, API figures CC BY-SA 4.0; public API; governance by an
   independent advisory committee (ICCT + Google).
 - EASA Flight Emissions Labels override TIM estimates where they exist.
-- **Omits contrails, NOx and short-lived climate pollutants from the headline CO2e.** Contrails
-  appear only as coarse qualitative buckets inside Google Flights.
+- **Version 4.0.0 (2026-12-09) adds short-lived pollutants (NOx, SOx, water vapor, soot) to the
+  headline CO2e; contrails stay out.** They appear only as coarse qualitative buckets inside
+  Google Flights.
 - Public calculator at `/lookup/route` is functional and deep-linkable
   (`?itinerary=PRG-JFK`) but deliberately bare: no explanation, no uncertainty, no guidance.
 
@@ -80,7 +82,8 @@ Same flight, different tools, roughly 2.5× spread. JFK–MXP round trip, econom
 | TravelAndClimate.org | 1,722 kg CO2e |
 | Sustainable Travel International | 1,790 kg CO2e |
 
-Measured directly during this review — PRG→JFK one way, Google TIM (well-to-wake CO2e per passenger):
+Measured directly during this review (November 2026, before TIM 4.0.0) — PRG→JFK one way, Google TIM
+(well-to-wake CO2e per passenger):
 
 | Economy | Premium | Business | First |
 |---|---|---|---|
@@ -94,7 +97,8 @@ lever a traveller controls, and almost no calculator leads with it.
 1. **Scope.** CO2 only → CO2e (Kyoto gases) → + non-CO2 (contrails, NOx, H2O) → + life cycle
    (aircraft manufacture, airport operation, catering, luggage).
 2. **Non-CO2 multiplier.** This is the dominant source of spread, and it is a *choice*, not a fact:
-   - ICAO, IATA, Google TIM: 1.0 (excluded)
+   - ICAO, IATA: 1.0 (excluded); Google TIM: excluded up to version 3, since 4.0.0 pollutants but
+     not contrails
    - UK Government 2026 methodology: **1.7 central estimate**
    - myclimate: flat RFI 2.0
    - atmosfair: ×3 for emissions above 9 km

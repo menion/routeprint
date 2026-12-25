@@ -4,6 +4,7 @@ import { CABINS } from './types.js';
 import type {
   Aircraft,
   Alternative,
+  Band,
   Cabin,
   FlightLeg,
   Methodology,
@@ -98,10 +99,9 @@ function flightLegFuelPerPax(
   const table = aircraft.ccdFuelKg;
   const extrapolated = flownNm < table[0]![0] || flownNm > table[table.length - 1]![0];
   const fuelKg = ltoKg + ccdKg;
-  const pricedCabin = cabinOnBoard(aircraft, cabin);
-  const cabinWeight = m.cabinWeights.value[aircraft.body][pricedCabin];
+  const cabinWeight = m.cabinWeights.value[aircraft.body][cabin];
   const seats = weightedSeats(aircraft, m);
-  const passengerShare = m.passengerShare.value[aircraft.body];
+  const passengerShare = inBand(m.passengerShare.value[aircraft.body], gcKm)!.share;
   const share = passengerShare * cabinWeight / (seats * m.loadFactor.value);
   const step = (id: string, value: number | string, unit: string, sources: string[]): void => {
     trace.push({ id, leg: index, value, unit, sources });
@@ -129,10 +129,10 @@ function flightLegFuelPerPax(
   trace.push({
     id: 'cabin',
     leg: index,
-    value: pricedCabin,
+    value: cabin,
     unit: '',
     sources: [aircraft.seatsSource],
-    ...(pricedCabin === cabin ? {} : { fallback: true }),
+    ...(aircraft.seats[cabin] ? {} : { notInLayout: true }),
   });
   step('cabinWeight', cabinWeight, m.cabinWeights.unit, [m.cabinWeights.source]);
   step('weightedSeats', seats, 'economy seats', [aircraft.seatsSource, m.cabinWeights.source]);
@@ -144,8 +144,7 @@ function flightLegFuelPerPax(
 }
 
 function pickAircraft(leg: FlightLeg, flownKm: number, m: Methodology, data: ReferenceData): Aircraft {
-  const icao = leg.aircraft
-    || m.defaultAircraft.value.find((band) => band.belowKm === null || flownKm < band.belowKm)?.aircraft;
+  const icao = leg.aircraft || inBand(m.defaultAircraft.value, flownKm)?.aircraft;
   const aircraft = icao ? own(data.aircraft, icao) : undefined;
   if (!aircraft) {
     throw new Error(`No fuel data for aircraft ${icao ?? '(no default band)'}`);
@@ -153,12 +152,8 @@ function pickAircraft(leg: FlightLeg, flownKm: number, m: Methodology, data: Ref
   return aircraft;
 }
 
-/**
- * The requested cabin if the aircraft has it, else the nearest lower cabin it has.
- */
-function cabinOnBoard(aircraft: Aircraft, cabin: Cabin): Cabin {
-  const lower = CABINS.slice(0, CABINS.indexOf(cabin) + 1).reverse();
-  return lower.find((c) => (aircraft.seats[c] ?? 0) > 0) ?? 'economy';
+function inBand<T>(bands: Band<T>[], km: number): Band<T> | undefined {
+  return bands.find((band) => band.belowKm === null || km < band.belowKm);
 }
 
 /**

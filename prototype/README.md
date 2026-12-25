@@ -27,3 +27,5 @@ Mock data only; decisions it led to are recorded in [../docs/design.md](../docs/
   stack, so "No tracking" holds (design.md D7).
 - Values marked "example" in the UI (stop factor, per-aircraft factors, take-off/landing split)
   are placeholders, not sourced data.
+- Where the frames and [design.md](../docs/design.md) differ, design.md applies, e.g. the "matches"
+  wording in the Google TIM cross-check and figures from before the engine existed.
