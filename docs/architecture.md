@@ -346,6 +346,10 @@ files, and use no host-specific APIs in the app code.
 
 ## Quality and verification
 
+Partly in place: CI runs the typecheck, the tests (exact outputs, TIM comparison, a source for every
+parameter) and the REUSE check. Published worked examples, the methodology changelog and schema
+validation are planned.
+
 - Golden tests against published worked examples (TIM fuel table, EASA FEL examples, ATP-DEC
   figures where reproducible), plus exact expected outputs per retained methodology version.
 - CI cross-check against TIM snapshots on a fixed route set; deviations above a threshold fail the
