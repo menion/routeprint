@@ -32,7 +32,7 @@ body{margin:0}
 </style>
 </helmet>
 <div class="rp" style="font-family: Inter, system-ui, sans-serif; min-height: 100vh">
-<div class="rp-proto">Round 2 · D · Compare options · mock data, proposed D3 budget (to verify)</div>
+<div class="rp-proto">Round 2 · D · Compare options · mock data, D3 budget 1.7 t (Hot or Cool 2025)</div>
 <main class="rp-wrap" style="padding-block: 32px; display: flex; flex-direction: column; gap: 22px">
 
 <div class="co-head" style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between">
@@ -77,7 +77,7 @@ body{margin:0}
 </div>
 </section>
 
-<p class="rp-trust">Bars show the share of a fair yearly 1.5 °C budget (2.5 t per person, 2030). Stop and newer-aircraft values are examples. Idea: the same cards later hold real flight offers and trains (phases 5–6).</p>
+<p class="rp-trust">Bars show the share of a fair yearly 1.5 °C budget (1.7 t per person, 2030). Stop and newer-aircraft values are examples. Idea: the same cards later hold real flight offers and trains (phases 5–6).</p>
 </main>
 </div>
 </x-dc>
@@ -94,7 +94,7 @@ var OPTIONS = [
 var MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 var MNAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 function untilOf(kg) {
-  var day = Math.round(kg / 2500 * 365);
+  var day = Math.round(kg / 1700 * 365);
   return day > 365 ? 'the end of the year, and beyond' : dateOf(day);
 }
 function dateOf(day) {
@@ -128,7 +128,7 @@ class Component extends DCLogic {
     var list = OPTIONS.map(function (o) { return { o: o, p: parts(o.wtw, s.mult) }; })
       .sort(function (a, b) { return a.p.total - b.p.total; });
     var cards = list.map(function (x) {
-      var pct = Math.round(x.p.total / 2500 * 100);
+      var pct = Math.round(x.p.total / 1700 * 100);
       return {
         name: x.o.name, tags: x.o.tags, value: fmt(x.p.total),
         bar: 'width: ' + Math.min(100, pct) + '%',

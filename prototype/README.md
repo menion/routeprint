@@ -21,7 +21,7 @@ Mock data only; decisions it led to are recorded in [../docs/design.md](../docs/
   `DCLogic`) and only run inside the canvas; they are a reference, not production code.
 - In the canvas the stylesheets are loaded from uploaded assets (`/_blob/…` in each frame's
   `<head>`); this folder's `routeprint.css` and `r2.css` are the same files.
-- Round 2 uses the proposed D3 yearly budget (2.5 t CO2e per person, 2030), still to verify.
+- Round 2 uses the D3 yearly budget: 1.7 t CO2e per person in 2030 (Hot or Cool Institute 2025).
 - Inter (and IBM Plex Mono in R2-Flow and R2-Boarding-Pass) are loaded from Google Fonts in the
   canvas only. Do not port those links: production self-hosts the fonts or uses the system
   stack, so "No tracking" holds (design.md D7).

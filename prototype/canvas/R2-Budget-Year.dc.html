@@ -16,7 +16,7 @@ body{margin:0}
 </style>
 </helmet>
 <div class="rp" style="font-family: Inter, system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column">
-<div class="rp-proto">Round 2 · A · Budget year · mock data, proposed D3 budget (to verify)</div>
+<div class="rp-proto">Round 2 · A · Budget year · mock data, D3 budget 1.7 t (Hot or Cool 2025)</div>
 <header class="rp-header">
 <div class="rp-wrap rp-header-in">
 <a class="rp-brand" href="#">
@@ -81,7 +81,7 @@ body{margin:0}
 </div>
 <details class="by-src">
 <summary>Where do these numbers come from?</summary>
-<p>The yearly budget is a fair per-person share of what the world can still emit while staying within 1.5 °C: 2.5 t CO2e per person per year by 2030 (Hot or Cool Institute, "1.5-Degree Lifestyles"; proposed reference, to verify). The flight is Google TIM's typical figure for Prague → New York JFK plus high-altitude effects at the UK Government's central factor. The world average is 6.6 t CO2e per person per year (EDGAR 2025, 2024 data).</p>
+<p>The yearly budget is a fair per-person share of what the world can still emit while staying within 1.5 °C: 1.7 t CO2e per person per year by 2030 (Hot or Cool Institute, "A Climate for Sufficiency", 2025 update). The flight is Google TIM's typical figure for Prague → New York JFK plus high-altitude effects at the UK Government's central factor. The world average is 6.6 t CO2e per person per year (EDGAR 2025, 2024 data).</p>
 </details>
 </section>
 
@@ -96,7 +96,7 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
 var TIM = { Y: 417.5, W: 579.6, J: 1434.2, F: 1763.9 };
 var TTW_SHARE = 3.1894 / 3.8359;
-var BUDGET = 2500;
+var BUDGET = 1700;
 var WORLD = 6600;
 var MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 var MNAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -164,7 +164,7 @@ class Component extends DCLogic {
     return {
       routeLine: 'Prague (PRG) ' + (s.ret ? '⇄' : '→') + ' New York (JFK) · ' + (s.ret ? 'Return' : 'One way'),
       untilText: d > 365 ? 'the end of the year, and beyond' : dateOf(d),
-      subText: fmt(c.total) + ' CO2e per passenger. A fair share for staying within 1.5 °C is 2.5 t per person for the whole of 2030.',
+      subText: fmt(c.total) + ' CO2e per passenger. A fair share for staying within 1.5 °C is 1.7 t per person for the whole of 2030.',
       yearAria: 'Calendar of 2030: this flight fills it up to ' + (d > 365 ? 'the whole year' : dateOf(d)),
       months: months,
       kgText: fmt(c.total),

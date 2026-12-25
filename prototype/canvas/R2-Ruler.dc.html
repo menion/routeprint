@@ -36,7 +36,7 @@ body{margin:0}
 </style>
 </helmet>
 <div class="rp" style="font-family: Inter, system-ui, sans-serif; min-height: 100vh">
-<div class="rp-proto">Round 2 · C · One ruler · mock data, proposed D3 budget (to verify)</div>
+<div class="rp-proto">Round 2 · C · One ruler · mock data, D3 budget 1.7 t (Hot or Cool 2025)</div>
 <main class="rp-wrap" style="padding-block: 32px; display: flex; flex-direction: column; gap: 22px">
 
 <div class="ru-head">
@@ -53,7 +53,7 @@ body{margin:0}
 <span class="ru-tick" style="{{t.pos}}" aria-hidden="true"></span>
 <span class="ru-ticklabel" style="{{t.pos}}" aria-hidden="true">{{t.label}}</span>
 </sc-for>
-<div class="ru-budget" style="{{budgetStyle}}"><span>Your 2030 year: 2.5 t</span></div>
+<div class="ru-budget" style="{{budgetStyle}}"><span>Your 2030 year: 1.7 t</span></div>
 <sc-for list="{{ghosts}}" as="g" hint-placeholder-count="5">
 <button type="button" class="ru-ghost {{g.cls}}" style="{{g.pos}}" aria-pressed="{{g.on}}" aria-label="{{g.aria}}" onClick="{{g.pick}}"><span class="c"></span><span class="l" style="{{g.lane}}">{{g.label}}</span></button>
 </sc-for>
@@ -137,11 +137,11 @@ class Component extends DCLogic {
     };
     return {
       optName: cur.name,
-      headline: fmt(t) + ' CO2e — ' + Math.round(t / 2500 * 100) + ' % of a fair yearly budget',
+      headline: fmt(t) + ' CO2e — ' + Math.round(t / 1700 * 100) + ' % of a fair yearly budget',
       sub: 'Somewhere between ' + fmt(lo) + ' and ' + fmt(hi) + ', depending on how contrails and other high-altitude effects are counted.',
       bandStyle: 'left: ' + (lo / max * 100).toFixed(2) + '%; width: ' + ((Math.min(hi, max) - lo) / max * 100).toFixed(2) + '%',
       ticks: ticks,
-      budgetStyle: pos(2500),
+      budgetStyle: pos(1700),
       ghosts: ghosts,
       nowStyle: pos(t),
       nowLabel: fmt(t),

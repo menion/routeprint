@@ -42,7 +42,7 @@ body{margin:0}
 </style>
 </helmet>
 <div class="rp" style="font-family: Inter, system-ui, sans-serif; min-height: 100vh">
-<div class="rp-proto">Round 2 · B · Boarding pass · mock data, proposed D3 budget (to verify)</div>
+<div class="rp-proto">Round 2 · B · Boarding pass · mock data, D3 budget 1.7 t (Hot or Cool 2025)</div>
 <div class="bp-stage">
 
 <article class="bp-ticket" aria-label="Climate pass for this flight">
@@ -71,7 +71,7 @@ body{margin:0}
 <aside class="bp-stub" aria-label="In context">
 <div class="bp-kicker">Of your 2030 year</div>
 <div class="bp-share bp-mono">{{pct}}</div>
-<div style="font-size: 14px; color: var(--rp-ink-2)">Your fair 1.5 °C budget, 2.5 t, is used up until <b style="color: var(--rp-ink)">{{until}}</b>.</div>
+<div style="font-size: 14px; color: var(--rp-ink-2)">Your fair 1.5 °C budget, 1.7 t, is used up until <b style="color: var(--rp-ink)">{{until}}</b>.</div>
 <div class="bp-kicker" style="margin-top: 6px">Count high-altitude effects</div>
 <div class="bp-switch" role="group" aria-label="High-altitude effects">
 <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
@@ -131,8 +131,8 @@ class Component extends DCLogic {
       prod: Math.round(WTW - TTW),
       non: Math.round(TTW * (s.mult - 1)),
       total: fmt(t),
-      pct: Math.round(t / 2500 * 100) + ' %',
-      until: dateOf(Math.round(t / 2500 * 365)),
+      pct: Math.round(t / 1700 * 100) + ' %',
+      until: dateOf(Math.round(t / 1700 * 365)),
       modes: [mode('CO2 only', 1), mode('Recommended', 1.7), mode('High', 3)],
       shareLabel: s.shared ? 'Link copied' : 'Share this pass',
       share: function () {

@@ -16,7 +16,7 @@ body{margin:0}
 </style>
 </helmet>
 <div class="rp" style="font-family: Inter, system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column">
-<div class="rp-proto">Round 2 · Combined flow · landing → planner → share · mock data for Prague → New York, proposed D3 budget (to verify)</div>
+<div class="rp-proto">Round 2 · Combined flow · landing → planner → share · mock data for Prague → New York, D3 budget 1.7 t (Hot or Cool 2025)</div>
 
 <header class="rp-header">
 <div class="rp-wrap rp-header-in">
@@ -168,7 +168,7 @@ body{margin:0}
 <div style="color: var(--rp-ink-3)"><span>Aircraft and airports</span><span>not counted yet</span></div>
 <div><span><b>Total per passenger</b></span><b>{{p.total}} kg</b></div>
 </div>
-<p class="rp-trust" style="margin: 0">{{rangeText}} Sources: Google TIM 2026 per-class figure for this route; EEA 2023 fuel model; UK Government high-altitude factor; yearly budget: Hot or Cool Institute (to verify).</p>
+<p class="rp-trust" style="margin: 0">{{rangeText}} Sources: Google TIM 2026 per-class figure for this route; Poll–Schumann fuel model (pycontrails); UK Government high-altitude factor; yearly budget: Hot or Cool Institute 2025.</p>
 </section>
 </sc-if>
 
@@ -229,7 +229,7 @@ body{margin:0}
 <span class="rp-ctx-val">{{r.value}}</span>
 </div>
 </sc-for>
-<p class="rp-trust" style="margin: 0">Budget: Hot or Cool Institute, 2030 target (to verify). World average: EDGAR 2025, 2024 data.</p>
+<p class="rp-trust" style="margin: 0">Budget: Hot or Cool Institute 2025, 2030 value. World average: EDGAR 2025, 2024 data.</p>
 </div>
 
 </div>
@@ -291,7 +291,7 @@ body{margin:0}
 var TIM = { Y: 417.5, W: 579.6, J: 1434.2 };
 var CABIN = { Y: 'Economy', W: 'Premium economy', J: 'Business' };
 var SHARE = 3.1894 / 3.8359;
-var BUDGET = 2500;
+var BUDGET = 1700;
 var WORLD = 6600;
 var MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 var MNAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -397,7 +397,7 @@ class Component extends DCLogic {
     var worldMax = Math.max(WORLD, c.total);
     var ctx = [
       { label: 'This flight', value: fmt(c.total), bar: 'width: ' + (c.total / worldMax * 100).toFixed(1) + '%; background: var(--rp-cat-1)' },
-      { label: 'Your fair yearly budget, 2030', value: '2.5 t', bar: 'width: ' + (BUDGET / worldMax * 100).toFixed(1) + '%; background: var(--rp-cat-3)' },
+      { label: 'Your fair yearly budget, 2030', value: '1.7 t', bar: 'width: ' + (BUDGET / worldMax * 100).toFixed(1) + '%; background: var(--rp-cat-3)' },
       { label: 'Average person worldwide, per year', value: '6.6 t', bar: 'width: ' + (WORLD / worldMax * 100).toFixed(1) + '%; background: var(--rp-ink-3)' }
     ];
 
@@ -457,7 +457,7 @@ class Component extends DCLogic {
       metaText: (s.ret ? 'Return' : 'One way') + ' · ' + CABIN[s.cabin] + ' · ' + (s.pax === 1 ? '1 passenger' : s.pax + ' passengers') + (s.newer ? ' · newer aircraft' : ''),
       notMock: !(from === 'PRG' && to === 'JFK'),
       untilText: d > 365 ? 'the end of the year, and beyond' : dateOf(d),
-      subText: fmt(c.total) + ' CO2e per passenger' + (s.pax > 1 ? ' (' + fmt(c.total * s.pax) + ' for all ' + s.pax + ')' : '') + '. A fair share for staying within 1.5 °C is 2.5 t per person for the whole of 2030.',
+      subText: fmt(c.total) + ' CO2e per passenger' + (s.pax > 1 ? ' (' + fmt(c.total * s.pax) + ' for all ' + s.pax + ')' : '') + '. A fair share for staying within 1.5 °C is 1.7 t per person for the whole of 2030.',
       yearAria: 'Calendar of 2030: this flight fills it up to ' + (d > 365 ? 'the whole year' : dateOf(d)),
       months: months,
       kgText: fmt(c.total),
