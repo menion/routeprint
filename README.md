@@ -3,8 +3,8 @@
 Transparent travel carbon footprint calculator: every number is traced to a cited source. Flights
 come first; rail, road and a map-based trip planner will follow.
 
-**Status:** design phase; a clickable UI prototype exists in [prototype/](prototype/README.md), no
-production code yet.
+**Status:** early development; the calculation engine is in progress in [engine/](engine/), a
+clickable UI prototype exists in [prototype/](prototype/README.md), no web app yet.
 
 ## Why
 

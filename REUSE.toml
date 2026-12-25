@@ -17,6 +17,14 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Menion"
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Fuel tables simulated with pycontrails (Apache-2.0) and the Poll-Schumann method
+# (CC BY 4.0 papers).
+[[annotations]]
+path = "data/aircraft.json"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Menion", "Contrails.org and the Breakthrough Energy Foundation"]
+SPDX-License-Identifier = "Apache-2.0"
+
 # Enable with the first data build (see docs/architecture.md, "Reference data"); verify each
 # source's licence and SPDX id at that point.
 #
@@ -27,13 +35,6 @@ SPDX-License-Identifier = "CC-BY-4.0"
 # precedence = "override"
 # SPDX-FileCopyrightText = ["2026 Menion", "Google LLC", "Teoh et al."]
 # SPDX-License-Identifier = "CC-BY-SA-4.0 AND CC-BY-4.0"
-#
-# EEA fuel-burn tables: EEA reuse policy, attribution required.
-# [[annotations]]
-# path = "public/data/**/aircraft.json"
-# precedence = "override"
-# SPDX-FileCopyrightText = ["2026 Menion", "European Environment Agency"]
-# SPDX-License-Identifier = "CC-BY-4.0"
 #
 # OurAirports: public domain.
 # [[annotations]]

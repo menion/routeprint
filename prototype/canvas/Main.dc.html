@@ -166,7 +166,7 @@ body{margin:0}
 <button class="rp-pop-close" type="button" aria-label="Close" onClick="{{q.acft}}">×</button>
 <p>Aircraft types burn different amounts of fuel per seat. Without a choice we use the typical mix of aircraft flying this route.</p>
 <div class="rp-pop-derive">{{acftName}}: × {{acftFactor}} vs. typical mix</div>
-<div class="rp-pop-foot"><span class="rp-example">example values</span><span class="rp-chip">EEA 2023 tables per type (planned)</span></div>
+<div class="rp-pop-foot"><span class="rp-example">example values</span><span class="rp-chip">Poll–Schumann tables per type (planned)</span></div>
 </div>
 </sc-if>
 </span>
@@ -577,7 +577,7 @@ var MULT = { co2: 1.0, def: 1.7, high: 3.0 };
 var LTO_SHARE = 1638 / (1638 + 39441);
 // A stop adds distance and one extra take-off/landing: EXAMPLE factor.
 var VIA_F = 1.08;
-// Per-aircraft factors vs. the route's typical mix: EXAMPLE values until the engine reads EEA tables.
+// Per-aircraft factors vs. the route's typical mix: EXAMPLE values until they come from the engine's Poll-Schumann tables.
 var AIRCRAFT = {
   mix: { name: 'Typical mix on this route', f: 1.0 },
   a339: { name: 'Airbus A330-900neo', f: 0.85 },
