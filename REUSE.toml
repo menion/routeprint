@@ -25,11 +25,17 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2026 Menion", "Contrails.org and the Breakthrough Energy Foundation"]
 SPDX-License-Identifier = "Apache-2.0"
 
+# Comparison figures from the Travel Impact Model.
+[[annotations]]
+path = "engine/test/tim-2.0.0.json"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Menion", "Google LLC"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
 # Enable with the first data build (see docs/architecture.md, "Reference data"); verify each
 # source's licence and SPDX id at that point.
 #
 # Route files: Google TIM API figures (CC BY-SA 4.0) + Teoh et al. distance statistics (CC BY 4.0).
-# Needs LICENSES/CC-BY-SA-4.0.txt.
 # [[annotations]]
 # path = "public/data/**/routes/*.json"
 # precedence = "override"

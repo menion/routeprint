@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { KM_PER_NM } from '../src/index.js';
 import type { Parameter } from '../src/index.js';
-import { loadMethodology, shippedAircraft } from './fixtures.js';
+import { loadMethodology, shippedTables } from './fixtures.js';
 
-const aircraft = Object.values(shippedAircraft);
+const aircraft = Object.values(shippedTables.aircraft);
 const m = loadMethodology('2026.1');
 const parameters = Object.entries(m).filter(([id]) => id !== 'version');
 
@@ -34,15 +34,19 @@ describe('reference data and methodology invariants', () => {
     });
   });
 
-  it('has ascending default bands, the open band last, each aircraft in the data', () => {
-    const bands = m.defaultAircraft.value;
-    expect(bands.at(-1)!.belowKm).toBeNull();
-    bands.slice(0, -1).forEach((band, i) => {
-      expect(band.belowKm).not.toBeNull();
-      expect(band.belowKm!).toBeGreaterThan(i > 0 ? bands[i - 1]!.belowKm! : 0);
-    });
-    const icaos = aircraft.map((a) => a.icao);
-    bands.forEach((band) => expect(icaos).toContain(band.aircraft));
+  it.each([
+    ['defaultAircraft', m.defaultAircraft.value],
+    ['passengerShare narrow', m.passengerShare.value.narrow],
+    ['passengerShare wide', m.passengerShare.value.wide],
+  ])('%s has ascending bands, the open band last', (_, bands) => {
+    const bounds = bands.map((band) => band.belowKm ?? Infinity);
+    expect(bounds.at(-1)).toBe(Infinity);
+    bounds.slice(1).forEach((bound, i) => expect(bound).toBeGreaterThan(bounds[i]!));
+  });
+
+  it('has fuel tables for every default aircraft, built at the methodology load factor', () => {
+    m.defaultAircraft.value.forEach((b) => expect(shippedTables.aircraft).toHaveProperty(b.aircraft));
+    expect(shippedTables.passengerLoadFactor).toBe(m.loadFactor.value);
   });
 
   it('keeps every closed default band inside its aircraft\'s simulated range', () => {
@@ -54,6 +58,6 @@ describe('reference data and methodology invariants', () => {
 
   it('simulates the open default band up to the 12,038 km flown stated in A9', () => {
     const open = m.defaultAircraft.value.at(-1)!;
-    expect(shippedAircraft[open.aircraft]!.ccdFuelKg.at(-1)![0] * KM_PER_NM).toBeCloseTo(12038, 0);
+    expect(shippedTables.aircraft[open.aircraft]!.ccdFuelKg.at(-1)![0] * KM_PER_NM).toBeCloseTo(12038, 0);
   });
 });

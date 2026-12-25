@@ -27,8 +27,8 @@ the calculation. No offsets, no affiliate links.
 
 - Code: [Apache-2.0](LICENSE)
 - Documentation and own text content: [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
-- Data files derived from Google Travel Impact Model API figures:
-  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (licence text added with the first such file)
+- Data files derived from Google Travel Impact Model figures:
+  [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)
 
 Per-path licensing follows the [REUSE](https://reuse.software/) convention; see
 [REUSE.toml](REUSE.toml).

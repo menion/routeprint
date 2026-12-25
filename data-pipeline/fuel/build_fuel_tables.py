@@ -3,8 +3,8 @@
 Simulates a standard flight per type and distance with the Poll-Schumann aircraft performance
 model in pycontrails: ISA atmosphere, no wind, fixed climb and descent rates, cruise at the
 type's design Mach number, at the level that burns the least fuel for the stage among those the
-aircraft can hold at its weight. Payload: the pycontrails seat count at PASSENGER_LOAD_FACTOR plus
-belly cargo at the pycontrails global hold load factor by distance (Dray et al.). Fuel below
+aircraft can hold at its weight. Payload: the seats in SEATS at PASSENGER_LOAD_FACTOR plus belly
+cargo at the pycontrails global hold load factor by distance (Dray et al.). Fuel below
 3,000 ft, plus taxi and the take-off roll, is the LTO part; the rest is CCD, the same split as
 EEA Tier 3.
 Run: python build_fuel_tables.py OUT.json
@@ -38,11 +38,17 @@ TYPES = {
 STAGES_NM = [125, 250, 500, 750, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500,
              6000, 6500, 7000, 7500, 8000]
 
-# PLACEHOLDER cabin split of the pycontrails seat count, until per-type layouts are sourced.
-# Wide-body shares follow the 787-9 example layout in the Google TIM README (188 / 21 / 48).
-CABIN_SPLIT = {
-    'narrow': {'economy': 0.92, 'business': 0.08},
-    'wide': {'economy': 0.73, 'premium': 0.08, 'business': 0.19},
+# Seats per cabin and their source; routeprint-narrow-layout is derived, no manufacturer publishes
+# it (docs/architecture.md, section 1).
+SEATS = {
+    'A320': ({'economy': 168, 'business': 12}, 'routeprint-narrow-layout'),
+    'A20N': ({'economy': 168, 'business': 12}, 'routeprint-narrow-layout'),
+    'B738': ({'economy': 164, 'business': 12}, 'routeprint-narrow-layout'),
+    'B38M': ({'economy': 166, 'business': 12}, 'boeing-d6-38a004'),
+    'A333': ({'economy': 264, 'business': 36}, 'airbus-ac-a330'),
+    'B789': ({'economy': 262, 'business': 28}, 'boeing-d6-58333'),
+    'A359': ({'economy': 267, 'business': 48}, 'airbus-ac-a350'),
+    'B77W': ({'economy': 316, 'business': 42, 'first': 12}, 'boeing-d6-58329-2'),
 }
 
 LTO_CEILING_FT = 3000
@@ -59,7 +65,7 @@ MIN_CRUISE_FT = 15000.0
 CRUISE_STEP_FT = 2000.0
 DT_S = 20.0
 # Same value as loadFactor in methodology 2026.1; recorded in the output file.
-PASSENGER_LOAD_FACTOR = 0.845
+PASSENGER_LOAD_FACTOR = 0.83
 
 
 @dataclass
@@ -120,6 +126,7 @@ def simulate(model: PSFlight, icao: str, distance_nm: float, cruise_ft: float) -
         time=time,
         aircraft_type=icao,
         flight_id=f'{icao}-{distance_nm}',
+        n_seats=sum(SEATS[icao][0].values()),
         passenger_load_factor=PASSENGER_LOAD_FACTOR,
         cargo_load_factor=jet.cargo_load_factor(total_flight_dist=distance_nm * 1.852),
     )
@@ -154,14 +161,6 @@ def below_ceiling_share(alt_ft: np.ndarray) -> np.ndarray:
     return np.append(share, 0.0)
 
 
-def seats(icao: str, body: str) -> dict[str, int]:
-    """Seats per cabin: the seat count the simulation's payload assumes, split by CABIN_SPLIT."""
-    total = jet.number_of_seats(icao)
-    split = {cabin: round(total * share) for cabin, share in CABIN_SPLIT[body].items()}
-    split['economy'] += total - sum(split.values())
-    return split
-
-
 def main(out_path: str) -> None:
     model = PSFlight(params={
         'fill_low_altitude_with_isa_temperature': True,
@@ -184,16 +183,16 @@ def main(out_path: str) -> None:
             # LTO depends only weakly on stage length (take-off mass); keep the 500 NM value.
             if nm == 500:
                 lto = round(r['ltoKg'], 1)
-        if lto is None or not jet.number_of_seats(icao):
-            raise SystemExit(f'{icao}: needs 500 NM range and a pycontrails seat count')
+        if lto is None:
+            raise SystemExit(f'{icao}: needs 500 NM range')
         aircraft[icao] = {
             'icao': icao,
             'name': f'{params.manufacturer} {params.aircraft_type}',
             'body': body,
             'ltoFuelKg': lto,
             'ccdFuelKg': rows,
-            'seats': seats(icao, body),
-            'seatsSource': 'placeholder',
+            'seats': SEATS[icao][0],
+            'seatsSource': SEATS[icao][1],
             'source': 'pycontrails-ps',
         }
         print(icao, 'LTO', lto, 'up to', rows[-1][0], 'NM, FL', levels, file=sys.stderr)

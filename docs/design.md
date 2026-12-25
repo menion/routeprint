@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-11-14 (D1, D4, D6 decided; docs review applied). Owner: Menion.
+Status: draft, updated 2026-12-25 (D3 decided). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -112,7 +112,8 @@ Planner page (desktop: two columns; mobile order in brackets):
 +-------------------------------------+-------------------------+
 ```
 
-Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW, non-CO2 1.7 on TTW):
+Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in November 2026, non-CO2
+1.7 on TTW):
 
 - Landing: From, To and the CTA in the main row; trip type, cabin and passengers in a smaller
   second row with defaults (one way, economy, 1), so the start is not overwhelming but nothing is
@@ -154,9 +155,9 @@ engine trace; one row per step, in calculation order:
 | Route distance correction | × 1.05 | Teoh et al., ADS-B flight tracks, route factor |
 | Fuel: take-off and landing (LTO, fixed per flight) | … kg | Poll–Schumann model (pycontrails), aircraft table |
 | Fuel: climb, cruise and descent (CCD, by distance) | … kg | Poll–Schumann model (pycontrails), interpolated |
-| Fuel per passenger (seats, load factor, cabin weight) | … kg | Methodology parameters, each cited |
+| Fuel per passenger (passenger share, seats, load factor, cabin weight) | … kg | Methodology parameters, each cited |
 | … | … | … |
-| Comparison: Google TIM typical for this route | … kg | Google TIM 2026 (CC BY-SA 4.0); independent, not an input |
+| Comparison: Google TIM typical for this route | … kg | Google TIM (CC BY-SA 4.0); independent, not an input; which version: architecture.md A3 |
 
 - Fuel is always shown as its two phases, so the short-flight effect is visible: the fixed
   take-off and landing fuel is spread over fewer kilometres, and the climb is a larger share of a

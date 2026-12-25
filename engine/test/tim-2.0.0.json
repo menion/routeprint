@@ -1,0 +1,40 @@
+{
+  "description": "Google Travel Impact Model 2.0.0, well-to-wake kg CO2e per passenger, one way, without short-lived pollutants",
+  "source": "https://travelimpactmodel.org/lookup/scope3-flight, date 2026-06-01, read 2026-12-25",
+  "license": "CC BY-SA 4.0",
+  "typical": [
+    { "route": "PRG-FRA", "economy": 62.8, "business": 94.2, "excluded": "The typical figure mixes in connections or wide-body flights; see nonstop" },
+    { "route": "PRG-LHR", "economy": 102.1, "business": 153.2, "excluded": "The typical figure mixes in connections or wide-body flights; see nonstop" },
+    { "route": "PRG-MAD", "economy": 201.8, "business": 302.8, "excluded": "The typical figure mixes in connections or wide-body flights; see nonstop" },
+    { "route": "LHR-IST", "economy": 205.4, "business": 384.5, "excluded": "Flown by narrow- and wide-bodies; not compared, no nonstop narrow-body figure found" },
+    { "route": "LHR-CAI", "economy": 320.9, "business": 498.1, "medium": true },
+    { "route": "MAD-TLV", "economy": 322.2, "business": 487.7, "medium": true },
+    { "route": "BOS-LAX", "economy": 325.5, "business": 488.2, "medium": true },
+    { "route": "PRG-DXB", "economy": 371.4, "premium": 469.8, "business": 1091.2 },
+    { "route": "LHR-DXB", "economy": 418.1, "premium": 586.2, "business": 1537.5 },
+    { "route": "LHR-JFK", "economy": 357.3, "premium": 469.1, "business": 1250.9 },
+    { "route": "PRG-JFK", "economy": 421.0, "premium": 583.0, "business": 1442.0 },
+    { "route": "FRA-ORD", "economy": 415.9, "premium": 552.3, "business": 1412.3 },
+    { "route": "CDG-GRU", "economy": 604.7, "premium": 831.0, "business": 2088.3 },
+    { "route": "LHR-HKG", "economy": 629.7, "premium": 929.2, "business": 2402.0 },
+    { "route": "JFK-HND", "economy": 690.8, "premium": 1036.1, "business": 2681.6 },
+    { "route": "LHR-SIN", "economy": 716.8, "premium": 1044.9, "business": 2715.7 }
+  ],
+  "nonstop": [
+    { "route": "PRG-FRA", "flight": "LH1393", "economy": 57.7 },
+    { "route": "PRG-FRA", "flight": "LH1395", "economy": 63.0 },
+    { "route": "PRG-LHR", "flight": "BA853", "economy": 84.6 },
+    { "route": "PRG-MAD", "flight": "IB810", "economy": 149.1 },
+    { "route": "PRG-MAD", "flight": "FR2767", "economy": 146.4 },
+    { "route": "PRG-MAD", "flight": "QS1056", "economy": 139.5 }
+  ],
+  "fuelTest": {
+    "description": "Flights of 2026-12-22 with one aircraft type every day; distance, load factor and cargo share as TIM shows them, layouts from airline and seat-map pages",
+    "flights": [
+      { "flight": "UA935", "route": "LHR-LAX", "aircraft": "B789", "flownKm": 8921, "economy": 458.5, "loadFactor": 0.668, "cargoShare": 0.374, "layout": "188 economy, 21 premium, 48 business", "weightedSeats": 411.5 },
+      { "flight": "LX14", "route": "ZRH-JFK", "aircraft": "A333", "flownKm": 6449, "economy": 306.4, "loadFactor": 0.734, "cargoShare": 0.412, "layout": "183 economy, 45 business, 8 first", "weightedSeats": 403 },
+      { "flight": "LY396", "route": "MAD-TLV", "aircraft": "B738", "flownKm": 3593, "economy": 293.7, "loadFactor": 0.845, "cargoShare": 0.008, "layout": "150 economy, 16 business", "weightedSeats": 174 },
+      { "flight": "MS778", "route": "LHR-CAI", "aircraft": "A359", "flownKm": 3563, "economy": 229.1, "loadFactor": 0.845, "cargoShare": 0.17, "layout": "310 economy, 30 business", "weightedSeats": 430 }
+    ]
+  }
+}

@@ -43,21 +43,24 @@ nonCo2:
     - { value: 3.0, label: High, source: lee-2021 }
 
 loadFactor:
-  value: 0.845
+  value: 0.83
   unit: fraction of seats occupied
   source: tim-readme
-  rationale: Global default Google TIM uses where route data is missing.
+  ref: Travel Impact Model 4.0.0, default where carrier and route data are missing
+  rationale: Global default of the reference model.
 
-# PLACEHOLDER: the fuel tables include belly cargo (data/aircraft.json). Fuel is to be split by
-# payload mass, about 0.73 wide-body long-haul and 0.99 narrow-body, so 1.0 charges long-haul
-# passengers about 37 % too much. To be sourced together with the seat layouts.
+# By great-circle distance, from data-pipeline/cargo/. US-touching flights only.
 passengerShare:
   value:
-    narrow: 1.0
-    wide: 1.0
-  unit: fraction of fuel allocated to passengers
-  source: placeholder
-  rationale: Passengers carry all fuel until the cargo share is sourced.
+    narrow:
+      - { belowKm: null, share: 0.995 }
+    wide:
+      - { belowKm: 5500, share: 0.85 }
+      - { belowKm: null, share: 0.77 }
+  unit: passengers' part of the payload mass
+  source: bts-t100-2025
+  ref: T-100 Segment, passenger service; 100 kg per passenger, freight and mail as cargo
+  rationale: Measured traffic; long-haul is close to 2019 (0.780) and 2024 (0.776).
 
 cabinWeights:
   value:
@@ -71,8 +74,9 @@ cabinWeights:
 defaultAircraft:
   value:
     - { belowKm: 3700, aircraft: A320 }
+    - { belowKm: 4500, aircraft: B738 }
     - { belowKm: null, aircraft: B789 }
   unit: ICAO type by flown distance
   source: routeprint-a9
-  ref: docs/architecture.md A9, to calibrate against Google TIM
+  ref: docs/architecture.md A9, chosen by comparison with Google TIM
   rationale: Mainstream current aircraft, each within its simulated range up to 12,038 km flown.
