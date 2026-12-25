@@ -29,12 +29,12 @@
     { "route": "PRG-MAD", "flight": "QS1056", "economy": 139.5 }
   ],
   "fuelTest": {
-    "description": "Flights of 2026-12-22 with one aircraft type every day; distance, load factor and cargo share as TIM shows them, layouts from airline and seat-map pages",
+    "description": "Flights of 2026-12-22 with one aircraft type every day; distance, load factor and cargo share as TIM shows them, layouts from the linked seat maps",
     "flights": [
-      { "flight": "UA935", "route": "LHR-LAX", "aircraft": "B789", "flownKm": 8921, "economy": 458.5, "loadFactor": 0.668, "cargoShare": 0.374, "layout": "188 economy, 21 premium, 48 business", "weightedSeats": 411.5 },
-      { "flight": "LX14", "route": "ZRH-JFK", "aircraft": "A333", "flownKm": 6449, "economy": 306.4, "loadFactor": 0.734, "cargoShare": 0.412, "layout": "183 economy, 45 business, 8 first", "weightedSeats": 403 },
-      { "flight": "LY396", "route": "MAD-TLV", "aircraft": "B738", "flownKm": 3593, "economy": 293.7, "loadFactor": 0.845, "cargoShare": 0.008, "layout": "150 economy, 16 business", "weightedSeats": 174 },
-      { "flight": "MS778", "route": "LHR-CAI", "aircraft": "A359", "flownKm": 3563, "economy": 229.1, "loadFactor": 0.845, "cargoShare": 0.17, "layout": "310 economy, 30 business", "weightedSeats": 430 }
+      { "flight": "UA935", "route": "LHR-LAX", "aircraft": "B789", "flownKm": 8921, "economy": 458.5, "loadFactor": 0.668, "cargoShare": 0.374, "layout": "188 economy, 21 premium, 48 business", "layoutSource": "https://www.aerolopa.com/ua-78p", "weightedSeats": 411.5 },
+      { "flight": "LX14", "route": "ZRH-JFK", "aircraft": "A333", "flownKm": 6449, "economy": 306.4, "loadFactor": 0.734, "cargoShare": 0.412, "layout": "183 economy, 45 business, 8 first", "layoutSource": "https://www.aerolopa.com/lx-333-1", "weightedSeats": 403 },
+      { "flight": "LY396", "route": "MAD-TLV", "aircraft": "B738", "flownKm": 3593, "economy": 293.7, "loadFactor": 0.845, "cargoShare": 0.008, "layout": "150 economy, 16 business", "layoutSource": "https://www.aerolopa.com/ly-738", "weightedSeats": 174 },
+      { "flight": "MS778", "route": "LHR-CAI", "aircraft": "A359", "flownKm": 3563, "economy": 229.1, "loadFactor": 0.845, "cargoShare": 0.17, "layout": "310 economy, 30 business", "layoutSource": "https://www.aerolopa.com/ms-359", "weightedSeats": 430 }
     ]
   }
 }

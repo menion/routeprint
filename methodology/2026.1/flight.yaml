@@ -60,7 +60,7 @@ passengerShare:
   unit: passengers' part of the payload mass
   source: bts-t100-2025
   ref: T-100 Segment, passenger service; 100 kg per passenger, freight and mail as cargo
-  rationale: Measured traffic; long-haul is close to 2019 (0.780) and 2024 (0.776).
+  rationale: Measured traffic; long-haul is close to 2019 (0.780) and 2024 (0.775).
 
 cabinWeights:
   value:

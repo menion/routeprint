@@ -38,8 +38,8 @@ TYPES = {
 STAGES_NM = [125, 250, 500, 750, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500,
              6000, 6500, 7000, 7500, 8000]
 
-# Seats per cabin and their source; routeprint-narrow-layout is derived, no manufacturer publishes
-# it (docs/architecture.md, section 1).
+# Seats per cabin and their source; routeprint-narrow-layout is partly an assumption
+# (docs/architecture.md, section 1).
 SEATS = {
     'A320': ({'economy': 168, 'business': 12}, 'routeprint-narrow-layout'),
     'A20N': ({'economy': 168, 'business': 12}, 'routeprint-narrow-layout'),
