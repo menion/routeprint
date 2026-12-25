@@ -1,0 +1,22 @@
+{
+  "site.name": "Routeprint",
+  "site.description": "How much a flight warms the climate, with every number traced to its source.",
+  "theme.toDark": "Switch to dark theme",
+  "theme.toLight": "Switch to light theme",
+  "skip": "Skip to content",
+  "footer.versions": "Methodology {methodology} · data version {data} · No offsets · No tracking",
+  "footer.source": "Source code on GitHub",
+  "home.title": "How much does your flight really warm the climate?",
+  "home.lead": "One honest number for your trip, with every step shown and the open questions kept in view.",
+  "home.status": "The calculator is being built. The calculation engine and its references are already public.",
+  "home.points": "Why Routeprint",
+  "home.range.title": "A range, not a guess",
+  "home.range.text": "One headline number, plus how much it moves with what science has not settled yet.",
+  "home.sources.title": "Every number explained",
+  "home.sources.text": "Each figure comes with its derivation, down to the source.",
+  "home.independent.title": "Independent",
+  "home.independent.text": "No offsets, no ads, no tracking. Open methodology and code on GitHub.",
+  "notFound.title": "Page not found",
+  "notFound.text": "This address leads nowhere.",
+  "notFound.home": "Go to the start page"
+}

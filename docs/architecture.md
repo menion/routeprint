@@ -106,7 +106,7 @@ The non-CO2 default is provisional and will be revisited during the methodology 
 
 | Dataset | Use | Licence |
 |---|---|---|
-| OurAirports | Airport coordinates, IATA/ICAO codes, names | Public domain |
+| OurAirports | Airport coordinates, IATA codes, names | Public domain |
 | Poll–Schumann aircraft performance model in [pycontrails](https://github.com/contrailcirrus/pycontrails) | Fuel burn per aircraft type and distance (LTO + CCD), simulated offline by `data-pipeline/fuel/` | Apache-2.0 (code and bundled coefficients); method papers CC BY 4.0 |
 | Teoh et al. ADS-B distance statistics (Zenodo record 8369564, referenced by the Google TIM README) | Route/country distance correction; also the list of origin–destination pairs actually flown | CC BY 4.0 |
 | Google TIM API emission figures | Typical per-class figure per route, model version 2, as comparison and CI cross-check (A3) | CC BY-SA 4.0 — share-alike for files built from them |
@@ -124,22 +124,22 @@ All reference data is read-only and changes rarely, so v1 needs no database serv
 pipeline turns raw datasets into validated, versioned static files served from the CDN:
 
 ```
-raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──>     public/data/<data-version>/
+raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──> web/public/data/<data-version>/
 (OurAirports CSV,                                                         coords.json
  pycontrails PS model,                                                    airports.json
  distance statistics,                                                     aircraft.json
  TIM API snapshots)                                                       routes/<IATA>.json
 ```
 
-| File | Content | Estimated size (gzip) | Loaded |
+| File | Content | Size (gzip) | Loaded |
 |---|---|---|---|
-| `coords.json` | IATA code + lat/lon only | ~30–40 KB | Eagerly on the planner: the first result needs it, also from a shared link |
-| `airports.json` | Airports with IATA code and scheduled service: codes, name, city, country | ~100–150 KB | Lazily, on first input focus (autocomplete) |
-| `aircraft.json` | Simulated fuel burn per type and distance band, seats, fallback rules | ~50 KB | With the first calculation |
+| `coords.json` | IATA code + lat/lon only | 46 KB | Eagerly on the planner: the first result needs it, also from a shared link |
+| `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 102 KB | Lazily, on first input focus (autocomplete) |
+| `aircraft.json` | Simulated fuel burn per type and distance band, seats | 1 KB | With the first calculation |
 | `routes/<IATA>.json` | Per origin airport: route distance factors, Google TIM per-class figures | a few KB each | On demand, one file per origin |
 
-Sizes are estimates to confirm with the first pipeline run; the planner's data bytes are part of
-the performance budget (design.md).
+Sizes are measured on data version 2026.12, `routes/` is an estimate; the planner's data bytes are
+part of the performance budget (design.md).
 
 - **Distance is code, not data:** haversine with a fixed mean Earth radius, pinned in the
   methodology, runs client-side in microseconds. Only the correction factors are data.
@@ -149,7 +149,8 @@ the performance budget (design.md).
 - **Sharding** by origin airport keeps the file count in the low thousands, comfortably within
   static-host limits.
 - **Versioning:** each result pins a data version as well as a methodology version, so old links
-  stay reproducible. The pipeline records source URL, retrieval date and checksum per dataset.
+  stay reproducible. `sources.json` records source URL, retrieval date and checksum of downloaded
+  datasets.
 - **Updates** mean rebuild and redeploy, e.g. quarterly or when a source publishes a new edition.
 
 A server or database becomes necessary only for: live per-flight lookups (TIM API by date and
@@ -176,11 +177,11 @@ Why not the EEA Tier 3 tables: their EUROCONTROL legal notice limits the data to
 use, forbids comparing fuel efficiency between aircraft models and requires written consent
 otherwise, which rules out a public repository and the aircraft what-if. FEAT (BADA-based) carries
 the same restriction. The fuel tables are therefore simulated with the openly licensed Poll–Schumann
-model (`data-pipeline/fuel/`, Python, writes `data/aircraft.json` until the full pipeline
-exists): standard mission per type (ISA, no wind, design Mach, the cruise level that burns the
-least fuel among those the aircraft can hold at its weight); payload = the seats of the reference
-layout at the methodology load factor plus belly cargo at the pycontrails global hold load factor
-by distance (Dray et al.); LTO = fuel below 3,000 ft plus ICAO taxi and take-off times.
+model (`data-pipeline/fuel/`, Python, writes `aircraft.json` of a data version): standard mission
+per type (ISA, no wind, design Mach, the cruise level that burns the least fuel among those the
+aircraft can hold at its weight); payload = the seats of the reference layout at the methodology
+load factor plus belly cargo at the pycontrails global hold load factor by distance (Dray et al.);
+LTO = fuel below 3,000 ft plus ICAO taxi and take-off times.
 
 Fuel is split between passengers and belly cargo by payload mass, the rule Google TIM uses. The
 fuel tables carry the pycontrails cargo instead, more than T-100 on mid-length wide-body stages and
@@ -250,7 +251,7 @@ recomputed by the deterministic engine, never stored in the URL (shorter, and ca
 show a fake number).
 
 ```
-https://routeprint.org/en/flight?legs=PRG-JFK,JFK-PRG&cabin=J&pax=2&m=2026.1&d=2026.4
+https://routeprint.org/en/flight?legs=PRG-JFK,JFK-PRG&cabin=J&pax=2&m=2026.1&d=2026.12
 ```
 
 Business class, two passengers, return; the default non-CO2 setting is omitted.
@@ -346,9 +347,9 @@ files, and use no host-specific APIs in the app code.
 
 ## Quality and verification
 
-Partly in place: CI runs the typecheck, the tests (exact outputs, TIM comparison, a source for every
-parameter) and the REUSE check. Published worked examples, the methodology changelog and schema
-validation are planned.
+Partly in place: CI runs the typecheck, the site build, the tests (exact outputs, TIM comparison, a
+source for every parameter) and the REUSE check. Published worked examples, the methodology
+changelog and schema validation are planned.
 
 - Golden tests against published worked examples (TIM fuel table, EASA FEL examples, ATP-DEC
   figures where reproducible), plus exact expected outputs per retained methodology version.

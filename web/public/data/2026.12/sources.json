@@ -1,0 +1,8 @@
+{
+  "airports": {
+    "name": "OurAirports",
+    "url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+    "retrieved": "2026-12-25",
+    "sha256": "6580b6598505f8965c96f48dd2409a5891d18250860ab2b519ca6466d7b2dc5b"
+  }
+}

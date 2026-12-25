@@ -1,0 +1,83 @@
+/* Design tokens and shared components, ported from prototype/routeprint.css. */
+
+:root {
+  color-scheme: light dark;
+
+  --rp-bg: light-dark(#f4f7fb, #0f1a2a);
+  --rp-surface: light-dark(#ffffff, #16243a);
+  --rp-surface-2: light-dark(#eaf1f8, #1c2d47);
+  --rp-border: light-dark(#d5e0ec, #2a3d5a);
+  --rp-border-control: light-dark(#76879e, #62799a);
+  --rp-ink: light-dark(#14243a, #e6edf6);
+  --rp-ink-2: light-dark(#44566e, #b4c3d6);
+  --rp-ink-3: light-dark(#56677d, #9aabc1);
+  --rp-accent: light-dark(#2f5e8c, #8fb5dd);
+  --rp-accent-hover: light-dark(#244b72, #a9c7e6);
+  --rp-warn-bg: light-dark(#fbf4e6, #2d2a22);
+  --rp-warn-ink: light-dark(#6b5420, #e3cf9f);
+  --rp-radius-sm: 7px;
+  --rp-s1: 4px;
+  --rp-s2: 8px;
+  --rp-s3: 12px;
+  --rp-s4: 16px;
+  --rp-s5: 24px;
+  --rp-s6: 32px;
+  --rp-t-sm: 13px;
+  --rp-t-md: 15px;
+  --rp-t-lg: 18px;
+  --rp-t-hero: 34px;
+}
+
+/* Set by the theme switch; without it the system setting applies. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+/* Wins over the display set by component classes. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font: var(--rp-t-md)/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--rp-ink);
+  background: var(--rp-bg);
+}
+
+main { flex: 1 0 auto; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--rp-accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--rp-accent-hover); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--rp-accent); outline-offset: 2px; border-radius: 4px; }
+
+.rp-wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: var(--rp-s5); }
+.rp-skip { position: absolute; inset-inline-start: var(--rp-s3); top: -60px; padding: var(--rp-s2) var(--rp-s3); background: var(--rp-surface); z-index: 10; }
+.rp-skip:focus { top: var(--rp-s3); }
+
+/* Header and footer */
+.rp-header { background: var(--rp-surface); border-bottom: 1px solid var(--rp-border); }
+.rp-header-in { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+.rp-brand { display: flex; align-items: center; gap: var(--rp-s2); font-weight: 700; font-size: var(--rp-t-lg); color: var(--rp-ink); text-decoration: none; letter-spacing: -0.01em; }
+.rp-brand:hover { color: var(--rp-ink); }
+.rp-icon-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; border: 1px solid var(--rp-border); border-radius: var(--rp-radius-sm); background: transparent; color: var(--rp-ink-2); cursor: pointer; }
+.rp-icon-btn:hover { color: var(--rp-ink); background: var(--rp-surface-2); }
+.rp-footer { border-top: 1px solid var(--rp-border); background: var(--rp-surface); margin-top: var(--rp-s6); }
+.rp-footer-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--rp-s3) var(--rp-s5); padding-block: var(--rp-s5); font-size: var(--rp-t-sm); color: var(--rp-ink-3); }
+
+/* Landing page */
+.rp-hero { padding-block: var(--rp-s6) var(--rp-s5); }
+.rp-hero h1 { font-size: var(--rp-t-hero); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; max-width: 22ch; }
+.rp-hero p { color: var(--rp-ink-2); font-size: var(--rp-t-lg); margin-top: var(--rp-s2); max-width: 52ch; }
+.rp-note { width: fit-content; padding: var(--rp-s2) var(--rp-s3); border-radius: var(--rp-radius-sm); background: var(--rp-warn-bg); color: var(--rp-warn-ink); font-size: var(--rp-t-sm); }
+.rp-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--rp-s4) var(--rp-s5); margin-top: var(--rp-s6); }
+.rp-points h2 { font-size: var(--rp-t-md); font-weight: 650; }
+.rp-points p { font-size: var(--rp-t-sm); color: var(--rp-ink-2); }
+
+@media (max-width: 600px) {
+  :root { --rp-t-hero: 27px; }
+  .rp-wrap { padding-inline: var(--rp-s4); }
+}

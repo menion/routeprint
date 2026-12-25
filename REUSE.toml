@@ -20,7 +20,7 @@ SPDX-License-Identifier = "CC-BY-4.0"
 # Fuel tables simulated with pycontrails (Apache-2.0) and the Poll-Schumann method
 # (CC BY 4.0 papers).
 [[annotations]]
-path = "data/aircraft.json"
+path = "web/public/data/**/aircraft.json"
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 Menion", "Contrails.org and the Breakthrough Energy Foundation"]
 SPDX-License-Identifier = "Apache-2.0"
@@ -32,19 +32,19 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2026 Menion", "Google LLC"]
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
-# Enable with the first data build (see docs/architecture.md, "Reference data"); verify each
+# OurAirports: released to the public domain.
+[[annotations]]
+path = ["web/public/data/**/airports.json", "web/public/data/**/coords.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "OurAirports contributors"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Enable with the first route files (see docs/architecture.md, "Reference data"); verify each
 # source's licence and SPDX id at that point.
 #
 # Route files: Google TIM API figures (CC BY-SA 4.0) + Teoh et al. distance statistics (CC BY 4.0).
 # [[annotations]]
-# path = "public/data/**/routes/*.json"
+# path = "web/public/data/**/routes/*.json"
 # precedence = "override"
 # SPDX-FileCopyrightText = ["2026 Menion", "Google LLC", "Teoh et al."]
 # SPDX-License-Identifier = "CC-BY-SA-4.0 AND CC-BY-4.0"
-#
-# OurAirports: public domain.
-# [[annotations]]
-# path = ["public/data/**/airports.json", "public/data/**/coords.json"]
-# precedence = "override"
-# SPDX-FileCopyrightText = "OurAirports contributors"
-# SPDX-License-Identifier = "CC0-1.0"

@@ -2,15 +2,18 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { calculate } from '../src/index.js';
 import type { Aircraft, Cabin, Methodology, ReferenceData, Result } from '../src/index.js';
+import { DATA_VERSION } from '../../web/src/versions.js';
 
 export function loadMethodology(version: string): Methodology {
   const url = new URL(`../../methodology/${version}/flight.yaml`, import.meta.url);
   return parse(readFileSync(url, 'utf8')) as Methodology;
 }
 
-/** The generated data/aircraft.json. */
+/** The generated fuel tables. */
 export const shippedTables = JSON.parse(
-  readFileSync(new URL('../../data/aircraft.json', import.meta.url), 'utf8'),
+  readFileSync(
+    new URL(`../../web/public/data/${DATA_VERSION}/aircraft.json`, import.meta.url), 'utf8',
+  ),
 ) as { passengerLoadFactor: number; aircraft: Record<string, Aircraft> };
 
 /**

@@ -1,0 +1,5 @@
+---
+// Astro needs this page to redirect "/" to the default locale. In a static build only 301
+// redirects without a delay.
+return Astro.redirect('/en/', 301);
+---

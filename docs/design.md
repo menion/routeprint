@@ -129,7 +129,7 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
   v1: no open data makes the result depend on it.
 - Defaults are announced, not hidden: "Aircraft: typical for this distance (Boeing 787-9)",
   following the default aircraft per distance band (architecture A9).
-- Footer on every page carries the trust line "Methodology 2026.1 · data version 2026.4 · No
+- Footer on every page carries the trust line "Methodology 2026.1 · data version 2026.12 · No
   offsets · No tracking" and links to the Privacy page, so the versions behind every number and
   the meaning of "No tracking" are always one click away.
 
