@@ -39,8 +39,8 @@ emissions", not "non-CO2 ERF multiplier". Technical terms appear from layer 3 on
    significant figures (`420 kg`, not `417.5 kg`). Exact values live in the explain view.
 3. **Every number is referenced and verified** — headline, range, breakdown, lever deltas and
    comparisons alike. Each has a "?" icon with its derivation and source, never forced on the
-   user. Where an independent source exists, the popup also shows the cross-check (e.g. "Google
-   TIM: 418 kg — matches").
+   user. Where an independent source exists, the popup also shows the cross-check for the same scope
+   (e.g. "Fuel burned and produced: 390 kg. Google TIM 2.0: 420 kg, may include connections").
 4. **Assumptions are on the surface.** The non-CO2 choice is a visible control in plain words,
    not a footnote.
 5. **Neutral voice.** No guilt, no green-washing, no offset upsell. State facts and comparisons.
@@ -157,7 +157,7 @@ engine trace; one row per step, in calculation order:
 | Fuel: climb, cruise and descent (CCD, by distance) | … kg | Poll–Schumann model (pycontrails), interpolated |
 | Fuel per passenger (passenger share, seats, load factor, cabin weight) | … kg | Methodology parameters, each cited |
 | … | … | … |
-| Comparison: Google TIM typical for this route | … kg | Google TIM (CC BY-SA 4.0); independent, not an input; which version: architecture.md A3 |
+| Comparison: Google TIM typical for this route | … kg | Google TIM (CC BY-SA 4.0); version 2, fuel burned and produced only, may include connections; independent, not an input (architecture.md A3) |
 
 - Fuel is always shown as its two phases, so the short-flight effect is visible: the fixed
   take-off and landing fuel is spread over fewer kilometres, and the climb is a larger share of a

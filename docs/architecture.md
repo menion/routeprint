@@ -92,8 +92,8 @@ The non-CO2 default is provisional and will be revisited during the methodology 
   (below 125 NM or past its simulated range) the CCD value is extrapolated from the two nearest
   bands and the trace step is flagged `extrapolated`.
 - Aircraft: an optional aircraft type per leg; without it, the documented default aircraft for the
-  distance band. The choice is a trace step. Google TIM's typical figure for the route is shown
-  next to the result as an independent comparison, never used as input (section 4).
+  distance band. The choice is a trace step. Google TIM's like-for-like figure for the route (A3)
+  is shown next to the result as an independent comparison, never used as input (section 4).
 - Engine behaviour that affects outputs (distance formula, interpolation, fallback order,
   rounding) belongs to the methodology version: a change that alters any output ships as a new
   `m`, older versions keep their own code path, and CI holds exact expected outputs per retained
@@ -109,7 +109,7 @@ The non-CO2 default is provisional and will be revisited during the methodology 
 | OurAirports | Airport coordinates, IATA/ICAO codes, names | Public domain |
 | Poll–Schumann aircraft performance model in [pycontrails](https://github.com/contrailcirrus/pycontrails) | Fuel burn per aircraft type and distance (LTO + CCD), simulated offline by `data-pipeline/fuel/` | Apache-2.0 (code and bundled coefficients); method papers CC BY 4.0 |
 | Teoh et al. ADS-B distance statistics (Zenodo record 8369564, referenced by the Google TIM README) | Route/country distance correction; also the list of origin–destination pairs actually flown | CC BY 4.0 |
-| Google TIM API emission figures | Typical per-class figure per route, as comparison and CI cross-check (A3) | CC BY-SA 4.0 — share-alike for files built from them |
+| Google TIM API emission figures | Typical per-class figure per route, model version 2, as comparison and CI cross-check (A3) | CC BY-SA 4.0 — share-alike for files built from them |
 | Aircraft type codes and families | Fallback rules (winglets, previous generation), "newer aircraft" what-if | TIM appendix / ICAO Doc 8643 |
 | Seat layouts per aircraft type | Seats per cabin for the allocation step | Manufacturer publications (copyrighted): cite the seat counts only |
 | Load factor and cargo share | Allocation step | BTS T-100: US government data; its data.gov record says CC0 but also "otherRestrictions" (to clarify before release) |
@@ -143,9 +143,9 @@ the performance budget (design.md).
 
 - **Distance is code, not data:** haversine with a fixed mean Earth radius, pinned in the
   methodology, runs client-side in microseconds. Only the correction factors are data.
-- **Route list:** the pipeline queries Google TIM (up to 1,000 markets per request) for the
-  origin–destination pairs in the distance statistics, i.e. routes actually flown. Markets without
-  a TIM figure simply have no comparison row.
+- **Route list:** the pipeline queries the Google TIM Scope 3 method, pinned to model version 2, for
+  the origin–destination pairs in the distance statistics, i.e. routes actually flown. Markets
+  without a TIM figure simply have no comparison row.
 - **Sharding** by origin airport keeps the file count in the low thousands, comfortably within
   static-host limits.
 - **Versioning:** each result pins a data version as well as a methodology version, so old links
@@ -166,7 +166,7 @@ passenger per cabin class only, no aircraft types, so it cannot drive the LTO + 
 | Need | Source |
 |---|---|
 | Result when no aircraft is chosen | Own engine with the documented default aircraft per distance band |
-| Typical figure for the route, for comparison | Google TIM API per-class figure, snapshotted at build time |
+| Typical figure for the route, for comparison | Google TIM Scope 3 figure, model version 2, snapshotted at build time (A3) |
 | Explain, what-if, chosen aircraft, non-CO2, life cycle | Own engine on open fuel tables (Poll–Schumann model) |
 | "Newer aircraft" lever | What-if against the newer sibling of the assumed aircraft (ICAO Doc 8643 family), not a claim about the route |
 | Validation | Own engine vs TIM snapshots on a fixed route sample, run in CI |
@@ -359,7 +359,7 @@ files, and use no host-specific APIs in the app code.
 |---|---|---|---|
 | A1 | Engine language | TypeScript; Kotlin Multiplatform compiled to JS | **Decided: TypeScript.** Website only; KMP's benefit is native reuse, which is not planned. A future computation API (e.g. for Locus Map) runs the same TS engine server-side. |
 | A2 | Web framework | Vite + light UI library; SvelteKit (static); Astro with interactive islands | **Decided: Astro.** Content-heavy (methodology, blog, i18n) with islands for calculator and map; per-route server rendering covers the growth path (section 8). |
-| A3 | TIM API usage | Build-time snapshots; live via cached proxy | Build-time snapshots for v1: no backend, no API key in the client. **To decide:** which figure to show, since TIM 4.0.0 "typical" covers more pollutants than our combustion + production and mixes in connections; the Scope 3 figures (2.0.0) are like for like |
+| A3 | TIM API usage | Build-time snapshots; live via cached proxy | Build-time snapshots for v1: no backend, no API key in the client. **Decided: like-for-like figure** (2026-12-25). `computeScope3FlightEmissions` with `modelVersion` major 2: it covers combustion + production as we do, while 4.0.0 adds other pollutants. Compared with our result without non-CO2, labeled with version and year. Its route figure still mixes in connecting itineraries, so the label says so and short routes never get a "matches" claim. If Google retires version 2, the last snapshot stays, marked with its date |
 | A4 | Licence | Code: MIT / Apache-2.0 / AGPL / MPL | **Decided.** Public GitHub repository. Code **Apache-2.0**; own text (methodology, explainers, blog) **CC BY 4.0**; data files built from TIM API figures **CC BY-SA 4.0**. Per-path licences following the REUSE convention (`LICENSES/` + SPDX tags). |
 | A5 | Hosting | Firebase Hosting (+ Cloud Run later); Cloudflare Pages; Netlify | **Decided: Firebase Hosting.** Static today; the Google Cloud backend (section 8) attaches without migrating hosts. |
 | A6 | Non-CO2 application | Multiplier on TTW CO2; on WTW; per-effect model (ATP-DEC) | Multiplier on TTW for v1; per-effect model as a later methodology version |
