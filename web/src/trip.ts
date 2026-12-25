@@ -4,7 +4,7 @@ import { DATA_VERSION, METHODOLOGY_VERSION } from './versions';
 export const CABIN_CODES = ['Y', 'W', 'J', 'F'] as const;
 export type CabinCode = (typeof CABIN_CODES)[number];
 
-/** Types in aircraft.json, ICAO code and the maker's name for it. */
+/** Names to show for the types in aircraft.json; the names in that file are the fuel model's. */
 export const AIRCRAFT_NAMES: Record<string, string> = {
   A320: 'Airbus A320',
   A20N: 'Airbus A320neo',

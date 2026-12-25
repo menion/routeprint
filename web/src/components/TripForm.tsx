@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { loadAirports, resolveAirport } from '../airports';
+import { loadAirports, resolveAirport, searchAirports } from '../airports';
 import type { Airport } from '../airports';
 import { useTranslations } from '../i18n';
 import type { MessageKey } from '../i18n';
@@ -26,6 +26,8 @@ export default function TripForm({ locale }: { locale: string }) {
   const [hasAircraft, setHasAircraft] = useState(false);
   const [aircraft, setAircraft] = useState('');
   const [airports, setAirports] = useState<Airport[]>();
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Place, MessageKey>>>({});
@@ -56,10 +58,12 @@ export default function TripForm({ locale }: { locale: string }) {
   const route: Place[] = hasStop ? ['from', 'stop', 'to'] : ['from', 'to'];
 
   // Submitting may wait for the airports, and the form can change meanwhile.
-  const latest = useRef({ places, route, isReturn, cabin, passengers, aircraft });
-  latest.current = { places, route, isReturn, cabin, passengers, aircraft };
+  const trip = JSON.stringify({ places, route, isReturn, cabin, passengers, aircraft });
+  const latestTrip = useRef(trip);
+  latestTrip.current = trip;
 
   async function load(): Promise<Airport[] | undefined> {
+    setIsLoading(!airports);
     try {
       const loaded = await loadAirports(locale);
       setAirports(loaded);
@@ -68,12 +72,20 @@ export default function TripForm({ locale }: { locale: string }) {
     } catch {
       setHasLoadFailed(true);
       return undefined;
+    } finally {
+      setIsLoading(false);
     }
   }
 
   function setPlace(place: Place, value: AirportValue): void {
     setPlaces((current) => ({ ...current, [place]: value }));
-    setErrors({});
+    setErrors((current) => {
+      // Being the same as its neighbor depends on both fields.
+      const others = Object.entries(current).filter(([other, error]) => {
+        return other !== place && error !== 'form.sameAirport';
+      });
+      return Object.fromEntries(others);
+    });
   }
 
   function toggleStop(isShown: boolean): void {
@@ -90,37 +102,42 @@ export default function TripForm({ locale }: { locale: string }) {
 
   async function submit(event: Event): Promise<void> {
     event.preventDefault();
+    const focused = document.activeElement;
+    setHasLoadFailed(false);
+    setIsSubmitting(true);
     const loaded = await load();
-    if (!loaded) {
+    setIsSubmitting(false);
+    // Someone who went on editing is not done with the trip.
+    if (!loaded || latestTrip.current !== trip) {
       return;
     }
-    const trip = latest.current;
-    const resolved = { ...trip.places };
+    const resolved = { ...places };
     const found: Partial<Record<Place, MessageKey>> = {};
-    trip.route.forEach((place, i) => {
-      const airport = !resolved[place].code && resolveAirport(loaded, resolved[place].text);
+    route.forEach((place, i) => {
+      const { code, text } = resolved[place];
+      const airport = !code && resolveAirport(loaded, text);
       if (airport) {
         resolved[place] = { text: airport.label, code: airport.code };
       }
       if (!resolved[place].code) {
-        found[place] = 'form.chooseAirport';
-      } else if (i > 0 && resolved[place].code === resolved[trip.route[i - 1]!].code) {
+        const hasMatches = text.trim().length < 2 || searchAirports(loaded, text, 1).length > 0;
+        found[place] = hasMatches ? 'form.chooseAirport' : 'form.noMatch';
+      } else if (i > 0 && resolved[place].code === resolved[route[i - 1]!].code) {
         found[place] = 'form.sameAirport';
       }
     });
     setPlaces(resolved);
     setErrors(found);
-    const firstWrong = trip.route.find((place) => found[place]);
+    const firstWrong = route.find((place) => found[place]);
     if (firstWrong) {
-      focusNext.current = `trip-${firstWrong}`;
+      if (document.activeElement === focused) {
+        focusNext.current = `trip-${firstWrong}`;
+      }
       return;
     }
     location.assign(tripUrl(locale, {
-      airports: trip.route.map((place) => resolved[place].code!),
-      isReturn: trip.isReturn,
-      cabin: trip.cabin,
-      passengers: trip.passengers,
-      aircraft: trip.aircraft || undefined,
+      airports: route.map((place) => resolved[place].code!),
+      isReturn, cabin, passengers, aircraft: aircraft || undefined,
     }));
   }
 
@@ -134,6 +151,7 @@ export default function TripForm({ locale }: { locale: string }) {
         locale={locale}
         value={places[place]}
         airports={airports}
+        isLoading={isLoading}
         error={error && t(error)}
         onChange={(value) => {
           setPlace(place, value);
@@ -156,7 +174,9 @@ export default function TripForm({ locale }: { locale: string }) {
           </div>
         )}
         {airportInput('to')}
-        <button class="rp-btn" type="submit" disabled={!isReady}>{t('form.submit')}</button>
+        <button class="rp-btn" type="submit" disabled={!isReady}>
+          {t(isSubmitting ? 'form.loading' : 'form.submit')}
+        </button>
       </div>
       {hasLoadFailed && <p class="rp-error" role="alert">{t('form.loadFailed')}</p>}
       <div class="rp-form-links">
@@ -200,6 +220,8 @@ export default function TripForm({ locale }: { locale: string }) {
           </div>
         )}
       </div>
+      {/* Shown by CSS after a few seconds, when this code still did not run. */}
+      {!isReady && <p class="rp-note rp-late">{t('form.notStarted')}</p>}
     </form>
   );
 }

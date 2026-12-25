@@ -16,6 +16,7 @@ interface Props {
   value: AirportValue;
   /** Undefined until the search data is loaded. */
   airports: Airport[] | undefined;
+  isLoading: boolean;
   error: string | undefined;
   onChange: (value: AirportValue) => void;
   onFocus: () => void;
@@ -23,14 +24,16 @@ interface Props {
 
 /** Text field with airport suggestions, following the ARIA combobox pattern. */
 export default function AirportInput(
-  { id, label, locale, value, airports, error, onChange, onFocus }: Props,
+  { id, label, locale, value, airports, isLoading, error, onChange, onFocus }: Props,
 ) {
   const { t } = useTranslations(locale);
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState(0);
   const list = useRef<HTMLUListElement>(null);
 
-  const isSearching = !value.code && value.text.trim().length > 1 && airports !== undefined;
+  const isUnresolved = !value.code && value.text.trim().length > 1;
+  const isSearching = isUnresolved && airports !== undefined;
+  const isWaiting = isUnresolved && isOpen && isLoading;
   const matches = useMemo(() => {
     return isSearching ? searchAirports(airports, value.text) : [];
   }, [airports, isSearching, value.text]);
@@ -79,64 +82,68 @@ export default function AirportInput(
   return (
     <div class="rp-field">
       <label for={id}>{label}</label>
-      <input
-        id={id}
-        class="rp-input"
-        type="text"
-        role="combobox"
-        autocomplete="off"
-        spellcheck={false}
-        placeholder={t('form.placeholder')}
-        aria-autocomplete="list"
-        aria-expanded={hasMatches}
-        aria-controls={`${id}-list`}
-        aria-activedescendant={hasMatches ? `${id}-${matches[active]!.code}` : undefined}
-        aria-invalid={error !== undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
-        value={value.text}
-        onInput={(event) => {
-          onChange({ text: event.currentTarget.value });
-          setActive(0);
-          setIsOpen(true);
-        }}
-        onFocus={() => {
-          setIsOpen(true);
-          onFocus();
-        }}
-        onClick={() => setIsOpen(true)}
-        onBlur={handleBlur}
-        onKeyDown={handleKey}
-      />
-      <ul
-        id={`${id}-list`}
-        ref={list}
-        class="rp-suggest"
-        role="listbox"
-        aria-label={label}
-        hidden={!hasMatches}
-        // A list that scrolls would be a tab stop of its own.
-        tabIndex={-1}
-        // Keeps the focus in the field, so that blur does not close the list before a click or scroll.
-        onMouseDown={(event) => event.preventDefault()}
-      >
-        {matches.map((airport, i) => (
-          <li
-            key={airport.code}
-            id={`${id}-${airport.code}`}
-            role="option"
-            aria-selected={i === active}
-            onClick={() => choose(airport)}
-          >
-            <strong>{airport.label}</strong>
-            <span>{`${airport.name}, ${airport.country}`}</span>
-          </li>
-        ))}
-      </ul>
-      <p class={hasNoMatch ? 'rp-hint' : 'rp-sr'} role="status">
-        {hasMatches && t('form.suggestions', { count: String(matches.length) })}
-        {hasNoMatch && t('form.noMatch')}
-      </p>
-      {error && <p id={`${id}-error`} class="rp-error">{error}</p>}
+      <div class="rp-combobox">
+        <input
+          id={id}
+          class="rp-input"
+          type="text"
+          role="combobox"
+          autocomplete="off"
+          spellcheck={false}
+          placeholder={t('form.placeholder')}
+          aria-autocomplete="list"
+          aria-expanded={hasMatches}
+          aria-controls={`${id}-list`}
+          aria-activedescendant={hasMatches ? `${id}-${matches[active]!.code}` : undefined}
+          aria-invalid={error !== undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
+          value={value.text}
+          onInput={(event) => {
+            onChange({ text: event.currentTarget.value });
+            setActive(0);
+            setIsOpen(true);
+          }}
+          onFocus={() => {
+            setIsOpen(true);
+            onFocus();
+          }}
+          onClick={() => setIsOpen(true)}
+          onBlur={handleBlur}
+          onKeyDown={handleKey}
+        />
+        <p class={hasNoMatch ? 'rp-hint' : 'rp-sr'} role="status">
+          {hasMatches && t('form.suggestions', { count: String(matches.length) })}
+          {hasNoMatch && t('form.noMatch')}
+          {isWaiting && t('form.loading')}
+        </p>
+        {error && <p id={`${id}-error`} class="rp-error" role="alert">{error}</p>}
+        <ul
+          id={`${id}-list`}
+          ref={list}
+          class="rp-suggest"
+          role="listbox"
+          aria-label={label}
+          hidden={!hasMatches}
+          // A list that scrolls would be a tab stop of its own.
+          tabIndex={-1}
+          // Keeps the focus in the field, so that blur does not close the list before a click or scroll.
+          onMouseDown={(event) => event.preventDefault()}
+        >
+          {matches.map((airport, i) => (
+            <li
+              key={airport.code}
+              id={`${id}-${airport.code}`}
+              role="option"
+              aria-selected={i === active}
+              onClick={() => choose(airport)}
+            >
+              <strong>{airport.label}</strong>
+              <span>{`${airport.name}, ${airport.country}`}</span>
+            </li>
+          ))}
+        </ul>
+        {isWaiting && <p class="rp-suggest rp-hint" aria-hidden="true">{t('form.loading')}</p>}
+      </div>
     </div>
   );
 }

@@ -134,7 +134,7 @@ raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──> we
 | File | Content | Size (gzip) | Loaded |
 |---|---|---|---|
 | `coords.json` | IATA code + lat/lon only | 46 KB | Eagerly on the planner: the first result needs it, also from a shared link |
-| `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 102 KB | Lazily, on first input focus (autocomplete) |
+| `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 102 KB | Lazily, on first input focus (autocomplete), or at once when the form already has text |
 | `aircraft.json` | Simulated fuel burn per type and distance band, seats | 1 KB | With the first calculation |
 | `routes/<IATA>.json` | Per origin airport: route distance factors, Google TIM per-class figures | a few KB each | On demand, one file per origin |
 

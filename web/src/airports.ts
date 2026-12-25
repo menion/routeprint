@@ -10,6 +10,8 @@ export interface Airport {
   label: string;
   country: string;
   rank: number;
+  /** City, airport name and other names, as in the data. */
+  placeNames: string[];
   search: { code: string; city: string; title: string; others: string; all: string };
 }
 
@@ -32,22 +34,35 @@ function normalize(text: string): string {
     .trim();
 }
 
+// Short names people add to a city; the data has only the long ones.
+const COUNTRY_ALIASES: Record<string, string> = { AE: 'uae', GB: 'uk', US: 'usa' };
+
 export function toAirports(rows: AirportRow[], locale: string): Airport[] {
-  const countries = new Intl.DisplayNames(locale, { type: 'region' });
+  const regions = new Intl.DisplayNames(locale, { type: 'region' });
+  const countries = new Map<string, { name: string; search: string }>();
+  rows.forEach(([, , , code]) => {
+    if (!countries.has(code)) {
+      const name = regions.of(code) ?? code;
+      countries.set(code, { name, search: `${normalize(name)} ${COUNTRY_ALIASES[code] ?? ''}` });
+    }
+  });
   return rows.map(([code, name, city, countryCode, rank, others]) => {
-    const country = countries.of(countryCode) ?? countryCode;
+    const country = countries.get(countryCode)!;
+    const search = { code: normalize(code), city: normalize(city), others: normalize(others) };
+    const title = `${search.city} ${normalize(name)}`.trim();
     return {
       code,
       name,
       label: `${city || name} (${code})`,
-      country,
+      country: country.name,
       rank,
+      placeNames: [city, name, ...others.split(',')],
       search: {
-        code: normalize(code),
-        city: normalize(city),
-        title: ` ${normalize(`${city} ${name}`)}`,
-        others: ` ${normalize(others)}`,
-        all: ` ${normalize([code, city, name, others, country].join(' '))}`,
+        code: search.code,
+        city: search.city,
+        title: ` ${title}`,
+        others: ` ${search.others}`,
+        all: ` ${[search.code, title, search.others, country.search].filter(Boolean).join(' ')}`,
       },
     };
   });
@@ -92,8 +107,8 @@ function score({ search }: Airport, query: string, words: string[]): number | un
   return words.every((word) => search.all.includes(` ${word}`)) ? 5 : undefined;
 }
 
-/** Edit distance that counts swapping two neighboring letters as one typo. */
-function typos(a: string, b: string): number {
+/** Edit distances from a to each start of b; swapping two neighboring letters is one typo. */
+function typosToStarts(a: string, b: string): number[] {
   let beforePrevious: number[] = [];
   let previous = Array.from({ length: b.length + 1 }, (_, j) => j);
   for (let i = 1; i <= a.length; i++) {
@@ -109,7 +124,7 @@ function typos(a: string, b: string): number {
     beforePrevious = previous;
     previous = row;
   }
-  return previous[b.length]!;
+  return previous;
 }
 
 function allowedTypos(word: string): number {
@@ -118,13 +133,16 @@ function allowedTypos(word: string): number {
 
 /** Fewest typos that turn a possibly unfinished word into the candidate; Infinity above allowed. */
 function typosToStart(word: string, candidate: string, allowed: number): number {
+  if (allowed === 0) {
+    return candidate.startsWith(word) ? 0 : Infinity;
+  }
   // Comparing lengths first skips most of the slow comparisons.
   if (candidate.length < word.length - allowed) {
     return Infinity;
   }
-  const start = typos(word, candidate.slice(0, word.length));
-  const isWhole = candidate.length > word.length && candidate.length <= word.length + allowed;
-  const best = isWhole ? Math.min(start, typos(word, candidate)) : start;
+  // A missing or extra letter makes the matching start longer or shorter than the word.
+  const distances = typosToStarts(word, candidate.slice(0, word.length + allowed));
+  const best = Math.min(...distances.slice(word.length - allowed));
   return best <= allowed ? best : Infinity;
 }
 
@@ -171,6 +189,13 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
   return matches.length > 0 ? matches : rate((airport) => typoScore(airport, query, words));
 }
 
+/** "Kos International Airport" and "Kos Island" are both the place "kos". */
+function placeOf(name: string): string {
+  return normalize(name
+    .replace(/\s+(?:(?:international|domestic|regional|municipal)\s+)?airport\b.*$/i, '')
+    .replace(/\s+island\s*$/i, ''));
+}
+
 /**
  * The airport a text stands for without a doubt: its label, its code, or its city when no other
  * airport matches. A typo or a part of a name never counts, it could mean another place.
@@ -185,6 +210,14 @@ export function resolveAirport(airports: Airport[], text: string): Airport | und
   if (!airport || exact.length > 1) {
     return undefined;
   }
-  const isOnlyMatch = airport.search.city !== query || searchAirports(airports, text, 2).length === 1;
-  return isOnlyMatch ? airport : undefined;
+  if (airport.search.city === query) {
+    return searchAirports(airports, text, 2).length === 1 ? airport : undefined;
+  }
+  // "Kos" is a Greek island and the code of an airport in Cambodia.
+  const isOtherPlace = airports.some((other) => {
+    return other !== airport && other.search.all.includes(` ${query} `)
+      // Some airports list a code in capitals among their names.
+      && other.placeNames.some((name) => name.trim() !== airport.code && placeOf(name) === query);
+  });
+  return isOtherPlace ? undefined : airport;
 }

@@ -57,7 +57,10 @@ describe('airport search', () => {
     ['a name without its accents', 'malaga', 'AGP'],
     ['a letter that is not an accent', 'Tromso', 'TOS'],
     ['a city and its country', 'london canada', 'YXU'],
+    ['a city and a short country name', 'London UK', 'LGW'],
     ['a typo', 'barcelna', 'BCN'],
+    ['a missing letter in an unfinished word', 'stokho', 'ARN'],
+    ['an extra letter in an unfinished word', 'stocckh', 'ARN'],
     ['swapped letters', 'Pargue', 'PRG'],
     ['two typos in a long word', 'amstredamm', 'AMS'],
     ['a typo in a city of two words', 'san fransisco', 'SFO'],
@@ -85,6 +88,8 @@ describe('airport search', () => {
     const resolved = (text: string) => resolveAirport(airports, text)?.code;
     expect(resolved('Prague (PRG)')).toBe('PRG');
     expect(resolved(' lhr ')).toBe('LHR');
+    expect(resolved('LAS')).toBe('LAS');
+    expect(resolved('sea')).toBe('SEA');
     expect(resolved('prague')).toBe('PRG');
     expect(resolved('London')).toBeUndefined();
     expect(resolved('')).toBeUndefined();
@@ -95,6 +100,8 @@ describe('airport search', () => {
     ['a typo away from another name', 'Odessa'],
     ['a word of another name', 'Oxford'],
     ['a city and the code of another airport', 'Hue'],
+    ['an island and the code of another airport', 'Kos'],
+    ['another name and the code of another airport', 'Goa'],
     ['a city with a second airport outside it', 'Tokyo'],
   ])('does not resolve %s: %s', (_, text) => {
     expect(resolveAirport(airports, text)).toBeUndefined();

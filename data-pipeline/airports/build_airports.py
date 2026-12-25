@@ -1,7 +1,8 @@
 """Build the airport files of a data version from the OurAirports CSV (public domain).
 
 Keeps airports with an IATA code and scheduled service. coords.json is small and loads with the
-planner; airports.json adds what the search needs and loads when a search field first gets focus.
+planner; airports.json adds what the search needs and loads when a search field first gets focus,
+or at once when the form already has text.
 Input: https://davidmegginson.github.io/ourairports-data/airports.csv
 Run: python build_airports.py airports.csv YYYY-MM-DD(retrieved) web/public/data/<data-version>
 """

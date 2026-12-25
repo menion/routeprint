@@ -13,7 +13,6 @@ const points = ['range', 'sources', 'independent'] as const;
       <p>{t('home.lead')}</p>
     </section>
     <TripForm client:load locale={locale} />
-    <noscript><p class="rp-note">{t('form.needsJavaScript')}</p></noscript>
     <section class="rp-points" aria-label={t('home.points')}>
       {points.map((point) => (
         <div>
