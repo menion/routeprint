@@ -134,7 +134,7 @@ raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──> we
 | File | Content | Size (gzip) | Loaded |
 |---|---|---|---|
 | `coords.json` | IATA code + lat/lon only | 46 KB | Eagerly on the planner: the first result needs it, also from a shared link |
-| `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 102 KB | Lazily, on first input focus (autocomplete) |
+| `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 102 KB | Lazily, on first input focus (autocomplete), or at once when the form already has text |
 | `aircraft.json` | Simulated fuel burn per type and distance band, seats | 1 KB | With the first calculation |
 | `routes/<IATA>.json` | Per origin airport: route distance factors, Google TIM per-class figures | a few KB each | On demand, one file per origin |
 
@@ -363,7 +363,7 @@ changelog, schema validation and the pseudo-locale test (design.md) are planned.
 | # | Question | Options | Proposal |
 |---|---|---|---|
 | A1 | Engine language | TypeScript; Kotlin Multiplatform compiled to JS | **Decided: TypeScript.** Website only; KMP's benefit is native reuse, which is not planned. A future computation API (e.g. for Locus Map) runs the same TS engine server-side. |
-| A2 | Web framework | Vite + light UI library; SvelteKit (static); Astro with interactive islands | **Decided: Astro.** Content-heavy (methodology, blog, i18n) with islands for calculator and map; per-route server rendering covers the growth path (section 8). |
+| A2 | Web framework | Vite + light UI library; SvelteKit (static); Astro with interactive islands | **Decided: Astro.** Content-heavy (methodology, blog, i18n) with islands (Preact) for calculator and map; per-route server rendering covers the growth path (section 8). |
 | A3 | TIM API usage | Build-time snapshots; live via cached proxy | Build-time snapshots for v1: no backend, no API key in the client. **Decided: like-for-like figure** (2026-12-25). `computeScope3FlightEmissions` with `modelVersion` major 2: it covers combustion + production as we do, while 4.0.0 adds other pollutants. Compared with our result without non-CO2, labeled with version and year. Its route figure still mixes in connecting itineraries, so the label says so and short routes never get a "matches" claim. If Google retires version 2, the last snapshot stays, marked with its date |
 | A4 | Licence | Code: MIT / Apache-2.0 / AGPL / MPL | **Decided.** Public GitHub repository. Code **Apache-2.0**; own text (methodology, explainers, blog) **CC BY 4.0**; data files built from TIM API figures **CC BY-SA 4.0**. Per-path licences following the REUSE convention (`LICENSES/` + SPDX tags). |
 | A5 | Hosting | Firebase Hosting (+ Cloud Run later); Cloudflare Pages; Netlify | **Decided: Firebase Hosting.** Static today; the Google Cloud backend (section 8) attaches without migrating hosts. |

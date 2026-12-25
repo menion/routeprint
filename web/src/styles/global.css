@@ -13,8 +13,12 @@
   --rp-ink-3: light-dark(#56677d, #9aabc1);
   --rp-accent: light-dark(#2f5e8c, #8fb5dd);
   --rp-accent-hover: light-dark(#244b72, #a9c7e6);
-  --rp-warn-bg: light-dark(#fbf4e6, #2d2a22);
-  --rp-warn-ink: light-dark(#6b5420, #e3cf9f);
+  --rp-accent-strong: light-dark(#2f5e8c, #4a78a8);
+  --rp-accent-strong-hover: light-dark(#244b72, #3d6fa3);
+  --rp-on-accent: #ffffff;
+  --rp-error: light-dark(#9a4a26, #e9a57f);
+  --rp-shadow: 0 1px 2px light-dark(rgb(20 36 58 / 6%), rgb(0 0 0 / 30%)), 0 4px 14px light-dark(rgb(20 36 58 / 6%), rgb(0 0 0 / 25%));
+  --rp-radius: 10px;
   --rp-radius-sm: 7px;
   --rp-s1: 4px;
   --rp-s2: 8px;
@@ -22,6 +26,7 @@
   --rp-s4: 16px;
   --rp-s5: 24px;
   --rp-s6: 32px;
+  --rp-t-xs: 12px;
   --rp-t-sm: 13px;
   --rp-t-md: 15px;
   --rp-t-lg: 18px;
@@ -68,11 +73,51 @@ button { font: inherit; color: inherit; }
 .rp-footer { border-top: 1px solid var(--rp-border); background: var(--rp-surface); margin-top: var(--rp-s6); }
 .rp-footer-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--rp-s3) var(--rp-s5); padding-block: var(--rp-s5); font-size: var(--rp-t-sm); color: var(--rp-ink-3); }
 
+.rp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rp-card { background: var(--rp-surface); border: 1px solid var(--rp-border); border-radius: var(--rp-radius); box-shadow: var(--rp-shadow); padding: var(--rp-s4); }
+
+/* Trip form */
+.rp-form-main { display: flex; flex-wrap: wrap; gap: var(--rp-s3); align-items: flex-start; }
+.rp-form-main > .rp-field, .rp-form-main > .rp-removable { flex: 1 1 220px; }
+/* Level with the inputs, below the height of a label. */
+.rp-form-main > .rp-btn { margin-top: 22px; }
+.rp-form-links { display: flex; flex-wrap: wrap; gap: 0 var(--rp-s4); margin-top: var(--rp-s1); }
+.rp-form-sub { display: flex; flex-wrap: wrap; gap: var(--rp-s2) var(--rp-s4); align-items: flex-end; margin-top: var(--rp-s2); padding-top: var(--rp-s3); border-top: 1px solid var(--rp-border); }
+.rp-field { display: flex; flex-direction: column; gap: var(--rp-s1); min-width: 0; }
+.rp-field label, .rp-label { font-size: var(--rp-t-xs); line-height: 18px; font-weight: 600; color: var(--rp-ink-2); }
+.rp-input { width: 100%; min-height: 44px; border: 1px solid var(--rp-border-control); border-radius: var(--rp-radius-sm); background: var(--rp-surface); color: var(--rp-ink); padding: 0 var(--rp-s3); font: inherit; }
+.rp-input:hover { border-color: var(--rp-ink-3); }
+.rp-input::placeholder { color: var(--rp-ink-3); opacity: 1; }
+.rp-input[aria-invalid="true"] { border-color: var(--rp-error); }
+.rp-error, .rp-hint { font-size: var(--rp-t-xs); color: var(--rp-ink-2); }
+.rp-error { color: var(--rp-error); }
+.rp-removable { display: flex; gap: var(--rp-s2); align-items: flex-start; }
+.rp-removable .rp-field { flex: 1; }
+.rp-removable .rp-icon-btn { margin-top: 22px; }
+.rp-combobox { position: relative; display: flex; flex-direction: column; gap: var(--rp-s1); }
+.rp-suggest { position: absolute; top: calc(100% + 4px); inset-inline: 0; z-index: 20; margin: 0; padding: var(--rp-s1); max-height: 340px; overflow-y: auto; list-style: none; background: var(--rp-surface); border: 1px solid var(--rp-border); border-radius: var(--rp-radius-sm); box-shadow: var(--rp-shadow); }
+.rp-suggest li { display: flex; flex-direction: column; padding: var(--rp-s1) var(--rp-s2); border-inline-start: 3px solid transparent; border-radius: 5px; cursor: pointer; font-size: var(--rp-t-sm); }
+.rp-suggest li:hover, .rp-suggest li[aria-selected="true"] { background: var(--rp-surface-2); }
+.rp-suggest li[aria-selected="true"] { border-color: var(--rp-accent); }
+.rp-suggest span { font-size: var(--rp-t-xs); color: var(--rp-ink-2); }
+.rp-seg { display: inline-flex; gap: 2px; min-height: 44px; padding: 3px; border: 1px solid var(--rp-border-control); border-radius: var(--rp-radius-sm); background: var(--rp-surface-2); }
+.rp-seg button { border: 0; border-radius: 5px; background: transparent; padding: 0 var(--rp-s3); cursor: pointer; font-size: var(--rp-t-sm); font-weight: 500; color: var(--rp-ink-2); }
+.rp-seg button:hover { background: var(--rp-surface); color: var(--rp-ink); }
+.rp-seg button[aria-pressed="true"] { background: var(--rp-accent-strong); color: var(--rp-on-accent); font-weight: 650; }
+.rp-btn { min-height: 44px; padding: 0 var(--rp-s4); border: 0; border-radius: var(--rp-radius-sm); background: var(--rp-accent-strong); color: var(--rp-on-accent); font-weight: 600; cursor: pointer; white-space: nowrap; }
+.rp-btn:hover:not(:disabled) { background: var(--rp-accent-strong-hover); }
+.rp-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.rp-link-btn { min-height: 32px; padding: 0; border: 0; background: none; color: var(--rp-accent); font-size: var(--rp-t-sm); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer; }
+.rp-link-btn:hover { color: var(--rp-accent-hover); }
+/* Takes no space until it shows, so nothing moves when the form starts in time. */
+.rp-note.rp-late { visibility: hidden; max-height: 0; margin: 0; padding-block: 0; animation: rp-late 0s 5s forwards; }
+@keyframes rp-late { to { visibility: visible; max-height: none; margin-top: var(--rp-s3); padding-block: var(--rp-s2); } }
+
 /* Landing page */
 .rp-hero { padding-block: var(--rp-s6) var(--rp-s5); }
 .rp-hero h1 { font-size: var(--rp-t-hero); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; max-width: 22ch; }
 .rp-hero p { color: var(--rp-ink-2); font-size: var(--rp-t-lg); margin-top: var(--rp-s2); max-width: 52ch; }
-.rp-note { width: fit-content; padding: var(--rp-s2) var(--rp-s3); border-radius: var(--rp-radius-sm); background: var(--rp-warn-bg); color: var(--rp-warn-ink); font-size: var(--rp-t-sm); }
+.rp-note { margin-top: var(--rp-s3); padding: var(--rp-s2) var(--rp-s3); border-radius: var(--rp-radius-sm); background: var(--rp-surface-2); color: var(--rp-ink-2); font-size: var(--rp-t-sm); }
 .rp-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--rp-s4) var(--rp-s5); margin-top: var(--rp-s6); }
 .rp-points h2 { font-size: var(--rp-t-md); font-weight: 650; }
 .rp-points p { font-size: var(--rp-t-sm); color: var(--rp-ink-2); }
@@ -80,4 +125,8 @@ button { font: inherit; color: inherit; }
 @media (max-width: 600px) {
   :root { --rp-t-hero: 27px; }
   .rp-wrap { padding-inline: var(--rp-s4); }
+  .rp-form-main > .rp-field, .rp-form-main > .rp-removable, .rp-form-main > .rp-btn { flex: 1 1 100%; }
+  .rp-form-main > .rp-btn { margin-top: 0; }
+  /* iOS zooms into a focused field with smaller text. */
+  .rp-input { font-size: 16px; }
 }

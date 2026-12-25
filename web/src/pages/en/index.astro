@@ -1,8 +1,9 @@
 ---
+import TripForm from '../../components/TripForm';
 import { useTranslations } from '../../i18n';
 import Page from '../../layouts/Page.astro';
 
-const { t } = useTranslations(Astro.currentLocale);
+const { locale, t } = useTranslations(Astro.currentLocale);
 const points = ['range', 'sources', 'independent'] as const;
 ---
 <Page title={t('home.title')}>
@@ -11,7 +12,7 @@ const points = ['range', 'sources', 'independent'] as const;
       <h1>{t('home.title')}</h1>
       <p>{t('home.lead')}</p>
     </section>
-    <p class="rp-note">{t('home.status')}</p>
+    <TripForm client:load locale={locale} />
     <section class="rp-points" aria-label={t('home.points')}>
       {points.map((point) => (
         <div>
