@@ -14,6 +14,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -162,6 +163,7 @@ def below_ceiling_share(alt_ft: np.ndarray) -> np.ndarray:
 
 
 def main(out_path: str) -> None:
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     model = PSFlight(params={
         'fill_low_altitude_with_isa_temperature': True,
         'fill_low_altitude_with_zero_wind': True,

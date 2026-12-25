@@ -1,0 +1,24 @@
+---
+import { useTranslations } from '../../i18n';
+import Page from '../../layouts/Page.astro';
+
+const { t } = useTranslations(Astro.currentLocale);
+const points = ['range', 'sources', 'independent'] as const;
+---
+<Page title={t('home.title')}>
+  <div class="rp-wrap">
+    <section class="rp-hero">
+      <h1>{t('home.title')}</h1>
+      <p>{t('home.lead')}</p>
+    </section>
+    <p class="rp-note">{t('home.status')}</p>
+    <section class="rp-points" aria-label={t('home.points')}>
+      {points.map((point) => (
+        <div>
+          <h2>{t(`home.${point}.title`)}</h2>
+          <p>{t(`home.${point}.text`)}</p>
+        </div>
+      ))}
+    </section>
+  </div>
+</Page>

@@ -8,8 +8,11 @@ on:
 permissions:
   contents: read
 
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
 jobs:
-  engine:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - run: npm run build
 
   licenses:
     runs-on: ubuntu-latest

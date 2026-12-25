@@ -3,9 +3,12 @@
   "private": true,
   "license": "Apache-2.0",
   "workspaces": [
-    "engine"
+    "engine",
+    "web"
   ],
   "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
     "test": "npm test --workspaces",
     "typecheck": "npm run typecheck --workspaces"
   }

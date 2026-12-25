@@ -1,0 +1,12 @@
+---
+import { useTranslations } from '../i18n';
+import Page from '../layouts/Page.astro';
+
+const { locale, t } = useTranslations(Astro.currentLocale);
+---
+<Page title={t('notFound.title')}>
+  <section class="rp-wrap rp-hero">
+    <h1>{t('notFound.title')}</h1>
+    <p>{t('notFound.text')} <a href={`/${locale}/`}>{t('notFound.home')}</a></p>
+  </section>
+</Page>

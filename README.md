@@ -3,8 +3,8 @@
 Transparent travel carbon footprint calculator: every number is traced to a cited source. Flights
 come first; rail, road and a map-based trip planner will follow.
 
-**Status:** early development; the calculation engine is in progress in [engine/](engine/), a
-clickable UI prototype exists in [prototype/](prototype/README.md), no web app yet.
+**Status:** early development. The calculation engine works ([engine/](engine/)), the website is
+being built ([web/](web/)) after a clickable UI prototype ([prototype/](prototype/README.md)).
 
 ## Why
 
@@ -23,12 +23,23 @@ the calculation. No offsets, no affiliate links.
 | [Prototype prompt](docs/prototype-prompt.md) | Brief for a design tool to produce the first clickable UI prototype |
 | [Prototype](prototype/README.md) | Source of the clickable UI prototype: design tokens, components, mock interactions |
 
+## Development
+
+Node 26. From the repository root:
+
+| Command | What it does |
+|---|---|
+| `npm ci` | Install |
+| `npm run dev` | Website on http://localhost:4321 |
+| `npm test`, `npm run typecheck`, `npm run build` | What CI runs, besides the REUSE licence check |
+
 ## Licence
 
 - Code: [Apache-2.0](LICENSE)
 - Documentation and own text content: [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
 - Data files derived from Google Travel Impact Model figures:
   [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)
+- Airport data from OurAirports: [CC0 1.0](LICENSES/CC0-1.0.txt)
 
 Per-path licensing follows the [REUSE](https://reuse.software/) convention; see
 [REUSE.toml](REUSE.toml).
