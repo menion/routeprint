@@ -25,6 +25,14 @@ export function formatNumber(value: number, locale: string): string {
   return new Intl.NumberFormat(locale, digits).format(value);
 }
 
+/** A change for reading: whole percent, from 100% in two significant figures: "+300%", "−15%". */
+export function formatChange(value: number, locale: string): string {
+  const format = new Intl.NumberFormat(locale, {
+    style: 'percent', maximumFractionDigits: 0, signDisplay: 'exceptZero',
+  });
+  return format.format(Math.abs(value) < 1 ? value : toTwoFigures(value)).replace('-', '−');
+}
+
 export function formatPercent(value: number, locale: string): string {
   return new Intl.NumberFormat(locale, { style: 'percent', maximumSignificantDigits: 3 }).format(value);
 }

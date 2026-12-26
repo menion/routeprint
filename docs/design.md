@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-12-25 (D3 decided). Owner: Menion.
+Status: draft, updated 2026-12-26 (what changes the result, comparisons, sharing). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -12,7 +12,7 @@ Architecture:
 | Who | Wants | Serves them | Priority |
 |---|---|---|---|
 | Everyday traveller | "How bad is this trip, and what can I do about it?" — in plain words, in seconds | Landing input, headline result, levers | **Primary** |
-| Curious or sceptical reader | "Why should I trust this number?" | "?" icons and "Read more" on the result, explain view | Secondary |
+| Curious or sceptical reader | "Why should I trust this number?" | "?" icons on the result, explain view | Secondary |
 | Journalist, teacher, researcher | Citable, reproducible figures | Shareable links, methodology pages, GitHub source | Secondary |
 | Organisation (later) | Travel-policy numbers | Batch / API (not v1) | Later |
 
@@ -101,14 +101,14 @@ Planner page (desktop: two columns; mobile order in brackets):
 | Prague (PRG) → New York (JFK)                     [Edit trip] |  summary bar
 | One way · Economy · 1 passenger                               |
 +-------------------------------------+-------------------------+
-| (1) RESULT                          | (3) MAP                 |
+| (1) RESULT, CALCULATION             | (3) MAP                 |
 | [plain sentence giving meaning, D3] |                         |
 | 660 kg CO2e  per passenger, one way | (2) WHAT CHANGES THIS   |
 | Range 0.42 – 1.1 t …            (?) | Business   2.6 t +300%  |
 | [CO2 only | Recommended | High]     | One stop   710 kg +8%   |
-| ████████ ███ ██████  breakdown      | Newer type 560 kg −15%  |
-| [How is this calculated?] [Share]   |                         |
-| (4) CALCULATION (collapsed)         | (5) IN CONTEXT          |
+| ████████ ███ ██████  breakdown      | Return     1.3 t +100%  |
+| [Share]                             |                         |
+| > How is this calculated?           | (4) IN CONTEXT          |
 +-------------------------------------+-------------------------+
 ```
 
@@ -120,9 +120,10 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
   hidden.
 - Planner: the trip collapses into a one-line summary bar with "Edit trip"; the result is the
   first thing visible, also on mobile.
-- Mobile order on the planner: result → what changes this → map → calculation → in context.
+- Mobile order on the planner: result with the collapsed calculation → what changes this → map → in
+  context.
 - "+ Add stop" adds a Stop field between From and To; the stop shows on the map and in the
-  calculation, and "Fly direct" appears as a lever.
+  calculation, and "Direct flight" appears as a lever.
 - Airport input accepts city names, airport names and IATA codes, with fuzzy matching and
   keyboard navigation. Typing "Prague" must just work.
 - The optional aircraft type sits under "More precise" and is never required. No airline field in
@@ -147,8 +148,8 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
 
 ## Explain view
 
-Collapsed by default; opens from "How is this calculated?" or any "Read more". Generated from the
-engine trace; one row per step, in calculation order:
+Collapsed by default; opens from "How is this calculated?", for a lever from "See the full
+calculation" in its "?". Generated from the engine trace; one row per step, in calculation order:
 
 | Step | Value | Source |
 |---|---|---|
@@ -173,7 +174,7 @@ engine trace; one row per step, in calculation order:
 Every result can be shared as a link that reopens the page with the same inputs, assumptions and
 result. Link format and versioning: [architecture.md](architecture.md), "Shareable links".
 
-- **Share button** next to the result: native share sheet on mobile (Web Share API), copy to
+- **Share button** below the result: native share sheet on touch devices (Web Share API), copy to
   clipboard with a short confirmation on desktop. The address bar always holds the same link, so
   copying it directly works too.
 - **Opening a shared link** shows the trip in the summary bar and the result with the same assumption
@@ -195,10 +196,28 @@ Ranked by size of effect for this specific trip, not a fixed list. Candidate lev
   A320neo), not a claim about which aircraft fly the route
 - Return vs. one-way framing
 
+Rules for the list:
+
+- **Cabin:** the other cabins without First, so that the list never points to the largest footprint.
+- Changes below 0.5% are left out, such as premium economy on a narrow-body aircraft.
+- **Stop:** a direct trip shows one example stop, the large connecting airport with the shortest way
+  (at most 25% longer, each flight at least 300 km); none where nothing fits. The airports are a
+  hand-picked list in `web/src/levers.ts`, not a claim about the flights on offer.
+- An example stop that looks like a saving is hidden when the saving can come from our assumptions:
+  another typical aircraft on the shorter flights, or a direct flight beyond the fuel data. Real
+  savings stay, on very long flights that burn fuel to carry fuel.
+- **Newer aircraft:** only when the whole trip uses one type, because a link holds a single one, and
+  only where there is fuel data for its newer version (A320, 737-800). A chosen aircraft shows the
+  way back to the typical one.
+- An arrow opens the changed trip as a new step in the browser history, in the same methodology and
+  data versions.
+
 Each lever shows the resulting value and the change in percent ("Business class: 2.5 t, +300%"),
 with a "?" popup proving it: the two values compared, their source, and why they differ (e.g.
 business +300%: 2,470 kg vs. 620 kg, because a business seat on a wide-body counts as four economy
-seats, IATA RP 1726; Google TIM as comparison). "Read more" opens the full explain view for the alternative.
+seats, IATA RP 1726; Google TIM as comparison). It also says when the new value is a rougher estimate
+than the trip's own. "See the full calculation" opens the explain view for the alternative. The
+Google TIM comparison follows once its figures are part of the data.
 Rail alternatives appear here in phase 3.
 
 ## Context and comparisons
@@ -208,7 +227,9 @@ Comparisons are easy to get wrong and easy to use for manipulation, so:
 - Only sourced reference points (e.g. per-capita annual emissions by country, a per-capita budget
   consistent with a stated temperature target), each with its source and year.
 - No vague equivalents ("= 3 trees") unless they come from a cited, defensible calculation.
-- Reference points are methodology parameters too, so they are versioned and translatable.
+- Reference points are methodology parameters too (`context.yaml`), so they are versioned and
+  translatable.
+- The car comparison is a distance in words, not a bar: it is not a yearly footprint.
 
 Reference points (D3, decided 2026-12-25, values checked at source), example Prague → New York,
 one way, 660 kg:
@@ -217,10 +238,10 @@ one way, 660 kg:
 |---|---|---|---|---|
 | Meaning line and first bar | Yearly personal budget compatible with 1.5 °C, 2030 | 1.7 t CO2e per person (1.1 t 2035, 0.3 t 2050); lifestyle (household consumption) footprint, all Kyoto gases | Hot or Cool Institute, "A Climate for Sufficiency: 1.5-Degree Lifestyles Report (2025 Update)", Fig. ES3 and p. 29; replaces the 2021 targets (2.5 t in 2030). Figures cited with attribution, charts not reused (no open licence) | "This flight uses your climate budget until May 22." (39 %) |
 | Bar | Average person worldwide, per year | 6.6 t CO2e (all greenhouse gases, excluding land use, AR5 GWP-100) | EDGAR (EU JRC) 2025 report, 2024 data (the 2026 report gives the same value for 2025); CC BY 4.0 | 10 % |
-| Bar | Driving alone in an average car | 0.21 kg CO2e per km (0.167 fuel burned + 0.044 fuel production, per vehicle-km) | UK Government GHG conversion factors 2025, average car, unknown fuel; Open Government Licence v3.0 | about 3,100 km |
+| Distance in words | Driving alone in an average car | 0.21 kg CO2e per km (0.167 fuel burned + 0.044 fuel production, per vehicle-km) | UK Government GHG conversion factors 2025, average car, unknown fuel; Open Government Licence v3.0 | about 3,100 km |
 | Later | Average person in the visitor's country (from the page locale, never from IP) | per country | EDGAR | — |
 
-- Each bar's "?" states its scope honestly: country averages count emissions where they occur and
+- The "?" of the bars states the scope of each honestly: country averages count emissions where they occur and
   exclude aviation's high-altitude effects, while the flight number includes them.
 - The car factor uses the same basis as the flight (fuel burned plus fuel production). Update the
   year of each value with the methodology version, not silently.
@@ -293,7 +314,7 @@ number on the site.
 |---|---|---|
 | D1 | Default display: one-way or return? | **Decided: one way** as the default; return is one tap away and doubles the trip |
 | D2 | Unit of the number for long trips: kg or t? | kg below 1,000, t above, consistently. Round to two significant figures first, then pick the unit (995 kg → "1 t"). A range uses the unit of its upper end ("420 kg – 1.1 t" becomes "0.42 – 1.1 t") |
-| D3 | Which context reference points? | **Decided** (2026-12-25, see "Context and comparisons"): 1.5 °C personal budget 1.7 t in 2030 (Hot or Cool 2025) for the meaning line; bars for the global average person (6.6 t, EDGAR) and average-car kilometres (0.21 kg/km, UK Government 2025); the visitor's country later |
+| D3 | Which context reference points? | **Decided** (2026-12-25, see "Context and comparisons"): 1.5 °C personal budget 1.7 t in 2030 (Hot or Cool 2025) for the meaning line; a bar for the global average person (6.6 t, EDGAR), average-car kilometres in words (0.21 kg/km, UK Government 2025); the visitor's country later |
 | D4 | High-estimate label for non-CO2 3.0 | **Decided: "High"** as the short switch label; the full wording sits behind its "?" |
 | D5 | Logo, typeface and exact colour tokens | Direction set (blue, pastel, calm); finalise after the clickable prototype |
 | D6 | Page structure for the calculator | **Decided: B** (after the prototype, 2026-11-14). Landing with intro + From → To + CTA, leading to a separate planner page with result, map and levers. The user is not overwhelmed at the start; the landing stays fast and map-free; the planner page is the share target. |

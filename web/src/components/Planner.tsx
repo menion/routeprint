@@ -96,10 +96,12 @@ export default function Planner({ locale }: { locale: string }) {
       && link.trip.airports.every((code) => Object.hasOwn(data.reference.airports, code));
   }, [link, data, isNonCo2Known]);
 
-  function show(trip: TripInput, nonCo2: number | undefined, isNewEntry: boolean): void {
-    const url = tripUrl(locale, trip, isNewEntry ? { nonCo2 } : {
-      nonCo2, methodology: link!.methodology, data: link!.data,
-    });
+  /** Link to a trip in the versions of the current link, so that both results can be compared. */
+  function linkTo(trip: TripInput, nonCo2: number | undefined): string {
+    return tripUrl(locale, trip, { nonCo2, methodology: link!.methodology, data: link!.data });
+  }
+
+  function show(url: string, isNewEntry: boolean): void {
     // Without a trip there is nothing to come back to.
     if (isNewEntry && hasTrip && url !== location.pathname + location.search) {
       history.pushState(null, '', url);
@@ -118,20 +120,26 @@ export default function Planner({ locale }: { locale: string }) {
     isFocusLost.current = !isEditing;
     setEditedTrip(undefined);
     // Before the data is there the value cannot be checked, isValid does it later.
-    show(trip, isNonCo2Known || !data ? link!.nonCo2 : undefined, true);
+    show(tripUrl(locale, trip, { nonCo2: isNonCo2Known || !data ? link!.nonCo2 : undefined }), true);
     // Without a trip a failed load was not shown yet.
     if (hasFailed) {
       void load();
     }
   }
 
+  function tryLever(trip: TripInput): void {
+    // An open form closes, but the focus goes to the result and not to "Edit trip".
+    wasEditing.current = false;
+    show(linkTo(trip, link!.nonCo2), true);
+    // The chosen change is no longer in the list, and the new result may be out of sight.
+    document.getElementById('result-title')?.focus();
+  }
+
   // Pins the versions and tidies up a link typed by hand.
   useEffect(() => {
     if (link && data && isValid && hasTrip) {
       const nonCo2 = link.nonCo2 === data.methodology.nonCo2.value ? undefined : link.nonCo2;
-      const url = tripUrl(locale, link.trip, {
-        nonCo2, methodology: link.methodology, data: link.data,
-      });
+      const url = linkTo(link.trip, nonCo2);
       if (url !== location.pathname + location.search) {
         history.replaceState(null, '', url + location.hash);
         readLink();
@@ -139,9 +147,8 @@ export default function Planner({ locale }: { locale: string }) {
     }
   }, [link, data, isValid, hasTrip]);
 
-  const places = link?.trip.airports.map((code) => {
-    return labels?.get(code) ?? code;
-  }) ?? [];
+  const placeOf = (code: string): string => labels?.get(code) ?? code;
+  const places = link?.trip.airports.map(placeOf) ?? [];
   const route = places.join(link?.trip.isReturn ? ' ⇄ ' : ' → ');
   const isResult = hasTrip && isValid;
 
@@ -215,7 +222,16 @@ export default function Planner({ locale }: { locale: string }) {
         </>
       )}
       {isResult && (
-        <Result locale={locale} trip={trip} nonCo2={nonCo2} data={data!} onNonCo2={(value) => show(trip, value, false)} />
+        <Result
+          locale={locale}
+          trip={trip}
+          nonCo2={nonCo2}
+          data={data!}
+          onNonCo2={(value) => show(linkTo(trip, value), false)}
+          placeOf={placeOf}
+          linkTo={(other) => linkTo(other, nonCo2)}
+          onTry={tryLever}
+        />
       )}
     </>
   );

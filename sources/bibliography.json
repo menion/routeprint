@@ -266,6 +266,45 @@
     "URL": "https://hotorcool.org/publications/a-climate-for-sufficiency-1-5-degree-lifestyles-report/"
   },
   {
+    "id": "edgar-2025",
+    "type": "report",
+    "title": "GHG emissions of all world countries – 2025 Report",
+    "title-short": "EDGAR (European Commission) 2025",
+    "author": [
+      {
+        "family": "Crippa",
+        "given": "M."
+      },
+      {
+        "family": "Guizzardi",
+        "given": "D."
+      },
+      {
+        "family": "Pagani",
+        "given": "F."
+      },
+      {
+        "family": "Banja",
+        "given": "M."
+      },
+      {
+        "family": "Muntean",
+        "given": "M."
+      },
+      {
+        "literal": "et al."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.2760/9816914"
+  },
+  {
     "id": "boeing-d6-38a004",
     "type": "report",
     "title": "737 MAX Airplane Characteristics for Airport Planning, D6-38A004",

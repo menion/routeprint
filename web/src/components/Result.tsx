@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { budgetDate, budgetDays } from '../budget';
-import { calculateTrip, nonCo2Values } from '../calculation';
+import { calculateTrip, estimateNotes, nonCo2Values } from '../calculation';
 import type { CalculationData } from '../calculation';
 import { formatMass, formatMassRange, formatNumber, toTwoFigures } from '../format';
 import { useTranslations } from '../i18n';
@@ -8,7 +8,10 @@ import { AIRCRAFT_NAMES } from '../trip';
 import type { TripInput } from '../trip';
 import BudgetYear from './BudgetYear';
 import Calculation from './Calculation';
+import Comparisons from './Comparisons';
 import Help from './Help';
+import Levers from './Levers';
+import Share from './Share';
 import SourceLinks from './SourceLinks';
 
 interface Props {
@@ -18,10 +21,17 @@ interface Props {
   nonCo2: number | undefined;
   data: CalculationData;
   onNonCo2: (value: number | undefined) => void;
+  /** City and code of an airport. */
+  placeOf: (code: string) => string;
+  /** Link to the result of another trip. */
+  linkTo: (trip: TripInput) => string;
+  onTry: (trip: TripInput) => void;
 }
 
-/** The footprint of a trip: what it means, the number with its range, and how it came about. */
-export default function Result({ locale, trip, nonCo2, data, onNonCo2 }: Props) {
+/** The footprint of a trip: what it means, how it came about, and what would change it. */
+export default function Result({
+  locale, trip, nonCo2, data, onNonCo2, placeOf, linkTo, onTry,
+}: Props) {
   const { t } = useTranslations(locale);
   const result = useMemo(() => calculateTrip(trip, nonCo2, data), [trip, nonCo2, data]);
   const { perPassenger, range, trace } = result;
@@ -49,8 +59,7 @@ export default function Result({ locale, trip, nonCo2, data, onNonCo2 }: Props) 
   const notes = [
     ...(assumed.length > 0
       ? [t('result.assumedAircraft', { aircraft: list.format(new Set(assumed)) })] : []),
-    ...(trace.some((step) => step.notInLayout) ? [t('result.notInLayout')] : []),
-    ...(trace.some((step) => step.extrapolated) ? [t('result.extrapolated')] : []),
+    ...estimateNotes(result).map((key) => t(key)),
   ];
 
   // Read once: later changes of the address must not close it.
@@ -64,94 +73,116 @@ export default function Result({ locale, trip, nonCo2, data, onNonCo2 }: Props) 
   }, []);
 
   return (
-    <section class="rp-card rp-result" aria-label={t('result.title')}>
-      <h1 id="result-title" tabIndex={-1}>{headline}</h1>
-      <div class="rp-with-help">
-        <p class="rp-number" aria-live="polite">
-          <strong>{mass}</strong> {t(trip.isReturn ? 'result.perPassengerReturn' : 'result.perPassenger')}
-        </p>
-        <Help id="help-number" label={t('help.number')}>
-          <p>{t('help.numberText')}</p>
-          <p>{t('help.co2e')}</p>
-          {trip.passengers > 1 && <p>{t('help.all')}</p>}
-          <SourceLinks ids={['routeprint-methodology']} />
-        </Help>
-      </div>
-      <div class="rp-with-help">
-        <p class="rp-range">
-          {t('result.range', { range: formatMassRange(range.low, range.high, locale) })}
-        </p>
-        <Help id="help-range" label={t('help.range')}>
-          <p>{t('help.rangeText')}</p>
-          <SourceLinks ids={methodology.nonCo2.alternatives.map(({ source }) => source)} />
-        </Help>
-      </div>
-      {trip.passengers > 1 && (
-        <p>{t('result.all', { count: String(trip.passengers), mass: formatMass(result.trip.total, locale) })}</p>
-      )}
-
-      <BudgetYear locale={locale} year={yearlyBudget.year} days={days} label={headline} />
-      <div class="rp-with-help">
-        {t('result.budget', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}
-        <Help id="help-budget" label={t('help.budget')}>
-          <p>{t('help.budgetText', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}</p>
-          <p>{t('help.budgetDate')}</p>
-          <SourceLinks ids={[yearlyBudget.source]} />
-        </Help>
-      </div>
-
-      <div class="rp-field">
-        <div class="rp-label rp-with-help">
-          <span id="non-co2">{t('result.nonCo2')}</span>
-          <Help id="help-non-co2" label={t('help.nonCo2')}>
-            <p>{t('help.nonCo2Text')}</p>
-            <p>{t('help.nonCo2Values', {
-              recommended: formatNumber(values.recommended, locale), high: formatNumber(values.high, locale),
-            })}</p>
-            <SourceLinks ids={[methodology.nonCo2.source, ...methodology.nonCo2.alternatives.map(({ source }) => source)]} />
+    <div class="rp-columns">
+      <section class="rp-card rp-result" aria-label={t('result.title')}>
+        <h1 id="result-title" tabIndex={-1}>{headline}</h1>
+        <div class="rp-with-help">
+          <p class="rp-number" aria-live="polite">
+            <strong>{mass}</strong> {t(trip.isReturn ? 'result.perPassengerReturn' : 'result.perPassenger')}
+          </p>
+          <Help id="help-number" label={t('help.number')}>
+            <p>{t('help.numberText')}</p>
+            <p>{t('help.co2e')}</p>
+            {trip.passengers > 1 && <p>{t('help.all')}</p>}
+            <SourceLinks ids={['routeprint-methodology']} />
           </Help>
         </div>
-        <div class="rp-seg" role="group" aria-labelledby="non-co2">
-          {(['low', 'recommended', 'high'] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={current === values[id]}
-              onClick={() => onNonCo2(id === 'recommended' ? undefined : values[id])}
-            >
-              {t(`nonCo2.${id}`)}
-            </button>
+        <div class="rp-with-help">
+          <p class="rp-range">
+            {t('result.range', { range: formatMassRange(range.low, range.high, locale) })}
+          </p>
+          <Help id="help-range" label={t('help.range')}>
+            <p>{t('help.rangeText')}</p>
+            <SourceLinks ids={methodology.nonCo2.alternatives.map(({ source }) => source)} />
+          </Help>
+        </div>
+        {trip.passengers > 1 && (
+          <p>{t('result.all', { count: String(trip.passengers), mass: formatMass(result.trip.total, locale) })}</p>
+        )}
+
+        <BudgetYear locale={locale} year={yearlyBudget.year} days={days} label={headline} />
+        <div class="rp-with-help">
+          {t('result.budget', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}
+          <Help id="help-budget" label={t('help.budget')}>
+            <p>{t('help.budgetText', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}</p>
+            <p>{t('help.budgetDate')}</p>
+            <SourceLinks ids={[yearlyBudget.source]} />
+          </Help>
+        </div>
+
+        <div class="rp-field">
+          <div class="rp-label rp-with-help">
+            <span id="non-co2">{t('result.nonCo2')}</span>
+            <Help id="help-non-co2" label={t('help.nonCo2')}>
+              <p>{t('help.nonCo2Text')}</p>
+              <p>{t('help.nonCo2Values', {
+                recommended: formatNumber(values.recommended, locale), high: formatNumber(values.high, locale),
+              })}</p>
+              <SourceLinks ids={[methodology.nonCo2.source, ...methodology.nonCo2.alternatives.map(({ source }) => source)]} />
+            </Help>
+          </div>
+          <div class="rp-seg" role="group" aria-labelledby="non-co2">
+            {(['low', 'recommended', 'high'] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={current === values[id]}
+                onClick={() => onNonCo2(id === 'recommended' ? undefined : values[id])}
+              >
+                {t(`nonCo2.${id}`)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="rp-label rp-with-help">
+          {t('result.parts')}
+          <Help id="help-parts" label={t('help.parts')}>
+            <p>{t('help.partsText')}</p>
+            <SourceLinks ids={[methodology.fuelCo2.source, methodology.fuelWtt.source, methodology.nonCo2.source]} />
+          </Help>
+        </div>
+        <div class="rp-bar" aria-hidden="true">
+          {parts.map(({ id, value }) => (
+            <div key={id} class={`rp-part-${id}`} style={{ width: `${value / perPassenger.total * 100}%` }} />
           ))}
         </div>
-      </div>
+        <ul class="rp-legend">
+          {parts.map(({ id, value }) => (
+            <li key={id}><i class={`rp-part-${id}`} />{t(`part.${id}`)} <b>{formatMass(value, locale)}</b></li>
+          ))}
+          <li class="rp-with-help">
+            <span><i />{t('part.lifeCycle')}</span>
+            <Help id="help-life-cycle" label={t('help.lifeCycle')}><p>{t('help.lifeCycleText')}</p></Help>
+          </li>
+        </ul>
+        {notes.map((note) => <p key={note} class="rp-hint">{note}</p>)}
 
-      <div class="rp-label rp-with-help">
-        {t('result.parts')}
-        <Help id="help-parts" label={t('help.parts')}>
-          <p>{t('help.partsText')}</p>
-          <SourceLinks ids={[methodology.fuelCo2.source, methodology.fuelWtt.source, methodology.nonCo2.source]} />
-        </Help>
+        <Share locale={locale} link={linkTo(trip)} />
+        <details id="explain" class="rp-explain" open={isExplained}>
+          <summary>{t('result.explain')}</summary>
+          <Calculation locale={locale} trip={trip} result={result} />
+        </details>
+      </section>
+      <div class="rp-side">
+        <Levers
+          locale={locale}
+          trip={trip}
+          nonCo2={nonCo2}
+          result={result}
+          data={data}
+          placeOf={placeOf}
+          linkTo={linkTo}
+          onTry={onTry}
+        />
+        <Comparisons
+          locale={locale}
+          kind={kind}
+          kg={perPassenger.total}
+          passengers={trip.passengers}
+          data={data}
+        />
       </div>
-      <div class="rp-bar" aria-hidden="true">
-        {parts.map(({ id, value }) => (
-          <div key={id} class={`rp-part-${id}`} style={{ width: `${value / perPassenger.total * 100}%` }} />
-        ))}
-      </div>
-      <ul class="rp-legend">
-        {parts.map(({ id, value }) => (
-          <li key={id}><i class={`rp-part-${id}`} />{t(`part.${id}`)} <b>{formatMass(value, locale)}</b></li>
-        ))}
-        <li class="rp-with-help">
-          <span><i />{t('part.lifeCycle')}</span>
-          <Help id="help-life-cycle" label={t('help.lifeCycle')}><p>{t('help.lifeCycleText')}</p></Help>
-        </li>
-      </ul>
-      {notes.map((note) => <p key={note} class="rp-hint">{note}</p>)}
-
-      <details id="explain" class="rp-explain" open={isExplained}>
-        <summary>{t('result.explain')}</summary>
-        <Calculation locale={locale} trip={trip} result={result} />
-      </details>
-    </section>
+    </div>
   );
 }

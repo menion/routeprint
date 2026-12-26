@@ -7,3 +7,24 @@ yearlyBudget:
   source: hot-or-cool-2025
   ref: Fig. ES3 and p. 29
   rationale: Lifestyle footprint compatible with 1.5 °C in 2030 (docs/design.md D3).
+
+worldAverage:
+  value: 6600
+  year: 2024
+  unit: kg CO2e per person and year
+  source: edgar-2025
+  ref: p. 21 and Table 1
+  rationale: >-
+    All greenhouse gases of all countries (AR5 GWP-100), without land use; the 2026 report gives
+    the same value for 2025.
+
+averageCar:
+  value: 0.21124
+  unit: kg CO2e per km
+  source: uk-desnz-2025
+  ref: >-
+    Cars (by size), average car, unknown fuel, sheets "Passenger vehicles" and
+    "WTT- pass vehs & travel- land"
+  rationale: >-
+    0.16725 from driving plus 0.04399 from producing the fuel, for the whole car, the same scope
+    as the flight without high-altitude effects.
