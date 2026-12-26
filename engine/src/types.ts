@@ -86,11 +86,13 @@ export interface ReferenceData {
 
 /** One explainable step: what was computed, its value and where the inputs come from. */
 export interface TraceStep {
-  /** Stable id, also the i18n key of the step's label. */
+  /** Stable id; the label of the step is the message `step.<id>`. */
   id: string;
   leg?: number;
   value: number | string;
   unit: string;
+  /** What the distance, fuel or CO2 was multiplied by, for steps that are one multiplication. */
+  factor?: number;
   /** Source ids of the parameters or data used. */
   sources: string[];
   /** True when a documented default replaced a missing input. */

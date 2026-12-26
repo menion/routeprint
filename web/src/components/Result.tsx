@@ -1,8 +1,8 @@
-import { useEffect, useMemo } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { budgetDate, budgetDays } from '../budget';
 import { calculateTrip, nonCo2Values } from '../calculation';
 import type { CalculationData } from '../calculation';
-import { formatMass, formatMassRange, formatNumber } from '../format';
+import { formatMass, formatMassRange, formatNumber, toTwoFigures } from '../format';
 import { useTranslations } from '../i18n';
 import { AIRCRAFT_NAMES } from '../trip';
 import type { TripInput } from '../trip';
@@ -35,7 +35,7 @@ export default function Result({ locale, trip, nonCo2, data, onNonCo2 }: Props) 
   const kind = t(trip.isReturn || trip.airports.length > 2 ? 'result.trip' : 'result.flight');
   const date = budgetDate(days, yearlyBudget.year, locale);
   const headline = budgets >= 1.05
-    ? t('result.manyBudgets', { kind, times: formatNumber(Number(budgets.toPrecision(2)), locale) })
+    ? t('result.manyBudgets', { kind, times: formatNumber(toTwoFigures(budgets), locale) })
     : budgets >= 0.995 ? t('result.wholeBudget', { kind }) : t('result.until', { kind, date });
 
   const parts = [
@@ -53,9 +53,12 @@ export default function Result({ locale, trip, nonCo2, data, onNonCo2 }: Props) 
     ...(trace.some((step) => step.extrapolated) ? [t('result.extrapolated')] : []),
   ];
 
+  // Read once: later changes of the address must not close it.
+  const [isExplained] = useState(() => location.hash === '#explain');
+
   // The browser looked for this part of the link before the result was there.
   useEffect(() => {
-    if (location.hash === '#explain') {
+    if (isExplained) {
       document.getElementById('explain')?.scrollIntoView();
     }
   }, []);
@@ -69,6 +72,8 @@ export default function Result({ locale, trip, nonCo2, data, onNonCo2 }: Props) 
         </p>
         <Help id="help-number" label={t('help.number')}>
           <p>{t('help.numberText')}</p>
+          <p>{t('help.co2e')}</p>
+          {trip.passengers > 1 && <p>{t('help.all')}</p>}
           <SourceLinks ids={['routeprint-methodology']} />
         </Help>
       </div>
@@ -90,6 +95,7 @@ export default function Result({ locale, trip, nonCo2, data, onNonCo2 }: Props) 
         {t('result.budget', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}
         <Help id="help-budget" label={t('help.budget')}>
           <p>{t('help.budgetText', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}</p>
+          <p>{t('help.budgetDate')}</p>
           <SourceLinks ids={[yearlyBudget.source]} />
         </Help>
       </div>
@@ -142,9 +148,9 @@ export default function Result({ locale, trip, nonCo2, data, onNonCo2 }: Props) 
       </ul>
       {notes.map((note) => <p key={note} class="rp-hint">{note}</p>)}
 
-      <details id="explain" class="rp-explain" open={location.hash === '#explain'}>
+      <details id="explain" class="rp-explain" open={isExplained}>
         <summary>{t('result.explain')}</summary>
-        <Calculation locale={locale} trip={trip} result={result} data={data} nonCo2={current} />
+        <Calculation locale={locale} trip={trip} result={result} />
       </details>
     </section>
   );

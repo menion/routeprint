@@ -38,6 +38,10 @@ function normalize(text: string): string {
 // Short names people add to a city; the data has only the long ones.
 const COUNTRY_ALIASES: Record<string, string> = { AE: 'uae', GB: 'uk', US: 'usa' };
 
+function labelOf(code: string, name: string, city: string): string {
+  return `${city || name} (${code})`;
+}
+
 export function toAirports(rows: AirportRow[], locale: string): Airport[] {
   const regions = new Intl.DisplayNames(locale, { type: 'region' });
   const countries = new Map<string, { name: string; search: string }>();
@@ -54,7 +58,7 @@ export function toAirports(rows: AirportRow[], locale: string): Airport[] {
     return {
       code,
       name,
-      label: `${city || name} (${code})`,
+      label: labelOf(code, name, city),
       country: country.name,
       rank,
       placeNames: [city, name, ...others.split(',')],
@@ -69,17 +73,30 @@ export function toAirports(rows: AirportRow[], locale: string): Airport[] {
   });
 }
 
-let loading: Promise<Airport[]> | undefined;
+let rows: Promise<AirportRow[]> | undefined;
+let airports: Promise<Airport[]> | undefined;
 
-/** Loads the search data once; a failed load is tried again on the next call. */
+/** Loads the file once; a failed load is tried again on the next call. */
+function loadRows(): Promise<AirportRow[]> {
+  rows ??= fetchJson<AirportRow[]>(`/data/${DATA_VERSION}/airports.json`).catch((error: unknown) => {
+    rows = undefined;
+    throw error;
+  });
+  return rows;
+}
+
+/** The airports with everything the search needs. */
 export function loadAirports(locale: string): Promise<Airport[]> {
-  loading ??= fetchJson<AirportRow[]>(`/data/${DATA_VERSION}/airports.json`)
-    .then((rows) => toAirports(rows, locale))
-    .catch((error: unknown) => {
-      loading = undefined;
-      throw error;
-    });
-  return loading;
+  airports ??= loadRows().then((loaded) => toAirports(loaded, locale)).catch((error: unknown) => {
+    airports = undefined;
+    throw error;
+  });
+  return airports;
+}
+
+/** Only the labels by code, without the work of preparing the search. */
+export async function loadAirportLabels(): Promise<Map<string, string>> {
+  return new Map((await loadRows()).map(([code, name, city]) => [code, labelOf(code, name, city)]));
 }
 
 /** How well an airport fits, 0 is best; undefined when it does not match. */

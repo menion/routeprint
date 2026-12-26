@@ -281,7 +281,9 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
   links would break. Methodology files are tiny; data versions are a few MB and published a few
   times a year. Revisit if that grows.
 - **Robustness:** unknown parameters are ignored. When a part is invalid, no result is shown: the
-  form opens with everything that could be read and a note to check the trip.
+  form opens with everything that could be read and a note to check the trip. An unreadable `legs`
+  leaves the route empty. An unknown or unreadable `m` or `d` shows a message instead, with a link
+  that calculates with the current versions.
 - **Locale** is in the path only; the same link in another language gives identical numbers.
 - **Privacy:** the URL holds trip inputs only, no personal data and no tracking parameters.
 - **Social previews:** v1 uses a generic preview image and title. Per-result previews (route map
@@ -292,7 +294,7 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 ### 6. Internationalisation (from day one)
 
 - No user-facing string in code: all UI text in message catalogs (ICU MessageFormat for plurals
-  and units).
+  and units). Open until a second language: units (kg, t, km) and plurals are still in the code.
 - Locale-aware formatting through `Intl` (numbers, units, dates). Calculation is always metric;
   imperial is a display option only.
 - Methodology explanations and source summaries are content files per locale

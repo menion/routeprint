@@ -50,31 +50,26 @@ export default function TripForm({ locale, submitLabel, onSubmit, onCancel }: Pr
 
   useLayoutEffect(() => {
     const read = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
-    // What was entered before this code ran, or restored by the browser, is only in the page.
-    const typedFrom = read('trip-from');
-    const typedTo = read('trip-to');
     const { trip: given } = parseTripLink(location.search);
-    if (given.airports.length > 0 && !typedFrom && !typedTo) {
-      const [from, to] = [given.airports[0]!, given.airports.at(-1)!];
-      const stop = given.airports.length > 2 ? given.airports[1] : undefined;
-      const place = (code: string): AirportValue => ({ text: code, code });
-      setPlaces({ from: place(from), stop: stop ? place(stop) : EMPTY, to: place(to) });
-      setHasStop(stop !== undefined);
-      setIsReturn(given.isReturn);
-      setCabin(given.cabin);
-      setPassengers(given.passengers);
-      setAircraft(given.aircraft ?? '');
-      setHasAircraft(given.aircraft !== undefined);
-      setIsReady(true);
-      void load();
-      return;
-    }
-    setPlaces({ from: { text: typedFrom }, stop: EMPTY, to: { text: typedTo } });
-    // A link without a readable route can still have these.
-    setCabin(given.cabin === 'Y' ? read('trip-cabin') as CabinCode : given.cabin);
-    setPassengers(given.passengers === 1 ? Number(read('trip-passengers')) : given.passengers);
+    const place = (code: string | undefined, typed = ''): AirportValue => {
+      return typed ? { text: typed } : code ? { text: code, code } : EMPTY;
+    };
+    // What was entered before this code ran, or restored by the browser, is only in the page and
+    // counts more than the link.
+    const from = place(given.airports[0], read('trip-from'));
+    const to = place(given.airports.at(-1), read('trip-to'));
+    const stop = place(given.airports.length > 2 ? given.airports[1] : undefined);
+    const pageCabin = read('trip-cabin') as CabinCode;
+    const pagePassengers = Number(read('trip-passengers'));
+    setPlaces({ from, stop, to });
+    setHasStop(stop !== EMPTY);
+    setIsReturn(given.isReturn);
+    setCabin(pageCabin === 'Y' ? given.cabin : pageCabin);
+    setPassengers(pagePassengers === 1 ? given.passengers : pagePassengers);
+    setAircraft(given.aircraft ?? '');
+    setHasAircraft(given.aircraft !== undefined);
     setIsReady(true);
-    if (typedFrom || typedTo) {
+    if (from !== EMPTY || to !== EMPTY) {
       void load();
     }
   }, []);
@@ -91,6 +86,8 @@ export default function TripForm({ locale, submitLabel, onSubmit, onCancel }: Pr
   const trip = JSON.stringify({ codesOrTexts, isReturn, cabin, passengers, aircraft });
   const latestTrip = useRef(trip);
   latestTrip.current = trip;
+  const latestOnSubmit = useRef(onSubmit);
+  latestOnSubmit.current = onSubmit;
 
   async function load(): Promise<Airport[] | undefined> {
     setIsLoading(!airports);
@@ -181,8 +178,8 @@ export default function TripForm({ locale, submitLabel, onSubmit, onCancel }: Pr
       airports: route.map((place) => resolved[place].code!),
       isReturn, cabin, passengers, aircraft: aircraft || undefined,
     };
-    if (onSubmit) {
-      onSubmit(submitted);
+    if (latestOnSubmit.current) {
+      latestOnSubmit.current(submitted);
       return;
     }
     const url = tripUrl(locale, submitted);

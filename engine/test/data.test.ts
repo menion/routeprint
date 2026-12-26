@@ -1,17 +1,11 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { KM_PER_NM } from '../src/index.js';
 import type { Parameter } from '../src/index.js';
-import { loadMethodology, shippedTables } from './fixtures.js';
+import { loadMethodology, read, shippedTables } from './fixtures.js';
 
 const aircraft = Object.values(shippedTables.aircraft);
 const m = loadMethodology('2026.1');
-
-function read(path: string): string {
-  return readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
-}
-
 const context = parse(read('methodology/2026.1/context.yaml')) as Record<string, Parameter<unknown>>;
 const parameters = [...Object.entries(m).filter(([id]) => id !== 'version'), ...Object.entries(context)];
 
@@ -30,6 +24,10 @@ describe('reference data and methodology invariants', () => {
     const { value, unit, source, rationale } = p as Parameter<unknown>;
     expect(value).toBeDefined();
     [unit, source, rationale].forEach((text) => expect(text).toMatch(/\S/));
+  });
+
+  it('states the year of the yearly budget', () => {
+    expect((context['yearlyBudget'] as Parameter<unknown> & { year: number }).year).toBe(2030);
   });
 
   it('has every source in the bibliography, with a title and a link', () => {

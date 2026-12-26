@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { loadAirports } from '../airports';
-import type { Airport } from '../airports';
+import { loadAirportLabels } from '../airports';
 import { loadCalculationData, nonCo2Values } from '../calculation';
 import type { CalculationData } from '../calculation';
 import { useTranslations } from '../i18n';
@@ -21,7 +20,7 @@ export default function Planner({ locale }: { locale: string }) {
   /** Link of the trip whose form is open; other changes to the address leave the form alone. */
   const [editedTrip, setEditedTrip] = useState<string>();
   const isEditing = editedTrip !== undefined;
-  const [airports, setAirports] = useState<Airport[]>();
+  const [labels, setLabels] = useState<Map<string, string>>();
 
   function readLink(): void {
     const next = parseTripLink(location.search);
@@ -79,12 +78,13 @@ export default function Planner({ locale }: { locale: string }) {
   const hasTrip = link !== undefined && link.trip.airports.length > 0;
 
   // Only for the city names, the result does not wait for them or need them.
-  const isNaming = hasTrip && data !== undefined;
+  const isNaming = hasTrip && data !== undefined && !labels;
   useEffect(() => {
     if (isNaming) {
-      loadAirports(locale).then(setAirports, () => undefined);
+      loadAirportLabels().then(setLabels, () => undefined);
     }
-  }, [isNaming, locale]);
+    // After a failed load, every change of the trip or the form is a chance to try again.
+  }, [isNaming, link, isEditing]);
 
   const isNonCo2Known = link !== undefined && data !== undefined && (link.nonCo2 === undefined
     || Object.values(nonCo2Values(data.methodology)).includes(link.nonCo2));
@@ -100,7 +100,8 @@ export default function Planner({ locale }: { locale: string }) {
     const url = tripUrl(locale, trip, isNewEntry ? { nonCo2 } : {
       nonCo2, methodology: link!.methodology, data: link!.data,
     });
-    if (isNewEntry && url !== location.pathname + location.search) {
+    // Without a trip there is nothing to come back to.
+    if (isNewEntry && hasTrip && url !== location.pathname + location.search) {
       history.pushState(null, '', url);
     } else {
       history.replaceState(null, '', url + location.hash);
@@ -116,7 +117,8 @@ export default function Planner({ locale }: { locale: string }) {
   function submit(trip: TripInput): void {
     isFocusLost.current = !isEditing;
     setEditedTrip(undefined);
-    show(trip, isNonCo2Known ? link!.nonCo2 : undefined, true);
+    // Before the data is there the value cannot be checked, isValid does it later.
+    show(trip, isNonCo2Known || !data ? link!.nonCo2 : undefined, true);
     // Without a trip a failed load was not shown yet.
     if (hasFailed) {
       void load();
@@ -132,12 +134,13 @@ export default function Planner({ locale }: { locale: string }) {
       });
       if (url !== location.pathname + location.search) {
         history.replaceState(null, '', url + location.hash);
+        readLink();
       }
     }
   }, [link, data, isValid, hasTrip]);
 
   const places = link?.trip.airports.map((code) => {
-    return airports?.find((airport) => airport.code === code)?.label ?? code;
+    return labels?.get(code) ?? code;
   }) ?? [];
   const route = places.join(link?.trip.isReturn ? ' ⇄ ' : ' → ');
   const isResult = hasTrip && isValid;
@@ -154,7 +157,11 @@ export default function Planner({ locale }: { locale: string }) {
     return (
       <section class="rp-card rp-message">
         <h1>{t('planner.title')}</h1>
-        <p>{t('planner.unknownVersion', { methodology: methodology!, data: dataVersion! })}</p>
+        <p>
+          {[methodology, dataVersion].includes('?')
+            ? t('planner.unreadableVersion')
+            : t('planner.unknownVersion', { methodology: methodology!, data: dataVersion! })}
+        </p>
         <a class="rp-btn" href={`?${current}`}>{t('planner.useCurrent')}</a>
       </section>
     );

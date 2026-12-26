@@ -1,5 +1,4 @@
 import type { Result, TraceStep } from '@routeprint/engine';
-import type { CalculationData } from '../calculation';
 import { formatNumber, formatPercent } from '../format';
 import { useTranslations } from '../i18n';
 import type { MessageKey } from '../i18n';
@@ -13,21 +12,13 @@ interface Props {
   locale: string;
   trip: TripInput;
   result: Result;
-  data: CalculationData;
-  nonCo2: number;
 }
 
 /** Every step of the engine's trace with its value and sources, in calculation order. */
-export default function Calculation({ locale, trip, result, data, nonCo2 }: Props) {
+export default function Calculation({ locale, trip, result }: Props) {
   const { t } = useTranslations(locale);
-  const { fuelCo2, fuelWtt } = data.methodology;
   // As cited, not rounded like results.
   const exact = new Intl.NumberFormat(locale, { maximumFractionDigits: 6 });
-  const factors: Record<string, string> = {
-    combustion: exact.format(fuelCo2.value),
-    production: exact.format(fuelWtt.value),
-    nonCo2: exact.format(nonCo2 - 1),
-  };
 
   function valueOf({ id, value, unit }: TraceStep): string {
     if (id === 'aircraft') {
@@ -49,7 +40,7 @@ export default function Calculation({ locale, trip, result, data, nonCo2 }: Prop
         {list.map((step) => (
           <li key={step.id} class={step.id === 'total' ? 'is-total' : undefined}>
             <span>
-              {t(`step.${step.id}` as MessageKey, { factor: factors[step.id] ?? '' })}
+              {t(`step.${step.id}` as MessageKey, { factor: exact.format(step.factor ?? 1) })}
               {step.fallback && ` (${t('step.typical')})`}
               {step.sources.length > 0 && <SourceLinks ids={step.sources} />}
             </span>

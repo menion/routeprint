@@ -105,7 +105,7 @@ button { font: inherit; color: inherit; }
 .rp-suggest li:hover, .rp-suggest li[aria-selected="true"] { background: var(--rp-surface-2); }
 .rp-suggest li[aria-selected="true"] { border-color: var(--rp-accent); }
 .rp-suggest span { font-size: var(--rp-t-xs); color: var(--rp-ink-2); }
-.rp-seg { display: inline-flex; gap: 2px; min-height: 44px; padding: 3px; border: 1px solid var(--rp-border-control); border-radius: var(--rp-radius-sm); background: var(--rp-surface-2); }
+.rp-seg { position: relative; display: inline-flex; gap: 2px; min-height: 44px; padding: 3px; border: 1px solid var(--rp-border-control); border-radius: var(--rp-radius-sm); background: var(--rp-surface-2); }
 .rp-seg button { border: 0; border-radius: 5px; background: transparent; padding: 0 var(--rp-s3); cursor: pointer; font-size: var(--rp-t-sm); font-weight: 500; color: var(--rp-ink-2); }
 .rp-seg button:hover { background: var(--rp-surface); color: var(--rp-ink); }
 .rp-seg button[aria-pressed="true"] { background: var(--rp-accent-strong); color: var(--rp-on-accent); font-weight: 650; }
@@ -152,12 +152,15 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 .rp-legend i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 3px; }
 .rp-legend i:not([class]) { border: 1px dashed var(--rp-ink-3); }
 .rp-legend b { color: var(--rp-ink); }
-.rp-help { flex: none; width: 24px; height: 24px; padding: 0; border: 1px solid var(--rp-border-control); border-radius: 50%; background: var(--rp-surface); color: var(--rp-ink-2); font-size: var(--rp-t-xs); font-weight: 700; cursor: pointer; }
+.rp-help { position: relative; flex: none; width: 24px; height: 24px; padding: 0; border: 1px solid var(--rp-border-control); border-radius: 50%; background: var(--rp-surface); color: var(--rp-ink-2); font-size: var(--rp-t-xs); font-weight: 700; cursor: pointer; }
+/* A larger area to tap; controls that come later in the page stay on top of it. */
+.rp-help::after { content: ""; position: absolute; inset: -11px; }
 .rp-help:hover { background: var(--rp-accent-soft); color: var(--rp-ink); }
 .rp-popover { width: min(380px, calc(100vw - 32px)); padding: var(--rp-s4); border: 1px solid var(--rp-border); border-radius: var(--rp-radius); background: var(--rp-surface); color: var(--rp-ink); box-shadow: var(--rp-shadow); font-size: var(--rp-t-sm); font-weight: 400; line-height: 1.5; }
 .rp-popover p { margin-bottom: var(--rp-s2); }
 .rp-popover::backdrop { background: rgb(15 26 42 / 35%); }
 .rp-sources { display: flex; flex-wrap: wrap; gap: 0 var(--rp-s3); font-size: var(--rp-t-xs); }
+.rp-sources a { display: inline-flex; align-items: center; min-height: 24px; }
 .rp-explain { border-top: 1px solid var(--rp-border); padding-top: var(--rp-s2); }
 .rp-explain summary { padding-block: var(--rp-s2); color: var(--rp-accent); font-weight: 600; cursor: pointer; }
 .rp-calculation { display: flex; flex-direction: column; gap: var(--rp-s4); }
