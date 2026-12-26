@@ -20,6 +20,8 @@ interface Props {
   /** Chosen non-CO2 multiplier; undefined means the recommended one. */
   nonCo2: number | undefined;
   data: CalculationData;
+  /** The form is open; trying a change would replace the trip and lose what was typed. */
+  isEditing: boolean;
   onNonCo2: (value: number | undefined) => void;
   /** City and code of an airport. */
   placeOf: (code: string) => string;
@@ -30,7 +32,7 @@ interface Props {
 
 /** The footprint of a trip: what it means, how it came about, and what would change it. */
 export default function Result({
-  locale, trip, nonCo2, data, onNonCo2, placeOf, linkTo, onTry,
+  locale, trip, nonCo2, data, isEditing, onNonCo2, placeOf, linkTo, onTry,
 }: Props) {
   const { t } = useTranslations(locale);
   const result = useMemo(() => calculateTrip(trip, nonCo2, data), [trip, nonCo2, data]);
@@ -165,16 +167,18 @@ export default function Result({
         </details>
       </section>
       <div class="rp-side">
-        <Levers
-          locale={locale}
-          trip={trip}
-          nonCo2={nonCo2}
-          result={result}
-          data={data}
-          placeOf={placeOf}
-          linkTo={linkTo}
-          onTry={onTry}
-        />
+        {!isEditing && (
+          <Levers
+            locale={locale}
+            trip={trip}
+            nonCo2={nonCo2}
+            result={result}
+            data={data}
+            placeOf={placeOf}
+            linkTo={linkTo}
+            onTry={onTry}
+          />
+        )}
         <Comparisons
           locale={locale}
           kind={kind}

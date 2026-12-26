@@ -128,8 +128,6 @@ export default function Planner({ locale }: { locale: string }) {
   }
 
   function tryLever(trip: TripInput): void {
-    // An open form closes, but the focus goes to the result and not to "Edit trip".
-    wasEditing.current = false;
     show(linkTo(trip, link!.nonCo2), true);
     // The chosen change is no longer in the list, and the new result may be out of sight.
     document.getElementById('result-title')?.focus();
@@ -227,6 +225,7 @@ export default function Planner({ locale }: { locale: string }) {
           trip={trip}
           nonCo2={nonCo2}
           data={data!}
+          isEditing={isEditing}
           onNonCo2={(value) => show(linkTo(trip, value), false)}
           placeOf={placeOf}
           linkTo={(other) => linkTo(other, nonCo2)}

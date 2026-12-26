@@ -39,7 +39,7 @@ export function tripLevers(
   const changes: Partial<Record<LeverId, Partial<TripInput>>> = {
     cabinY: { cabin: 'Y' },
     cabinW: { cabin: 'W' },
-    // No First: nobody needs a hint toward the largest footprint.
+    // No First: its footprint is never smaller than Business.
     cabinJ: { cabin: 'J' },
     [trip.isReturn ? 'oneWay' : 'return']: { isReturn: !trip.isReturn },
   };
@@ -72,7 +72,9 @@ export function tripLevers(
     })
     .filter(({ id, result, change }) => {
       return Math.abs(change) >= MIN_CHANGE
-        && !(id === 'stop' && change < 0 && isFromAssumptions(current, result));
+        && !(id === 'stop' && change < 0 && isFromAssumptions(current, result))
+        // A larger aircraft for the longer flight can give a premium seat much more space.
+        && !(id === 'direct' && change > 0 && isOtherAircraft(result, current));
     })
     .sort((a, b) => Math.abs(b.change) - Math.abs(a.change));
 }
@@ -98,9 +100,12 @@ function exampleStop(from: string, to: string, data: CalculationData): string | 
  * because the direct flight is longer than the fuel data.
  */
 function isFromAssumptions(direct: Result, connected: Result): boolean {
+  return direct.trace.some((step) => step.extrapolated) || isOtherAircraft(direct, connected);
+}
+
+function isOtherAircraft(direct: Result, connected: Result): boolean {
   const type = aircraftTypes(direct)[0];
-  return direct.trace.some((step) => step.extrapolated)
-    || aircraftTypes(connected).some((other) => other !== type);
+  return aircraftTypes(connected).some((other) => other !== type);
 }
 
 /** Only for one type on the whole trip, because a link holds a single one. */

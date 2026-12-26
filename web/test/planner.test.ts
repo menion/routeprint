@@ -206,6 +206,13 @@ describe('what changes the result', () => {
     expect((await leversOf({ airports: ['DPS', 'VIE'] })).stop!.change).toBeLessThan(0);
   });
 
+  it('hides a direct flight that is worse only because of the assumed aircraft', async () => {
+    const trip = { airports: ['PRG', 'KEF', 'JFK'], cabin: 'J' } as const;
+    expect(await leversOf({ ...trip, airports: [...trip.airports] })).not.toHaveProperty('direct');
+    const sameAircraft = await leversOf({ ...trip, airports: [...trip.airports], aircraft: 'B789' });
+    expect(sameAircraft.direct!.change).toBeLessThan(0);
+  });
+
   it('knows when a change rests on a rougher estimate', async () => {
     expect(estimateNotes((await leversOf({})).cabinW!.result)).toEqual(['result.notInLayout']);
     expect(estimateNotes((await leversOf({ airports: ['LHR', 'SIN', 'SYD'] })).direct!.result))

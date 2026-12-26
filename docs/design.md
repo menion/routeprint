@@ -105,8 +105,8 @@ Planner page (desktop: two columns; mobile order in brackets):
 | [plain sentence giving meaning, D3] |                         |
 | 660 kg CO2e  per passenger, one way | (2) WHAT CHANGES THIS   |
 | Range 0.42 – 1.1 t …            (?) | Business   2.6 t +300%  |
-| [CO2 only | Recommended | High]     | One stop   710 kg +8%   |
-| ████████ ███ ██████  breakdown      | Return     1.3 t +100%  |
+| [CO2 only | Recommended | High]     | Return     1.3 t +100%  |
+| ████████ ███ ██████  breakdown      | One stop   710 kg +8%   |
 | [Share]                             |                         |
 | > How is this calculated?           | (4) IN CONTEXT          |
 +-------------------------------------+-------------------------+
@@ -198,7 +198,7 @@ Ranked by size of effect for this specific trip, not a fixed list. Candidate lev
 
 Rules for the list:
 
-- **Cabin:** the other cabins without First, so that the list never points to the largest footprint.
+- **Cabin:** the other cabins without First, which never has a smaller footprint than Business.
 - Changes below 0.5% are left out, such as premium economy on a narrow-body aircraft.
 - **Stop:** a direct trip shows one example stop, the large connecting airport with the shortest way
   (at most 25% longer, each flight at least 300 km); none where nothing fits. The airports are a
@@ -206,11 +206,14 @@ Rules for the list:
 - An example stop that looks like a saving is hidden when the saving can come from our assumptions:
   another typical aircraft on the shorter flights, or a direct flight beyond the fuel data. Real
   savings stay, on very long flights that burn fuel to carry fuel.
+- A direct flight that looks worse is hidden when it gets another typical aircraft: a business seat
+  counts for more on a wide-body, which says nothing about flying direct.
 - **Newer aircraft:** only when the whole trip uses one type, because a link holds a single one, and
   only where there is fuel data for its newer version (A320, 737-800). A chosen aircraft shows the
   way back to the typical one.
 - An arrow opens the changed trip as a new step in the browser history, in the same methodology and
   data versions.
+- The list is hidden while "Edit trip" is open, because trying a change would lose what was typed.
 
 Each lever shows the resulting value and the change in percent ("Business class: 2.5 t, +300%"),
 with a "?" popup proving it: the two values compared, their source, and why they differ (e.g.
@@ -243,8 +246,9 @@ one way, 660 kg:
 
 - The "?" of the bars states the scope of each honestly: country averages count emissions where they occur and
   exclude aviation's high-altitude effects, while the flight number includes them.
-- The car factor uses the same basis as the flight (fuel burned plus fuel production). Update the
-  year of each value with the methodology version, not silently.
+- The car factor covers fuel burned plus fuel production, like the flight, but the flight number adds
+  high-altitude effects; the "?" of the car says so. Update the year of each value with the
+  methodology version, not silently.
 - Not used: trees, phone charges, meals — values vary too much to be defensible.
 
 ## Map

@@ -95,7 +95,8 @@ export default function Levers({
         return {
           name: t(`lever.${id}`, { place }),
           reasons: [
-            t(`lever.${id}Text`, distances),
+            t(`lever.${id}Text`),
+            t(`lever.${id}${trip.isReturn ? 'Return' : 'OneWay'}`, distances),
             ...(types.aircraft === types.current ? [] : [t('lever.otherAircraft', types)]),
           ],
           sources: sources(changed, 'flownDistance', 'aircraft', 'fuelLto'),

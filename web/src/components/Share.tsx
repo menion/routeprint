@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import { useTranslations } from '../i18n';
 
 interface Props {
@@ -10,8 +10,11 @@ interface Props {
 /** Shares the link to the result: the system's share menu on touch devices, else a copy. */
 export default function Share({ locale, link }: Props) {
   const { t } = useTranslations(locale);
-  /** Belongs to one link, so it is gone when the trip changes. */
+  /** Belongs to one link: a copy that finishes after the trip changed shows nothing. */
   const [message, setMessage] = useState({ link, text: '' });
+
+  // Coming back to the same link must not repeat the message.
+  useLayoutEffect(() => setMessage({ link, text: '' }), [link]);
 
   async function share(): Promise<void> {
     const url = location.origin + link;
