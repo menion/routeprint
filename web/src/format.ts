@@ -33,6 +33,11 @@ export function formatChange(value: number, locale: string): string {
   return format.format(Math.abs(value) < 1 ? value : toTwoFigures(value)).replace('-', '−');
 }
 
+/** A value as cited, not rounded like results. */
+export function formatExact(value: number, locale: string): string {
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 6 }).format(value);
+}
+
 export function formatPercent(value: number, locale: string): string {
   return new Intl.NumberFormat(locale, { style: 'percent', maximumSignificantDigits: 3 }).format(value);
 }

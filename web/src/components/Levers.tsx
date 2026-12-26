@@ -145,7 +145,7 @@ export default function Levers({
                   {reasons.map((reason) => <p key={reason}>{reason}</p>)}
                   {notes.map((key) => <p key={key}>{t(key)}</p>)}
                   <p><a href={`${linkTo(lever.trip)}#explain`}>{t('lever.more')}</a></p>
-                  <SourceLinks ids={ids} />
+                  <SourceLinks locale={locale} ids={ids} />
                 </Help>
               </div>
               <b>{mass}</b>

@@ -86,7 +86,7 @@ export default function Result({
             <p>{t('help.numberText')}</p>
             <p>{t('help.co2e')}</p>
             {trip.passengers > 1 && <p>{t('help.all')}</p>}
-            <SourceLinks ids={['routeprint-methodology']} />
+            <SourceLinks locale={locale} ids={['routeprint-methodology']} />
           </Help>
         </div>
         <div class="rp-with-help">
@@ -95,7 +95,7 @@ export default function Result({
           </p>
           <Help id="help-range" label={t('help.range')}>
             <p>{t('help.rangeText')}</p>
-            <SourceLinks ids={methodology.nonCo2.alternatives.map(({ source }) => source)} />
+            <SourceLinks locale={locale} ids={methodology.nonCo2.alternatives.map(({ source }) => source)} />
           </Help>
         </div>
         {trip.passengers > 1 && (
@@ -108,7 +108,7 @@ export default function Result({
           <Help id="help-budget" label={t('help.budget')}>
             <p>{t('help.budgetText', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}</p>
             <p>{t('help.budgetDate')}</p>
-            <SourceLinks ids={[yearlyBudget.source]} />
+            <SourceLinks locale={locale} ids={[yearlyBudget.source]} />
           </Help>
         </div>
 
@@ -120,7 +120,7 @@ export default function Result({
               <p>{t('help.nonCo2Values', {
                 recommended: formatNumber(values.recommended, locale), high: formatNumber(values.high, locale),
               })}</p>
-              <SourceLinks ids={[methodology.nonCo2.source, ...methodology.nonCo2.alternatives.map(({ source }) => source)]} />
+              <SourceLinks locale={locale} ids={[methodology.nonCo2.source, ...methodology.nonCo2.alternatives.map(({ source }) => source)]} />
             </Help>
           </div>
           <div class="rp-seg" role="group" aria-labelledby="non-co2">
@@ -141,7 +141,7 @@ export default function Result({
           {t('result.parts')}
           <Help id="help-parts" label={t('help.parts')}>
             <p>{t('help.partsText')}</p>
-            <SourceLinks ids={[methodology.fuelCo2.source, methodology.fuelWtt.source, methodology.nonCo2.source]} />
+            <SourceLinks locale={locale} ids={[methodology.fuelCo2.source, methodology.fuelWtt.source, methodology.nonCo2.source]} />
           </Help>
         </div>
         <div class="rp-bar" aria-hidden="true">

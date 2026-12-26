@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { KM_PER_NM } from '../src/index.js';
+import { AIRPORTS_SOURCE, KM_PER_NM } from '../src/index.js';
 import type { Parameter } from '../src/index.js';
 import { loadMethodology, read, shippedTables } from './fixtures.js';
 
@@ -35,6 +35,7 @@ describe('reference data and methodology invariants', () => {
     const listed = entries.map((entry) => entry['id']);
     const text = read('methodology/2026.1/flight.yaml') + read('methodology/2026.1/context.yaml');
     const used = [
+      AIRPORTS_SOURCE,
       ...[...text.matchAll(/\bsource: ([\w-]+)/g)].map((match) => match[1]!),
       ...aircraft.flatMap((a) => [a.source, a.seatsSource]),
     ];

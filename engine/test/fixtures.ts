@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { airportsFromCoords, calculate } from '../src/index.js';
+import { AIRPORTS_SOURCE, airportsFromCoords, calculate } from '../src/index.js';
 import type { Aircraft, Cabin, Methodology, ReferenceData, Result } from '../src/index.js';
 import { DATA_VERSION } from '../../web/src/versions.js';
 
@@ -34,6 +34,7 @@ export const syntheticData: ReferenceData = {
     EQA: { lat: 0, lon: 0 },
     EQB: { lat: 0, lon: 1 },
   },
+  airportsSource: 'synthetic',
   aircraft: {
     A320: {
       icao: 'A320',
@@ -62,6 +63,7 @@ export const syntheticData: ReferenceData = {
 export const shippedData: ReferenceData = {
   version: DATA_VERSION,
   airports: airportsFromCoords(readShipped<Record<string, [number, number]>>('coords.json')),
+  airportsSource: AIRPORTS_SOURCE,
   aircraft: shippedTables.aircraft,
 };
 

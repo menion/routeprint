@@ -19,6 +19,25 @@
     "URL": "https://github.com/google/travel-impact-model"
   },
   {
+    "id": "ourairports",
+    "type": "dataset",
+    "title": "OurAirports: airports of the world",
+    "title-short": "OurAirports",
+    "author": [
+      {
+        "literal": "OurAirports contributors"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://ourairports.com/data/"
+  },
+  {
     "id": "iugg-mean-radius",
     "type": "article-journal",
     "title": "Geodetic Reference System 1980",
@@ -247,6 +266,113 @@
     "URL": "https://github.com/contrailcirrus/pycontrails"
   },
   {
+    "id": "poll-schumann-2021-1",
+    "type": "article-journal",
+    "title": "An estimation method for the fuel burn and other performance characteristics of civil transport aircraft in the cruise. Part 1: fundamental quantities and governing relations for a general atmosphere",
+    "title-short": "Poll and Schumann 2021, part 1",
+    "author": [
+      {
+        "family": "Poll",
+        "given": "D.I.A."
+      },
+      {
+        "family": "Schumann",
+        "given": "U."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1017/aer.2020.62"
+  },
+  {
+    "id": "poll-schumann-2021-2",
+    "type": "article-journal",
+    "title": "An estimation method for the fuel burn and other performance characteristics of civil transport aircraft during cruise. Part 2: determining the aircraft's characteristic parameters",
+    "title-short": "Poll and Schumann 2021, part 2",
+    "author": [
+      {
+        "family": "Poll",
+        "given": "D.I.A."
+      },
+      {
+        "family": "Schumann",
+        "given": "U."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1017/aer.2020.124"
+  },
+  {
+    "id": "dray-2024",
+    "type": "article-journal",
+    "title": "Global air freight flow data for aviation policy modelling",
+    "title-short": "Dray et al. 2024",
+    "author": [
+      {
+        "family": "Dray",
+        "given": "Lynnette"
+      },
+      {
+        "family": "Kuleszo",
+        "given": "Joanna"
+      },
+      {
+        "family": "Teoh",
+        "given": "Roger"
+      },
+      {
+        "family": "Stettler",
+        "given": "Marc"
+      },
+      {
+        "family": "Stewart",
+        "given": "James"
+      },
+      {
+        "family": "Schäfer",
+        "given": "Andreas"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1016/j.jairtraman.2024.102692"
+  },
+  {
+    "id": "icao-annex-16-2",
+    "type": "report",
+    "title": "Annex 16: Environmental Protection, Volume II: Aircraft Engine Emissions",
+    "title-short": "ICAO Annex 16, Volume II",
+    "author": [
+      {
+        "literal": "International Civil Aviation Organization"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "URL": "https://store.icao.int/en/annex-16-environmental-protection-volume-ii-aircraft-engine-emissions"
+  },
+  {
     "id": "hot-or-cool-2025",
     "type": "report",
     "title": "A Climate for Sufficiency: 1.5-Degree Lifestyles Report (2025 Update)",
@@ -272,27 +398,7 @@
     "title-short": "EDGAR (European Commission) 2025",
     "author": [
       {
-        "family": "Crippa",
-        "given": "M."
-      },
-      {
-        "family": "Guizzardi",
-        "given": "D."
-      },
-      {
-        "family": "Pagani",
-        "given": "F."
-      },
-      {
-        "family": "Banja",
-        "given": "M."
-      },
-      {
-        "family": "Muntean",
-        "given": "M."
-      },
-      {
-        "literal": "et al."
+        "literal": "European Commission, Joint Research Centre"
       }
     ],
     "issued": {

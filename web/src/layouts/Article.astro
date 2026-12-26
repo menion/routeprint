@@ -1,0 +1,17 @@
+---
+import Page from './Page.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+}
+
+const { title, lead } = Astro.props;
+---
+<Page title={title}>
+  <article class="rp-wrap rp-article">
+    <h1>{title}</h1>
+    <p class="rp-lead">{lead}</p>
+    <slot />
+  </article>
+</Page>

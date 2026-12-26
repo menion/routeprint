@@ -7,7 +7,7 @@ const { t } = useTranslations(Astro.currentLocale);
   class="rp-icon-btn"
   id="theme-switch"
   type="button"
-  hidden
+  style="visibility: hidden"
   data-to-dark={t('theme.toDark')}
   data-to-light={t('theme.toLight')}
 >
@@ -68,5 +68,5 @@ const { t } = useTranslations(Astro.currentLocale);
     }
   });
   show();
-  button.hidden = false;
+  button.style.visibility = '';
 </script>

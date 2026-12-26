@@ -1,0 +1,56 @@
+---
+import { parse } from 'yaml';
+import file from '../../../../content/en/sources.yaml?raw';
+import { useTranslations } from '../../i18n';
+import Article from '../../layouts/Article.astro';
+import { findSource } from '../../sources';
+
+interface SourcesText {
+  title: string;
+  lead: string;
+  /** Links by the name of a license. */
+  licenses: Record<string, string>;
+  groups: {
+    title: string;
+    /** Only where another page links to the group. */
+    id?: string;
+    sources: Record<string, { use: string; license: string }>;
+  }[];
+}
+
+const { locale, t } = useTranslations(Astro.currentLocale);
+const { title, lead, licenses, groups } = parse(file) as SourcesText;
+const list = new Intl.ListFormat(locale);
+const licenseNames = new RegExp(`(${Object.keys(licenses).join('|')})`);
+
+/** The authors, only the first one when there are many. */
+function authorsOf({ author }: ReturnType<typeof findSource>): string {
+  const names = author.map((name) => 'literal' in name ? name.literal : `${name.given} ${name.family}`);
+  return names.length > 3 ? t('sources.andOthers', { name: names[0]! }) : list.format(names);
+}
+---
+<Article title={title} lead={lead}>
+  {groups.map((group) => (
+    <section id={group.id}>
+      <h2>{group.title}</h2>
+      <ul class="rp-source-list">
+        {Object.entries(group.sources).map(([id, { use, license }]) => {
+          const source = findSource(id);
+          const year = source.issued?.['date-parts'][0]?.[0];
+          return (
+            <li id={id}>
+              <h3><a href={source.URL}>{source.title}</a></h3>
+              <p class="rp-hint">{authorsOf(source)}{year && `, ${year}`}</p>
+              <p>{use}</p>
+              <p class="rp-hint">
+                {t('sources.license', { license }).split(licenseNames).map((part) => (
+                  licenses[part] ? <a href={licenses[part]}>{part}</a> : part
+                ))}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</Article>

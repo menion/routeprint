@@ -1,12 +1,16 @@
-import bibliography from '../../../sources/bibliography.json';
+import { findSource, sourceUrl } from '../sources';
 
-/** Short names of the sources behind a value, each linking to the source itself. */
-export default function SourceLinks({ ids }: { ids: string[] }) {
-  const sources = [...new Set(ids)].map((id) => bibliography.find((entry) => entry.id === id)!);
+interface Props {
+  locale: string;
+  ids: string[];
+}
+
+/** Short names of the sources behind a value, each linking to its entry on the Sources page. */
+export default function SourceLinks({ locale, ids }: Props) {
   return (
     <span class="rp-sources">
-      {sources.map((source) => (
-        <a key={source.id} href={source.URL}>{source['title-short']}</a>
+      {[...new Set(ids)].map((id) => (
+        <a key={id} href={sourceUrl(locale, id)}>{findSource(id)['title-short']}</a>
       ))}
     </span>
   );

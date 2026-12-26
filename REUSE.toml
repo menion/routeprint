@@ -17,8 +17,7 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Menion"
 SPDX-License-Identifier = "CC-BY-4.0"
 
-# Fuel tables simulated with pycontrails (Apache-2.0) and the Poll-Schumann method
-# (CC BY 4.0 papers).
+# Fuel tables simulated with pycontrails (Apache-2.0), which implements the Poll-Schumann method.
 [[annotations]]
 path = "web/public/data/**/aircraft.json"
 precedence = "override"

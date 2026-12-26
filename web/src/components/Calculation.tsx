@@ -1,5 +1,5 @@
 import type { Result, TraceStep } from '@routeprint/engine';
-import { formatNumber, formatPercent } from '../format';
+import { formatExact, formatNumber, formatPercent } from '../format';
 import { useTranslations } from '../i18n';
 import type { MessageKey } from '../i18n';
 import { AIRCRAFT_NAMES, tripLegs } from '../trip';
@@ -17,8 +17,6 @@ interface Props {
 /** Every step of the engine's trace with its value and sources, in calculation order. */
 export default function Calculation({ locale, trip, result }: Props) {
   const { t } = useTranslations(locale);
-  // As cited, not rounded like results.
-  const exact = new Intl.NumberFormat(locale, { maximumFractionDigits: 6 });
 
   function valueOf({ id, value, unit }: TraceStep): string {
     if (id === 'aircraft') {
@@ -40,9 +38,9 @@ export default function Calculation({ locale, trip, result }: Props) {
         {list.map((step) => (
           <li key={step.id} class={step.id === 'total' ? 'is-total' : undefined}>
             <span>
-              {t(`step.${step.id}` as MessageKey, { factor: exact.format(step.factor ?? 1) })}
+              {t(`step.${step.id}` as MessageKey, { factor: formatExact(step.factor ?? 1, locale) })}
               {step.fallback && ` (${t('step.typical')})`}
-              {step.sources.length > 0 && <SourceLinks ids={step.sources} />}
+              {step.sources.length > 0 && <SourceLinks locale={locale} ids={step.sources} />}
             </span>
             <b>{valueOf(step)}</b>
           </li>
@@ -63,7 +61,10 @@ export default function Calculation({ locale, trip, result }: Props) {
         <h2>{t('step.together')}</h2>
         {steps(result.trace.filter((step) => step.leg === undefined))}
       </section>
-      <p class="rp-hint">{t('step.versions', { methodology: result.methodology, data: result.data })}</p>
+      <p class="rp-hint">
+        {t('step.versions', { methodology: result.methodology, data: result.data })}
+        {' '}<a href={`/${locale}/how-it-works`}>{t('step.howItWorks')}</a>
+      </p>
     </div>
   );
 }

@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-12-26 (what changes the result, comparisons, sharing). Owner: Menion.
+Status: draft, updated 2026-12-26 (How it works, Sources, About, Privacy). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -13,7 +13,7 @@ Architecture:
 |---|---|---|---|
 | Everyday traveller | "How bad is this trip, and what can I do about it?" — in plain words, in seconds | Landing input, headline result, levers | **Primary** |
 | Curious or sceptical reader | "Why should I trust this number?" | "?" icons on the result, explain view | Secondary |
-| Journalist, teacher, researcher | Citable, reproducible figures | Shareable links, methodology pages, GitHub source | Secondary |
+| Journalist, teacher, researcher | Citable, reproducible figures | Shareable links, How it works and Sources, GitHub source | Secondary |
 | Organisation (later) | Travel-policy numbers | Batch / API (not v1) | Later |
 
 The site is designed for common users, not for labs or scientists. Depth is never in the way:
@@ -27,7 +27,7 @@ public GitHub repository.
 | 1. Answer | Result card | One number, plain-language range, one sentence of meaning |
 | 2. Hint | "?" icon next to a number or control | Two or three sentences: what it is, why it matters |
 | 3. Read more | Expandable section or explain view | Step-by-step derivation with values and short source names |
-| 4. Full detail | Methodology and Sources pages, GitHub repository | Parameter files, sources, changelog, engine code |
+| 4. Full detail | How it works and Sources pages, GitHub repository | Parameter files, sources, changelog, engine code |
 
 Words on layers 1–2 avoid jargon: "climate effects of contrails and other high-altitude
 emissions", not "non-CO2 ERF multiplier". Technical terms appear from layer 3 on.
@@ -66,7 +66,7 @@ emissions", not "non-CO2 ERF multiplier". Technical terms appear from layer 3 on
 
 ## Information architecture
 
-The site is multipage by nature (Astro), and will grow: methodology, learn, blog, later accounts.
+The site is multipage by nature (Astro), and will grow: learn, blog, later accounts.
 The calculator is split over two pages (D6): a light landing page and a separate planner page.
 
 | Page | Purpose |
@@ -74,13 +74,16 @@ The calculator is split over two pages (D6): a light landing page and a separate
 | Landing | Short intro, the From → To input and three short value points; CTA to the planner. No map, almost no JavaScript |
 | Planner / result | Result, assumption switch, map, levers — the page shareable links point to |
 | Explain (per result) | Step-by-step derivation generated from the engine trace |
-| Methodology | Human-readable description of each methodology version, with changelog |
+| How it works | The methodology in plain words: steps, every value with its source, assumed aircraft, range, what is not counted, version history. Describes the current version |
 | Sources | Bibliography: every paper, dataset and regulation used, with what it is used for and its licence (incl. the CC BY-SA notice for Google TIM figures) |
 | Learn | Short explainers: non-CO2 effects, why calculators disagree, class and aircraft impact, why short flights use more fuel per km |
-| About | Who, why, funding, independence statement, licence |
-| Privacy | What "No tracking" means (D7), what the hosting provider logs, data attributions |
+| About | Why, independence, who, licence, how to report a mistake |
+| Privacy | What "No tracking" means (D7), what stays in the browser, what the hosting provider sees (the address of a result contains the trip) |
 
-The "How it works" item in the main navigation opens the Methodology page.
+The main navigation holds How it works, Sources and About, on phones in a second row under the name;
+the footer repeats them and adds Privacy. The texts are in `content/<locale>/`; values in How it
+works are filled in from the methodology files when the site is built, so they cannot differ from the
+calculation.
 
 ## Core flow (v1, flights)
 
@@ -165,8 +168,9 @@ calculation" in its "?". Generated from the engine trace; one row per step, in c
   take-off and landing fuel is spread over fewer kilometres, and the climb is a larger share of a
   short trip. A short panel under the steps shows fuel per km at three distances for one aircraft
   (e.g. Boeing 787-9: 7.5 kg/km at 926 km, 6.1 kg/km at 9,260 km).
-- Each source links to the Sources page entry and, where possible, the exact table or page.
-- A "Methodology version 2026.1" badge links to the methodology page and changelog.
+- Each source links to its entry on the Sources page, which links to the source itself and names the
+  page or table where one was used.
+- The line with the versions links to How it works.
 - Copy-as-text and CSV export (low priority; researchers also have the GitHub source).
 
 ## Sharing
@@ -289,9 +293,10 @@ one way, 660 kg:
 
 ## Support and funding
 
-Routeprint is funded by **individual support only, through GitHub Sponsors**. No company
-sponsorship, no advertising — one airline or offset-seller sponsor would undermine trust in every
-number on the site.
+Not set up yet: the links and texts below come once the GitHub Sponsors page exists; until then
+About states the rule. Routeprint will be funded by **individual support only, through GitHub
+Sponsors**. No company sponsorship, no advertising — one airline or offset-seller sponsor would
+undermine trust in every number on the site.
 
 | Placement | Content |
 |---|---|
