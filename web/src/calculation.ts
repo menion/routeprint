@@ -3,15 +3,24 @@ import type {
   Aircraft, Cabin, Methodology, Parameter, ReferenceData, Result,
 } from '@routeprint/engine';
 import { fetchJson } from './fetchJson';
+import type { MessageKey } from './i18n';
 import { tripLegs } from './trip';
 import type { CabinCode, TripInput } from './trip';
 
 const CABINS: Record<CabinCode, Cabin> = { Y: 'economy', W: 'premium', J: 'business', F: 'first' };
 
-export interface CalculationData {
-  methodology: Methodology;
+/** What a footprint is compared with, from the methodology's context.yaml. */
+interface ReferencePoints {
   /** One person's footprint for a year that is compatible with 1.5 °C. */
   yearlyBudget: Parameter & { year: number };
+  /** The footprint of an average person worldwide in a year. */
+  worldAverage: Parameter & { year: number };
+  /** Driving an average car for one kilometer. */
+  averageCar: Parameter;
+}
+
+export interface CalculationData extends ReferencePoints {
+  methodology: Methodology;
   reference: ReferenceData;
 }
 
@@ -20,7 +29,7 @@ export async function loadCalculationData(
   methodologyVersion: string, dataVersion: string,
 ): Promise<CalculationData> {
   const [methodology, coords, tables] = await Promise.all([
-    fetchJson<{ flight: Methodology; context: Pick<CalculationData, 'yearlyBudget'> }>(
+    fetchJson<{ flight: Methodology; context: ReferencePoints }>(
       `/data/methodology/${methodologyVersion}.json`,
     ),
     fetchJson<Record<string, [number, number]>>(`/data/${dataVersion}/coords.json`),
@@ -28,7 +37,7 @@ export async function loadCalculationData(
   ]);
   return {
     methodology: methodology.flight,
-    yearlyBudget: methodology.context.yearlyBudget,
+    ...methodology.context,
     reference: {
       version: dataVersion,
       airports: airportsFromCoords(coords),
@@ -41,6 +50,14 @@ export async function loadCalculationData(
 export function nonCo2Values({ nonCo2 }: Methodology): { low: number; recommended: number; high: number } {
   const values = nonCo2.alternatives.map((alternative) => alternative.value);
   return { low: Math.min(...values), recommended: nonCo2.value, high: Math.max(...values) };
+}
+
+/** Texts for what makes a result a rougher estimate than usual. */
+export function estimateNotes({ trace }: Result): MessageKey[] {
+  return [
+    ...(trace.some((step) => step.notInLayout) ? ['result.notInLayout' as const] : []),
+    ...(trace.some((step) => step.extrapolated) ? ['result.extrapolated' as const] : []),
+  ];
 }
 
 /** The result for a trip, with the methodology's own non-CO2 value unless another is chosen. */

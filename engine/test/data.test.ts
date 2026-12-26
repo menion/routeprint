@@ -26,8 +26,8 @@ describe('reference data and methodology invariants', () => {
     [unit, source, rationale].forEach((text) => expect(text).toMatch(/\S/));
   });
 
-  it('states the year of the yearly budget', () => {
-    expect((context['yearlyBudget'] as Parameter<unknown> & { year: number }).year).toBe(2030);
+  it.each([['yearlyBudget', 2030], ['worldAverage', 2024]])('states the year of %s', (id, year) => {
+    expect((context[id] as Parameter<unknown> & { year: number }).year).toBe(year);
   });
 
   it('has every source in the bibliography, with a title and a link', () => {

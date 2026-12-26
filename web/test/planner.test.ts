@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
 import { budgetDate, budgetDays } from '../src/budget';
-import { calculateTrip, loadCalculationData, nonCo2Values } from '../src/calculation';
-import { formatMass, formatMassRange } from '../src/format';
+import { calculateTrip, estimateNotes, loadCalculationData, nonCo2Values } from '../src/calculation';
+import { formatChange, formatMass, formatMassRange } from '../src/format';
+import { EXAMPLE_STOPS, tripLevers } from '../src/levers';
 import { parseTripLink, tripUrl } from '../src/trip';
 import type { TripInput } from '../src/trip';
 import { DATA_VERSION, METHODOLOGY_VERSION } from '../src/versions';
@@ -93,6 +94,11 @@ describe('numbers for reading', () => {
     expect(formatMassRange(53.2, 125, 'en')).toBe('53 – 130 kg');
   });
 
+  it('writes a change with its sign, rounded once', () => {
+    expect([3, 2.963, 0.0948, 0.0447, -0.148, -0.5].map((change) => formatChange(change, 'en')))
+      .toEqual(['+300%', '+300%', '+9%', '+4%', '−15%', '−50%']);
+  });
+
   it('turns a footprint into days and a date of the budget year', () => {
     expect(budgetDays(1700, 1700, 2030)).toBe(365);
     expect(budgetDays(0.1, 1700, 2030)).toBe(1);
@@ -101,19 +107,19 @@ describe('numbers for reading', () => {
   });
 });
 
+afterEach(() => vi.unstubAllGlobals());
+
+async function load() {
+  vi.stubGlobal('fetch', async (path: string) => Response.json(path.startsWith('/data/methodology')
+    ? {
+        flight: parse(file(`methodology/${METHODOLOGY_VERSION}/flight.yaml`)),
+        context: parse(file(`methodology/${METHODOLOGY_VERSION}/context.yaml`)),
+      }
+    : JSON.parse(file(`web/public${path}`))));
+  return loadCalculationData(METHODOLOGY_VERSION, DATA_VERSION);
+}
+
 describe('calculation in the page', () => {
-  afterEach(() => vi.unstubAllGlobals());
-
-  async function load() {
-    vi.stubGlobal('fetch', async (path: string) => Response.json(path.startsWith('/data/methodology')
-      ? {
-          flight: parse(file(`methodology/${METHODOLOGY_VERSION}/flight.yaml`)),
-          context: parse(file(`methodology/${METHODOLOGY_VERSION}/context.yaml`)),
-        }
-      : JSON.parse(file(`web/public${path}`))));
-    return loadCalculationData(METHODOLOGY_VERSION, DATA_VERSION);
-  }
-
   it('gives the engine\'s locked result for Prague to New York', async () => {
     const data = await load();
     expect(calculateTrip(oneWay, undefined, data).perPassenger.total).toBeCloseTo(617.938, 3);
@@ -136,5 +142,97 @@ describe('calculation in the page', () => {
     const texts = JSON.parse(file('web/src/i18n/en.json')) as Record<string, string>;
     const ids = calculateTrip(oneWay, undefined, await load()).trace.map((step) => `step.${step.id}`);
     expect(ids.filter((id) => !(id in texts))).toEqual([]);
+  });
+});
+
+describe('what changes the result', () => {
+  async function leversOf(change: Partial<TripInput>, nonCo2?: number) {
+    const data = await load();
+    const trip = { ...oneWay, ...change };
+    const levers = tripLevers(trip, nonCo2, calculateTrip(trip, nonCo2, data), data);
+    return Object.fromEntries(levers.map((lever) => [lever.id, lever]));
+  }
+
+  it('lists the changes by the size of their effect, each with the result of its own trip', async () => {
+    const data = await load();
+    const current = calculateTrip(oneWay, 3, data);
+    const levers = tripLevers(oneWay, 3, current, data);
+    const sizes = levers.map(({ change }) => Math.abs(change));
+    expect(sizes).toEqual([...sizes].sort((a, b) => b - a));
+    levers.forEach(({ trip, result, change }) => {
+      expect(result).toEqual(calculateTrip(trip, 3, data));
+      expect(result.perPassenger.total / current.perPassenger.total).toBeCloseTo(1 + change, 9);
+    });
+  });
+
+  it('offers the other cabins, but not the current one', async () => {
+    expect((await leversOf({})).cabinJ!.change).toBeCloseTo(3, 9);
+    expect(Object.keys(await leversOf({ cabin: 'J' }))).toEqual(expect.arrayContaining(['cabinY', 'cabinW']));
+    expect(await leversOf({ cabin: 'J' })).not.toHaveProperty('cabinJ');
+  });
+
+  it('leaves out a cabin that takes the same space', async () => {
+    expect(await leversOf({ airports: ['PRG', 'LHR'] })).not.toHaveProperty('cabinW');
+  });
+
+  it('turns one way into a return and back', async () => {
+    expect((await leversOf({})).return!.change).toBeCloseTo(1, 9);
+    expect((await leversOf({ isReturn: true })).oneWay!.change).toBeCloseTo(-0.5, 9);
+  });
+
+  it('compares a direct trip with an example stop close to the route, and the other way round', async () => {
+    const [from, stop, to] = (await leversOf({})).stop!.trip.airports;
+    expect([from, to]).toEqual(['PRG', 'JFK']);
+    expect(EXAMPLE_STOPS).toContain(stop);
+    const connected = await leversOf({ airports: ['PRG', 'FRA', 'JFK'] });
+    expect(connected.direct!.trip.airports).toEqual(['PRG', 'JFK']);
+    expect(connected).not.toHaveProperty('stop');
+  });
+
+  it('has no direct flight for a trip that ends where it starts', async () => {
+    const levers = await leversOf({ airports: ['PRG', 'FRA', 'PRG'], isReturn: true });
+    expect(levers).not.toHaveProperty('direct');
+    expect(levers).toHaveProperty('oneWay');
+  });
+
+  it('has no example stop for a flight that is too short for one', async () => {
+    expect(await leversOf({ airports: ['PRG', 'VIE'] })).not.toHaveProperty('stop');
+  });
+
+  it('shows a stop as a saving only when it is not one of the assumed aircraft or missing data', async () => {
+    // Business in the smaller aircraft before the stop, and a direct flight beyond the fuel data.
+    expect(await leversOf({ cabin: 'J' })).not.toHaveProperty('stop');
+    expect(await leversOf({ airports: ['LHR', 'SYD'] })).not.toHaveProperty('stop');
+    expect((await leversOf({ airports: ['DPS', 'VIE'] })).stop!.change).toBeLessThan(0);
+  });
+
+  it('hides a direct flight that is worse only because of the assumed aircraft', async () => {
+    const trip = { airports: ['PRG', 'KEF', 'JFK'], cabin: 'J' } as const;
+    expect(await leversOf({ ...trip, airports: [...trip.airports] })).not.toHaveProperty('direct');
+    const sameAircraft = await leversOf({ ...trip, airports: [...trip.airports], aircraft: 'B789' });
+    expect(sameAircraft.direct!.change).toBeLessThan(0);
+  });
+
+  it('knows when a change rests on a rougher estimate', async () => {
+    expect(estimateNotes((await leversOf({})).cabinW!.result)).toEqual(['result.notInLayout']);
+    expect(estimateNotes((await leversOf({ airports: ['LHR', 'SIN', 'SYD'] })).direct!.result))
+      .toEqual(['result.extrapolated']);
+    expect(estimateNotes((await leversOf({})).stop!.result)).toEqual([]);
+  });
+
+  it('knows all airports of the example stops', async () => {
+    const { reference } = await load();
+    expect(EXAMPLE_STOPS.filter((code) => !Object.hasOwn(reference.airports, code))).toEqual([]);
+  });
+
+  it('offers a newer aircraft only where there is one, and the way back to the typical one', async () => {
+    const short = await leversOf({ airports: ['PRG', 'LHR'] });
+    expect(short.newer!.trip.aircraft).toBe('A20N');
+    expect(short.newer!.change).toBeLessThan(0);
+    expect(short).not.toHaveProperty('typical');
+    expect(await leversOf({})).not.toHaveProperty('newer');
+    const changed = await leversOf({ airports: ['PRG', 'LHR'], aircraft: 'A20N' });
+    expect(changed.typical!.trip.aircraft).toBeUndefined();
+    expect(changed).not.toHaveProperty('newer');
   });
 });
