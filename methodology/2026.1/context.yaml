@@ -1,0 +1,9 @@
+# Reference points a result is compared with, methodology 2026.1 (draft). Every value cites a
+# source id from sources/bibliography.json. They do not change the footprint itself.
+yearlyBudget:
+  value: 1700
+  year: 2030
+  unit: kg CO2e per person and year
+  source: hot-or-cool-2025
+  ref: Fig. ES3 and p. 29
+  rationale: Lifestyle footprint compatible with 1.5 °C in 2030 (docs/design.md D3).

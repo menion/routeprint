@@ -2,7 +2,8 @@
 
 Keeps airports with an IATA code and scheduled service. coords.json is small and loads with the
 planner; airports.json adds what the search needs and loads when a search field first gets focus,
-or at once when the form already has text.
+at once when the form already has text, or on the planner once the calculation data is there, for
+the city names.
 Input: https://davidmegginson.github.io/ourairports-data/airports.csv
 Run: python build_airports.py airports.csv YYYY-MM-DD(retrieved) web/public/data/<data-version>
 """

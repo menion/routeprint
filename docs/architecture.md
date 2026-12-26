@@ -46,10 +46,13 @@ Status: draft, updated 2026-12-25. Owner: Menion. Background:
 
 ### 1. Methodology (versioned parameters + bibliography)
 
-- `methodology/<version>/` holds parameter files (YAML), e.g. `flight.yaml`.
+- `methodology/<version>/` holds parameter files (YAML): `flight.yaml` for the calculation,
+  `context.yaml` for the reference points a result is compared with. The site build turns them into
+  one JSON file per version, `/data/methodology/<version>.json`.
 - Every parameter has: id, value, unit, source id, optional page/table reference, optional
   alternatives (`{ value, label, source }`), and a one-line rationale.
-- `sources/` holds the bibliography (CSL-JSON): one entry per paper, dataset or regulation.
+- `sources/bibliography.json` is the bibliography (CSL-JSON): one entry per paper, dataset or
+  regulation. A test checks that every source id used has an entry.
 - Versioned (`2026.1`, `2026.2`). Any value change is a new version with a changelog entry. Old
   versions stay loadable so shared links remain reproducible.
 
@@ -134,8 +137,8 @@ raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──> we
 | File | Content | Size (gzip) | Loaded |
 |---|---|---|---|
 | `coords.json` | IATA code + lat/lon only | 46 KB | Eagerly on the planner: the first result needs it, also from a shared link |
-| `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 102 KB | Lazily, on first input focus (autocomplete), or at once when the form already has text |
-| `aircraft.json` | Simulated fuel burn per type and distance band, seats | 1 KB | With the first calculation |
+| `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 102 KB | Lazily, on first input focus (autocomplete), or at once when the form already has text; on the planner after the result, for the city names |
+| `aircraft.json` | Simulated fuel burn per type and distance band, seats | 1 KB | Eagerly on the planner, like `coords.json` |
 | `routes/<IATA>.json` | Per origin airport: route distance factors, Google TIM per-class figures | a few KB each | On demand, one file per origin |
 
 Sizes are measured on data version 2026.12, `routes/` is an estimate; the planner's data bytes are
@@ -260,13 +263,16 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 |---|---|---|
 | `legs` | Ordered legs, comma-separated; a stop is always two legs (`PRG-FRA,FRA-JFK`) | `FROM-TO` IATA codes, optional `:TYPE` ICAO aircraft type (`PRG-JFK:B789`) |
 | `cabin` | Cabin class | `Y` economy (default), `W` premium economy, `J` business, `F` first |
-| `pax` | Passengers | Integer, default 1 |
+| `pax` | Passengers | Integer from 1 to 9, default 1 |
 | `nonco2` | Non-CO2 assumption | One of the methodology's listed values; omitted = methodology default |
 | `m` | Methodology version | Always written into shared links |
 | `d` | Reference data version | Always written into shared links |
 
 - **Pinning:** a hand-typed URL without `m`/`d` uses the latest versions; the page then rewrites
   its own URL (`history.replaceState`) so that copying it pins them.
+- **Trips a link can hold:** what the form can express, i.e. one way or return with at most one stop
+  and one aircraft type for all flights. Anything else counts as invalid. A one-way trip that ends
+  where it began (PRG–FRA–PRG) has the same link as a return, so it is shown as one.
 - **Canonical form:** uppercase codes, fixed parameter order, defaults omitted except `m` and `d`
   — the same trip always produces the same link.
 - **Newer version available:** the shared result is shown as calculated, with a notice offering
@@ -274,8 +280,10 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 - **Retention:** every methodology version and every data version stays deployed, otherwise old
   links would break. Methodology files are tiny; data versions are a few MB and published a few
   times a year. Revisit if that grows.
-- **Robustness:** unknown parameters are ignored; invalid values (unknown airport) keep the rest
-  of the input prefilled and show an inline error.
+- **Robustness:** unknown parameters are ignored. When a part is invalid, no result is shown: the
+  form opens with everything that could be read and a note to check the trip. An unreadable `legs`
+  leaves the route empty. An unknown or unreadable `m` or `d` shows a message instead, with a link
+  that calculates with the current versions.
 - **Locale** is in the path only; the same link in another language gives identical numbers.
 - **Privacy:** the URL holds trip inputs only, no personal data and no tracking parameters.
 - **Social previews:** v1 uses a generic preview image and title. Per-result previews (route map
@@ -286,7 +294,7 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 ### 6. Internationalisation (from day one)
 
 - No user-facing string in code: all UI text in message catalogs (ICU MessageFormat for plurals
-  and units).
+  and units). Open until a second language: units (kg, t, km) and plurals are still in the code.
 - Locale-aware formatting through `Intl` (numbers, units, dates). Calculation is always metric;
   imperial is a display option only.
 - Methodology explanations and source summaries are content files per locale

@@ -1,0 +1,420 @@
+[
+  {
+    "id": "tim-readme",
+    "type": "software",
+    "title": "Travel Impact Model",
+    "title-short": "Google Travel Impact Model",
+    "author": [
+      {
+        "literal": "Google LLC"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/google/travel-impact-model"
+  },
+  {
+    "id": "iugg-mean-radius",
+    "type": "article-journal",
+    "title": "Geodetic Reference System 1980",
+    "title-short": "IUGG mean Earth radius (GRS 80)",
+    "author": [
+      {
+        "family": "Moritz",
+        "given": "H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1007/s001900050278"
+  },
+  {
+    "id": "teoh-adsb-distance",
+    "type": "dataset",
+    "title": "The high-resolution Global Aviation emissions Inventory based on ADS-B (GAIA) for 2019 - 2021: Origin-destination statistics",
+    "title-short": "Teoh et al. 2023, measured flight tracks",
+    "author": [
+      {
+        "family": "Teoh",
+        "given": "Roger"
+      },
+      {
+        "family": "Engberg",
+        "given": "Zebediah"
+      },
+      {
+        "family": "Shapiro",
+        "given": "Marc"
+      },
+      {
+        "family": "Dray",
+        "given": "Lynnette"
+      },
+      {
+        "family": "Stettler",
+        "given": "Marc E.J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.8369564"
+  },
+  {
+    "id": "uk-desnz-2025",
+    "type": "dataset",
+    "title": "Greenhouse gas reporting: conversion factors 2025",
+    "title-short": "UK Government conversion factors 2025",
+    "author": [
+      {
+        "literal": "Department for Energy Security and Net Zero"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "URL": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025"
+  },
+  {
+    "id": "lee-2021",
+    "type": "article-journal",
+    "title": "The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018",
+    "title-short": "Lee et al. 2021",
+    "author": [
+      {
+        "family": "Lee",
+        "given": "D.S."
+      },
+      {
+        "family": "Fahey",
+        "given": "D.W."
+      },
+      {
+        "family": "Skowron",
+        "given": "A."
+      },
+      {
+        "family": "Allen",
+        "given": "M.R."
+      },
+      {
+        "family": "Burkhardt",
+        "given": "U."
+      },
+      {
+        "family": "Chen",
+        "given": "Q."
+      },
+      {
+        "family": "Doherty",
+        "given": "S.J."
+      },
+      {
+        "family": "Freeman",
+        "given": "S."
+      },
+      {
+        "family": "Forster",
+        "given": "P.M."
+      },
+      {
+        "family": "Fuglestvedt",
+        "given": "J."
+      },
+      {
+        "family": "Gettelman",
+        "given": "A."
+      },
+      {
+        "family": "De León",
+        "given": "R.R."
+      },
+      {
+        "family": "Lim",
+        "given": "L.L."
+      },
+      {
+        "family": "Lund",
+        "given": "M.T."
+      },
+      {
+        "family": "Millar",
+        "given": "R.J."
+      },
+      {
+        "family": "Owen",
+        "given": "B."
+      },
+      {
+        "family": "Penner",
+        "given": "J.E."
+      },
+      {
+        "family": "Pitari",
+        "given": "G."
+      },
+      {
+        "family": "Prather",
+        "given": "M.J."
+      },
+      {
+        "family": "Sausen",
+        "given": "R."
+      },
+      {
+        "family": "Wilcox",
+        "given": "L.J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1016/j.atmosenv.2020.117834"
+  },
+  {
+    "id": "bts-t100-2025",
+    "type": "dataset",
+    "title": "T-100 Segment (All Carriers), 2025",
+    "title-short": "US DOT flight statistics (T-100) 2025",
+    "author": [
+      {
+        "literal": "Bureau of Transportation Statistics"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "URL": "https://www.transtats.bts.gov/Tables.asp?QO_VQ=EEE"
+  },
+  {
+    "id": "iata-rp-1726",
+    "type": "report",
+    "title": "Recommended Practice 1726: Passenger CO2 Calculation Methodology",
+    "title-short": "IATA Recommended Practice 1726",
+    "author": [
+      {
+        "literal": "International Air Transport Association"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "URL": "https://www.iata.org/en/programs/sustainability/passenger-emissions-methodology/"
+  },
+  {
+    "id": "pycontrails-ps",
+    "type": "software",
+    "title": "pycontrails, Poll-Schumann aircraft performance model",
+    "title-short": "Poll–Schumann fuel model (pycontrails)",
+    "author": [
+      {
+        "literal": "Contrails.org"
+      },
+      {
+        "literal": "Breakthrough Energy Foundation"
+      }
+    ],
+    "URL": "https://github.com/contrailcirrus/pycontrails"
+  },
+  {
+    "id": "hot-or-cool-2025",
+    "type": "report",
+    "title": "A Climate for Sufficiency: 1.5-Degree Lifestyles Report (2025 Update)",
+    "title-short": "Hot or Cool Institute 2025",
+    "author": [
+      {
+        "literal": "Hot or Cool Institute"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "URL": "https://hotorcool.org/publications/a-climate-for-sufficiency-1-5-degree-lifestyles-report/"
+  },
+  {
+    "id": "boeing-d6-38a004",
+    "type": "report",
+    "title": "737 MAX Airplane Characteristics for Airport Planning, D6-38A004",
+    "title-short": "Boeing 737 MAX planning manual",
+    "author": [
+      {
+        "literal": "Boeing"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "URL": "https://www.boeing.com/commercial/airports/plan-manuals"
+  },
+  {
+    "id": "boeing-d6-58333",
+    "type": "report",
+    "title": "787 Airplane Characteristics for Airport Planning, D6-58333",
+    "title-short": "Boeing 787 planning manual",
+    "author": [
+      {
+        "literal": "Boeing"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "URL": "https://www.boeing.com/commercial/airports/plan-manuals"
+  },
+  {
+    "id": "boeing-d6-58329-2",
+    "type": "report",
+    "title": "777-200LR/-300ER/-Freighter Airplane Characteristics for Airport Planning, D6-58329-2",
+    "title-short": "Boeing 777 planning manual",
+    "author": [
+      {
+        "literal": "Boeing"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "URL": "https://www.boeing.com/commercial/airports/plan-manuals"
+  },
+  {
+    "id": "airbus-ac-a330",
+    "type": "report",
+    "title": "A330 Aircraft Characteristics, Airport and Maintenance Planning",
+    "title-short": "Airbus A330 aircraft characteristics",
+    "author": [
+      {
+        "literal": "Airbus"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "URL": "https://aircraft.airbus.com/en/customer-care/fleet-wide-care/airport-operations-and-aircraft-characteristics/aircraft-characteristics"
+  },
+  {
+    "id": "airbus-ac-a350",
+    "type": "report",
+    "title": "A350 Aircraft Characteristics, Airport and Maintenance Planning",
+    "title-short": "Airbus A350 aircraft characteristics",
+    "author": [
+      {
+        "literal": "Airbus"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "URL": "https://aircraft.airbus.com/en/customer-care/fleet-wide-care/airport-operations-and-aircraft-characteristics/aircraft-characteristics"
+  },
+  {
+    "id": "routeprint-methodology",
+    "type": "webpage",
+    "title": "Routeprint methodology",
+    "title-short": "Routeprint methodology",
+    "author": [
+      {
+        "literal": "Menion"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/menion/routeprint/blob/main/docs/architecture.md#1-methodology-versioned-parameters--bibliography"
+  },
+  {
+    "id": "routeprint-a9",
+    "type": "webpage",
+    "title": "Routeprint decision A9: default aircraft per distance",
+    "title-short": "Routeprint, chosen by comparison with Google",
+    "author": [
+      {
+        "literal": "Menion"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/menion/routeprint/blob/main/docs/architecture.md#open-decisions"
+  },
+  {
+    "id": "routeprint-narrow-layout",
+    "type": "webpage",
+    "title": "Routeprint reference layout for narrow-body aircraft",
+    "title-short": "Routeprint reference layout",
+    "author": [
+      {
+        "literal": "Menion"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/menion/routeprint/blob/main/docs/architecture.md#1-methodology-versioned-parameters--bibliography"
+  }
+]

@@ -3,18 +3,25 @@ import { loadAirports, resolveAirport, searchAirports } from '../airports';
 import type { Airport } from '../airports';
 import { useTranslations } from '../i18n';
 import type { MessageKey } from '../i18n';
-import { AIRCRAFT_NAMES, CABIN_CODES, tripUrl } from '../trip';
-import type { CabinCode } from '../trip';
+import { AIRCRAFT_NAMES, CABIN_CODES, MAX_PASSENGERS, parseTripLink, tripUrl } from '../trip';
+import type { CabinCode, TripInput } from '../trip';
 import AirportInput from './AirportInput';
 import type { AirportValue } from './AirportInput';
 
 type Place = 'from' | 'stop' | 'to';
 
-const MAX_PASSENGERS = 9;
 const EMPTY: AirportValue = { text: '' };
 
-/** The trip input; submitting it opens the planner. */
-export default function TripForm({ locale }: { locale: string }) {
+interface Props {
+  locale: string;
+  submitLabel?: string;
+  /** Without it, submitting opens the planner page. */
+  onSubmit?: (trip: TripInput) => void;
+  onCancel?: () => void;
+}
+
+/** The trip input, filled with the trip in the address bar when there is one. */
+export default function TripForm({ locale, submitLabel, onSubmit, onCancel }: Props) {
   const { t } = useTranslations(locale);
   const [places, setPlaces] = useState<Record<Place, AirportValue>>({
     from: EMPTY, stop: EMPTY, to: EMPTY,
@@ -41,32 +48,63 @@ export default function TripForm({ locale }: { locale: string }) {
     }
   });
 
-  // What was entered before this code ran, or restored by the browser, is only in the page.
   useLayoutEffect(() => {
     const read = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
-    const from = read('trip-from');
-    const to = read('trip-to');
-    setPlaces({ from: { text: from }, stop: EMPTY, to: { text: to } });
-    setCabin(read('trip-cabin') as CabinCode);
-    setPassengers(Number(read('trip-passengers')));
+    const { trip: given } = parseTripLink(location.search);
+    const place = (code: string | undefined, typed = ''): AirportValue => {
+      return typed ? { text: typed } : code ? { text: code, code } : EMPTY;
+    };
+    // What was entered before this code ran, or restored by the browser, is only in the page and
+    // counts more than the link.
+    const from = place(given.airports[0], read('trip-from'));
+    const to = place(given.airports.at(-1), read('trip-to'));
+    const stop = place(given.airports.length > 2 ? given.airports[1] : undefined);
+    const pageCabin = read('trip-cabin') as CabinCode;
+    const pagePassengers = Number(read('trip-passengers'));
+    setPlaces({ from, stop, to });
+    setHasStop(stop !== EMPTY);
+    setIsReturn(given.isReturn);
+    setCabin(pageCabin === 'Y' ? given.cabin : pageCabin);
+    setPassengers(pagePassengers === 1 ? given.passengers : pagePassengers);
+    setAircraft(given.aircraft ?? '');
+    setHasAircraft(given.aircraft !== undefined);
     setIsReady(true);
-    if (from || to) {
+    if (from !== EMPTY || to !== EMPTY) {
       void load();
     }
+  }, []);
+
+  const isGone = useRef(false);
+  useLayoutEffect(() => () => {
+    isGone.current = true;
   }, []);
 
   const route: Place[] = hasStop ? ['from', 'stop', 'to'] : ['from', 'to'];
 
   // Submitting may wait for the airports, and the form can change meanwhile.
-  const trip = JSON.stringify({ places, route, isReturn, cabin, passengers, aircraft });
+  const codesOrTexts = route.map((place) => places[place].code ?? places[place].text);
+  const trip = JSON.stringify({ codesOrTexts, isReturn, cabin, passengers, aircraft });
   const latestTrip = useRef(trip);
   latestTrip.current = trip;
+  const latestOnSubmit = useRef(onSubmit);
+  latestOnSubmit.current = onSubmit;
 
   async function load(): Promise<Airport[] | undefined> {
     setIsLoading(!airports);
     try {
       const loaded = await loadAirports(locale);
       setAirports(loaded);
+      setPlaces((current) => {
+        const name = (value: AirportValue): AirportValue => {
+          // From a link, so there is only a code yet; an unknown one stays as text.
+          if (!value.code || value.text !== value.code) {
+            return value;
+          }
+          const airport = loaded.find(({ code }) => code === value.code);
+          return airport ? { text: airport.label, code: airport.code } : { text: value.text };
+        };
+        return { from: name(current.from), stop: name(current.stop), to: name(current.to) };
+      });
       setHasLoadFailed(false);
       return loaded;
     } catch {
@@ -108,17 +146,18 @@ export default function TripForm({ locale }: { locale: string }) {
     const loaded = await load();
     setIsSubmitting(false);
     // Someone who went on editing is not done with the trip.
-    if (!loaded || latestTrip.current !== trip) {
+    if (isGone.current || !loaded || latestTrip.current !== trip) {
       return;
     }
     const resolved = { ...places };
     const found: Partial<Record<Place, MessageKey>> = {};
     route.forEach((place, i) => {
       const { code, text } = resolved[place];
-      const airport = !code && resolveAirport(loaded, text);
-      if (airport) {
-        resolved[place] = { text: airport.label, code: airport.code };
-      }
+      // A code can come from a link and be unknown.
+      const airport = code
+        ? loaded.find((candidate) => candidate.code === code)
+        : resolveAirport(loaded, text);
+      resolved[place] = airport ? { text: airport.label, code: airport.code } : { text };
       if (!resolved[place].code) {
         const hasMatches = text.trim().length < 2 || searchAirports(loaded, text, 1).length > 0;
         found[place] = hasMatches ? 'form.chooseAirport' : 'form.noMatch';
@@ -135,10 +174,18 @@ export default function TripForm({ locale }: { locale: string }) {
       }
       return;
     }
-    location.assign(tripUrl(locale, {
+    const submitted: TripInput = {
       airports: route.map((place) => resolved[place].code!),
       isReturn, cabin, passengers, aircraft: aircraft || undefined,
-    }));
+    };
+    if (latestOnSubmit.current) {
+      latestOnSubmit.current(submitted);
+      return;
+    }
+    const url = tripUrl(locale, submitted);
+    // Going back then shows the form as it was.
+    history.replaceState(null, '', url.slice(url.indexOf('?')));
+    location.assign(url);
   }
 
   function airportInput(place: Place) {
@@ -175,8 +222,11 @@ export default function TripForm({ locale }: { locale: string }) {
         )}
         {airportInput('to')}
         <button class="rp-btn" type="submit" disabled={!isReady}>
-          {t(isSubmitting ? 'form.loading' : 'form.submit')}
+          {isSubmitting ? t('form.loading') : submitLabel ?? t('form.submit')}
         </button>
+        {onCancel && (
+          <button class="rp-btn rp-btn-ghost" type="button" onClick={onCancel}>{t('form.cancel')}</button>
+        )}
       </div>
       {hasLoadFailed && <p class="rp-error" role="alert">{t('form.loadFailed')}</p>}
       <div class="rp-form-links">

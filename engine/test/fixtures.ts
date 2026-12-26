@@ -1,17 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { calculate } from '../src/index.js';
+import { airportsFromCoords, calculate } from '../src/index.js';
 import type { Aircraft, Cabin, Methodology, ReferenceData, Result } from '../src/index.js';
 import { DATA_VERSION } from '../../web/src/versions.js';
 
+/** A text file by its path from the repository root. */
+export function read(path: string): string {
+  return readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+}
+
 export function loadMethodology(version: string): Methodology {
-  const url = new URL(`../../methodology/${version}/flight.yaml`, import.meta.url);
-  return parse(readFileSync(url, 'utf8')) as Methodology;
+  return parse(read(`methodology/${version}/flight.yaml`)) as Methodology;
 }
 
 function readShipped<T>(file: string): T {
-  const url = new URL(`../../web/public/data/${DATA_VERSION}/${file}`, import.meta.url);
-  return JSON.parse(readFileSync(url, 'utf8')) as T;
+  return JSON.parse(read(`web/public/data/${DATA_VERSION}/${file}`)) as T;
 }
 
 /** The generated fuel tables. */
@@ -58,10 +61,7 @@ export const syntheticData: ReferenceData = {
 /** The data the site ships. */
 export const shippedData: ReferenceData = {
   version: DATA_VERSION,
-  airports: Object.fromEntries(
-    Object.entries(readShipped<Record<string, [number, number]>>('coords.json'))
-      .map(([code, [lat, lon]]) => [code, { lat, lon }]),
-  ),
+  airports: airportsFromCoords(readShipped<Record<string, [number, number]>>('coords.json')),
   aircraft: shippedTables.aircraft,
 };
 

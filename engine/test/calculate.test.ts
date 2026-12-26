@@ -140,6 +140,16 @@ describe('calculate', () => {
     expect(stepValue(r, 'fuelLto')).toBe(b789.ltoFuelKg);
   });
 
+  it('gives the factors of the steps that are one multiplication', () => {
+    const r = calculate(trip([['PRG', 'JFK']]), m, data);
+    const step = (id: string) => r.trace.find((s) => s.id === id)!;
+    const result = (id: string, of: string) => step(id).factor! * (step(of).value as number);
+    expect(result('flownDistance', 'greatCircle')).toBeCloseTo(step('flownDistance').value as number, 9);
+    expect(result('combustion', 'fuelPerPassenger')).toBeCloseTo(r.perPassenger.combustion, 9);
+    expect(result('production', 'fuelPerPassenger')).toBeCloseTo(r.perPassenger.production, 9);
+    expect(result('nonCo2', 'combustion')).toBeCloseTo(r.perPassenger.nonCo2, 9);
+  });
+
   it('gives enough in the trace to recompute the fuel per passenger and the range', () => {
     const r = calculate(trip([['PRG', 'JFK']], 'business'), m, data);
     const value = (id: string) => stepValue(r, id);

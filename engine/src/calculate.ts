@@ -56,9 +56,18 @@ export function calculate(trip: Trip, m: Methodology, data: ReferenceData): Resu
     return { id, value: withNonCo2(bound.value), unit: 'kg CO2e', sources: [bound.source] };
   };
   trace.push(
-    { id: 'combustion', value: combustion, unit: 'kg CO2', sources: [m.fuelCo2.source] },
-    { id: 'production', value: production, unit: 'kg CO2e', sources: [m.fuelWtt.source] },
-    { id: 'nonCo2', value: perPassenger.nonCo2, unit: 'kg CO2e', sources: [m.nonCo2.source] },
+    {
+      id: 'combustion', value: combustion, unit: 'kg CO2',
+      factor: m.fuelCo2.value, sources: [m.fuelCo2.source],
+    },
+    {
+      id: 'production', value: production, unit: 'kg CO2e',
+      factor: m.fuelWtt.value, sources: [m.fuelWtt.source],
+    },
+    {
+      id: 'nonCo2', value: perPassenger.nonCo2, unit: 'kg CO2e',
+      factor: m.nonCo2.value - 1, sources: [m.nonCo2.source],
+    },
     { id: 'total', value: perPassenger.total, unit: 'kg CO2e', sources: [] },
     rangeStep('rangeLow', low),
     rangeStep('rangeHigh', high),
@@ -108,7 +117,10 @@ function flightLegFuelPerPax(
   };
 
   step('greatCircle', gcKm, 'km', [m.earthRadiusKm.source]);
-  step('flownDistance', flownKm, 'km', [m.distanceFactor.source]);
+  trace.push({
+    id: 'flownDistance', leg: index, value: flownKm, unit: 'km',
+    factor: m.distanceFactor.value, sources: [m.distanceFactor.source],
+  });
   trace.push({
     id: 'aircraft',
     leg: index,

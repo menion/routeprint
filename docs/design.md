@@ -102,8 +102,8 @@ Planner page (desktop: two columns; mobile order in brackets):
 | One way · Economy · 1 passenger                               |
 +-------------------------------------+-------------------------+
 | (1) RESULT                          | (3) MAP                 |
-| 660 kg CO2e  per passenger, one way |                         |
-| [plain sentence giving meaning, D3] | (2) WHAT CHANGES THIS   |
+| [plain sentence giving meaning, D3] |                         |
+| 660 kg CO2e  per passenger, one way | (2) WHAT CHANGES THIS   |
 | Range 0.42 – 1.1 t …            (?) | Business   2.6 t +300%  |
 | [CO2 only | Recommended | High]     | One stop   710 kg +8%   |
 | ████████ ███ ██████  breakdown      | Newer type 560 kg −15%  |
@@ -137,9 +137,10 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
 
 | Element | Rule |
 |---|---|
-| Headline number | Default methodology, two significant figures, unit and per-passenger scope always stated |
-| Meaning line | One plain sentence comparing the number with the yearly 1.5 °C personal budget (D3); above 100 % it says how many yearly budgets the trip takes |
-| Range | Low–high from the switchable assumptions, shown next to the headline, never hidden |
+| Headline | One plain sentence comparing the number with the yearly 1.5 °C personal budget (D3); above 100 % it says how many yearly budgets the trip takes |
+| Number | Right below the headline: default methodology, two significant figures, unit and per-passenger scope always stated |
+| Year calendar | Twelve months, filled up to the day in the headline; full when the trip takes a whole yearly budget or more |
+| Range | Low–high from the switchable assumptions, shown next to the number, never hidden |
 | Assumption switch | Three short labels — "CO2 only · Recommended · High" — the full explanation behind each "?" |
 | Breakdown bar | Stacked by scope layer (fuel burn, fuel production, non-CO2). Until phase 2, the legend lists "Aircraft and airport life cycle — not counted yet" with a "?", and no bar segment, so the full scope is visible without implying a number |
 | Precision note | What was assumed because the user did not specify it, or because the reference aircraft has no such cabin (priced by seat area) |
@@ -175,8 +176,8 @@ result. Link format and versioning: [architecture.md](architecture.md), "Shareab
 - **Share button** next to the result: native share sheet on mobile (Web Share API), copy to
   clipboard with a short confirmation on desktop. The address bar always holds the same link, so
   copying it directly works too.
-- **Opening a shared link** shows the filled-in form, the result with the same assumption switch
-  position, and scrolls to the result. Nothing to click to see the number.
+- **Opening a shared link** shows the trip in the summary bar and the result with the same assumption
+  switch position. Nothing to click to see the number.
 - **Deep link to the explain view:** `#explain` opens the derivation directly, for citing in
   articles and discussions.
 - **Older methodology:** a calm notice, not a warning: "Calculated with methodology 2026.1. With
@@ -214,7 +215,7 @@ one way, 660 kg:
 
 | Use | Reference point | Value | Source | Example |
 |---|---|---|---|---|
-| Meaning line and first bar | Yearly personal budget compatible with 1.5 °C, 2030 | 1.7 t CO2e per person (1.1 t 2035, 0.3 t 2050); lifestyle (household consumption) footprint, all Kyoto gases | Hot or Cool Institute, "A Climate for Sufficiency: 1.5-Degree Lifestyles Report (2025 Update)", Fig. ES3 and p. 29; replaces the 2021 targets (2.5 t in 2030). Figures cited with attribution, charts not reused (no open licence) | "about two fifths of one person's yearly budget" (39 %) |
+| Meaning line and first bar | Yearly personal budget compatible with 1.5 °C, 2030 | 1.7 t CO2e per person (1.1 t 2035, 0.3 t 2050); lifestyle (household consumption) footprint, all Kyoto gases | Hot or Cool Institute, "A Climate for Sufficiency: 1.5-Degree Lifestyles Report (2025 Update)", Fig. ES3 and p. 29; replaces the 2021 targets (2.5 t in 2030). Figures cited with attribution, charts not reused (no open licence) | "This flight uses your climate budget until May 22." (39 %) |
 | Bar | Average person worldwide, per year | 6.6 t CO2e (all greenhouse gases, excluding land use, AR5 GWP-100) | EDGAR (EU JRC) 2025 report, 2024 data (the 2026 report gives the same value for 2025); CC BY 4.0 | 10 % |
 | Bar | Driving alone in an average car | 0.21 kg CO2e per km (0.167 fuel burned + 0.044 fuel production, per vehicle-km) | UK Government GHG conversion factors 2025, average car, unknown fuel; Open Government Licence v3.0 | about 3,100 km |
 | Later | Average person in the visitor's country (from the page locale, never from IP) | per country | EDGAR | — |
@@ -291,7 +292,7 @@ number on the site.
 | # | Question | Proposal |
 |---|---|---|
 | D1 | Default display: one-way or return? | **Decided: one way** as the default; return is one tap away and doubles the trip |
-| D2 | Headline unit for long trips: kg or t? | kg below 1,000, t above, consistently. Round to two significant figures first, then pick the unit (995 kg → "1 t"). A range uses the unit of its upper end ("420 kg – 1.1 t" becomes "0.42 – 1.1 t") |
+| D2 | Unit of the number for long trips: kg or t? | kg below 1,000, t above, consistently. Round to two significant figures first, then pick the unit (995 kg → "1 t"). A range uses the unit of its upper end ("420 kg – 1.1 t" becomes "0.42 – 1.1 t") |
 | D3 | Which context reference points? | **Decided** (2026-12-25, see "Context and comparisons"): 1.5 °C personal budget 1.7 t in 2030 (Hot or Cool 2025) for the meaning line; bars for the global average person (6.6 t, EDGAR) and average-car kilometres (0.21 kg/km, UK Government 2025); the visitor's country later |
 | D4 | High-estimate label for non-CO2 3.0 | **Decided: "High"** as the short switch label; the full wording sits behind its "?" |
 | D5 | Logo, typeface and exact colour tokens | Direction set (blue, pastel, calm); finalise after the clickable prototype |
