@@ -38,6 +38,18 @@
     "URL": "https://ourairports.com/data/"
   },
   {
+    "id": "natural-earth",
+    "type": "dataset",
+    "title": "Natural Earth, 1:50m physical and cultural vectors",
+    "title-short": "Natural Earth",
+    "author": [
+      {
+        "literal": "Natural Earth contributors"
+      }
+    ],
+    "URL": "https://www.naturalearthdata.com/"
+  },
+  {
     "id": "iugg-mean-radius",
     "type": "article-journal",
     "title": "Geodetic Reference System 1980",

@@ -39,7 +39,7 @@ Node 26. From the repository root:
 - Documentation and own text content: [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
 - Data files derived from Google Travel Impact Model figures:
   [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)
-- Airport data from OurAirports: [CC0 1.0](LICENSES/CC0-1.0.txt)
+- Airport data from OurAirports and map outlines from Natural Earth: [CC0 1.0](LICENSES/CC0-1.0.txt)
 
 Per-path licensing follows the [REUSE](https://reuse.software/) convention; see
 [REUSE.toml](REUSE.toml).

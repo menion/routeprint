@@ -1,6 +1,6 @@
 import type { Result } from '@routeprint/engine';
 import { useMemo } from 'preact/hooks';
-import { estimateNotes } from '../calculation';
+import { estimateNotes, sumSteps } from '../calculation';
 import type { CalculationData } from '../calculation';
 import { formatChange, formatMass, formatNumber } from '../format';
 import { useTranslations } from '../i18n';
@@ -39,8 +39,7 @@ export default function Levers({
   }
 
   function sum(of: Result, id: string): string {
-    const total = steps(of, id).reduce((value, step) => value + Number(step.value), 0);
-    return formatNumber(total, locale);
+    return formatNumber(sumSteps(of.trace, id), locale);
   }
 
   function aircraft(of: Result): string {

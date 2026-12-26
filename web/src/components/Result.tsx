@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { budgetDate, budgetDays } from '../budget';
-import { calculateTrip, estimateNotes, nonCo2Values } from '../calculation';
+import { calculateTrip, estimateNotes, nonCo2Values, sumSteps } from '../calculation';
 import type { CalculationData } from '../calculation';
 import { formatMass, formatMassRange, formatNumber, toTwoFigures } from '../format';
 import { useTranslations } from '../i18n';
@@ -11,6 +11,7 @@ import Calculation from './Calculation';
 import Comparisons from './Comparisons';
 import Help from './Help';
 import Levers from './Levers';
+import RouteMap from './RouteMap';
 import Share from './Share';
 import SourceLinks from './SourceLinks';
 
@@ -49,6 +50,10 @@ export default function Result({
   const headline = budgets >= 1.05
     ? t('result.manyBudgets', { kind, times: formatNumber(toTwoFigures(budgets), locale) })
     : budgets >= 0.995 ? t('result.wholeBudget', { kind }) : t('result.until', { kind, date });
+
+  // The way there: a return repeats its flights.
+  const wayThere = trace.filter(({ leg }) => leg !== undefined && leg < trip.airports.length - 1);
+  const distance = formatNumber(sumSteps(wayThere, 'greatCircle'), locale);
 
   const parts = [
     { id: 'combustion', value: perPassenger.combustion },
@@ -179,6 +184,14 @@ export default function Result({
             onTry={onTry}
           />
         )}
+        <RouteMap
+          locale={locale}
+          codes={trip.airports}
+          airports={data.reference.airports}
+          route={trip.airports.map(placeOf).join(' → ')}
+          caption={t(trip.isReturn ? 'map.captionReturn' : 'map.caption', { distance })}
+          sources={trace.find(({ id }) => id === 'greatCircle')!.sources}
+        />
         <Comparisons
           locale={locale}
           kind={kind}

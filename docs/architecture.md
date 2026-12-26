@@ -114,13 +114,14 @@ The non-CO2 default is provisional and will be revisited during the methodology 
 | Poll–Schumann aircraft performance model in [pycontrails](https://github.com/contrailcirrus/pycontrails) | Fuel burn per aircraft type and distance (LTO + CCD), simulated offline by `data-pipeline/fuel/` | Apache-2.0 (code and bundled coefficients); method papers without an open licence, cited only |
 | Teoh et al. ADS-B distance statistics (Zenodo record 8369564, referenced by the Google TIM README) | Route/country distance correction; also the list of origin–destination pairs actually flown | CC BY 4.0 |
 | Google TIM API emission figures | Typical per-class figure per route, model version 2, as comparison and CI cross-check (A3) | CC BY-SA 4.0 — share-alike for files built from them |
+| Natural Earth 1:50m, release 5.1.2 | Coastlines, large lakes and borders on the map of a route; does not affect a result | Public domain |
 | Aircraft type codes and families | Fallback rules (winglets, previous generation), "newer aircraft" what-if | TIM appendix / ICAO Doc 8643 |
 | Seat layouts per aircraft type | Seats per cabin for the allocation step | Manufacturer publications (copyrighted): cite the seat counts only |
 | Load factor and cargo share | Allocation step | BTS T-100: US government data; its data.gov record says CC0 but also "otherRestrictions" (to clarify before release) |
 
 Each data file carries its sources' licence in `REUSE.toml`: route files CC BY-SA 4.0 (TIM figures)
 together with CC BY 4.0 (distance statistics), `aircraft.json` Apache-2.0 with pycontrails
-attribution, `airports.json` / `coords.json` public domain.
+attribution, `airports.json` / `coords.json` and the map outlines public domain.
 
 #### Data delivery: a read-only database baked into the deploy
 
@@ -242,9 +243,9 @@ independent check, shown to users and enforced in CI.
 
 - Static site, client-side calculation, deployable to any CDN. No accounts in v1.
 - State in the URL: every result is a shareable, reproducible link (see "Shareable links" below).
-- Map: MapLibre GL with self-hosted OpenStreetMap vector tiles (PMTiles on Firebase Hosting, A8),
-  so no third-party tile host sees visitors; "© OpenStreetMap contributors" always visible on the
-  map. Flights drawn as great-circle arcs.
+- Map: an SVG drawn with d3-geo from Natural Earth outlines (`web/src/map/world.json`, built by
+  `data-pipeline/map/`), 76 KB gzip in one file (A8). It is not part of a data version, because it
+  does not affect a result. Flights are great-circle arcs.
 - The explain view is generated from the engine trace, so it can never drift from the calculation.
 
 #### Shareable links
@@ -379,5 +380,5 @@ validation and the pseudo-locale test (design.md) are planned.
 | A5 | Hosting | Firebase Hosting (+ Cloud Run later); Cloudflare Pages; Netlify | **Decided: Firebase Hosting.** Static today; the Google Cloud backend (section 8) attaches without migrating hosts. |
 | A6 | Non-CO2 application | Multiplier on TTW CO2; on WTW; per-effect model (ATP-DEC) | Multiplier on TTW for v1; per-effect model as a later methodology version |
 | A7 | Independence vs. offer integrations (phase 5+) | Plain links out to booking sites; affiliate partnerships; no booking links at all | Plain links out by default. If a flight or rail API is only available under affiliate terms: disclose it on the page, and keep ranking rules public and commission-blind. Decide before phase 5. |
-| A8 | Map tiles | Self-hosted PMTiles (OpenStreetMap extract) on Firebase Hosting; OSMF vector tile service; commercial provider | **Decided: self-hosted PMTiles** (2026-11-14). Keeps "no tracking" true (no third-party tile host), no dependency on a best-effort community service. Storage and extract size to check. |
+| A8 | Map | Drawn map from public-domain outlines; MapLibre GL with self-hosted PMTiles (OpenStreetMap extract); OSMF vector tile service; commercial provider | **Decided: drawn map for now** (2026-12-26, replaces self-hosted PMTiles of 2026-11-14). A route needs no zoom: outlines and code are below 100 KB, against 280 KB for MapLibre before the first tile and a 45 MB tile file for zoom 0–6 (191 MB for 0–7) outside git. Both keep "no tracking" true. MapLibre with self-hosted tiles comes with the map-based trip planner (phase 4); to check then: whether Firebase Hosting serves parts of a file, which PMTiles needs. |
 | A9 | Result when no aircraft is chosen | Own default aircraft per distance band, Google TIM as comparison; Google TIM figure as headline with an illustrative breakdown | **Decided: own default per band** (2026-11-14). The trace then always sums to the headline; TIM stays an independent check. **Reference types** (2026-12-25), by distance flown: A320 (ceo) below 3,700 km, B737-800 up to 4,500 km, B787-9 above — mainstream current aircraft, not the newest, so the default does not flatter. **Calibration rule:** per band, keep the candidate whose results best match Google TIM's per-class figures over a fixed route sample (TIM reflects the fleet actually flying); split the band or move the boundary if no single type fits. The A320 ends at 3,700 km because its simulated range does; the B737-800 (simulated to 4,630 km) replaced the B787-9 in the middle band after the 3-route comparison in section 4. **Known limits:** results step at each boundary, per passenger economy / business 464 / 696 to 508 / 762 kg at 3,700 km and 623 / 934 to 442 / 1,767 kg at 4,500 km, because wide-bodies split fuel over more seats and weight business 4 instead of 1.5; the B787-9 result also drops 9 % at 5,500 km great-circle (economy 570 to 516 kg), where the measured cargo share steps, so LHR–JFK comes out below the slightly shorter LHR–DXB; both kinds fly these distances, so the trace marks the default and the user can choose. The B787-9 is simulated up to 12,038 km flown (about 11,443 km great-circle); longer flights, e.g. SIN–JFK, are extrapolated and flagged. A regional band (ATR 72, Dash 8-400, E195) for flights under ~600 km is added with the rail comparison (phase 3). |

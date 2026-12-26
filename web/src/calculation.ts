@@ -1,6 +1,6 @@
 import { AIRPORTS_SOURCE, airportsFromCoords, calculate } from '@routeprint/engine';
 import type {
-  Aircraft, Cabin, Methodology, Parameter, ReferenceData, Result,
+  Aircraft, Cabin, Methodology, Parameter, ReferenceData, Result, TraceStep,
 } from '@routeprint/engine';
 import { fetchJson } from './fetchJson';
 import type { MessageKey } from './i18n';
@@ -51,6 +51,12 @@ export async function loadCalculationData(
 export function nonCo2Values({ nonCo2 }: Methodology): { low: number; recommended: number; high: number } {
   const values = nonCo2.alternatives.map((alternative) => alternative.value);
   return { low: Math.min(...values), recommended: nonCo2.value, high: Math.max(...values) };
+}
+
+/** All values of one step together, such as the kilometers of every flight. */
+export function sumSteps(trace: TraceStep[], id: string): number {
+  return trace.filter((step) => step.id === id)
+    .reduce((sum, step) => sum + Number(step.value), 0);
 }
 
 /** Texts for what makes a result a rougher estimate than usual. */

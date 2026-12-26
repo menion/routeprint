@@ -2,7 +2,7 @@
 title: Sources
 lead: >-
   Every value in our calculation comes from one of these publications or datasets, or is a decision
-  we explain.
+  we explain. The source of the map is listed here too.
 # Names of licenses in the entries below that become links.
 licenses:
   CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
@@ -90,6 +90,13 @@ groups:
       routeprint-narrow-layout:
         use: Number of seats in the Airbus A320, Airbus A320neo and Boeing 737-800.
         license: CC BY 4.0
+  - title: Map
+    sources:
+      natural-earth:
+        use: >-
+          Coastlines, large lakes and borders on the map of a route. Borders that are disputed or not generally
+          recognized are dashed. The map does not affect the calculation.
+        license: Public domain
   - title: Our own decisions
     sources:
       routeprint-methodology:
