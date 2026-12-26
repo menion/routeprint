@@ -165,8 +165,6 @@
   "home.sources.text": "Each figure comes with its derivation, down to the source.",
   "home.independent.title": "Independent",
   "home.independent.text": "No offsets, no ads, no tracking. Open methodology and code on GitHub.",
-  "sources.title": "Sources",
-  "sources.lead": "Every value in our calculation comes from one of these publications or datasets, or is a decision we explain.",
   "sources.andOthers": "{name} and others",
   "sources.license": "License: {license}",
   "notFound.title": "Page not found",

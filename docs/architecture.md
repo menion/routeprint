@@ -111,7 +111,7 @@ The non-CO2 default is provisional and will be revisited during the methodology 
 | Dataset | Use | Licence |
 |---|---|---|
 | OurAirports | Airport coordinates, IATA codes, names | Public domain |
-| Poll–Schumann aircraft performance model in [pycontrails](https://github.com/contrailcirrus/pycontrails) | Fuel burn per aircraft type and distance (LTO + CCD), simulated offline by `data-pipeline/fuel/` | Apache-2.0 (code and bundled coefficients); method papers CC BY 4.0 |
+| Poll–Schumann aircraft performance model in [pycontrails](https://github.com/contrailcirrus/pycontrails) | Fuel burn per aircraft type and distance (LTO + CCD), simulated offline by `data-pipeline/fuel/` | Apache-2.0 (code and bundled coefficients); method papers without an open licence, cited only |
 | Teoh et al. ADS-B distance statistics (Zenodo record 8369564, referenced by the Google TIM README) | Route/country distance correction; also the list of origin–destination pairs actually flown | CC BY 4.0 |
 | Google TIM API emission figures | Typical per-class figure per route, model version 2, as comparison and CI cross-check (A3) | CC BY-SA 4.0 — share-alike for files built from them |
 | Aircraft type codes and families | Fallback rules (winglets, previous generation), "newer aircraft" what-if | TIM appendix / ICAO Doc 8643 |
@@ -299,8 +299,8 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 - Locale-aware formatting through `Intl` (numbers, units, dates). Calculation is always metric;
   imperial is a display option only.
 - Methodology explanations and source summaries are content files per locale
-  (`content/<locale>/...`, separate from the message catalogs, which every page with JavaScript
-  loads), English as the reference; untranslated pages fall back to English.
+  (`content/<locale>/...`, separate from the message catalogs, which the start page and the
+  planner send to the browser), English as the reference; untranslated pages fall back to English.
 - Layout tolerant of longer strings and RTL (logical CSS properties).
 - Locale in the URL path (`/en/`, `/cs/`) for shareable, indexable pages.
 

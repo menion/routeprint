@@ -81,6 +81,7 @@ export interface Aircraft {
 export interface ReferenceData {
   version: string;
   airports: Record<string, LatLon>;
+  airportsSource: string;
   aircraft: Record<string, Aircraft>;
 }
 

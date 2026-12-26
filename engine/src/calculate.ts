@@ -116,7 +116,7 @@ function flightLegFuelPerPax(
     trace.push({ id, leg: index, value, unit, sources });
   };
 
-  step('greatCircle', gcKm, 'km', [m.earthRadiusKm.source]);
+  step('greatCircle', gcKm, 'km', [data.airportsSource, m.earthRadiusKm.source]);
   trace.push({
     id: 'flownDistance', leg: index, value: flownKm, unit: 'km',
     factor: m.distanceFactor.value, sources: [m.distanceFactor.source],

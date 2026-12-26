@@ -66,7 +66,7 @@ emissions", not "non-CO2 ERF multiplier". Technical terms appear from layer 3 on
 
 ## Information architecture
 
-The site is multipage by nature (Astro), and will grow: methodology, learn, blog, later accounts.
+The site is multipage by nature (Astro), and will grow: learn, blog, later accounts.
 The calculator is split over two pages (D6): a light landing page and a separate planner page.
 
 | Page | Purpose |

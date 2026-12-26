@@ -1,4 +1,4 @@
-import { airportsFromCoords, calculate } from '@routeprint/engine';
+import { AIRPORTS_SOURCE, airportsFromCoords, calculate } from '@routeprint/engine';
 import type {
   Aircraft, Cabin, Methodology, Parameter, ReferenceData, Result,
 } from '@routeprint/engine';
@@ -41,6 +41,7 @@ export async function loadCalculationData(
     reference: {
       version: dataVersion,
       airports: airportsFromCoords(coords),
+      airportsSource: AIRPORTS_SOURCE,
       aircraft: tables.aircraft,
     },
   };

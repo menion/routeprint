@@ -1,5 +1,6 @@
 ---
-import * as text from '../../../../content/en/how-it-works.md';
+import { compiledContent, frontmatter } from '../../../../content/en/how-it-works.md';
+import { AIRPORTS_SOURCE } from '@routeprint/engine';
 import { nonCo2Values } from '../../calculation';
 import { formatExact, formatPercent } from '../../format';
 import { useTranslations } from '../../i18n';
@@ -30,11 +31,12 @@ const link = (id: string): string => {
 
 const { high } = nonCo2Values(flight);
 const { version, ...parameters } = { ...flight, ...context };
-const values = {
+/** Fills {name} in the text. */
+const values: Record<string, string> = {
   ...Object.fromEntries(Object.entries(parameters).map(([id, { source }]) => {
     return [`source.${id}`, link(source)];
   })),
-  'source.airports': link('ourairports'),
+  'source.airports': link(AIRPORTS_SOURCE),
   'source.fuel': link('pycontrails-ps'),
   'source.nonCo2High': link(flight.nonCo2.alternatives.find(({ value }) => value === high)!.source),
   earthRadius: exact(flight.earthRadiusKm.value),
@@ -62,5 +64,13 @@ const values = {
   world: exact(context.worldAverage.value),
   car: exact(context.averageCar.value),
 };
+const html = (await compiledContent()).replace(/\{([\w.]+)\}/g, (_, name: string) => {
+  if (values[name] === undefined) {
+    throw new Error(`No value for {${name}} in how-it-works.md`);
+  }
+  return values[name];
+});
 ---
-<Article text={text} values={values} />
+<Article title={frontmatter.title} lead={frontmatter.lead}>
+  <Fragment set:html={html} />
+</Article>

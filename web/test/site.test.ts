@@ -113,9 +113,9 @@ describe('sources page', () => {
   it('says for every source in the bibliography what it is used for and its license', () => {
     const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
     const listed = (JSON.parse(read('sources/bibliography.json')) as { id: string }[]).map(({ id }) => id);
-    const groups = parse(read('content/en/sources.yaml')) as {
-      sources: Record<string, { use: string; license: string }>;
-    }[];
+    const { groups } = parse(read('content/en/sources.yaml')) as {
+      groups: { sources: Record<string, { use: string; license: string }> }[];
+    };
     const described = groups.flatMap(({ sources }) => Object.entries(sources));
     expect(described.map(([id]) => id).sort()).toEqual(listed.sort());
     described.forEach(([, { use, license }]) => {

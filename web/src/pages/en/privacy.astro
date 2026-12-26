@@ -1,5 +1,7 @@
 ---
-import * as text from '../../../../content/en/privacy.md';
+import { Content, frontmatter } from '../../../../content/en/privacy.md';
 import Article from '../../layouts/Article.astro';
 ---
-<Article text={text} />
+<Article title={frontmatter.title} lead={frontmatter.lead}>
+  <Content />
+</Article>

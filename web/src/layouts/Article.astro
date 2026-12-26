@@ -2,25 +2,16 @@
 import Page from './Page.astro';
 
 interface Props {
-  /** A file from content/, with a title and a lead. */
-  text: typeof import('*.md');
-  /** Fills {name} in the text; HTML is allowed. */
-  values?: Record<string, string>;
+  title: string;
+  lead: string;
 }
 
-const { text, values = {} } = Astro.props;
-const { title, lead } = text.frontmatter;
-const html = (await text.compiledContent()).replace(/\{([\w.]+)\}/g, (_, name: string) => {
-  if (values[name] === undefined) {
-    throw new Error(`No value for {${name}} in ${text.file}`);
-  }
-  return values[name];
-});
+const { title, lead } = Astro.props;
 ---
 <Page title={title}>
   <article class="rp-wrap rp-article">
     <h1>{title}</h1>
     <p class="rp-lead">{lead}</p>
-    <Fragment set:html={html} />
+    <slot />
   </article>
 </Page>

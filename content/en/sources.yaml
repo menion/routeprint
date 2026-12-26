@@ -1,76 +1,100 @@
-# What each entry of sources/bibliography.json is used for and its license, for the Sources page.
-- title: Calculation
-  sources:
-    ourairports:
-      use: Names and positions of the airports.
-      license: Public domain
-    iugg-mean-radius:
-      use: Radius of the Earth, for the shortest distance between two airports.
-      license: No open license; we cite only the value
-    teoh-adsb-distance:
-      use: How much farther aircraft fly than the shortest distance, measured from the signals they send.
-      license: CC BY 4.0
-    pycontrails-ps:
-      use: Fuel burned by each type of aircraft over each distance, which we simulated with this model.
-      license: Apache License 2.0
-    bts-t100-2025:
-      use: >-
-        How the load of a flight is divided between passengers and cargo, from flights to, from and
-        within the United States.
-      license: US Government work, listed as CC0 on data.gov
-    iata-rp-1726:
-      use: How much space a seat takes in each cabin, as documented by Google's Travel Impact Model.
-      license: No open license; we cite only the values
-    tim-readme:
-      use: >-
-        CO2 from burning fuel and emissions from producing it, the share of occupied seats, and the
-        figures we compare our results with.
-      license: CC BY 4.0 for the documentation, CC BY-SA 4.0 for the figures
-    uk-desnz-2025:
-      use: >-
-        The central value for high-altitude effects, and the emissions of an average car on UK
-        roads, including those from producing its fuel (unknown fuel, sheets "Passenger vehicles" and
-        "WTT- pass vehs & travel- land").
-      license: Open Government Licence v3.0
-    lee-2021:
-      use: >-
-        The high estimate for high-altitude effects: the warming caused by aviation in total, compared
-        with the warming from its CO2.
-      license: No open license; we cite only the values
-- title: Comparisons
-  sources:
-    hot-or-cool-2025:
-      use: The yearly climate budget of one person, Figure ES3 and page 29.
-      license: No open license; we cite only the value
-    edgar-2025:
-      use: The yearly emissions of an average person worldwide, page 21 and Table 1.
-      license: CC BY 4.0
-- title: Aircraft seats
-  id: aircraft-seats
-  sources:
-    boeing-d6-38a004:
-      use: Number of seats in the Boeing 737 MAX 8, page 2-18.
-      license: No open license; we cite only the numbers
-    boeing-d6-58333:
-      use: Number of seats in the Boeing 787-9, page 2-11.
-      license: No open license; we cite only the numbers
-    boeing-d6-58329-2:
-      use: Number of seats in the Boeing 777-300ER, page 2-12.
-      license: No open license; we cite only the numbers
-    airbus-ac-a330:
-      use: Number of seats in the Airbus A330, section 2-4-1.
-      license: No open license; we cite only the numbers
-    airbus-ac-a350:
-      use: Number of seats in the Airbus A350, section 2-4-0.
-      license: No open license; we cite only the numbers
-- title: Our own decisions
-  sources:
-    routeprint-methodology:
-      use: How we combine values from other sources, and why the low end of the range counts CO2 only.
-      license: CC BY 4.0
-    routeprint-a9:
-      use: The typical aircraft for each distance.
-      license: CC BY 4.0
-    routeprint-narrow-layout:
-      use: Number of seats in the other narrow-body aircraft.
-      license: CC BY 4.0
+# Texts of the Sources page: use and license of each entry in sources/bibliography.json.
+title: Sources
+lead: >-
+  Every value in our calculation comes from one of these publications or datasets, or is a decision
+  we explain.
+# Names of licenses in the entries below that become links.
+licenses:
+  CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+  CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+  Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+  Open Government Licence v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+groups:
+  - title: Calculation
+    sources:
+      ourairports:
+        use: Names and positions of the airports.
+        license: Public domain
+      iugg-mean-radius:
+        use: Radius of the Earth, for the shortest distance between two airports.
+        license: No open license; we cite only the value
+      teoh-adsb-distance:
+        use: How much farther aircraft fly than the shortest distance, measured from the signals they send.
+        license: CC BY 4.0
+      pycontrails-ps:
+        use: Fuel burned by each type of aircraft over each distance, which we simulated with this model.
+        license: Apache License 2.0
+      poll-schumann-2021-1:
+        use: The method behind the fuel model, first part.
+        license: No open license; we cite only the method
+      poll-schumann-2021-2:
+        use: The method behind the fuel model, second part, with the values for each type of aircraft.
+        license: No open license; we cite only the method
+      dray-2024:
+        use: How much cargo we assume on board when we simulate the fuel, as included in the fuel model.
+        license: CC BY 4.0
+      icao-annex-16-2:
+        use: Standard times for taxi and takeoff, for the fuel burned near the airport.
+        license: No open license; we cite only the values
+      bts-t100-2025:
+        use: >-
+          How the load of a flight is divided between passengers and cargo, from flights to, from and
+          within the United States.
+        license: US Government work
+      iata-rp-1726:
+        use: How much space a seat takes in each cabin, as documented by Google's Travel Impact Model.
+        license: No open license; we cite only the values
+      tim-readme:
+        use: >-
+          CO2 from burning fuel and emissions from producing it, the share of occupied seats, and the
+          figures we compare our results with.
+        license: CC BY 4.0 for the documentation, CC BY-SA 4.0 for the figures
+      uk-desnz-2025:
+        use: >-
+          The central value for high-altitude effects, and the emissions of an average car on UK
+          roads, including those from producing its fuel (unknown fuel, sheets "Passenger vehicles" and
+          "WTT- pass vehs & travel- land").
+        license: >-
+          Contains public sector information licensed under the Open Government Licence v3.0.
+      lee-2021:
+        use: >-
+          The high estimate for high-altitude effects: the warming caused by aviation in total, compared
+          with the warming from its CO2.
+        license: No open license; we cite only the values
+  - title: Comparisons
+    sources:
+      hot-or-cool-2025:
+        use: The yearly climate budget of one person, Figure ES3 and page 29.
+        license: No open license; we cite only the value
+      edgar-2025:
+        use: The yearly emissions of an average person worldwide, page 21 and Table 1.
+        license: CC BY 4.0
+  - title: Aircraft seats
+    id: aircraft-seats
+    sources:
+      boeing-d6-38a004:
+        use: Number of seats in the Boeing 737 MAX 8, page 2-18.
+        license: No open license; we cite only the numbers
+      boeing-d6-58333:
+        use: Number of seats in the Boeing 787-9, page 2-11.
+        license: No open license; we cite only the numbers
+      boeing-d6-58329-2:
+        use: Number of seats in the Boeing 777-300ER, page 2-12.
+        license: No open license; we cite only the numbers
+      airbus-ac-a330:
+        use: Number of seats in the Airbus A330, section 2-4-1.
+        license: No open license; we cite only the numbers
+      airbus-ac-a350:
+        use: Number of seats in the Airbus A350, section 2-4-0.
+        license: No open license; we cite only the numbers
+      routeprint-narrow-layout:
+        use: Number of seats in the Airbus A320, Airbus A320neo and Boeing 737-800.
+        license: CC BY 4.0
+  - title: Our own decisions
+    sources:
+      routeprint-methodology:
+        use: How we combine values from other sources, and the low end of the range, which leaves out high-altitude effects.
+        license: CC BY 4.0
+      routeprint-a9:
+        use: The typical aircraft for each distance.
+        license: CC BY 4.0

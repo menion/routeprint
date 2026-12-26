@@ -25,8 +25,8 @@ Every result shows these steps with its own numbers under "How is this calculate
 | Passengers' part of the fuel, wide-body aircraft | {shareWideShort} when the shortest distance is below {shareWideKm} km, otherwise {shareWideLong} | {source.passengerShare} |
 | Number of seats | By aircraft type | [Aircraft makers and our own layout](/en/sources#aircraft-seats) |
 | Occupied seats | {loadFactor} | {source.loadFactor} |
-| Seat space, narrow-body: economy, premium economy, business, first | {cabinsNarrow} | {source.cabinWeights} |
-| Seat space, wide-body: economy, premium economy, business, first | {cabinsWide} | {source.cabinWeights} |
+| Seat area compared with economy, narrow-body: economy, premium economy, business, first | {cabinsNarrow} | {source.cabinWeights} |
+| Seat area compared with economy, wide-body: economy, premium economy, business, first | {cabinsWide} | {source.cabinWeights} |
 | CO2 from burning 1 kg of fuel | {fuelCo2} kg | {source.fuelCo2} |
 | CO2e from producing 1 kg of fuel | {fuelWtt} kg | {source.fuelWtt} |
 | CO2 together with high-altitude effects | {nonCo2} × the CO2 from burning the fuel | {source.nonCo2} |
@@ -38,7 +38,7 @@ A narrow-body aircraft has one aisle and usually flies short and medium distance
 
 ## Which aircraft we assume
 
-Airlines' schedules are not open data, so we do not know which aircraft flies your route. Unless you choose one, we use a typical aircraft for the distance flown:
+Airlines' schedules are not open data, so we do not know which aircraft flies your route. Unless you choose one, we use a typical aircraft for the distance flown (source: {source.defaultAircraft}):
 
 | Distance flown | Aircraft |
 |---|---|
@@ -46,11 +46,13 @@ Airlines' schedules are not open data, so we do not know which aircraft flies yo
 | {aircraftKm1} to {aircraftKm2} km | {aircraft2} |
 | {aircraftKm2} km or more | {aircraft3} |
 
-Because of this, two routes of almost the same length can have clearly different results when a boundary lies between them.
+Because of this, two routes of almost the same length can have clearly different results when a boundary lies between them. The same can happen on wide-body aircraft at {shareWideKm} km of shortest distance, where the passengers' part of the fuel changes.
+
+Outside the distances we simulated for an aircraft, we estimate the fuel from the nearest values, and the result says so.
 
 ## Why there is a range
 
-Scientists agree that flying warms the climate more than its CO2 alone does, but not yet by how much. The low end of the range counts CO2 only. The high end uses the high estimate for high-altitude effects. The number in between uses the UK Government's central value.
+Scientists agree that flying warms the climate more than its CO2 alone does, but not yet by how much. The low end of the range leaves out high-altitude effects. The high end uses the high estimate for high-altitude effects. The number in between uses the UK Government's central value.
 
 The range covers only this question. It does not cover the actual aircraft, how full it is, the weather or the route on the day.
 
@@ -63,6 +65,7 @@ It is not a fully independent check: we chose the typical aircraft with the help
 ## What is not counted
 
 - Building the aircraft and running the airports. We plan to add them as a separate part.
+- Meals and other services on board.
 - Travel to and from the airport.
 - Differences between airlines, such as their own seat plans or how full their flights are.
 
@@ -73,6 +76,8 @@ It is not a fully independent check: we chose the typical aircraft with the help
 | Yearly climate budget of one person in {budgetYear}, for staying within 1.5 °C | {budget} kg CO2e | {source.yearlyBudget} |
 | Average person worldwide, {worldYear} | {world} kg CO2e per year | {source.worldAverage} |
 | Average car on UK roads, burning and producing the fuel | {car} kg CO2e per km | {source.averageCar} |
+
+The budget covers what a household consumes, such as food, housing and all travel. The world average covers all greenhouse gas emissions, without land use, divided by the number of people. None of the three values includes high-altitude effects, while a result includes them unless you choose "CO2 only".
 
 ## Versions
 
