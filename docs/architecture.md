@@ -3,7 +3,7 @@
 A transparent travel-footprint calculator whose every number traces back to a cited source,
 starting with flights and built to grow into rail, road and a map-based trip planner.
 
-Status: draft, updated 2026-12-25. Owner: Menion. Background:
+Status: draft, updated 2026-12-26. Owner: Menion. Background:
 [flight-footprint-landscape.md](flight-footprint-landscape.md). UX: [design.md](design.md).
 
 ## Principles
@@ -14,7 +14,7 @@ Status: draft, updated 2026-12-25. Owner: Menion. Background:
 | Methodology is data, not code | Factors live in versioned, cited parameter files; code only applies them. |
 | Assumptions are visible and switchable | Contested choices (non-CO2 multiplier, distance correction, allocation) are named parameters with alternative values, each cited. |
 | Reproducible | A result URL pins the methodology and data versions. Every engine behaviour that changes an output belongs to the methodology version, so the same input and versions always give the same output. |
-| No commercial bias | No offsets, no affiliate links, no tracking that sells data. Funded by individual support only (GitHub Sponsors); no company sponsorship. |
+| No commercial bias | No offsets, no affiliate links, no tracking that sells data. Any funding comes from individuals only (GitHub Sponsors, not set up yet); no company sponsorship. |
 | Private and cheap to run | Calculation runs client-side; v1 needs no backend and no accounts. |
 | Mode-agnostic core | A trip is a list of legs; a leg has a mode. Flight is the first mode, not the only one. |
 
@@ -52,7 +52,8 @@ Status: draft, updated 2026-12-25. Owner: Menion. Background:
 - Every parameter has: id, value, unit, source id, optional page/table reference, optional
   alternatives (`{ value, label, source }`), and a one-line rationale.
 - `sources/bibliography.json` is the bibliography (CSL-JSON): one entry per paper, dataset or
-  regulation. A test checks that every source id used has an entry.
+  regulation. A test checks that every source id used has an entry. What each entry is used for
+  and its license are in `content/<locale>/sources.yaml`; a test checks that both lists match.
 - Versioned (`2026.1`, `2026.2`). Any value change is a new version with a changelog entry. Old
   versions stay loadable so shared links remain reproducible.
 
@@ -298,7 +299,8 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 - Locale-aware formatting through `Intl` (numbers, units, dates). Calculation is always metric;
   imperial is a display option only.
 - Methodology explanations and source summaries are content files per locale
-  (`content/<locale>/...`), English as the reference; untranslated pages fall back to English.
+  (`content/<locale>/...`, separate from the message catalogs, which every page with JavaScript
+  loads), English as the reference; untranslated pages fall back to English.
 - Layout tolerant of longer strings and RTL (logical CSS properties).
 - Locale in the URL path (`/en/`, `/cs/`) for shareable, indexable pages.
 
@@ -356,8 +358,8 @@ files, and use no host-specific APIs in the app code.
 ## Quality and verification
 
 Partly in place: CI runs the typecheck, the site build, the tests (exact outputs, TIM comparison, a
-source for every parameter) and the REUSE check. Published worked examples, the methodology
-changelog, schema validation and the pseudo-locale test (design.md) are planned.
+source for every parameter) and the REUSE check. Published worked examples, schema
+validation and the pseudo-locale test (design.md) are planned.
 
 - Golden tests against published worked examples (TIM fuel table, EASA FEL examples, ATP-DEC
   figures where reproducible), plus exact expected outputs per retained methodology version.

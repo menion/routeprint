@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 import { resolveAirport, searchAirports, toAirports } from '../src/airports';
 import type { AirportRow } from '../src/airports';
 import { translate } from '../src/i18n';
@@ -105,6 +106,21 @@ describe('airport search', () => {
     ['a city with a second airport outside it', 'Tokyo'],
   ])('does not resolve %s: %s', (_, text) => {
     expect(resolveAirport(airports, text)).toBeUndefined();
+  });
+});
+
+describe('sources page', () => {
+  it('says for every source in the bibliography what it is used for and its license', () => {
+    const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+    const listed = (JSON.parse(read('sources/bibliography.json')) as { id: string }[]).map(({ id }) => id);
+    const groups = parse(read('content/en/sources.yaml')) as {
+      sources: Record<string, { use: string; license: string }>;
+    }[];
+    const described = groups.flatMap(({ sources }) => Object.entries(sources));
+    expect(described.map(([id]) => id).sort()).toEqual(listed.sort());
+    described.forEach(([, { use, license }]) => {
+      [use, license].forEach((text) => expect(text).toMatch(/\S/));
+    });
   });
 });
 

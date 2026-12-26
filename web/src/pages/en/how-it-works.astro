@@ -1,0 +1,66 @@
+---
+import * as text from '../../../../content/en/how-it-works.md';
+import { nonCo2Values } from '../../calculation';
+import { formatExact, formatPercent } from '../../format';
+import { useTranslations } from '../../i18n';
+import Article from '../../layouts/Article.astro';
+import { readMethodology } from '../../methodology';
+import { findSource, sourceUrl } from '../../sources';
+import { AIRCRAFT_NAMES } from '../../trip';
+import { METHODOLOGY_VERSION } from '../../versions';
+
+const { locale } = useTranslations(Astro.currentLocale);
+const { flight, context } = readMethodology(METHODOLOGY_VERSION);
+const { narrow, wide } = flight.passengerShare.value;
+const [first, second, third] = flight.defaultAircraft.value;
+
+if (narrow.length !== 1 || wide.length !== 2 || flight.defaultAircraft.value.length !== 3) {
+  throw new Error('The tables in how-it-works.md do not fit the distance bands of the methodology');
+}
+
+const exact = (value: number): string => formatExact(value, locale);
+const percent = (value: number): string => formatPercent(value, locale);
+const cabins = (body: 'narrow' | 'wide'): string => {
+  const { economy, premium, business, first: firstClass } = flight.cabinWeights.value[body];
+  return [economy, premium, business, firstClass].map(exact).join(' / ');
+};
+const link = (id: string): string => {
+  return `<a href="${sourceUrl(locale, id)}">${findSource(id)['title-short']}</a>`;
+};
+
+const { high } = nonCo2Values(flight);
+const { version, ...parameters } = { ...flight, ...context };
+const values = {
+  ...Object.fromEntries(Object.entries(parameters).map(([id, { source }]) => {
+    return [`source.${id}`, link(source)];
+  })),
+  'source.airports': link('ourairports'),
+  'source.fuel': link('pycontrails-ps'),
+  'source.nonCo2High': link(flight.nonCo2.alternatives.find(({ value }) => value === high)!.source),
+  earthRadius: exact(flight.earthRadiusKm.value),
+  detour: percent(flight.distanceFactor.value - 1),
+  distanceFactor: exact(flight.distanceFactor.value),
+  shareNarrow: percent(narrow[0]!.share),
+  shareWideShort: percent(wide[0]!.share),
+  shareWideKm: exact(wide[0]!.belowKm!),
+  shareWideLong: percent(wide[1]!.share),
+  loadFactor: percent(flight.loadFactor.value),
+  cabinsNarrow: cabins('narrow'),
+  cabinsWide: cabins('wide'),
+  fuelCo2: exact(flight.fuelCo2.value),
+  fuelWtt: exact(flight.fuelWtt.value),
+  nonCo2: exact(flight.nonCo2.value),
+  nonCo2High: exact(high),
+  aircraftKm1: exact(first!.belowKm!),
+  aircraftKm2: exact(second!.belowKm!),
+  aircraft1: AIRCRAFT_NAMES[first!.aircraft]!,
+  aircraft2: AIRCRAFT_NAMES[second!.aircraft]!,
+  aircraft3: AIRCRAFT_NAMES[third!.aircraft]!,
+  budgetYear: String(context.yearlyBudget.year),
+  budget: exact(context.yearlyBudget.value),
+  worldYear: String(context.worldAverage.year),
+  world: exact(context.worldAverage.value),
+  car: exact(context.averageCar.value),
+};
+---
+<Article text={text} values={values} />

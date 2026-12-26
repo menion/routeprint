@@ -19,6 +19,25 @@
     "URL": "https://github.com/google/travel-impact-model"
   },
   {
+    "id": "ourairports",
+    "type": "dataset",
+    "title": "OurAirports: airports of the world",
+    "title-short": "OurAirports",
+    "author": [
+      {
+        "literal": "OurAirports contributors"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://ourairports.com/data/"
+  },
+  {
     "id": "iugg-mean-radius",
     "type": "article-journal",
     "title": "Geodetic Reference System 1980",
@@ -272,27 +291,7 @@
     "title-short": "EDGAR (European Commission) 2025",
     "author": [
       {
-        "family": "Crippa",
-        "given": "M."
-      },
-      {
-        "family": "Guizzardi",
-        "given": "D."
-      },
-      {
-        "family": "Pagani",
-        "given": "F."
-      },
-      {
-        "family": "Banja",
-        "given": "M."
-      },
-      {
-        "family": "Muntean",
-        "given": "M."
-      },
-      {
-        "literal": "et al."
+        "literal": "European Commission, Joint Research Centre"
       }
     ],
     "issued": {

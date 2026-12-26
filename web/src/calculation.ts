@@ -10,7 +10,7 @@ import type { CabinCode, TripInput } from './trip';
 const CABINS: Record<CabinCode, Cabin> = { Y: 'economy', W: 'premium', J: 'business', F: 'first' };
 
 /** What a footprint is compared with, from the methodology's context.yaml. */
-interface ReferencePoints {
+export interface ReferencePoints {
   /** One person's footprint for a year that is compatible with 1.5 °C. */
   yearlyBudget: Parameter & { year: number };
   /** The footprint of an average person worldwide in a year. */

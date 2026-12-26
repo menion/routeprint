@@ -33,7 +33,7 @@ export default function Comparisons({ locale, kind, kg, passengers, data }: Prop
         <Help id="help-context" label={t('help.context')}>
           <p>{t('help.contextBudget', { year: String(yearlyBudget.year) })}</p>
           <p>{t('help.contextWorld', { year: String(worldAverage.year) })}</p>
-          <SourceLinks ids={[yearlyBudget.source, worldAverage.source]} />
+          <SourceLinks locale={locale} ids={[yearlyBudget.source, worldAverage.source]} />
         </Help>
       </div>
       <ul class="rp-context">
@@ -50,7 +50,7 @@ export default function Comparisons({ locale, kind, kg, passengers, data }: Prop
         <p>{t('context.car', { distance })}</p>
         <Help id="help-car" label={t('help.car')}>
           <p>{t('help.carText', { factor: formatNumber(averageCar.value, locale) })}</p>
-          <SourceLinks ids={[averageCar.source]} />
+          <SourceLinks locale={locale} ids={[averageCar.source]} />
         </Help>
       </div>
     </section>

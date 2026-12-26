@@ -1,0 +1,31 @@
+---
+title: Privacy
+lead: Routeprint does not track you. This page says what that means, and what our hosting provider still sees.
+---
+
+## What we do not do
+
+- No analytics code on our pages, and no advertising.
+- No cookies.
+- No accounts, and no form that asks who you are.
+- No requests to other services while you use the site. Everything a page needs comes from our own address.
+
+## What stays in your browser
+
+- The calculation runs in your browser. We do not store your trips.
+- If you switch between the light and dark theme, your browser remembers the choice. It is not sent to us. Clearing the site data in your browser removes it.
+
+## What the hosting provider sees
+
+The site is hosted on Firebase Hosting, a service by Google. To deliver a page, it receives your IP address, details about your browser and the address of the page. The address of a result contains the trip: the airports, the cabin, the number of passengers, and the aircraft and the setting for high-altitude effects if you chose them. It never contains your name or a travel date.
+
+Google says that Firebase Hosting uses IP addresses to detect abuse and to give site owners, here us, an analysis of how the site is used, and that it keeps them for a few months. See [Privacy and Security in Firebase](https://firebase.google.com/support/privacy).
+
+## Links
+
+- When you share a result, everyone with the link can see the trip.
+- Links to sources and to GitHub lead to other websites with their own privacy rules.
+
+## Questions
+
+Please [ask on GitHub](https://github.com/menion/routeprint/issues). Everything written there is public.
