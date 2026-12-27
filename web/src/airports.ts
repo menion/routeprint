@@ -44,11 +44,14 @@ function labelOf(code: string, name: string, city: string): string {
 
 export function toAirports(rows: AirportRow[], locale: string): Airport[] {
   const regions = new Intl.DisplayNames(locale, { type: 'region' });
+  const english = new Intl.DisplayNames('en', { type: 'region' });
   const countries = new Map<string, { name: string; search: string }>();
   rows.forEach(([, , , code]) => {
     if (!countries.has(code)) {
       const name = regions.of(code) ?? code;
-      countries.set(code, { name, search: `${normalize(name)} ${COUNTRY_ALIASES[code] ?? ''}` });
+      // The cities are in English, so people may type the country in English too.
+      const names = new Set([name, english.of(code) ?? code].map(normalize));
+      countries.set(code, { name, search: [...names, COUNTRY_ALIASES[code] ?? ''].join(' ') });
     }
   });
   return rows.map(([code, name, city, countryCode, rank, others]) => {

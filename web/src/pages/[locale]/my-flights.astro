@@ -1,11 +1,15 @@
 ---
 import MyFlights from '../../components/MyFlights';
-import { useTranslations } from '../../i18n';
+import { localePaths, useTranslations } from '../../i18n';
+import Messages from '../../i18n/Messages.astro';
 import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = localePaths;
 
 const { locale, t } = useTranslations(Astro.currentLocale);
 ---
 <Page title={t('flights.title')}>
+  <Messages slot="head" />
   <div class="rp-wrap rp-planner">
     <h1 id="my-flights-title" class="rp-planner-title" tabindex="-1">{t('flights.title')}</h1>
     <p class="rp-lead">{t('flights.lead')}</p>

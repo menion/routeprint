@@ -1,16 +1,19 @@
 ---
-import { compiledContent, frontmatter } from '../../../../content/en/how-it-works.md';
 import { AIRPORTS_SOURCE } from '@routeprint/engine';
 import { nonCo2Values } from '../../calculation';
+import { readPage } from '../../content';
 import { formatExact, formatPercent } from '../../format';
-import { useTranslations } from '../../i18n';
+import { localePaths, useTranslations } from '../../i18n';
 import Article from '../../layouts/Article.astro';
 import { readMethodology } from '../../methodology';
 import { findSource, sourceUrl } from '../../sources';
 import { AIRCRAFT_NAMES } from '../../trip';
 import { METHODOLOGY_VERSION } from '../../versions';
 
+export const getStaticPaths = localePaths;
+
 const { locale } = useTranslations(Astro.currentLocale);
+const { compiledContent, frontmatter } = readPage(locale, 'how-it-works');
 const { flight, context } = readMethodology(METHODOLOGY_VERSION);
 const { narrow, wide } = flight.passengerShare.value;
 const [first, second, third] = flight.defaultAircraft.value;

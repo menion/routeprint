@@ -1,8 +1,11 @@
 ---
 import Planner from '../../components/Planner';
-import { useTranslations } from '../../i18n';
+import { localePaths, useTranslations } from '../../i18n';
+import Messages from '../../i18n/Messages.astro';
 import Page from '../../layouts/Page.astro';
 import { DATA_VERSION, METHODOLOGY_VERSION } from '../../versions';
+
+export const getStaticPaths = localePaths;
 
 const { locale, t } = useTranslations(Astro.currentLocale);
 const critical = [
@@ -13,6 +16,7 @@ const critical = [
 ---
 <Page title={t('planner.title')}>
   <Fragment slot="head">
+    <Messages />
     {critical.map((href) => <link rel="preload" as="fetch" href={href} crossorigin="anonymous">)}
   </Fragment>
   <div class="rp-wrap rp-planner">

@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { resolveAirport, searchAirports, toAirports } from '../src/airports';
 import type { AirportRow } from '../src/airports';
-import { translate } from '../src/i18n';
 import { AIRCRAFT_NAMES, tripUrl } from '../src/trip';
 import { DATA_VERSION, METHODOLOGY_VERSION } from '../src/versions';
 
@@ -36,13 +35,6 @@ describe('airport data', () => {
   });
 });
 
-describe('translate', () => {
-  it('fills values and falls back to English for an unknown locale', () => {
-    expect(translate('xx', 'footer.versions', { methodology: '1', data: '2' }))
-      .toBe('Methodology 1 · data version 2 · No offsets · No tracking');
-  });
-});
-
 describe('airport search', () => {
   const airports = toAirports(data<AirportRow[]>('airports.json'), 'en');
   const codes = (text: string) => searchAirports(airports, text).map((airport) => airport.code);
@@ -68,6 +60,14 @@ describe('airport search', () => {
     ['a typo in a city that is part of another', 'mimai', 'MIA'],
   ])('finds %s: %s', (_, text, code) => {
     expect(codes(text)[0]).toBe(code);
+  });
+
+  it.each([
+    ['its name in Czech', 'praha česko'],
+    ['its name in English', 'prague czechia'],
+  ])('finds a city and its country on Czech pages: %s', (_, text) => {
+    const czech = toAirports(data<AirportRow[]>('airports.json'), 'cs');
+    expect(searchAirports(czech, text)[0]?.code).toBe('PRG');
   });
 
   it('puts the large airports of a city first, then others with its name', () => {

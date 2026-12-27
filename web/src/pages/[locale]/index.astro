@@ -1,12 +1,16 @@
 ---
 import TripForm from '../../components/TripForm';
-import { useTranslations } from '../../i18n';
+import { localePaths, useTranslations } from '../../i18n';
+import Messages from '../../i18n/Messages.astro';
 import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = localePaths;
 
 const { locale, t } = useTranslations(Astro.currentLocale);
 const points = ['range', 'sources', 'independent'] as const;
 ---
 <Page title={t('home.title')}>
+  <Messages slot="head" />
   <div class="rp-wrap">
     <section class="rp-hero">
       <h1>{t('home.title')}</h1>

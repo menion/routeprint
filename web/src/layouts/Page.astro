@@ -1,6 +1,9 @@
 ---
+import Alternates from '../components/Alternates.astro';
+import LanguageSwitch from '../components/LanguageSwitch.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import { useTranslations } from '../i18n';
+import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales';
 import '../styles/global.css';
 import { DATA_VERSION, METHODOLOGY_VERSION } from '../versions';
 
@@ -11,8 +14,12 @@ interface Props {
 const { title } = Astro.props;
 const { locale, t } = useTranslations(Astro.currentLocale);
 const path = Astro.url.pathname.replace(/\/$/, '');
-const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as const).map((page) => ({
-  href: `/${locale}/${page}`, text: t(`nav.${page}`),
+/** The same page in another language; the page for wrong addresses exists only once. */
+const isLocalized = path.startsWith(`/${locale}`);
+const page = (isLocalized && path.slice(locale.length + 1)) || '/';
+const pathIn = (other: string): string => `/${other}${page}`;
+const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as const).map((name) => ({
+  href: `/${locale}/${name}`, text: t(`nav.${name}`),
 }));
 ---
 <!doctype html>
@@ -23,6 +30,7 @@ const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as 
     <title>{title} – {t('site.name')}</title>
     <meta name="description" content={t('site.description')}>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    {isLocalized && <Alternates page={page} />}
     <!-- Before the first paint, so the page does not flash in the other theme. -->
     <script is:inline>
       try {
@@ -47,6 +55,7 @@ const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as 
             <a href={href} aria-current={href === path ? 'page' : undefined}>{text}</a>
           ))}
         </nav>
+        <LanguageSwitch pathIn={pathIn} />
         <ThemeSwitch />
       </div>
     </header>
@@ -55,6 +64,13 @@ const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as 
     </main>
     <footer class="rp-footer">
       <div class="rp-wrap rp-footer-in">
+        {!LOCALES[locale]!.isReviewed && (
+          <p class="rp-translation">
+            {t('translation.note')}{' '}
+            <a href={pathIn(DEFAULT_LOCALE)} hreflang={DEFAULT_LOCALE} data-locale={DEFAULT_LOCALE}>{t('translation.original')}</a>{' · '}
+            <a href="https://github.com/menion/routeprint/issues">{t('translation.report')}</a>
+          </p>
+        )}
         <span>{t('footer.versions', { methodology: METHODOLOGY_VERSION, data: DATA_VERSION })}</span>
         <nav class="rp-footer-links" aria-label={t('nav.footer')}>
           {links.map(({ href, text }) => (

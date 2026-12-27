@@ -1,0 +1,13 @@
+---
+import { readPage } from '../../content';
+import { localePaths, useTranslations } from '../../i18n';
+import Article from '../../layouts/Article.astro';
+
+export const getStaticPaths = localePaths;
+
+const { locale } = useTranslations(Astro.currentLocale);
+const { Content, frontmatter } = readPage(locale, 'about');
+---
+<Article title={frontmatter.title} lead={frontmatter.lead}>
+  <Content />
+</Article>

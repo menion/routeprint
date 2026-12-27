@@ -296,16 +296,20 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 
 ### 6. Internationalisation (from day one)
 
-- No user-facing string in code: all UI text in message catalogs (ICU MessageFormat for plurals
-  and units). Open until a second language: units (kg, t, km) and plurals are still in the code.
+- No user-facing string in code: all UI text in message catalogs (`web/src/i18n/<locale>.json`),
+  written so that no text needs a plural form (design.md). Units (kg, t, km) are still in the code:
+  they are the same in all languages planned so far.
+- A page with components that run in the browser carries the texts of its own language as JSON
+  (`Messages.astro`, 5–6 KB gzip); no other language is downloaded.
 - Locale-aware formatting through `Intl` (numbers, units, dates). Calculation is always metric;
   imperial is a display option only.
 - Methodology explanations and source summaries are content files per locale
   (`content/<locale>/...`, separate from the message catalogs, which the start page, the
-  planner and My flights send to the browser), English as the reference; untranslated pages fall
-  back to English.
+  planner and My flights send to the browser), English as the reference. A test checks
+  that every language has all texts, values, sources and links of the English one.
 - Layout tolerant of longer strings and RTL (logical CSS properties).
-- Locale in the URL path (`/en/`, `/cs/`) for shareable, indexable pages.
+- Locale in the URL path (`/en/`, `/cs/`) for shareable, indexable pages, which point to each other
+  with `hreflang`. One set of page files in `web/src/pages/[locale]/` serves all languages.
 
 ### 7. Later phases — room left in the design
 

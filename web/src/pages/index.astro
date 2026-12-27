@@ -1,5 +1,36 @@
 ---
-// Astro needs this page to redirect "/" to the default locale. A static build writes a meta
-// refresh, and the default 302 gets a 2 s delay.
-return Astro.redirect('/en/', 301);
+import Alternates from '../components/Alternates.astro';
+import { useTranslations } from '../i18n';
+import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales';
+
+const { t } = useTranslations(DEFAULT_LOCALE);
 ---
+<!doctype html>
+<html lang={DEFAULT_LOCALE}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{t('site.name')}</title>
+    <meta name="description" content={t('site.description')}>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <Alternates page="/" />
+    <noscript><meta http-equiv="refresh" content={`0; url=/${DEFAULT_LOCALE}/`}></noscript>
+  </head>
+  <body>
+    {Object.entries(LOCALES).map(([code, { name }]) => (
+      <p><a href={`/${code}/`} lang={code} hreflang={code}>{name}</a></p>
+    ))}
+    <!-- The language chosen before, else the first one the browser asks for that we have. -->
+    <script is:inline>
+      const links = [...document.links];
+      let chosen;
+      try {
+        chosen = localStorage.getItem('locale');
+      } catch {}
+      const wanted = [chosen, ...navigator.languages.map((language) => language.split('-')[0])];
+      const code = wanted.find((language) => links.some(({ lang }) => lang === language));
+      location.replace(links.find(({ lang }) => lang === code) ?? links[0]);
+    </script>
+  </body>
+</html>

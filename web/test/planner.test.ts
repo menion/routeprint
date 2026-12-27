@@ -90,8 +90,17 @@ describe('numbers for reading', () => {
   });
 
   it('writes a range in the unit of its upper end', () => {
-    expect(formatMassRange(420, 1080, 'en')).toBe('0.42 – 1.1 t');
-    expect(formatMassRange(53.2, 125, 'en')).toBe('53 – 130 kg');
+    expect(formatMassRange(420, 1080, 'en')).toBe('0.42–1.1 t');
+    expect(formatMassRange(420, 1080, 'cs')).toBe('0,42–1,1 t');
+    expect(formatMassRange(53.2, 125, 'en')).toBe('53–130 kg');
+  });
+
+  it('writes a range in browsers without formatRange', () => {
+    vi.spyOn(Intl, 'NumberFormat').mockImplementation(function (locale) {
+      return { format: (value: number) => value.toLocaleString(locale) } as Intl.NumberFormat;
+    });
+    expect(formatMassRange(420, 1080, 'cs')).toBe('0,42–1,1 t');
+    vi.restoreAllMocks();
   });
 
   it('writes a change with its sign, rounded once', () => {
