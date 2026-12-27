@@ -3,7 +3,7 @@
 A transparent travel-footprint calculator whose every number traces back to a cited source,
 starting with flights and built to grow into rail, road and a map-based trip planner.
 
-Status: draft, updated 2026-12-26. Owner: Menion. Background:
+Status: draft, updated 2026-12-27. Owner: Menion. Background:
 [flight-footprint-landscape.md](flight-footprint-landscape.md). UX: [design.md](design.md).
 
 ## Principles
@@ -144,7 +144,7 @@ raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──> we
 | `routes/<IATA>.json` | Per origin airport: route distance factors, Google TIM per-class figures | a few KB each | On demand, one file per origin |
 
 Sizes are measured on data version 2026.12, `routes/` is an estimate; the planner's data bytes are
-part of the performance budget (design.md).
+part of the performance budget (design.md). My flights loads all three when its list is not empty.
 
 - **Distance is code, not data:** haversine with a fixed mean Earth radius, pinned in the
   methodology, runs client-side in microseconds. Only the correction factors are data.
@@ -159,9 +159,9 @@ part of the performance budget (design.md).
 - **Updates** mean rebuild and redeploy, e.g. quarterly or when a source publishes a new edition.
 
 A server or database becomes necessary only for: live per-flight lookups (TIM API by date and
-flight number), user accounts or saved trips, the public computation API, or transit routing
-(phase 3, an external router service). Even then, the static files stay the source of truth for
-reference data.
+flight number), user accounts or trips synced between devices, the public computation API, or
+transit routing (phase 3, an external router service). Even then, the static files stay the source
+of truth for reference data.
 
 ### 4. Flight data strategy
 
@@ -300,8 +300,9 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 - Locale-aware formatting through `Intl` (numbers, units, dates). Calculation is always metric;
   imperial is a display option only.
 - Methodology explanations and source summaries are content files per locale
-  (`content/<locale>/...`, separate from the message catalogs, which the start page and the
-  planner send to the browser), English as the reference; untranslated pages fall back to English.
+  (`content/<locale>/...`, separate from the message catalogs, which the start page, the
+  planner and My flights send to the browser), English as the reference; untranslated pages fall
+  back to English.
 - Layout tolerant of longer strings and RTL (logical CSS properties).
 - Locale in the URL path (`/en/`, `/cs/`) for shareable, indexable pages.
 
@@ -317,7 +318,7 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 | 5 | Any routing system (GraphHopper, Mapbox, Valhalla, MOTIS, …) | One `Router` adapter per provider; provider chosen per mode and region. Check each provider's terms on caching and displaying results on third-party maps. |
 | 5 | Live flight and train offers | `OfferSource` adapters (flight search APIs, rail operator APIs) return candidate itineraries with real schedules, aircraft types and prices. Server-side only (API keys, caching, rate limits). |
 | 6 | Carbon-optimised trip planner | Planner layer: routers + offer sources → candidate itineraries → engine → ranking. Shows the trade-off set (CO2e vs. time vs. price), not a single "greenest" answer. |
-| 6 | Personal footprint tracking | Saved trips (section 8) become a log of trips actually taken, with totals per year. |
+| 6 | Personal footprint tracking | Built for flights as My flights, in one browser (section 8). Later: other modes, and syncing between devices. |
 
 Routers and offer sources only supply itineraries, geometry and distance per leg; emissions always
 come from the engine, so every mode and every provider is explained the same way.
@@ -342,6 +343,8 @@ added; API endpoints live next to pages (`src/pages/api/*.ts`).
 |---|---|---|
 | Blog | Markdown content collection in the repo, built statically, translatable like methodology pages | No |
 | Login | Firebase Authentication (email link, Google, Apple); ID token verified server-side | Only for token verification |
+| My flights (built) | `localStorage`, one JSON document that is also the export file: `legs` as in links, `cabin`, `date`. No result and no versions; recalculated on view (`web/src/flights.ts`). A list this version cannot read is never overwritten | No |
+| My flights on several devices | Firestore, the same entries as in the browser | Yes — API endpoints |
 | Saved calculations | Firestore, one document per saved trip: input `Trip` + methodology and data version, **not** the computed result; recomputed on view so it stays reproducible | Yes — API endpoints |
 | Public computation API | Same TS engine in an endpoint | Yes |
 

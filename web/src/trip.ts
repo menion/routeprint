@@ -34,6 +34,13 @@ export function tripLegs({ airports, isReturn }: TripInput): [string, string][] 
   return route.slice(1).map((to, i) => [route[i]!, to]);
 }
 
+/** The flights of a trip as in links: "PRG-FRA:B789,FRA-JFK:B789". */
+export function legsText(trip: TripInput): string {
+  return tripLegs(trip).map(([from, to]) => {
+    return `${from}-${to}${trip.aircraft ? `:${trip.aircraft}` : ''}`;
+  }).join(',');
+}
+
 interface LinkOptions {
   /** Non-CO2 multiplier; omitted means the methodology's default. */
   nonCo2?: number | undefined;
@@ -47,11 +54,8 @@ export function tripUrl(
   trip: TripInput,
   { nonCo2, methodology = METHODOLOGY_VERSION, data = DATA_VERSION }: LinkOptions = {},
 ): string {
-  const legs = tripLegs(trip).map(([from, to]) => {
-    return `${from}-${to}${trip.aircraft ? `:${trip.aircraft}` : ''}`;
-  });
   const parameters = [
-    `legs=${legs.join(',')}`,
+    `legs=${legsText(trip)}`,
     ...(trip.cabin === 'Y' ? [] : [`cabin=${trip.cabin}`]),
     ...(trip.passengers === 1 ? [] : [`pax=${trip.passengers}`]),
     ...(nonCo2 === undefined ? [] : [`nonco2=${nonCo2}`]),

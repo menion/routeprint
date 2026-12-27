@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { budgetDate, budgetDays } from '../budget';
+import { budgetDate, budgetUse } from '../budget';
 import { calculateTrip, estimateNotes, nonCo2Values, sumSteps } from '../calculation';
 import type { CalculationData } from '../calculation';
 import { formatMass, formatMassRange, formatNumber, toTwoFigures } from '../format';
 import { useTranslations } from '../i18n';
-import { AIRCRAFT_NAMES } from '../trip';
+import { AIRCRAFT_NAMES, legsText } from '../trip';
 import type { TripInput } from '../trip';
+import AddFlight from './AddFlight';
 import BudgetYear from './BudgetYear';
 import Calculation from './Calculation';
 import Comparisons from './Comparisons';
@@ -43,13 +44,13 @@ export default function Result({
   const current = nonCo2 ?? values.recommended;
 
   const mass = formatMass(perPassenger.total, locale);
-  const budgets = perPassenger.total / yearlyBudget.value;
-  const days = budgetDays(perPassenger.total, yearlyBudget.value, yearlyBudget.year);
+  const { id: use, times, days } = budgetUse(perPassenger.total, yearlyBudget);
   const kind = t(trip.isReturn || trip.airports.length > 2 ? 'result.trip' : 'result.flight');
-  const date = budgetDate(days, yearlyBudget.year, locale);
-  const headline = budgets >= 1.05
-    ? t('result.manyBudgets', { kind, times: formatNumber(toTwoFigures(budgets), locale) })
-    : budgets >= 0.995 ? t('result.wholeBudget', { kind }) : t('result.until', { kind, date });
+  const headline = t(`result.${use}`, {
+    kind,
+    times: formatNumber(toTwoFigures(times), locale),
+    date: budgetDate(days, yearlyBudget.year, locale),
+  });
 
   // The way there: a return repeats its flights.
   const wayThere = trace.filter(({ leg }) => leg !== undefined && leg < trip.airports.length - 1);
@@ -165,7 +166,10 @@ export default function Result({
         </ul>
         {notes.map((note) => <p key={note} class="rp-hint">{note}</p>)}
 
-        <Share locale={locale} link={linkTo(trip)} />
+        <div class="rp-actions">
+          <Share locale={locale} link={linkTo(trip)} />
+          <AddFlight key={`${legsText(trip)} ${trip.cabin}`} locale={locale} trip={trip} />
+        </div>
         <details id="explain" class="rp-explain" open={isExplained}>
           <summary>{t('result.explain')}</summary>
           <Calculation locale={locale} trip={trip} result={result} />
