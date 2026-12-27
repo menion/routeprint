@@ -101,6 +101,7 @@ describe('airport search', () => {
 
     it.each([
       ['a city and its country in Czech', 'praha česko', 'PRG'],
+      ['the suburb of an airport in Czech', 'Tchao-jüan', 'TPE'],
       ['a city and its country in English', 'prague czechia', 'PRG'],
       ['a Czech name', 'Vídeň', 'VIE'],
       ['a Czech name without its accents', 'mnichov', 'MUC'],
@@ -138,6 +139,10 @@ describe('airport search', () => {
       ['a city that is a code without its accent', 'Kiš', 'KIH'],
     ])('finds %s: %s', (_, text, code) => {
       expect(searchAirports(czech, text)[0]?.code).toBe(code);
+    });
+
+    it('offers an airport by the Czech name of its suburb after a city that starts so', () => {
+      expect(searchAirports(czech, 'Síb').map((airport) => airport.code)).toContain('MCT');
     });
 
     it('takes three capitals for a code, unless a place has the same name', () => {

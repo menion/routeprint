@@ -4,7 +4,8 @@ Keeps airports with an IATA code and scheduled service. coords.json is small and
 planner; airports.json adds what the search needs and loads when a search field first gets focus,
 at once when the form already has text, or on the planner once the calculation data is there, for
 the city names. served_cities.csv replaces a suburb by the city the airport serves, "Spata-Artemida"
-by Athens: reviewed by hand against Wikidata or the name of the airport.
+by Athens: reviewed by hand against Wikidata or the name of the airport. Its column "others" has
+further names for the search, such as the suburb in Czech.
 Input: https://davidmegginson.github.io/ourairports-data/airports.csv
 Run: python build_airports.py airports.csv YYYY-MM-DD(retrieved) web/public/data/<data-version>
 """
@@ -39,7 +40,7 @@ def record_source(
     path.write_text(json.dumps(sources, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
-def city_and_other_names(row: dict[str, str], served: str | None) -> tuple[str, str]:
+def city_and_other_names(row: dict[str, str], served: dict[str, str]) -> tuple[str, str]:
     """Shows the city the airport serves; its suburb or a region after a comma is another name.
 
     A note in brackets is one too: "Ibiza (Eivissa)". Leaves out province codes like
@@ -47,11 +48,11 @@ def city_and_other_names(row: dict[str, str], served: str | None) -> tuple[str, 
     """
     town, note = re.fullmatch(r'(.*?)\s*(?:\((.*)\))?', row['municipality']).groups()
     town, _, region = town.partition(', ')
-    city = served or town
+    city = served.get('city') or town
     # "Hyères, Var": VAR is the code of Varna.
     region = '' if len(region) == 3 else region
     others = [item.strip() for item in row['keywords'].split(',') if '://' not in item]
-    for name in (town, region, note or ''):
+    for name in (town, region, note or '', served.get('others', '')):
         known = ' '.join([row['name'], city, *others]).lower()
         if len(name) > 2 and name.lower() not in known:
             others.append(name)
@@ -71,7 +72,7 @@ def main(source: str, retrieved: str, out: str) -> None:
             f'{len(codes)} airports, {len(set(codes))} different codes: check the input')
 
     cities = Path(__file__).with_name('served_cities.csv').read_text(encoding='utf-8')
-    served = {row['code']: row['city'] for row in csv.DictReader(io.StringIO(cities))}
+    served = {row['code']: row for row in csv.DictReader(io.StringIO(cities))}
     if unknown := served.keys() - codes:
         raise SystemExit(f'served_cities.csv has airports that are not in the data: {unknown}')
 
@@ -90,7 +91,7 @@ def main(source: str, retrieved: str, out: str) -> None:
         dump([row['iata_code'], row['name'], city, row['iso_country'], RANK.get(row['type'], 2),
               others])
         for row in airports
-        for city, others in [city_and_other_names(row, served.get(row['iata_code']))]
+        for city, others in [city_and_other_names(row, served.get(row['iata_code'], {}))]
     ], '[]')
     # The city names depend on this data: run fetch_places.py and build_cities.py again.
     record_source(folder, 'airports', 'OurAirports', URL, retrieved, raw)

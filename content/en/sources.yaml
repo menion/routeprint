@@ -8,7 +8,7 @@ groups:
   - title: Calculation
     sources:
       ourairports:
-        use: Names and positions of the airports. Instead of a suburb, we show the city the airport serves.
+        use: Names and positions of the airports. Instead of a suburb, we usually show the city the airport serves.
         license: Public domain
       iugg-mean-radius:
         use: Radius of the Earth, for the shortest distance between two airports.
