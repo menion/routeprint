@@ -138,6 +138,7 @@ describe('airport search', () => {
     it.each([
       ['one city of several', 'Terst', 'TRS'],
       ['a city whose airport is in a suburb', 'Athény', 'ATH'],
+      ['an island by its Czech label from before', 'Babeldaob', 'ROR'],
       ['its other spelling', 'Atény', 'ATH'],
       ['a city that is a code without its accent', 'Kiš', 'KIH'],
     ])('finds %s: %s', (_, text, code) => {
