@@ -178,7 +178,7 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 .rp-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rp-s2) var(--rp-s3); font-size: var(--rp-t-sm); color: var(--rp-ink-2); }
 .rp-columns { display: grid; gap: var(--rp-s4); align-items: start; }
 .rp-columns > * { min-width: 0; }
-.rp-side { display: flex; flex-direction: column; gap: var(--rp-s4); }
+.rp-side { display: flex; flex-direction: column; gap: var(--rp-s4); reading-flow: flex-visual; }
 .rp-side .rp-card { display: flex; flex-direction: column; gap: var(--rp-s2); }
 .rp-side-title { font-size: var(--rp-t-md); font-weight: 650; }
 .rp-levers, .rp-context { margin: 0; padding: 0; list-style: none; font-size: var(--rp-t-sm); }

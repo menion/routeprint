@@ -95,7 +95,8 @@ groups:
       natural-earth:
         use: >-
           Coastlines, large lakes and borders on the map of a route. Borders that are disputed or not generally
-          recognized are dashed. The map does not affect the calculation.
+          recognized are dashed. Which ones they are follows the international (ISO) view of Natural Earth, with a few
+          lines from its data on disputed areas. The map does not affect the calculation.
         license: Public domain
   - title: Our own decisions
     sources:

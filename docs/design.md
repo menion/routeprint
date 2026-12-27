@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-12-26 (map of the route). Owner: Menion.
+Status: draft, updated 2026-12-27 (map of the route). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -124,7 +124,8 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
 - Planner: the trip collapses into a one-line summary bar with "Edit trip"; the result is the
   first thing visible, also on mobile.
 - Mobile order on the planner: result with the collapsed calculation → what changes this → map → in
-  context.
+  context. On desktop the map is above the levers; the Tab key follows that only where the browser
+  supports `reading-flow`, elsewhere it keeps the mobile order (accepted, the cards are independent).
 - "+ Add stop" adds a Stop field between From and To; the stop shows on the map and in the
   calculation, and "Direct flight" appears as a lever.
 - Airport input accepts city names, airport names and IATA codes, with fuzzy matching and
@@ -263,7 +264,8 @@ one way, 660 kg:
   is something around it to recognize; on the longest routes the edge of the globe is in view.
 - Flights as great-circle arcs, drawn in once; the caption gives the shortest distance and says that
   aircraft usually fly a little farther, rather than showing a fake track.
-- Recognized borders are solid lines, disputed ones dashed: the map takes no side.
+- Recognized borders are solid lines, disputed ones dashed. Which are which follows the ISO view of
+  Natural Earth, plus four borders from its file of disputed areas (`data-pipeline/map/`).
 - Map is supporting, not required: the result is fully usable without it (and for screen readers).
 
 ## Visual tone

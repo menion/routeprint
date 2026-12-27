@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { airportsFromCoords } from '@routeprint/engine';
-import { geoArea } from 'd3-geo';
+import { geoArea, geoDistance } from 'd3-geo';
 import { describe, expect, it } from 'vitest';
-import { coversMap, decode, drawRoute, HEIGHT, WIDTH } from '../src/map/draw';
+import { coversMap, decode, drawRoute, HEIGHT, prepare, WIDTH } from '../src/map/draw';
 import type { World } from '../src/map/draw';
 import { DATA_VERSION } from '../src/versions';
 
@@ -11,10 +11,11 @@ function json<T>(path: string): T {
 }
 
 const world = json<World>('../src/map/world.json');
+const outlines = prepare(world);
 const airports = airportsFromCoords(json(`../public/data/${DATA_VERSION}/coords.json`));
 
 function draw(route: string) {
-  return drawRoute(world, route.split('-').map((code) => airports[code]!));
+  return drawRoute(outlines, route.split('-').map((code) => airports[code]!));
 }
 
 describe('map of a route', () => {
@@ -61,6 +62,35 @@ describe('map of a route', () => {
 
   it('is all land on a short flight far from the sea', () => {
     expect(coversMap(draw('XBJ-KDH').land)).toBe(true);
+  });
+
+  it.each(['RAR', 'FUT'])('has an island under the airport %s', (code) => {
+    const { lat, lon } = airports[code]!;
+    const nearest = Math.min(...world.land.flatMap(([ring]) => {
+      return decode(ring!, world.scale).map((point) => geoDistance(point, [lon, lat]));
+    }));
+    // About 25 km.
+    expect(nearest).toBeLessThan(0.004);
+  });
+
+  it.each(['RAR-AIT', 'MLE-GAN'])('shows land between the small islands of %s', (route) => {
+    expect(draw(route).land).not.toBe('');
+  });
+
+  it.each([
+    ['Morocco and Western Sahara, at the coast', [-13.17, 27.67]],
+    ['Abkhazia', [41.9, 42.75]],
+    ['South Ossetia', [44.1, 42.1]],
+    ['Transnistria', [29.31, 47.12]],
+    ['Northern Cyprus', [33.4, 35.15]],
+  ] as [string, [number, number]][])('draws the disputed border of %s apart from the others', (_, place) => {
+    function distance(lines: number[][]): number {
+      return Math.min(...lines.flatMap((steps) => {
+        return decode(steps, world.scale).map((point) => geoDistance(point, place));
+      }));
+    }
+    expect(distance(world.disputed)).toBeLessThan(0.02);
+    expect(distance(world.disputed)).toBeLessThan(distance(world.borders));
   });
 
   it('has enough points on borders along a parallel, which is not the shortest way', () => {

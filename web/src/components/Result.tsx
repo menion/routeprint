@@ -53,7 +53,7 @@ export default function Result({
 
   // The way there: a return repeats its flights.
   const wayThere = trace.filter(({ leg }) => leg !== undefined && leg < trip.airports.length - 1);
-  const distance = formatNumber(sumSteps(wayThere, 'greatCircle'), locale);
+  const distance = formatNumber(Math.round(sumSteps(wayThere, 'greatCircle')), locale);
 
   const parts = [
     { id: 'combustion', value: perPassenger.combustion },

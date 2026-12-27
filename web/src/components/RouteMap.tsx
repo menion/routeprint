@@ -1,8 +1,8 @@
 import type { LatLon } from '@routeprint/engine';
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { fetchJson } from '../fetchJson';
+import { fetchJson, TIME_LIMIT } from '../fetchJson';
 import { useTranslations } from '../i18n';
-import type { Point, World } from '../map/draw';
+import type { Outlines, Point, World } from '../map/draw';
 import worldUrl from '../map/world.json?url';
 import Help from './Help';
 import SourceLinks from './SourceLinks';
@@ -21,15 +21,24 @@ interface Props {
 
 interface MapData {
   code: typeof import('../map/draw');
-  world: World;
+  outlines: Outlines;
 }
 
 let loading: Promise<MapData> | undefined;
 
-/** Loads code and outlines once; a failed load is tried again on the next call. */
+/**
+ * Loads code and outlines once. The next call after a failed load tries again, but older browsers
+ * remember that the code failed until the page is reloaded.
+ */
 function loadMap(): Promise<MapData> {
-  loading ??= Promise.all([import('../map/draw'), fetchJson<World>(worldUrl)])
-    .then(([code, world]) => ({ code, world }))
+  loading ??= Promise.race([
+    Promise.all([import('../map/draw'), fetchJson<World>(worldUrl)]),
+    // import() has no time limit of its own.
+    new Promise<never>((_, reject) => {
+      setTimeout(() => reject(new Error('Loading the map took too long')), TIME_LIMIT);
+    }),
+  ])
+    .then(([code, world]) => ({ code, outlines: code.prepare(world) }))
     .catch((error: unknown) => {
       loading = undefined;
       throw error;
@@ -49,11 +58,11 @@ export default function RouteMap({ locale, codes, airports, route, caption, sour
       setHasFailed(false);
       loadMap().then(setMap, () => setHasFailed(true));
     }
-    // After a failed load, another trip is a chance to try again.
+    // After a failed load, another trip is a chance to try again, in most browsers.
   }, [key]);
 
   const drawing = useMemo(() => {
-    return map?.code.drawRoute(map.world, codes.map((code) => airports[code]!));
+    return map?.code.drawRoute(map.outlines, codes.map((code) => airports[code]!));
   }, [map, key, airports]);
 
   /** Above or below the airport, away from the nearest other one, so that codes do not overlap. */
