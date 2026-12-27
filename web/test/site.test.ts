@@ -70,6 +70,17 @@ describe('airport search', () => {
     expect(searchAirports(czech, text)[0]?.code).toBe('PRG');
   });
 
+  it('gives the airports of a country for its whole name, a city of that name first', () => {
+    const rows = data<AirportRow[]>('airports.json');
+    const countryOf = new Map(rows.map(([code, , , country]) => [code, country]));
+    const found = searchAirports(toAirports(rows, 'cs'), 'Island');
+    expect(found.map(({ code }) => countryOf.get(code))).toEqual(Array(8).fill('IS'));
+    expect(codes('Niger').map((code) => countryOf.get(code))[0]).toBe('NE');
+    expect(codes('Mexico')[0]).toBe('MEX');
+    expect(codes('Kenya')[0]).toBe('NBO');
+    expect(codes('Salvador')[0]).toBe('SSA');
+  });
+
   it('puts the large airports of a city first, then others with its name', () => {
     expect(codes('London').slice(0, 2).sort()).toEqual(['LGW', 'LHR']);
     expect(codes('New York').slice(0, 3)).toEqual(['JFK', 'LGA', 'EWR']);

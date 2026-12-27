@@ -11,6 +11,15 @@ const { t } = useTranslations(DEFAULT_LOCALE);
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
+    <!-- The chosen theme, as in Page.astro; this page has no stylesheet. -->
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.style.colorScheme = theme;
+        }
+      } catch {}
+    </script>
     <title>{t('site.name')}</title>
     <meta name="description" content={t('site.description')}>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">

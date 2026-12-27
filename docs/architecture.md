@@ -304,7 +304,7 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 - Locale-aware formatting through `Intl` (numbers, units, dates). Calculation is always metric;
   imperial is a display option only.
 - Methodology explanations and source summaries are content files per locale
-  (`content/<locale>/...`, separate from the message catalogs, which the start page, the
+  (`content/<locale>/...`, separate from the message catalogs, which the landing page, the
   planner and My flights send to the browser), English as the reference. A test checks
   that every language has all texts, values, sources and links of the English one.
 - Layout tolerant of longer strings and RTL (logical CSS properties).

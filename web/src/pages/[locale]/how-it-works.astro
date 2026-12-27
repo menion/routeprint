@@ -29,7 +29,7 @@ const cabins = (body: 'narrow' | 'wide'): string => {
   return [economy, premium, business, firstClass].map(exact).join(' / ');
 };
 const link = (id: string): string => {
-  return `<a href="${sourceUrl(locale, id)}">${findSource(id)['title-short']}</a>`;
+  return `<a href="${sourceUrl(locale, id)}" lang="en">${findSource(id)['title-short']}</a>`;
 };
 
 const { high } = nonCo2Values(flight);

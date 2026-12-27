@@ -49,8 +49,8 @@ groups:
           Střední hodnota účinků ve velké výšce a emise průměrného auta na britských silnicích včetně
           výroby paliva (neznámé palivo, listy „Passenger vehicles“ a „WTT- pass vehs & travel- land“).
         license: >-
-          Contains public sector information licensed under the Open Government Licence v3.0. (Obsahuje
-          informace veřejného sektoru zpřístupněné pod touto licencí.)
+          <span lang="en">Contains public sector information licensed under the Open Government Licence
+          v3.0.</span> (Obsahuje informace veřejného sektoru zpřístupněné pod touto licencí.)
       lee-2021:
         use: >-
           Vysoký odhad účinků ve velké výšce: celkové oteplení způsobené letectvím ve srovnání s

@@ -296,8 +296,9 @@ one way, 660 kg:
 - English is the reference. Czech is the second language (2026-12-27); before publishing follow
   German, Spanish, French and Brazilian Portuguese.
 - The language button in the header lists every language by its own name and keeps the page and the
-  trip. The start page `/` opens the language chosen before, else the first one the browser asks for
-  that we have. Every other address opens in its own language, so a shared link never changes.
+  trip; fields that are not submitted yet are lost, as with any other link. The start page `/` opens
+  the language chosen before, else the first one the browser asks for that we have. Every other
+  address opens in its own language, so a shared link never changes.
 - Translations are made with AI and proofread in a second, independent pass. Until a native speaker
   has read one, every page of it says so and links the English version (`web/src/i18n/locales.ts`).
 - No sentence may need a plural form: "Passengers: 3", not "3 passengers". A name filled into a

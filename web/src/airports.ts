@@ -13,7 +13,9 @@ export interface Airport {
   rank: number;
   /** City, airport name and other names, as in the data. */
   placeNames: string[];
-  search: { code: string; city: string; title: string; others: string; all: string };
+  search: {
+    code: string; city: string; title: string; others: string; countries: string[]; all: string;
+  };
 }
 
 // Letters that Unicode does not split into a base letter and an accent.
@@ -45,13 +47,13 @@ function labelOf(code: string, name: string, city: string): string {
 export function toAirports(rows: AirportRow[], locale: string): Airport[] {
   const regions = new Intl.DisplayNames(locale, { type: 'region' });
   const english = new Intl.DisplayNames('en', { type: 'region' });
-  const countries = new Map<string, { name: string; search: string }>();
+  const countries = new Map<string, { name: string; search: string[] }>();
   rows.forEach(([, , , code]) => {
     if (!countries.has(code)) {
       const name = regions.of(code) ?? code;
       // The cities are in English, so people may type the country in English too.
       const names = new Set([name, english.of(code) ?? code].map(normalize));
-      countries.set(code, { name, search: [...names, COUNTRY_ALIASES[code] ?? ''].join(' ') });
+      countries.set(code, { name, search: [...names, COUNTRY_ALIASES[code] ?? ''].filter(Boolean) });
     }
   });
   return rows.map(([code, name, city, countryCode, rank, others]) => {
@@ -70,7 +72,8 @@ export function toAirports(rows: AirportRow[], locale: string): Airport[] {
         city: search.city,
         title: ` ${title}`,
         others: ` ${search.others}`,
-        all: ` ${[search.code, title, search.others, country.search].filter(Boolean).join(' ')}`,
+        countries: country.search,
+        all: ` ${[search.code, title, search.others, ...country.search].filter(Boolean).join(' ')}`,
       },
     };
   });
@@ -109,6 +112,10 @@ function score({ search }: Airport, query: string, words: string[]): number | un
   }
   if (search.city === query) {
     return 1;
+  }
+  // After a city: Salvador is in Brazil. In the country, airports named after it go first: Mexico City.
+  if (search.countries.includes(query)) {
+    return `${search.title}${search.others}`.includes(` ${query}`) ? 1.2 : 1.4;
   }
   if (search.city.startsWith(query)) {
     return 2;

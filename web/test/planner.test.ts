@@ -100,7 +100,6 @@ describe('numbers for reading', () => {
       return { format: (value: number) => value.toLocaleString(locale) } as Intl.NumberFormat;
     });
     expect(formatMassRange(420, 1080, 'cs')).toBe('0,42–1,1 t');
-    vi.restoreAllMocks();
   });
 
   it('writes a change with its sign, rounded once', () => {
@@ -118,7 +117,10 @@ describe('numbers for reading', () => {
   });
 });
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 async function load() {
   vi.stubGlobal('fetch', async (path: string) => Response.json(path.startsWith('/data/methodology')
