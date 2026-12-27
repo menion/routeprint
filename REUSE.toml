@@ -31,6 +31,13 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2026 Menion", "Google LLC"]
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
+# Natural Earth: public domain, simplified by data-pipeline/map.
+[[annotations]]
+path = "web/src/map/world.json"
+precedence = "override"
+SPDX-FileCopyrightText = "Natural Earth contributors"
+SPDX-License-Identifier = "CC0-1.0"
+
 # OurAirports: released to the public domain.
 [[annotations]]
 path = ["web/public/data/**/airports.json", "web/public/data/**/coords.json"]

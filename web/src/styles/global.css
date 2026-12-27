@@ -17,6 +17,7 @@
   --rp-cat-1: light-dark(#4f7fb0, #6e9bcb);
   --rp-cat-2: light-dark(#9dbbd9, #a9c4e0);
   --rp-cat-3: light-dark(#b89b62, #c8ae7c);
+  --rp-map-land: light-dark(#c3d3e3, #34496a);
   --rp-accent-strong: light-dark(#2f5e8c, #4a78a8);
   --rp-accent-strong-hover: light-dark(#244b72, #3d6fa3);
   --rp-on-accent: #ffffff;
@@ -177,7 +178,7 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 .rp-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rp-s2) var(--rp-s3); font-size: var(--rp-t-sm); color: var(--rp-ink-2); }
 .rp-columns { display: grid; gap: var(--rp-s4); align-items: start; }
 .rp-columns > * { min-width: 0; }
-.rp-side { display: flex; flex-direction: column; gap: var(--rp-s4); }
+.rp-side { display: flex; flex-direction: column; gap: var(--rp-s4); reading-flow: flex-visual; }
 .rp-side .rp-card { display: flex; flex-direction: column; gap: var(--rp-s2); }
 .rp-side-title { font-size: var(--rp-t-md); font-weight: 650; }
 .rp-levers, .rp-context { margin: 0; padding: 0; list-style: none; font-size: var(--rp-t-sm); }
@@ -193,12 +194,35 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 .rp-context-world { background: var(--rp-ink-3); }
 .rp-side .rp-with-help p { font-size: var(--rp-t-sm); }
 
+.rp-map { container-type: inline-size; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 380 / 240; border-radius: var(--rp-radius-sm); overflow: hidden; background: var(--rp-surface-2); }
+.rp-map-globe { fill: none; stroke: var(--rp-border-control); }
+.rp-map svg { display: block; width: 100%; height: 100%; animation: rp-fade 300ms ease-out; }
+.rp-map-land { fill: var(--rp-map-land); }
+.rp-map-lake { fill: var(--rp-surface-2); }
+.rp-map-border { fill: none; stroke: var(--rp-surface-2); stroke-width: 0.8; }
+.rp-map-border.is-disputed { stroke-dasharray: 2 2; }
+.rp-map-route { fill: none; stroke: var(--rp-accent); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; animation: rp-draw 900ms ease-out; }
+.rp-map circle { fill: var(--rp-surface); stroke: var(--rp-accent); stroke-width: 2.2; }
+.rp-map text { fill: var(--rp-ink); font-size: 12px; font-weight: 650; text-anchor: middle; paint-order: stroke; stroke: var(--rp-surface); stroke-width: 3px; stroke-linejoin: round; }
+/* The map grows and shrinks with its card; codes, dots and lines keep about the same size. */
+@container (min-width: 560px) {
+  .rp-map text { font-size: 8px; stroke-width: 2px; }
+  .rp-map circle { r: 2.6px; stroke-width: 1.4; }
+  .rp-map-route { stroke-width: 1.4; }
+  .rp-map-border { stroke-width: 0.5; }
+}
+@container (max-width: 379px) { .rp-map text { font-size: 15px; } }
+@container (max-width: 300px) { .rp-map text { font-size: 18px; } }
+@keyframes rp-fade { from { opacity: 0; } }
+@keyframes rp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
 @media (max-width: 359px) {
   .rp-levers .rp-with-help { grid-column: 1 / -1; }
 }
 
 @media (min-width: 900px) {
   .rp-columns { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .rp-map-card { order: -1; }
 }
 
 /* Landing page */
@@ -242,4 +266,5 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+  .rp-map svg, .rp-map-route { animation: none; }
 }

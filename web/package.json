@@ -13,6 +13,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/d3-geo": "^3.1.1",
     "@types/node": "^24.19.5",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
@@ -21,6 +22,7 @@
     "@astrojs/preact": "^6.1.7",
     "@routeprint/engine": "^0.1.0",
     "astro": "^7.5.3",
+    "d3-geo": "^3.1.2",
     "preact": "^11.3.0",
     "yaml": "^2.9.1"
   }
