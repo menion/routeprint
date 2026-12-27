@@ -38,7 +38,7 @@ CO₂e sčítá CO₂ a další vlivy na klima. Vyjadřuje je jako množství CO
 
 ## S jakým letadlem počítáme
 
-Letové řády leteckých společností nejsou otevřená data, takže nevíme, které letadlo na vaší trase létá. Když žádné není vybrané, použije se letadlo obvyklé pro uletěnou vzdálenost (zdroj: {source.defaultAircraft}):
+Letové řády leteckých společností nejsou otevřená data, takže nevíme, které letadlo na vaší trase létá. Pokud si žádné nevyberete, použije se letadlo obvyklé pro uletěnou vzdálenost (zdroj: {source.defaultAircraft}):
 
 | Uletěná vzdálenost | Letadlo |
 |---|---|

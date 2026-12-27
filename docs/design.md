@@ -109,9 +109,9 @@ Planner page (desktop: two columns; mobile order in brackets):
 +-------------------------------------+-------------------------+
 | (1) RESULT, CALCULATION             | (3) MAP                 |
 | [plain sentence giving meaning, D3] |                         |
-| 660 kg CO2e  per passenger, one way | (2) WHAT CHANGES THIS   |
+| 660 kg CO₂e  per passenger, one way | (2) WHAT CHANGES THIS   |
 | Range 0.42–1.1 t …              (?) | Business   2.6 t +300%  |
-| [CO2 only | Recommended | High]     | Return     1.3 t +100%  |
+| [CO₂ only | Recommended | High]     | Return     1.3 t +100%  |
 | ████████ ███ ██████  breakdown      | One stop   710 kg +8%   |
 | [Share] [Add to my flights]         |                         |
 | > How is this calculated?           | (4) IN CONTEXT          |
@@ -149,7 +149,7 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
 | Number | Right below the headline: default methodology, two significant figures, unit and per-passenger scope always stated; a line below it says what CO₂e means |
 | Year calendar | Twelve months, filled up to the day in the headline; full when the trip takes a whole yearly budget or more |
 | Range | Low–high from the switchable assumptions, shown next to the number, never hidden |
-| Assumption switch | Three short labels — "CO2 only · Recommended · High" — the full explanation behind each "?" |
+| Assumption switch | Three short labels — "CO₂ only · Recommended · High" — the full explanation behind each "?" |
 | Breakdown bar | Stacked by scope layer (fuel burn, fuel production, non-CO2). Until phase 2, the legend lists "Aircraft and airport life cycle — not counted yet" with a "?", and no bar segment, so the full scope is visible without implying a number |
 | Precision note | What was assumed because the user did not specify it, or because the reference aircraft has no such cabin (priced by seat area) |
 
