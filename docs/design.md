@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-12-27 (My flights). Owner: Menion.
+Status: draft, updated 2026-12-27 (languages). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -82,8 +82,8 @@ The calculator is split over two pages (D6): a light landing page and a separate
 | Privacy | What "No tracking" means (D7), what stays in the browser, what the hosting provider sees (the address of a result contains the trip) |
 
 The main navigation holds My flights, How it works, Sources and About; the footer repeats them and
-adds Privacy. On phones it is in a second row under the name and the theme button; the Tab key follows
-that only where the browser supports `reading-flow`, elsewhere the theme button comes last (accepted).
+adds Privacy. On phones it is in a second row under the name and the two buttons; the Tab key follows
+that only where the browser supports `reading-flow`, elsewhere the buttons come last (accepted).
 The texts of How it works, Sources, About and Privacy are in `content/<locale>/`; values in How it
 works are filled in from the methodology files when the site is built, so they cannot differ from the
 calculation.
@@ -105,12 +105,12 @@ Planner page (desktop: two columns; mobile order in brackets):
 ```
 +---------------------------------------------------------------+
 | Prague (PRG) → New York (JFK)                     [Edit trip] |  summary bar
-| One way · Economy · 1 passenger                               |
+| One way · Economy · Passengers: 1                             |
 +-------------------------------------+-------------------------+
 | (1) RESULT, CALCULATION             | (3) MAP                 |
 | [plain sentence giving meaning, D3] |                         |
 | 660 kg CO2e  per passenger, one way | (2) WHAT CHANGES THIS   |
-| Range 0.42 – 1.1 t …            (?) | Business   2.6 t +300%  |
+| Range 0.42–1.1 t …              (?) | Business   2.6 t +300%  |
 | [CO2 only | Recommended | High]     | Return     1.3 t +100%  |
 | ████████ ███ ██████  breakdown      | One stop   710 kg +8%   |
 | [Share] [Add to my flights]         |                         |
@@ -293,7 +293,17 @@ one way, 660 kg:
 
 ## Internationalisation (UX side)
 
-- English first; locale switcher prepared but hidden until a second locale is complete.
+- English is the reference. Czech is the second language (2026-12-27); before publishing follow
+  German, Spanish, French and Brazilian Portuguese.
+- The language button in the header lists every language by its own name and keeps the page and the
+  trip; fields that are not submitted yet are lost, as with any other link. The start page `/` opens
+  the language chosen before, else the first one the browser asks for that we have. Every other
+  address opens in its own language, so a shared link never changes.
+- Translations are made with AI and proofread in a second, independent pass. Until a native speaker
+  has read one, every page of it says so and links the English version (`web/src/i18n/locales.ts`).
+- No sentence may need a plural form: "Passengers: 3", not "3 passengers". A name filled into a
+  sentence stands where it needs no inflection: "With a stop: Amsterdam", if a language needs it.
+- Titles of sources stay in their original language.
 - Units: metric by default, imperial as a display preference; kg/t switch at a consistent
   threshold in every locale.
 - Avoid text in images; allow 30–40% string expansion; test with a pseudo-locale in CI.
@@ -344,7 +354,7 @@ undermine trust in every number on the site.
 | # | Question | Proposal |
 |---|---|---|
 | D1 | Default display: one-way or return? | **Decided: one way** as the default; return is one tap away and doubles the trip |
-| D2 | Unit of the number for long trips: kg or t? | kg below 1,000, t above, consistently. Round to two significant figures first, then pick the unit (995 kg → "1 t"). A range uses the unit of its upper end ("420 kg – 1.1 t" becomes "0.42 – 1.1 t") |
+| D2 | Unit of the number for long trips: kg or t? | kg below 1,000, t above, consistently. Round to two significant figures first, then pick the unit (995 kg → "1 t"). A range uses the unit of its upper end ("420 kg – 1.1 t" becomes "0.42–1.1 t"), written as usual in the language |
 | D3 | Which context reference points? | **Decided** (2026-12-25, see "Context and comparisons"): 1.5 °C personal budget 1.7 t in 2030 (Hot or Cool 2025) for the meaning line; a bar for the global average person (6.6 t, EDGAR), average-car kilometres in words (0.21 kg/km, UK Government 2025); the visitor's country later |
 | D4 | High-estimate label for non-CO2 3.0 | **Decided: "High"** as the short switch label; the full wording sits behind its "?" |
 | D5 | Logo, typeface and exact colour tokens | Direction set (blue, pastel, calm); finalise after the clickable prototype |

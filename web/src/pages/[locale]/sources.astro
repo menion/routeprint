@@ -1,15 +1,15 @@
 ---
 import { parse } from 'yaml';
-import file from '../../../../content/en/sources.yaml?raw';
-import { useTranslations } from '../../i18n';
+import { readSources } from '../../content';
+import { localePaths, useTranslations } from '../../i18n';
 import Article from '../../layouts/Article.astro';
-import { findSource } from '../../sources';
+import { findSource, LICENSES } from '../../sources';
+
+export const getStaticPaths = localePaths;
 
 interface SourcesText {
   title: string;
   lead: string;
-  /** Links by the name of a license. */
-  licenses: Record<string, string>;
   groups: {
     title: string;
     /** Only where another page links to the group. */
@@ -19,9 +19,14 @@ interface SourcesText {
 }
 
 const { locale, t } = useTranslations(Astro.currentLocale);
-const { title, lead, licenses, groups } = parse(file) as SourcesText;
+const { title, lead, groups } = parse(readSources(locale)) as SourcesText;
 const list = new Intl.ListFormat(locale);
-const licenseNames = new RegExp(`(${Object.keys(licenses).join('|')})`);
+const licenseNames = new RegExp(`(${Object.keys(LICENSES).join('|')})`, 'g');
+/** The license as HTML, with links. */
+const licenseOf = (license: string): string => {
+  return t('sources.license', { license })
+    .replace(licenseNames, (name) => `<a href="${LICENSES[name]}">${name}</a>`);
+};
 
 /** The authors, only the first one when there are many. */
 function authorsOf({ author }: ReturnType<typeof findSource>): string {
@@ -39,14 +44,10 @@ function authorsOf({ author }: ReturnType<typeof findSource>): string {
           const year = source.issued?.['date-parts'][0]?.[0];
           return (
             <li id={id}>
-              <h3><a href={source.URL}>{source.title}</a></h3>
+              <h3><a href={source.URL} lang="en">{source.title}</a></h3>
               <p class="rp-hint">{authorsOf(source)}{year && `, ${year}`}</p>
               <p>{use}</p>
-              <p class="rp-hint">
-                {t('sources.license', { license }).split(licenseNames).map((part) => (
-                  licenses[part] ? <a href={licenses[part]}>{part}</a> : part
-                ))}
-              </p>
+              <p class="rp-hint" set:html={licenseOf(license)} />
             </li>
           );
         })}

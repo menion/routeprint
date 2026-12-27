@@ -1,0 +1,8 @@
+---
+import { catalogOf, MESSAGES_ID, useTranslations } from '.';
+
+// For pages with components that run in the browser.
+const { locale } = useTranslations(Astro.currentLocale);
+const json = JSON.stringify(catalogOf(locale)).replaceAll('<', '\\u003c');
+---
+<script is:inline type="application/json" id={MESSAGES_ID} set:html={json}></script>

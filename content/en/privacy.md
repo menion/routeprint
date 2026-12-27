@@ -14,7 +14,7 @@ lead: Routeprint does not track you. This page says what that means, and what ou
 
 - The calculation runs in your browser. We do not store your trips.
 - If you add flights to [My flights](/en/my-flights), your browser keeps the list: the airports, the date, the cabin and the aircraft if you chose one. It is not sent to us. Opening a flight from it loads the address of its result, see below; the date is not part of it. You can delete single flights on that page. An exported file goes only where you save it.
-- If you switch between the light and dark theme, your browser remembers the choice. It is not sent to us.
+- If you switch between the light and dark theme or choose a language, your browser remembers the choice. The saved choice is not sent to us, but the language of a page is part of its address.
 - Clearing the site data in your browser removes all of this.
 
 ## What the hosting provider sees

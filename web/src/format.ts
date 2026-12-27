@@ -10,11 +10,14 @@ export function formatMass(kg: number, locale: string): string {
   return `${formatNumber(isTonnes ? value / 1000 : value, locale)} ${isTonnes ? 't' : 'kg'}`;
 }
 
-/** Both ends in the unit of the upper one: "0.42 – 1.1 t". */
+/** Both ends in the unit of the upper one: "0.42–1.1 t". */
 export function formatMassRange(low: number, high: number, locale: string): string {
   const isTonnes = toTwoFigures(high) >= 1000;
-  const ends = [low, high].map((kg) => formatNumber(toTwoFigures(kg) / (isTonnes ? 1000 : 1), locale));
-  return `${ends.join(' – ')} ${isTonnes ? 't' : 'kg'}`;
+  const [from, to] = [low, high].map((kg) => toTwoFigures(kg) / (isTonnes ? 1000 : 1));
+  const format = new Intl.NumberFormat(locale);
+  // Firefox before 116 has no formatRange.
+  const range = format.formatRange?.(from!, to!) ?? `${format.format(from!)}–${format.format(to!)}`;
+  return `${range} ${isTonnes ? 't' : 'kg'}`;
 }
 
 /** A calculation value: whole numbers from 1,000, else four significant digits. */

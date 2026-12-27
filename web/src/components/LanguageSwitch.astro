@@ -1,0 +1,49 @@
+---
+import { useTranslations } from '../i18n';
+import { LOCALES } from '../i18n/locales';
+
+interface Props {
+  /** Address of the current page in a language. */
+  pathIn: (locale: string) => string;
+}
+
+const { pathIn } = Astro.props;
+const { locale, t } = useTranslations(Astro.currentLocale);
+const code = locale.toUpperCase();
+---
+<button
+  class="rp-icon-btn rp-language"
+  type="button"
+  popovertarget="languages"
+  aria-label={t('language.button', { name: `${LOCALES[locale]!.name} (${code})` })}
+>
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><ellipse cx="10" cy="10" rx="3.4" ry="7.5"></ellipse><path d="M2.5 10h15"></path></svg>
+  {code}
+</button>
+<nav class="rp-languages" id="languages" popover="auto" aria-label={t('language.title')}>
+  {Object.entries(LOCALES).map(([id, { name }]) => (
+    <a href={pathIn(id)} lang={id} hreflang={id} data-locale={id} aria-current={id === locale ? 'true' : undefined}>{name}</a>
+  ))}
+</nav>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[data-locale]').forEach((link) => {
+    // The planner changes the address without loading a page, so the trip is read only when the
+    // link is about to be used; a new tab or a copied address gets it too.
+    ['pointerdown', 'focus', 'click'].forEach((event) => link.addEventListener(event, () => {
+      link.search = location.search;
+      link.hash = location.hash;
+    }));
+  });
+  document.querySelectorAll<HTMLAnchorElement>('#languages a').forEach((link) => {
+    link.addEventListener('click', () => {
+      // The current language with a # in the address does not load a page.
+      link.closest<HTMLElement>('[popover]')?.hidePopover?.();
+      try {
+        localStorage.setItem('locale', link.dataset['locale']!);
+      } catch {
+        // Storage is blocked: the start page goes by the language of the browser.
+      }
+    });
+  });
+</script>

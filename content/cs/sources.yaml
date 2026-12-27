@@ -1,0 +1,103 @@
+# Texts of the Sources page: use and license of each entry in sources/bibliography.json.
+title: Zdroje
+lead: >-
+  Každá hodnota v našem výpočtu pochází z některé z těchto publikací nebo datových sad, nebo je to
+  rozhodnutí, které vysvětlujeme. Je tu uvedený i zdroj mapy. Názvy zdrojů nepřekládáme.
+# The names of licenses in web/src/sources.ts become links.
+groups:
+  - title: Výpočet
+    sources:
+      ourairports:
+        use: Názvy a poloha letišť.
+        license: Volné dílo (public domain)
+      iugg-mean-radius:
+        use: Poloměr Země, pro nejkratší vzdálenost mezi dvěma letišti.
+        license: Bez otevřené licence; uvádíme jen hodnotu
+      teoh-adsb-distance:
+        use: O kolik víc letadla uletí oproti nejkratší vzdálenosti, změřeno podle signálů, které vysílají.
+        license: CC BY 4.0
+      pycontrails-ps:
+        use: Palivo, které každý typ letadla spálí na danou vzdálenost. Simulovali jsme ho tímto modelem.
+        license: Apache License 2.0
+      poll-schumann-2021-1:
+        use: Metoda, na které stojí model spotřeby paliva, první část.
+        license: Bez otevřené licence; uvádíme jen metodu
+      poll-schumann-2021-2:
+        use: Metoda, na které stojí model spotřeby paliva, druhá část, s hodnotami pro každý typ letadla.
+        license: Bez otevřené licence; uvádíme jen metodu
+      dray-2024:
+        use: Kolik nákladu na palubě předpokládáme při simulaci paliva, tak jak je to zahrnuté v modelu spotřeby paliva.
+        license: CC BY 4.0
+      icao-annex-16-2:
+        use: Standardní doby pojíždění a vzletu, pro palivo spálené v okolí letiště.
+        license: Bez otevřené licence; uvádíme jen hodnoty
+      bts-t100-2025:
+        use: >-
+          Jak se užitečné zatížení letu dělí mezi cestující a náklad, podle letů do Spojených států, z nich a v
+          jejich rámci.
+        license: Dílo vlády USA
+      iata-rp-1726:
+        use: Kolik místa zabírá sedadlo v každé třídě, podle dokumentace modelu Travel Impact Model od Googlu.
+        license: Bez otevřené licence; uvádíme jen hodnoty
+      tim-readme:
+        use: >-
+          CO2 ze spalování paliva a emise z jeho výroby, podíl obsazených sedadel a údaje, se kterými
+          naše výsledky porovnáváme.
+        license: CC BY 4.0 pro dokumentaci, CC BY-SA 4.0 pro údaje
+      uk-desnz-2025:
+        use: >-
+          Střední hodnota účinků ve velké výšce a emise průměrného auta na britských silnicích včetně
+          výroby paliva (neznámé palivo, listy „Passenger vehicles“ a „WTT- pass vehs & travel- land“).
+        license: >-
+          <span lang="en">Contains public sector information licensed under the Open Government Licence
+          v3.0.</span> (Obsahuje informace veřejného sektoru zpřístupněné pod touto licencí.)
+      lee-2021:
+        use: >-
+          Vysoký odhad účinků ve velké výšce: celkové oteplení způsobené letectvím ve srovnání s
+          oteplením, které způsobuje jeho CO2.
+        license: Bez otevřené licence; uvádíme jen hodnoty
+  - title: Srovnání
+    sources:
+      hot-or-cool-2025:
+        use: Roční klimatický rozpočet jednoho člověka, obrázek ES3 a strana 29.
+        license: Bez otevřené licence; uvádíme jen hodnotu
+      edgar-2025:
+        use: Roční emise na osobu ve světovém průměru, strana 21 a tabulka 1.
+        license: CC BY 4.0
+  - title: Sedadla v letadlech
+    id: aircraft-seats
+    sources:
+      boeing-d6-38a004:
+        use: Počet sedadel v letadle Boeing 737 MAX 8, strana 2-18.
+        license: Bez otevřené licence; uvádíme jen čísla
+      boeing-d6-58333:
+        use: Počet sedadel v letadle Boeing 787-9, strana 2-11.
+        license: Bez otevřené licence; uvádíme jen čísla
+      boeing-d6-58329-2:
+        use: Počet sedadel v letadle Boeing 777-300ER, strana 2-12.
+        license: Bez otevřené licence; uvádíme jen čísla
+      airbus-ac-a330:
+        use: Počet sedadel v letadle Airbus A330, oddíl 2-4-1.
+        license: Bez otevřené licence; uvádíme jen čísla
+      airbus-ac-a350:
+        use: Počet sedadel v letadle Airbus A350, oddíl 2-4-0.
+        license: Bez otevřené licence; uvádíme jen čísla
+      routeprint-narrow-layout:
+        use: Počet sedadel v letadlech Airbus A320, Airbus A320neo a Boeing 737-800.
+        license: CC BY 4.0
+  - title: Mapa
+    sources:
+      natural-earth:
+        use: >-
+          Pobřeží, velká jezera a hranice na mapě trasy. Hranice, které jsou sporné nebo nejsou všeobecně
+          uznávané, jsou čárkované. Které to jsou, určuje mezinárodní pohled (ISO) v datech Natural Earth
+          spolu s několika čarami z jejich dat o sporných územích. Mapa výpočet neovlivňuje.
+        license: Volné dílo (public domain)
+  - title: Naše vlastní rozhodnutí
+    sources:
+      routeprint-methodology:
+        use: Jak kombinujeme hodnoty z jiných zdrojů, a dolní mez rozmezí, která vynechává účinky ve velké výšce.
+        license: CC BY 4.0
+      routeprint-a9:
+        use: Obvyklé letadlo pro každou vzdálenost.
+        license: CC BY 4.0
