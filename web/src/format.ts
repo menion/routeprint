@@ -3,11 +3,11 @@ export function toTwoFigures(value: number): number {
   return Number(value.toPrecision(2));
 }
 
-/** A footprint for reading: "660 kg", "1.1 t". */
+/** A footprint for reading: "660 kg", "1.1 t"; the unit stays on the line of its number. */
 export function formatMass(kg: number, locale: string): string {
   const value = toTwoFigures(kg);
   const isTonnes = value >= 1000;
-  return `${formatNumber(isTonnes ? value / 1000 : value, locale)} ${isTonnes ? 't' : 'kg'}`;
+  return `${formatNumber(isTonnes ? value / 1000 : value, locale)}\u00a0${isTonnes ? 't' : 'kg'}`;
 }
 
 /** Both ends in the unit of the upper one: "0.42–1.1 t". */
@@ -17,7 +17,7 @@ export function formatMassRange(low: number, high: number, locale: string): stri
   const format = new Intl.NumberFormat(locale);
   // Firefox before 116 has no formatRange.
   const range = format.formatRange?.(from!, to!) ?? `${format.format(from!)}–${format.format(to!)}`;
-  return `${range} ${isTonnes ? 't' : 'kg'}`;
+  return `${range}\u00a0${isTonnes ? 't' : 'kg'}`;
 }
 
 /** A calculation value: whole numbers from 1,000, else four significant digits. */

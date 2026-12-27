@@ -109,9 +109,9 @@ Planner page (desktop: two columns; mobile order in brackets):
 +-------------------------------------+-------------------------+
 | (1) RESULT, CALCULATION             | (3) MAP                 |
 | [plain sentence giving meaning, D3] |                         |
-| 660 kg CO2e  per passenger, one way | (2) WHAT CHANGES THIS   |
+| 660 kg CO₂e  per passenger, one way | (2) WHAT CHANGES THIS   |
 | Range 0.42–1.1 t …              (?) | Business   2.6 t +300%  |
-| [CO2 only | Recommended | High]     | Return     1.3 t +100%  |
+| [CO₂ only | Recommended | High]     | Return     1.3 t +100%  |
 | ████████ ███ ██████  breakdown      | One stop   710 kg +8%   |
 | [Share] [Add to my flights]         |                         |
 | > How is this calculated?           | (4) IN CONTEXT          |
@@ -146,10 +146,10 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
 | Element | Rule |
 |---|---|
 | Headline | One plain sentence comparing the number with the yearly 1.5 °C personal budget (D3); above 100 % it says how many yearly budgets the trip takes |
-| Number | Right below the headline: default methodology, two significant figures, unit and per-passenger scope always stated |
+| Number | Right below the headline: default methodology, two significant figures, unit and per-passenger scope always stated; a line below it says what CO₂e means |
 | Year calendar | Twelve months, filled up to the day in the headline; full when the trip takes a whole yearly budget or more |
 | Range | Low–high from the switchable assumptions, shown next to the number, never hidden |
-| Assumption switch | Three short labels — "CO2 only · Recommended · High" — the full explanation behind each "?" |
+| Assumption switch | Three short labels — "CO₂ only · Recommended · High" — the full explanation behind each "?" |
 | Breakdown bar | Stacked by scope layer (fuel burn, fuel production, non-CO2). Until phase 2, the legend lists "Aircraft and airport life cycle — not counted yet" with a "?", and no bar segment, so the full scope is visible without implying a number |
 | Precision note | What was assumed because the user did not specify it, or because the reference aircraft has no such cabin (priced by seat area) |
 
@@ -305,7 +305,15 @@ one way, 660 kg:
   sentence stands where it needs no inflection: "With a stop: Amsterdam", if a language needs it.
 - Cities have their name in the page language ("Praha (PRG)"), the English one where none is known;
   the search accepts both. Airport names stay in English.
+- Form of address, in translations: speak to the user about their trip and their choices ("your
+  trip", "choose an airport"); state impersonally how the calculation works and what a number means
+  ("the emissions of producing the fuel are added"); say "we" for our decisions, for promises and for
+  what we do not know ("we do not know which aircraft flies this route"). The English text may say
+  "we" for a step of the calculation; a translation does not follow it there.
 - Titles of sources stay in their original language.
+- Texts write CO₂ and CO₂e, "CO₂ equivalent", with a subscript 2. A line below the first main
+  number of a page says what CO₂e means, as most people do not know the "e". The space between a
+  number and its unit is a no-break space.
 - Units: metric by default, imperial as a display preference; kg/t switch at a consistent
   threshold in every locale.
 - Avoid text in images; allow 30–40% string expansion; test with a pseudo-locale in CI.
@@ -318,7 +326,8 @@ if people use it).
 - **Adding:** "Add to my flights" below a result asks for the date, filled in with today. A return
   trip becomes two flights with their own dates, so a trip over New Year counts in both years.
 - **By year:** total, range and the same budget sentence and months as a result, then the flights.
-  Each can be opened in the planner, moved to another date or deleted, with Undo.
+  The first total has the line on CO₂e below it. Each flight can be opened in the planner, moved to
+  another date or deleted, with Undo.
 - **One person, one method:** always one passenger, the current methodology and data, and the
   recommended high-altitude value, whatever the link of the result had. Otherwise years could not be
   compared. The page says so, and that old flights are likely underestimated.

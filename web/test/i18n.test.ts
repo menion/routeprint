@@ -27,6 +27,14 @@ it('has texts for exactly the languages on the list', () => {
   expect(readdirSync(content).sort()).toEqual(Object.keys(LOCALES).sort());
 });
 
+it.each(Object.keys(LOCALES))('writes CO₂ with a subscript and keeps units on the line of their number: %s', (locale) => {
+  const texts = files(locale).map((file) => [file, read(locale, file)] as const);
+  [...Object.entries(catalogOf(locale)), ...texts].forEach(([name, text]) => {
+    // Not \s, which is also the no-break space.
+    expect(text, name).not.toMatch(/CO2|[\d}][ \r\n]+(km|kg|t|°C)(?!\p{L})/u);
+  });
+});
+
 describe.each(Object.keys(LOCALES).filter((id) => id !== DEFAULT_LOCALE))('texts in %s', (locale) => {
   const original = catalogOf(DEFAULT_LOCALE);
   const translated = catalogOf(locale);

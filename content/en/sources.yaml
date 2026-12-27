@@ -41,7 +41,7 @@ groups:
         license: No open license; we cite only the values
       tim-readme:
         use: >-
-          CO2 from burning fuel and emissions from producing it, the share of occupied seats, and the
+          CO₂ from burning fuel and emissions from producing it, the share of occupied seats, and the
           figures we compare our results with.
         license: CC BY 4.0 for the documentation, CC BY-SA 4.0 for the figures
       uk-desnz-2025:
@@ -54,7 +54,7 @@ groups:
       lee-2021:
         use: >-
           The high estimate for high-altitude effects: the warming caused by aviation in total, compared
-          with the warming from its CO2.
+          with the warming from its CO₂.
         license: No open license; we cite only the values
   - title: Comparisons
     sources:

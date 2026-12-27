@@ -108,6 +108,8 @@ export default function MyFlights({ locale }: { locale: string }) {
       return { year, rows, total: sum('total'), low: sum('low'), high: sum('high') };
     });
   }, [flights, data]);
+  // CO₂e is explained once, with the first number.
+  const firstYear = years.find(({ total }) => total > 0)?.year;
 
   /** False when the browser did not store the change. */
   function change(changeList: (list: Flight[]) => Flight[]): boolean {
@@ -328,9 +330,11 @@ export default function MyFlights({ locale }: { locale: string }) {
                   <p class="rp-number"><strong>{formatMass(total, locale)}</strong> {t('flights.total')}</p>
                   <Help id={`help-total-${year}`} label={t('help.number')}>
                     <p>{t('flights.totalText')}</p>
+                    <p>{t('help.co2e')}</p>
                     <SourceLinks locale={locale} ids={['routeprint-methodology']} />
                   </Help>
                 </div>
+                {year === firstYear && <p class="rp-hint">{t('result.co2e')}</p>}
                 <div class="rp-with-help">
                   <p class="rp-range">{t('result.range', { range: formatMassRange(low, high, locale) })}</p>
                   <Help id={`help-range-${year}`} label={t('help.range')}>

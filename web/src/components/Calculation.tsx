@@ -29,7 +29,7 @@ export default function Calculation({ locale, trip, result }: Props) {
       return formatPercent(value, locale);
     }
     const number = formatNumber(value, locale);
-    return unit.startsWith('k') ? `${number} ${unit}` : number;
+    return unit.startsWith('k') ? `${number}\u00a0${unit.replace('CO2', 'CO₂')}` : number;
   }
 
   function steps(list: TraceStep[]) {

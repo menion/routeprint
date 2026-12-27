@@ -95,6 +95,7 @@ export default function Result({
             <SourceLinks locale={locale} ids={['routeprint-methodology']} />
           </Help>
         </div>
+        <p class="rp-hint">{t('result.co2e')}</p>
         <div class="rp-with-help">
           <p class="rp-range">
             {t('result.range', { range: formatMassRange(range.low, range.high, locale) })}
