@@ -4,5 +4,11 @@
     "url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
     "retrieved": "2026-12-25",
     "sha256": "6580b6598505f8965c96f48dd2409a5891d18250860ab2b519ca6466d7b2dc5b"
+  },
+  "cities": {
+    "name": "Wikidata",
+    "url": "https://query.wikidata.org/sparql",
+    "retrieved": "2026-12-27",
+    "sha256": "b2756f428f736bd725f6e62bf3615dc9c083f0c314917e802720edebbdffc773"
   }
 }

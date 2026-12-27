@@ -1,20 +1,30 @@
 import { fetchJson } from './fetchJson';
+import { DEFAULT_LOCALE } from './i18n/locales';
 import { DATA_VERSION } from './versions';
 
 /** Columns of airports.json: code, name, city, country, rank (0 = large), other names. */
 export type AirportRow = [string, string, string, string, number, string];
 
+/** City names in another language by airport code, only where they differ from the English ones. */
+export type CityNames = Record<string, string>;
+
 export interface Airport {
   code: string;
   name: string;
-  /** City and code, e.g. "Prague (PRG)"; the airport name where the city is unknown. */
+  /** City in the page language and code, "Praha (PRG)"; the airport name if there is no city. */
   label: string;
   country: string;
   rank: number;
-  /** City, airport name and other names, as in the data. */
+  /** City in both languages, airport name and other names, as in the data. */
   placeNames: string[];
   search: {
-    code: string; city: string; title: string; others: string; countries: string[]; all: string;
+    code: string;
+    /** In the page language and in English. */
+    cities: string[];
+    title: string;
+    others: string;
+    countries: string[];
+    all: string;
   };
 }
 
@@ -44,32 +54,47 @@ function labelOf(code: string, name: string, city: string): string {
   return `${city || name} (${code})`;
 }
 
-export function toAirports(rows: AirportRow[], locale: string): Airport[] {
+export function toAirports(
+  rows: AirportRow[], locale: string, cityNames: CityNames = {},
+): Airport[] {
   const regions = new Intl.DisplayNames(locale, { type: 'region' });
   const english = new Intl.DisplayNames('en', { type: 'region' });
   const countries = new Map<string, { name: string; search: string[] }>();
   rows.forEach(([, , , code]) => {
     if (!countries.has(code)) {
       const name = regions.of(code) ?? code;
-      // The cities are in English, so people may type the country in English too.
+      // The airport names are in English, so people may type the country in English too.
       const names = new Set([name, english.of(code) ?? code].map(normalize));
       countries.set(code, { name, search: [...names, COUNTRY_ALIASES[code] ?? ''].filter(Boolean) });
     }
   });
+  // Tokyo is also among the other names of Narita, so its local name must find Narita too.
+  const localNames = new Map<string, string>();
+  rows.forEach(([code, , city, country]) => {
+    const localCity = cityNames[code];
+    if (localCity) {
+      localNames.set(`${country} ${normalize(city)}`, localCity);
+    }
+  });
   return rows.map(([code, name, city, countryCode, rank, others]) => {
     const country = countries.get(countryCode)!;
-    const search = { code: normalize(code), city: normalize(city), others: normalize(others) };
-    const title = `${search.city} ${normalize(name)}`.trim();
+    const localCity = cityNames[code] ?? city;
+    const cities = [...new Set([localCity, city].map(normalize))].filter(Boolean);
+    const localOthers = others.split(',').map((other) => {
+      return localNames.get(`${countryCode} ${normalize(other)}`) ?? '';
+    });
+    const search = { code: normalize(code), others: normalize([others, ...localOthers].join(' ')) };
+    const title = [...cities, normalize(name)].join(' ');
     return {
       code,
       name,
-      label: labelOf(code, name, city),
+      label: labelOf(code, name, localCity),
       country: country.name,
       rank,
-      placeNames: [city, name, ...others.split(',')],
+      placeNames: [localCity, city, name, ...others.split(',')],
       search: {
         code: search.code,
-        city: search.city,
+        cities,
         title: ` ${title}`,
         others: ` ${search.others}`,
         countries: country.search,
@@ -79,30 +104,44 @@ export function toAirports(rows: AirportRow[], locale: string): Airport[] {
   });
 }
 
-let rows: Promise<AirportRow[]> | undefined;
+interface Loaded {
+  rows: AirportRow[];
+  cityNames: CityNames;
+}
+
+let files: Promise<Loaded> | undefined;
 let airports: Promise<Airport[]> | undefined;
 
-/** Loads the file once; a failed load is tried again on the next call. */
-function loadRows(): Promise<AirportRow[]> {
-  rows ??= fetchJson<AirportRow[]>(`/data/${DATA_VERSION}/airports.json`).catch((error: unknown) => {
-    rows = undefined;
+/** Loads the files once; a failed load is tried again on the next call. */
+function loadFiles(locale: string): Promise<Loaded> {
+  const folder = `/data/${DATA_VERSION}`;
+  files ??= Promise.all([
+    fetchJson<AirportRow[]>(`${folder}/airports.json`),
+    locale === DEFAULT_LOCALE ? {} : fetchJson<CityNames>(`${folder}/cities/${locale}.json`),
+  ]).then(([rows, cityNames]) => ({ rows, cityNames })).catch((error: unknown) => {
+    files = undefined;
     throw error;
   });
-  return rows;
+  return files;
 }
 
 /** The airports with everything the search needs. */
 export function loadAirports(locale: string): Promise<Airport[]> {
-  airports ??= loadRows().then((loaded) => toAirports(loaded, locale)).catch((error: unknown) => {
-    airports = undefined;
-    throw error;
-  });
+  airports ??= loadFiles(locale)
+    .then(({ rows, cityNames }) => toAirports(rows, locale, cityNames))
+    .catch((error: unknown) => {
+      airports = undefined;
+      throw error;
+    });
   return airports;
 }
 
 /** Only the labels by code, without the work of preparing the search. */
-export async function loadAirportLabels(): Promise<Map<string, string>> {
-  return new Map((await loadRows()).map(([code, name, city]) => [code, labelOf(code, name, city)]));
+export async function loadAirportLabels(locale: string): Promise<Map<string, string>> {
+  const { rows, cityNames } = await loadFiles(locale);
+  return new Map(rows.map(([code, name, city]) => {
+    return [code, labelOf(code, name, cityNames[code] ?? city)];
+  }));
 }
 
 /** How well an airport fits, 0 is best; undefined when it does not match. */
@@ -110,14 +149,14 @@ function score({ search }: Airport, query: string, words: string[]): number | un
   if (search.code === query) {
     return 0;
   }
-  if (search.city === query) {
+  if (search.cities.includes(query)) {
     return 1;
   }
   // After a city: Salvador is in Brazil. In the country, airports named after it go first: Mexico City.
   if (search.countries.includes(query)) {
     return `${search.title}${search.others}`.includes(` ${query}`) ? 1.2 : 1.4;
   }
-  if (search.city.startsWith(query)) {
+  if (search.cities.some((city) => city.startsWith(query))) {
     return 2;
   }
   if (search.title.includes(` ${query}`)) {
@@ -183,7 +222,9 @@ function typoScore({ search }: Airport, query: string, words: string[]): number 
     allowedTotal += allowed;
   }
   // "Londno" means London rather than East London.
-  const isCityStart = typosToStart(query, search.city, allowedTotal) !== Infinity;
+  const isCityStart = search.cities.some((city) => {
+    return typosToStart(query, city, allowedTotal) !== Infinity;
+  });
   return isCityStart ? total : total + 1;
 }
 
@@ -225,14 +266,16 @@ function placeOf(name: string): string {
 export function resolveAirport(airports: Airport[], text: string): Airport | undefined {
   const query = normalize(text);
   const exact = airports.filter(({ label, search }) => {
-    return label === text || search.code === query || search.city === query;
+    return label === text || search.code === query || search.cities.includes(query)
+      // The label in English, from another page: "Prague (PRG)".
+      || search.cities.some((city) => query === `${city} ${search.code}`);
   });
   const airport = exact[0];
   // Several: "Hue" is a city in Vietnam and the code of an airport in Ethiopia.
   if (!airport || exact.length > 1) {
     return undefined;
   }
-  if (airport.search.city === query) {
+  if (airport.search.cities.includes(query)) {
     return searchAirports(airports, text, 2).length === 1 ? airport : undefined;
   }
   // "Kos" is a Greek island and the code of an airport in Cambodia.

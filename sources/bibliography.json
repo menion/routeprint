@@ -38,6 +38,25 @@
     "URL": "https://ourairports.com/data/"
   },
   {
+    "id": "wikidata",
+    "type": "dataset",
+    "title": "Wikidata: the free knowledge base",
+    "title-short": "Wikidata",
+    "author": [
+      {
+        "literal": "Wikidata contributors"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://www.wikidata.org/"
+  },
+  {
     "id": "natural-earth",
     "type": "dataset",
     "title": "Natural Earth, 1:50m physical and cultural vectors",

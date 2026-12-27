@@ -69,7 +69,10 @@ def main(source: str, retrieved: str, out: str) -> None:
         for row in airports
         for city, others in [city_and_other_names(row)]
     ], '[]')
-    (folder / 'sources.json').write_text(json.dumps({'airports': {
+    # Keeps what build_cities.py has recorded; run that again after this script.
+    sources = folder / 'sources.json'
+    recorded = json.loads(sources.read_text(encoding='utf-8')) if sources.exists() else {}
+    sources.write_text(json.dumps({**recorded, 'airports': {
         'name': 'OurAirports', 'url': URL, 'retrieved': retrieved,
         'sha256': hashlib.sha256(raw).hexdigest(),
     }}, indent=2) + '\n', encoding='utf-8', newline='\n')

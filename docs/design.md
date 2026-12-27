@@ -303,6 +303,8 @@ one way, 660 kg:
   has read one, every page of it says so and links the English version (`web/src/i18n/locales.ts`).
 - No sentence may need a plural form: "Passengers: 3", not "3 passengers". A name filled into a
   sentence stands where it needs no inflection: "With a stop: Amsterdam", if a language needs it.
+- Cities have their name in the page language ("Praha (PRG)"), the English one where none is known;
+  the search accepts both. Airport names stay in English.
 - Titles of sources stay in their original language.
 - Units: metric by default, imperial as a display preference; kg/t switch at a consistent
   threshold in every locale.

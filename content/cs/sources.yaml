@@ -93,6 +93,13 @@ groups:
           uznávané, jsou čárkované. Které to jsou, určuje mezinárodní pohled (ISO) v datech Natural Earth
           spolu s několika čarami z jejich dat o sporných územích. Mapa výpočet neovlivňuje.
         license: Volné dílo (public domain)
+  - title: Názvy měst
+    sources:
+      wikidata:
+        use: >-
+          Názvy měst na stránkách v jiných jazycích než v angličtině: název článku na Wikipedii v daném jazyce,
+          jak ho uvádí Wikidata, s několika našimi opravami. Názvy výpočet neovlivňují.
+        license: CC0 1.0
   - title: Naše vlastní rozhodnutí
     sources:
       routeprint-methodology:

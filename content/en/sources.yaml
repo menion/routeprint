@@ -93,6 +93,13 @@ groups:
           recognized are dashed. Which ones they are follows the international (ISO) view of Natural Earth, with a few
           lines from its data on disputed areas. The map does not affect the calculation.
         license: Public domain
+  - title: City names
+    sources:
+      wikidata:
+        use: >-
+          City names on the pages in languages other than English: the title of the Wikipedia article in that
+          language, as listed in Wikidata, with a few corrections by us. The names do not affect the calculation.
+        license: CC0 1.0
   - title: Our own decisions
     sources:
       routeprint-methodology:

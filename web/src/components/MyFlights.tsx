@@ -85,7 +85,7 @@ export default function MyFlights({ locale }: { locale: string }) {
   const isNaming = hasFlights && !labels && (data !== undefined || hasFailed);
   useEffect(() => {
     if (isNaming) {
-      loadAirportLabels().then(setLabels, () => undefined);
+      loadAirportLabels(locale).then(setLabels, () => undefined);
     }
   }, [isNaming, flights]);
 
