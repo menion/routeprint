@@ -16,9 +16,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from build_cities import MAX_KM, WIKIS, distance_km, names_of_city
+from build_cities import MAX_KM, URL, WIKIS, distance_km, names_of_city
 
-URL = 'https://query.wikidata.org/sparql'
 HEADERS = {'User-Agent': 'airport-city-names/1.0 (python-urllib)', 'Accept': 'text/csv'}
 # Places with fewer articles have hardly any names in other languages.
 MIN_ARTICLES = 5
@@ -79,7 +78,9 @@ def ask(query: str) -> list[list[str]]:
                 return list(csv.reader(io.StringIO(response.read().decode('utf-8'))))[1:]
         except (OSError, http.client.HTTPException) as error:
             headers = getattr(error, 'headers', None)
-            pause = int((headers and headers.get('Retry-After')) or 5 * (attempt + 1))
+            # Seconds; a date is also allowed there, but the service does not send one.
+            retry_after = (headers and headers.get('Retry-After')) or ''
+            pause = int(retry_after) if retry_after.isdigit() else 5 * (attempt + 1)
             print(f'  {error!r}, again in {pause} s', flush=True)
             time.sleep(pause)
     raise SystemExit('Wikidata does not answer')

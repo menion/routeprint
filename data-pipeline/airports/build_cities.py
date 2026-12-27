@@ -10,7 +10,6 @@ Input: places.json by fetch_places.py.
 Run: python build_cities.py places.json YYYY-MM-DD(retrieved) web/public/data/<data-version>
 """
 
-import hashlib
 import json
 import math
 import re
@@ -18,22 +17,63 @@ import sys
 import unicodedata
 from pathlib import Path
 
-from build_airports import write
+from build_airports import record_source, write
 
+URL = 'https://query.wikidata.org/sparql'
 WIKIS = ('cs', 'de', 'es', 'fr', 'pt')
 LOCALES = ('cs', 'de', 'es', 'fr', 'pt-br')
 # Frankfurt-Hahn is about 100 km from Frankfurt.
 MAX_KM = 120
-# Reviewed names where the title is outdated or not the usual name, or the place has no coordinates.
+# For a city that another airport has too; there are two towns called Deer Lake in Canada.
+MAX_KM_SHARED = 300
+# Reviewed names, by language and airport.
 CORRECTIONS = {
     'cs': {
+        # The title is outdated or not the usual name, or the place has no coordinates.
         'HIA': 'Chuaj-an',
         'JAF': 'Jaffna',
         'JTR': 'Santorini',
+        'KTD': 'Kitadaitōjima',
         'MAH': 'Mahón',
         'MEX': 'Mexico City',
         'MSZ': 'Moçâmedes',
         'NLU': 'Mexico City',
+        'PLZ': 'Gqeberha',
+        'YNJ': 'Jen-ťi',
+        # The data has the suburb of the airport as the city, "Spata-Artemida" for Athens.
+        'AJF': 'Sakáka',
+        'ATH': 'Athény',
+        'BRU': 'Brusel',
+        'DJE': 'Džerba',
+        'ETZ': 'Mety',
+        'FSZ': 'Šizuoka',
+        'GJL': 'Džidžel',
+        'GRZ': 'Štýrský Hradec',
+        'GWD': 'Gwádar',
+        'HEA': 'Herát',
+        'HLD': 'Chajlar',
+        'IAR': 'Jaroslavl',
+        'IEG': 'Zelená Hora',
+        'ISB': 'Islámábád',
+        'KCZ': 'Kóči',
+        'KRK': 'Krakov',
+        'LAQ': 'Bajdá',
+        'LEJ': 'Lipsko',
+        'LGG': 'Lutych',
+        'LIN': 'Milán',
+        'LJU': 'Lublaň',
+        'LXA': 'Lhasa',
+        'MXP': 'Milán',
+        'NGO': 'Nagoja',
+        'OTP': 'Bukurešť',
+        'OUD': 'Udžda',
+        'PTY': 'Panamá',
+        'RZE': 'Řešov',
+        'SPX': 'Gíza',
+        'TLM': 'Tilimsán',
+        'TRN': 'Turín',
+        'XNN': 'Si-ning',
+        'ZAG': 'Záhřeb',
     },
 }
 
@@ -90,6 +130,16 @@ def main(source: str, retrieved: str, out: str) -> None:
         places = [find_place(names, coords[code], by_name) for names in names_of_city(city) if city]
         if any(places):
             found[code] = places
+    # An airport too far from its city gets the place from another airport of the city.
+    by_city = {(city, country): found[code] for code, _, city, country, *_ in airports
+               if code in found}
+    for code, _, city, country, *_ in airports:
+        shared = by_city.get((city, country), [])
+        if code not in found and shared and all(
+                place and distance_km(coords[code], place['at']) <= MAX_KM_SHARED
+                for place in shared):
+            found[code] = shared
+            print(f'{code}: {city} as for another airport')
     if len(found) < 3000:
         raise SystemExit(f'{len(found)} airports have a place: check the input')
     print(f'{len(found)} of {len(airports)} airports have a place')
@@ -108,13 +158,7 @@ def main(source: str, retrieved: str, out: str) -> None:
         write(folder / 'cities' / f'{locale}.json', rows, '{}')
         print(f'{locale}: {len(rows)} names')
 
-    sources = json.loads((folder / 'sources.json').read_text(encoding='utf-8'))
-    sources['cities'] = {
-        'name': 'Wikidata', 'url': 'https://query.wikidata.org/sparql', 'retrieved': retrieved,
-        'sha256': hashlib.sha256(raw).hexdigest(),
-    }
-    (folder / 'sources.json').write_text(
-        json.dumps(sources, indent=2) + '\n', encoding='utf-8', newline='\n')
+    record_source(folder, 'cities', 'Wikidata', URL, retrieved, raw)
 
 
 if __name__ == '__main__':

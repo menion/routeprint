@@ -27,6 +27,17 @@ def write(path: Path, rows: list[str], brackets: str) -> None:
                     encoding='utf-8', newline='\n')
 
 
+def record_source(
+        folder: Path, key: str, name: str, url: str, retrieved: str, raw: bytes) -> None:
+    """Adds a dataset to sources.json, or replaces its entry, and keeps the others."""
+    path = folder / 'sources.json'
+    sources = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    sources[key] = {
+        'name': name, 'url': url, 'retrieved': retrieved, 'sha256': hashlib.sha256(raw).hexdigest(),
+    }
+    path.write_text(json.dumps(sources, indent=2) + '\n', encoding='utf-8', newline='\n')
+
+
 def city_and_other_names(row: dict[str, str]) -> tuple[str, str]:
     """Moves a note in brackets from the city to the other names: "Ibiza (Eivissa)".
 
@@ -69,13 +80,8 @@ def main(source: str, retrieved: str, out: str) -> None:
         for row in airports
         for city, others in [city_and_other_names(row)]
     ], '[]')
-    # Keeps what build_cities.py has recorded; run that again after this script.
-    sources = folder / 'sources.json'
-    recorded = json.loads(sources.read_text(encoding='utf-8')) if sources.exists() else {}
-    sources.write_text(json.dumps({**recorded, 'airports': {
-        'name': 'OurAirports', 'url': URL, 'retrieved': retrieved,
-        'sha256': hashlib.sha256(raw).hexdigest(),
-    }}, indent=2) + '\n', encoding='utf-8', newline='\n')
+    # The city names depend on this data: run fetch_places.py and build_cities.py again.
+    record_source(folder, 'airports', 'OurAirports', URL, retrieved, raw)
     print(f'{len(airports)} airports')
 
 

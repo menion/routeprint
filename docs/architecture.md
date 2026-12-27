@@ -309,7 +309,7 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
   (`content/<locale>/...`, separate from the message catalogs, which the landing page, the
   planner and My flights send to the browser), English as the reference. A test checks
   that every language has all texts, values, sources and links of the English one.
-- A language also needs its city names, `cities/<locale>.json` in each data version; a test checks it.
+- A language also needs its city names, `cities/<locale>.json` in the current data version; a test checks it.
 - Layout tolerant of longer strings and RTL (logical CSS properties).
 - Locale in the URL path (`/en/`, `/cs/`) for shareable, indexable pages, which point to each other
   with `hreflang`. One set of page files in `web/src/pages/[locale]/` serves all languages.

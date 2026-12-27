@@ -120,13 +120,25 @@ describe('airport search', () => {
       ['Kréta', 'HER'],
       ['Tokio', 'NRT'],
       ['Varšava', 'WMI'],
+      ['Bukurešť', 'OTP'],
+      ['Londýn', 'LTN'],
     ])('offers the other airports of a city by its Czech name too: %s', (text, code) => {
       expect(resolveAirport(czech, text)).toBeUndefined();
       expect(searchAirports(czech, text).map((airport) => airport.code)).toContain(code);
     });
 
-    it('finds one city of several by its Czech name', () => {
-      expect(searchAirports(czech, 'Terst')[0]?.code).toBe('TRS');
+    it.each([
+      ['one city of several', 'Terst', 'TRS'],
+      ['a city whose airport is in a suburb', 'Athény', 'ATH'],
+      ['its other spelling', 'Atény', 'ATH'],
+      ['a city that is a code without its accent', 'Kiš', 'KIH'],
+    ])('finds %s: %s', (_, text, code) => {
+      expect(searchAirports(czech, text)[0]?.code).toBe(code);
+    });
+
+    it('takes three capitals for a code, unless a place has the same name', () => {
+      expect(resolveAirport(czech, 'KIS')?.code).toBe('KIS');
+      expect(resolveAirport(czech, 'KOS')).toBeUndefined();
     });
   });
 
@@ -159,6 +171,7 @@ describe('airport search', () => {
   it('resolves a label, a code or the only match, but does not choose between several', () => {
     const resolved = (text: string) => resolveAirport(airports, text)?.code;
     expect(resolved('Prague (PRG)')).toBe('PRG');
+    expect(resolved('Vídeň (VIE)')).toBe('VIE');
     expect(resolved(' lhr ')).toBe('LHR');
     expect(resolved('LAS')).toBe('LAS');
     expect(resolved('sea')).toBe('SEA');

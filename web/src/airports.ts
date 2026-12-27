@@ -68,23 +68,26 @@ export function toAirports(
       countries.set(code, { name, search: [...names, COUNTRY_ALIASES[code] ?? ''].filter(Boolean) });
     }
   });
-  // Tokyo is also among the other names of Narita, so its local name must find Narita too.
-  const localNames = new Map<string, string>();
+  // By country: English city as a word of a text, and its local name.
+  const localNames = new Map<string, Map<string, string>>();
   rows.forEach(([code, , city, country]) => {
     const localCity = cityNames[code];
-    if (localCity) {
-      localNames.set(`${country} ${normalize(city)}`, localCity);
+    if (localCity && city) {
+      localNames.set(country, (localNames.get(country) ?? new Map<string, string>())
+        .set(` ${normalize(city)} `, localCity));
     }
   });
   return rows.map(([code, name, city, countryCode, rank, others]) => {
     const country = countries.get(countryCode)!;
     const localCity = cityNames[code] ?? city;
     const cities = [...new Set([localCity, city].map(normalize))].filter(Boolean);
-    const localOthers = others.split(',').map((other) => {
-      return localNames.get(`${countryCode} ${normalize(other)}`) ?? '';
-    });
-    const search = { code: normalize(code), others: normalize([others, ...localOthers].join(' ')) };
     const title = [...cities, normalize(name)].join(' ');
+    // Tokyo is among the other names of Narita, so its local name must find Narita too.
+    const texts = ` ${title} ${normalize(others)} `;
+    const localOthers = [...localNames.get(countryCode) ?? []]
+      .filter(([english, local]) => local !== localCity && texts.includes(english))
+      .map(([, local]) => local);
+    const search = { code: normalize(code), others: normalize([others, ...localOthers].join(' ')) };
     return {
       code,
       name,
@@ -145,8 +148,10 @@ export async function loadAirportLabels(locale: string): Promise<Map<string, str
 }
 
 /** How well an airport fits, 0 is best; undefined when it does not match. */
-function score({ search }: Airport, query: string, words: string[]): number | undefined {
-  if (search.code === query) {
+function score(
+  { search }: Airport, query: string, words: string[], canBeCode: boolean,
+): number | undefined {
+  if (canBeCode && search.code === query) {
     return 0;
   }
   if (search.cities.includes(query)) {
@@ -235,9 +240,11 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
     return [];
   }
   const words = query.split(' ');
+  // "Kiš" is a city, not the code KIS.
+  const canBeCode = text.trim().toLowerCase() === query;
   // Size counts too: a large airport matching in its name goes before a heliport in the right city.
   const order = ({ airport, points }: { airport: Airport; points: number }): number => {
-    const isCode = airport.search.code === query;
+    const isCode = canBeCode && airport.search.code === query;
     return isCode ? -1 : points + airport.rank * 1.5;
   };
   const rate = (rater: (airport: Airport) => number | undefined): Airport[] => {
@@ -248,7 +255,7 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
       .slice(0, limit)
       .map((match) => match.airport);
   };
-  const matches = rate((airport) => score(airport, query, words));
+  const matches = rate((airport) => score(airport, query, words, canBeCode));
   return matches.length > 0 ? matches : rate((airport) => typoScore(airport, query, words));
 }
 
@@ -264,11 +271,20 @@ function placeOf(name: string): string {
  * airport matches. A typo or a part of a name never counts, it could mean another place.
  */
 export function resolveAirport(airports: Airport[], text: string): Airport | undefined {
+  // A label, also from a page in another language: "Vídeň (VIE)".
+  const labeled = airports.find(({ code }) => text.trimEnd().endsWith(`(${code})`));
+  if (labeled) {
+    return labeled;
+  }
   const query = normalize(text);
-  const exact = airports.filter(({ label, search }) => {
-    return label === text || search.code === query || search.cities.includes(query)
-      // The label in English, from another page: "Prague (PRG)".
-      || search.cities.some((city) => query === `${city} ${search.code}`);
+  const canBeCode = text.trim().toLowerCase() === query;
+  // "KIS" in capitals is the code, not the city "Kiš"; "KOS" can still be the island "Kos".
+  const isCode = airports.some(({ code }) => code === text.trim());
+  const isSame = (name: string) => !isCode || name.toLowerCase().includes(query);
+  const exact = airports.filter(({ search, placeNames }) => {
+    return (canBeCode && search.code === query)
+      || (search.cities.includes(query)
+        && placeNames.some((name) => normalize(name) === query && isSame(name)));
   });
   const airport = exact[0];
   // Several: "Hue" is a city in Vietnam and the code of an airport in Ethiopia.
@@ -282,7 +298,9 @@ export function resolveAirport(airports: Airport[], text: string): Airport | und
   const isOtherPlace = airports.some((other) => {
     return other !== airport && other.search.all.includes(` ${query} `)
       // Some airports list a code in capitals among their names.
-      && other.placeNames.some((name) => name.trim() !== airport.code && placeOf(name) === query);
+      && other.placeNames.some((name) => {
+        return name.trim() !== airport.code && placeOf(name) === query && isSame(name);
+      });
   });
   return isOtherPlace ? undefined : airport;
 }
