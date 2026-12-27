@@ -75,8 +75,13 @@ def ask(query: str) -> list[list[str]]:
     for attempt in range(5):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
-                return list(csv.reader(io.StringIO(response.read().decode('utf-8'))))[1:]
-        except (OSError, http.client.HTTPException) as error:
+                answer = io.StringIO(response.read().decode('utf-8'))
+            # The service can fail in the middle of an answer and write the error into it.
+            header, *rows = csv.reader(answer, strict=True)
+            if any(len(row) != len(header) for row in rows):
+                raise ValueError('incomplete answer')
+            return rows
+        except (OSError, http.client.HTTPException, csv.Error, ValueError) as error:
             headers = getattr(error, 'headers', None)
             # Seconds; a date is also allowed there, but the service does not send one.
             retry_after = (headers and headers.get('Retry-After')) or ''

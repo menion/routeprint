@@ -45,6 +45,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "OurAirports contributors"
 SPDX-License-Identifier = "CC0-1.0"
 
+# Our list of the cities the airports serve, part of airports.json.
+[[annotations]]
+path = "data-pipeline/airports/served_cities.csv"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Menion"
+SPDX-License-Identifier = "CC0-1.0"
+
 # Wikidata: CC0.
 [[annotations]]
 path = "web/public/data/**/cities/*.json"

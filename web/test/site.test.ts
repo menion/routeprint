@@ -75,6 +75,9 @@ describe('airport search', () => {
     ['the start of a city', 'reykj', 'KEF'],
     ['a code', 'jfk', 'JFK'],
     ['the code of a small airport', 'BRA', 'BRA'],
+    ['the suburb of an airport', 'Zaventem', 'BRU'],
+    ['the best known of two cities', 'Newcastle', 'NCL'],
+    ['a city that has only its suburb in the source', 'Taipei', 'TPE'],
     ['an abbreviation with dots', 'Washington, D.C.', 'DCA'],
     ['an airport name', 'heathrow', 'LHR'],
     ['another name of the city', 'Praha', 'PRG'],
@@ -98,6 +101,7 @@ describe('airport search', () => {
 
     it.each([
       ['a city and its country in Czech', 'praha česko', 'PRG'],
+      ['the suburb of an airport in Czech', 'Tchao-jüan', 'TPE'],
       ['a city and its country in English', 'prague czechia', 'PRG'],
       ['a Czech name', 'Vídeň', 'VIE'],
       ['a Czech name without its accents', 'mnichov', 'MUC'],
@@ -122,6 +126,7 @@ describe('airport search', () => {
       ['Varšava', 'WMI'],
       ['Bukurešť', 'OTP'],
       ['Londýn', 'LTN'],
+      ['Brusel', 'CRL'],
     ])('offers the other airports of a city by its Czech name too: %s', (text, code) => {
       expect(resolveAirport(czech, text)).toBeUndefined();
       expect(searchAirports(czech, text).map((airport) => airport.code)).toContain(code);
@@ -134,6 +139,10 @@ describe('airport search', () => {
       ['a city that is a code without its accent', 'Kiš', 'KIH'],
     ])('finds %s: %s', (_, text, code) => {
       expect(searchAirports(czech, text)[0]?.code).toBe(code);
+    });
+
+    it('offers an airport by the Czech name of its suburb after a city that starts so', () => {
+      expect(searchAirports(czech, 'Síb').map((airport) => airport.code)).toContain('MCT');
     });
 
     it('takes three capitals for a code, unless a place has the same name', () => {
@@ -149,6 +158,7 @@ describe('airport search', () => {
     expect(found.map(({ code }) => countryOf.get(code))).toEqual(Array(8).fill('IS'));
     expect(codes('Niger').map((code) => countryOf.get(code))[0]).toBe('NE');
     expect(codes('Mexico')[0]).toBe('MEX');
+    expect(searchAirports(toAirports(rows, 'cs'), 'Mexiko')[0]?.code).toBe('MEX');
     expect(codes('Kenya')[0]).toBe('NBO');
     expect(codes('Salvador')[0]).toBe('SSA');
   });
@@ -176,6 +186,7 @@ describe('airport search', () => {
     expect(resolved('LAS')).toBe('LAS');
     expect(resolved('sea')).toBe('SEA');
     expect(resolved('prague')).toBe('PRG');
+    expect(resolved('Athens')).toBe('ATH');
     expect(resolved('London')).toBeUndefined();
     expect(resolved('')).toBeUndefined();
   });

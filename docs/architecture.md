@@ -110,7 +110,7 @@ The non-CO2 default is provisional and will be revisited during the methodology 
 
 | Dataset | Use | Licence |
 |---|---|---|
-| OurAirports | Airport coordinates, IATA codes, names | Public domain |
+| OurAirports | Airport coordinates, IATA codes, names; where it has a suburb or a small town as the city, `data-pipeline/airports/served_cities.csv` has the city the airport serves (270, reviewed against Wikidata or the airport's name) | Public domain |
 | Wikidata | City names in the other languages, does not affect a result: titles of the Wikipedia articles, matched by English name and distance to the airport (`data-pipeline/airports/build_cities.py`). Not Wikidata's own labels, which contain errors ("Cuchillo amarillo" for Yellowknife in Spanish); only Brazilian Portuguese, which has no own Wikipedia, takes them first | CC0 |
 | Poll–Schumann aircraft performance model in [pycontrails](https://github.com/contrailcirrus/pycontrails) | Fuel burn per aircraft type and distance (LTO + CCD), simulated offline by `data-pipeline/fuel/` | Apache-2.0 (code and bundled coefficients); method papers without an open licence, cited only |
 | Teoh et al. ADS-B distance statistics (Zenodo record 8369564, referenced by the Google TIM README) | Route/country distance correction; also the list of origin–destination pairs actually flown | CC BY 4.0 |

@@ -26,66 +26,40 @@ LOCALES = ('cs', 'de', 'es', 'fr', 'pt-br')
 MAX_KM = 120
 # For a city that another airport has too; there are two towns called Deer Lake in Canada.
 MAX_KM_SHARED = 300
-# Reviewed names, by language and airport.
+# Reviewed names, by language and airport: the title is outdated or not the usual name, or the place
+# is not found.
 CORRECTIONS = {
     'cs': {
-        # The title is outdated or not the usual name, or the place has no coordinates.
+        'ADB': 'Izmir',
+        'AJF': 'Sakáka',
+        'GJL': 'Džidžel',
         'HIA': 'Chuaj-an',
+        'HLD': 'Chajlar',
+        'IOM': 'Ostrov Man',
         'JAF': 'Jaffna',
         'JTR': 'Santorini',
+        'KCZ': 'Kóči',
         'KTD': 'Kitadaitōjima',
+        'LZG': 'Lang-čung',
         'MAH': 'Mahón',
         'MEX': 'Mexico City',
         'MSZ': 'Moçâmedes',
         'NLU': 'Mexico City',
+        'ONJ': 'Ódate / Noširo',
         'PLZ': 'Gqeberha',
-        'YNJ': 'Jen-ťi',
-        # The data has the suburb of the airport as the city, "Spata-Artemida" for Athens.
-        'AJF': 'Sakáka',
-        'ATH': 'Athény',
-        'BRU': 'Brusel',
-        'DJE': 'Džerba',
-        'ETZ': 'Mety',
-        'FSZ': 'Šizuoka',
-        'GJL': 'Džidžel',
-        'GRZ': 'Štýrský Hradec',
-        'GWD': 'Gwádar',
-        'HEA': 'Herát',
-        'HLD': 'Chajlar',
-        'IAR': 'Jaroslavl',
-        'IEG': 'Zelená Hora',
-        'ISB': 'Islámábád',
-        'KCZ': 'Kóči',
-        'KRK': 'Krakov',
-        'LAQ': 'Bajdá',
-        'LEJ': 'Lipsko',
-        'LGG': 'Lutych',
-        'LIN': 'Milán',
-        'LJU': 'Lublaň',
-        'LXA': 'Lhasa',
-        'MXP': 'Milán',
-        'NGO': 'Nagoja',
-        'OTP': 'Bukurešť',
-        'OUD': 'Udžda',
-        'PTY': 'Panamá',
-        'RZE': 'Řešov',
-        'SPX': 'Gíza',
         'TLM': 'Tilimsán',
-        'TRN': 'Turín',
-        'XNN': 'Si-ning',
-        'ZAG': 'Záhřeb',
+        'YIN': 'I-ning',
+        'YNJ': 'Jen-ťi',
+        'YNY': 'Jangjang',
     },
 }
 
 
 def names_of_city(city: str) -> list[list[str]]:
-    """The names to look for, best first, of each city in "Raleigh/Durham" or "Luton, Luton"."""
-    parts = []
-    for part in re.split(r'\s*/\s*', city):
-        short = part.split(',')[0].strip()
-        parts.append(list(dict.fromkeys(
-            [part, short, re.sub(r'\s+(?:City|Island|Atoll)$', '', short), f'{short} City'])))
-    return parts
+    """The names to look for, best first, of each city in "Raleigh/Durham"."""
+    return [list(dict.fromkeys(
+        [name, re.sub(r'\s+(?:City|Island|Atoll)$', '', name), f'{name} City']))
+        for name in re.split(r'\s*/\s*', city)]
 
 
 def distance_km(a: list[float], b: list[float]) -> float:
