@@ -330,6 +330,7 @@ export default function MyFlights({ locale }: { locale: string }) {
                   <p class="rp-number"><strong>{formatMass(total, locale)}</strong> {t('flights.total')}</p>
                   <Help id={`help-total-${year}`} label={t('help.number')}>
                     <p>{t('flights.totalText')}</p>
+                    <p>{t('help.co2e')}</p>
                     <SourceLinks locale={locale} ids={['routeprint-methodology']} />
                   </Help>
                 </div>

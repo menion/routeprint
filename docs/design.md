@@ -146,7 +146,7 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
 | Element | Rule |
 |---|---|
 | Headline | One plain sentence comparing the number with the yearly 1.5 °C personal budget (D3); above 100 % it says how many yearly budgets the trip takes |
-| Number | Right below the headline: default methodology, two significant figures, unit and per-passenger scope always stated |
+| Number | Right below the headline: default methodology, two significant figures, unit and per-passenger scope always stated; a line below it says what CO₂e means |
 | Year calendar | Twelve months, filled up to the day in the headline; full when the trip takes a whole yearly budget or more |
 | Range | Low–high from the switchable assumptions, shown next to the number, never hidden |
 | Assumption switch | Three short labels — "CO2 only · Recommended · High" — the full explanation behind each "?" |
@@ -326,7 +326,8 @@ if people use it).
 - **Adding:** "Add to my flights" below a result asks for the date, filled in with today. A return
   trip becomes two flights with their own dates, so a trip over New Year counts in both years.
 - **By year:** total, range and the same budget sentence and months as a result, then the flights.
-  Each can be opened in the planner, moved to another date or deleted, with Undo.
+  The first total has the line on CO₂e below it. Each flight can be opened in the planner, moved to
+  another date or deleted, with Undo.
 - **One person, one method:** always one passenger, the current methodology and data, and the
   recommended high-altitude value, whatever the link of the result had. Otherwise years could not be
   compared. The page says so, and that old flights are likely underestimated.

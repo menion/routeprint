@@ -28,8 +28,10 @@ it('has texts for exactly the languages on the list', () => {
 });
 
 it.each(Object.keys(LOCALES))('writes CO₂ with a subscript and keeps units on the line of their number: %s', (locale) => {
-  [...Object.values(catalogOf(locale)), ...files(locale).map((file) => read(locale, file))].forEach((text) => {
-    expect(text).not.toMatch(/CO2|[\d}] (km|kg|°C)\b/);
+  const texts = files(locale).map((file) => [file, read(locale, file)] as const);
+  [...Object.entries(catalogOf(locale)), ...texts].forEach(([name, text]) => {
+    // Not \s, which is also the no-break space.
+    expect(text, name).not.toMatch(/CO2|[\d}][ \r\n]+(km|kg|t|°C)\b/);
   });
 });
 
