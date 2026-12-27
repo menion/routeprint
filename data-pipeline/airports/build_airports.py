@@ -4,8 +4,9 @@ Keeps airports with an IATA code and scheduled service. coords.json is small and
 planner; airports.json adds what the search needs and loads when a search field first gets focus,
 at once when the form already has text, or on the planner once the calculation data is there, for
 the city names. served_cities.csv replaces a suburb by the city the airport serves, "Spata-Artemida"
-by Athens: reviewed by hand against Wikidata or the name of the airport. Its column "others" has
-further names for the search, such as the suburb in Czech.
+by Athens, and a name that is not English, "Köln" by Cologne: reviewed by hand against Wikidata or
+the name of the airport. Its column "others" has further names for the search, such as the suburb in
+Czech.
 Input: https://davidmegginson.github.io/ourairports-data/airports.csv
 Run: python build_airports.py airports.csv YYYY-MM-DD(retrieved) web/public/data/<data-version>
 """
@@ -41,7 +42,7 @@ def record_source(
 
 
 def city_and_other_names(row: dict[str, str], served: dict[str, str]) -> tuple[str, str]:
-    """Shows the city the airport serves; its suburb or a region after a comma is another name.
+    """Shows the city the airport serves; the town in the data and its region are other names.
 
     A note in brackets is one too: "Ibiza (Eivissa)". Leaves out province codes like
     "Venezia (VE)", names the row has already and web addresses.

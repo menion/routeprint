@@ -110,7 +110,7 @@ The non-CO2 default is provisional and will be revisited during the methodology 
 
 | Dataset | Use | Licence |
 |---|---|---|
-| OurAirports | Airport coordinates, IATA codes, names; where it has a suburb or a small town as the city, `data-pipeline/airports/served_cities.csv` has the city the airport serves (270, reviewed against Wikidata or the airport's name) | Public domain |
+| OurAirports | Airport coordinates, IATA codes, names; where it has a suburb, a small town or a name that is not English as the city, `data-pipeline/airports/served_cities.csv` has the English name of the city the airport serves (510, reviewed against Wikidata or the airport's name) | Public domain |
 | Wikidata | City names in the other languages, does not affect a result: titles of the Wikipedia articles, matched by English name and distance to the airport (`data-pipeline/airports/build_cities.py`). Not Wikidata's own labels, which contain errors ("Cuchillo amarillo" for Yellowknife in Spanish); only Brazilian Portuguese, which has no own Wikipedia, takes them first | CC0 |
 | Poll–Schumann aircraft performance model in [pycontrails](https://github.com/contrailcirrus/pycontrails) | Fuel burn per aircraft type and distance (LTO + CCD), simulated offline by `data-pipeline/fuel/` | Apache-2.0 (code and bundled coefficients); method papers without an open licence, cited only |
 | Teoh et al. ADS-B distance statistics (Zenodo record 8369564, referenced by the Google TIM README) | Route/country distance correction; also the list of origin–destination pairs actually flown | CC BY 4.0 |
@@ -140,7 +140,7 @@ raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──> we
 | File | Content | Size (gzip) | Loaded |
 |---|---|---|---|
 | `coords.json` | IATA code + lat/lon only | 46 KB | Eagerly on the planner: the first result needs it, also from a shared link |
-| `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 102 KB | Lazily, on first input focus (autocomplete), or at once when the form already has text; on the planner after the result, for the city names |
+| `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 104 KB | Lazily, on first input focus (autocomplete), or at once when the form already has text; on the planner after the result, for the city names |
 | `cities/<locale>.json` | IATA code + city name, only where it differs from the English one | 5–7 KB | With `airports.json`, on pages in that language; none in English |
 | `aircraft.json` | Simulated fuel burn per type and distance band, seats | 1 KB | Eagerly on the planner, like `coords.json` |
 | `routes/<IATA>.json` | Per origin airport: route distance factors, Google TIM per-class figures | a few KB each | On demand, one file per origin |

@@ -35,6 +35,7 @@ CORRECTIONS = {
         'GJL': 'Džidžel',
         'HIA': 'Chuaj-an',
         'HLD': 'Chajlar',
+        'ILP': 'Île des Pins',
         'IOM': 'Ostrov Man',
         'JAF': 'Jaffna',
         'JTR': 'Santorini',
