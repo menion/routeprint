@@ -77,6 +77,8 @@ describe('airport search', () => {
     ['the code of a small airport', 'BRA', 'BRA'],
     ['the suburb of an airport', 'Zaventem', 'BRU'],
     ['the best known of two cities', 'Newcastle', 'NCL'],
+    ['the name of a city in its own language', 'Köln', 'CGN'],
+    ['the name of an island in its own language', 'Kerkyra', 'CFU'],
     ['a city that has only its suburb in the source', 'Taipei', 'TPE'],
     ['an abbreviation with dots', 'Washington, D.C.', 'DCA'],
     ['an airport name', 'heathrow', 'LHR'],
@@ -122,6 +124,7 @@ describe('airport search', () => {
 
     it.each([
       ['Kréta', 'HER'],
+      ['Kréta', 'CHQ'],
       ['Tokio', 'NRT'],
       ['Varšava', 'WMI'],
       ['Bukurešť', 'OTP'],
@@ -135,6 +138,7 @@ describe('airport search', () => {
     it.each([
       ['one city of several', 'Terst', 'TRS'],
       ['a city whose airport is in a suburb', 'Athény', 'ATH'],
+      ['an island by its Czech label from before', 'Babeldaob', 'ROR'],
       ['its other spelling', 'Atény', 'ATH'],
       ['a city that is a code without its accent', 'Kiš', 'KIH'],
     ])('finds %s: %s', (_, text, code) => {
@@ -187,6 +191,7 @@ describe('airport search', () => {
     expect(resolved('sea')).toBe('SEA');
     expect(resolved('prague')).toBe('PRG');
     expect(resolved('Athens')).toBe('ATH');
+    expect(resolved('Cologne')).toBe('CGN');
     expect(resolved('London')).toBeUndefined();
     expect(resolved('')).toBeUndefined();
   });
