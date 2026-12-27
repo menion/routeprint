@@ -45,6 +45,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "OurAirports contributors"
 SPDX-License-Identifier = "CC0-1.0"
 
+# Wikidata: CC0.
+[[annotations]]
+path = "web/public/data/**/cities/*.json"
+precedence = "override"
+SPDX-FileCopyrightText = "Wikidata contributors"
+SPDX-License-Identifier = "CC0-1.0"
+
 # Enable with the first route files (see docs/architecture.md, "Reference data"); verify each
 # source's licence and SPDX id at that point.
 #

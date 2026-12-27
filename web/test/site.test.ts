@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { resolveAirport, searchAirports, toAirports } from '../src/airports';
-import type { AirportRow } from '../src/airports';
+import type { AirportRow, CityNames } from '../src/airports';
+import { DEFAULT_LOCALE, LOCALES } from '../src/i18n/locales';
 import { AIRCRAFT_NAMES, tripUrl } from '../src/trip';
 import { DATA_VERSION, METHODOLOGY_VERSION } from '../src/versions';
 
@@ -35,6 +36,36 @@ describe('airport data', () => {
   });
 });
 
+describe.each([
+  ['cs', ['Praha', 'Vídeň', 'Mnichov', 'Londýn', 'Moskva']],
+  ['de', ['Prag', 'Wien', 'München', 'London', 'Moskau']],
+  ['es', ['Praga', 'Viena', 'Múnich', 'Londres', 'Moscú']],
+  ['fr', ['Prague', 'Vienne', 'Munich', 'Londres', 'Moscou']],
+  ['pt-br', ['Praga', 'Viena', 'Munique', 'Londres', 'Moscou']],
+])('city names in %s', (locale, usual) => {
+  const english = new Map(data<AirportRow[]>('airports.json').map(([code, , city]) => [code, city]));
+  const names = data<CityNames>(`cities/${locale}.json`);
+
+  it('are for airports we have, and differ from the English ones', () => {
+    Object.entries(names).forEach(([code, name]) => {
+      expect(english.get(code), code).toMatch(/\S/);
+      expect(name, code).toMatch(/^[^(),]*\p{L}[^(),]*$/u);
+      expect(name, code).not.toBe(english.get(code));
+    });
+  });
+
+  it('are the usual ones', () => {
+    const codes = ['PRG', 'VIE', 'MUC', 'LHR', 'SVO'];
+    expect(codes.map((code) => names[code] ?? english.get(code))).toEqual(usual);
+  });
+});
+
+it('has city names for every language of the site', () => {
+  Object.keys(LOCALES).filter((locale) => locale !== DEFAULT_LOCALE).forEach((locale) => {
+    expect(() => data(`cities/${locale}.json`)).not.toThrow();
+  });
+});
+
 describe('airport search', () => {
   const airports = toAirports(data<AirportRow[]>('airports.json'), 'en');
   const codes = (text: string) => searchAirports(airports, text).map((airport) => airport.code);
@@ -62,12 +93,53 @@ describe('airport search', () => {
     expect(codes(text)[0]).toBe(code);
   });
 
-  it.each([
-    ['its name in Czech', 'praha česko'],
-    ['its name in English', 'prague czechia'],
-  ])('finds a city and its country on Czech pages: %s', (_, text) => {
-    const czech = toAirports(data<AirportRow[]>('airports.json'), 'cs');
-    expect(searchAirports(czech, text)[0]?.code).toBe('PRG');
+  describe('on Czech pages', () => {
+    const czech = toAirports(data<AirportRow[]>('airports.json'), 'cs', data<CityNames>('cities/cs.json'));
+
+    it.each([
+      ['a city and its country in Czech', 'praha česko', 'PRG'],
+      ['a city and its country in English', 'prague czechia', 'PRG'],
+      ['a Czech name', 'Vídeň', 'VIE'],
+      ['a Czech name without its accents', 'mnichov', 'MUC'],
+      ['the start of a Czech name', 'benát', 'VCE'],
+      ['a typo in a Czech name', 'Drážďnay', 'DRS'],
+      ['a typo in a longer Czech name', 'Barcelnoa', 'BCN'],
+      ['an English name', 'Vienna', 'VIE'],
+    ])('finds %s: %s', (_, text, code) => {
+      expect(searchAirports(czech, text)[0]?.code).toBe(code);
+    });
+
+    it('labels and resolves a city by its Czech name, and resolves the English one', () => {
+      expect(resolveAirport(czech, 'Praha')?.label).toBe('Praha (PRG)');
+      expect(resolveAirport(czech, 'Prague')?.code).toBe('PRG');
+      expect(resolveAirport(czech, 'Prague (PRG)')?.code).toBe('PRG');
+      expect(resolveAirport(czech, 'Londýn')).toBeUndefined();
+    });
+
+    it.each([
+      ['Kréta', 'HER'],
+      ['Tokio', 'NRT'],
+      ['Varšava', 'WMI'],
+      ['Bukurešť', 'OTP'],
+      ['Londýn', 'LTN'],
+    ])('offers the other airports of a city by its Czech name too: %s', (text, code) => {
+      expect(resolveAirport(czech, text)).toBeUndefined();
+      expect(searchAirports(czech, text).map((airport) => airport.code)).toContain(code);
+    });
+
+    it.each([
+      ['one city of several', 'Terst', 'TRS'],
+      ['a city whose airport is in a suburb', 'Athény', 'ATH'],
+      ['its other spelling', 'Atény', 'ATH'],
+      ['a city that is a code without its accent', 'Kiš', 'KIH'],
+    ])('finds %s: %s', (_, text, code) => {
+      expect(searchAirports(czech, text)[0]?.code).toBe(code);
+    });
+
+    it('takes three capitals for a code, unless a place has the same name', () => {
+      expect(resolveAirport(czech, 'KIS')?.code).toBe('KIS');
+      expect(resolveAirport(czech, 'KOS')).toBeUndefined();
+    });
   });
 
   it('gives the airports of a country for its whole name, a city of that name first', () => {
@@ -99,6 +171,7 @@ describe('airport search', () => {
   it('resolves a label, a code or the only match, but does not choose between several', () => {
     const resolved = (text: string) => resolveAirport(airports, text)?.code;
     expect(resolved('Prague (PRG)')).toBe('PRG');
+    expect(resolved('Vídeň (VIE)')).toBe('VIE');
     expect(resolved(' lhr ')).toBe('LHR');
     expect(resolved('LAS')).toBe('LAS');
     expect(resolved('sea')).toBe('SEA');

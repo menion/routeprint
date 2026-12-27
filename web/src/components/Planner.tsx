@@ -81,7 +81,7 @@ export default function Planner({ locale }: { locale: string }) {
   const isNaming = hasTrip && data !== undefined && !labels;
   useEffect(() => {
     if (isNaming) {
-      loadAirportLabels().then(setLabels, () => undefined);
+      loadAirportLabels(locale).then(setLabels, () => undefined);
     }
     // After a failed load, every change of the trip or the form is a chance to try again.
   }, [isNaming, link, isEditing]);

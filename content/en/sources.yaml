@@ -2,7 +2,7 @@
 title: Sources
 lead: >-
   Every value in our calculation comes from one of these publications or datasets, or is a decision
-  we explain. The source of the map is listed here too.
+  we explain. The sources of the map and of the city names are listed here too.
 # The names of licenses in web/src/sources.ts become links.
 groups:
   - title: Calculation
@@ -93,6 +93,14 @@ groups:
           recognized are dashed. Which ones they are follows the international (ISO) view of Natural Earth, with a few
           lines from its data on disputed areas. The map does not affect the calculation.
         license: Public domain
+  - title: City names
+    sources:
+      wikidata:
+        use: >-
+          City names on the pages in languages other than English: the title of the Wikipedia article in that
+          language, as listed in Wikidata, with some corrections by us. Where
+          we found no name, the English one stays. The names do not affect the calculation.
+        license: CC0 1.0
   - title: Our own decisions
     sources:
       routeprint-methodology:

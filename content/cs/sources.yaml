@@ -2,7 +2,7 @@
 title: Zdroje
 lead: >-
   Každá hodnota v našem výpočtu pochází z některé z těchto publikací nebo datových sad, nebo je to
-  rozhodnutí, které vysvětlujeme. Je tu uvedený i zdroj mapy. Názvy zdrojů nepřekládáme.
+  rozhodnutí, které vysvětlujeme. Jsou tu uvedené i zdroje mapy a názvů měst. Názvy zdrojů nepřekládáme.
 # The names of licenses in web/src/sources.ts become links.
 groups:
   - title: Výpočet
@@ -93,6 +93,14 @@ groups:
           uznávané, jsou čárkované. Které to jsou, určuje mezinárodní pohled (ISO) v datech Natural Earth
           spolu s několika čarami z jejich dat o sporných územích. Mapa výpočet neovlivňuje.
         license: Volné dílo (public domain)
+  - title: Názvy měst
+    sources:
+      wikidata:
+        use: >-
+          Názvy měst na stránkách v jiných jazycích než v angličtině: název článku na Wikipedii v daném jazyce,
+          jak ho uvádí Wikidata, s některými našimi opravami. Kde jsme název
+          nenašli, zůstává anglický. Názvy výpočet neovlivňují.
+        license: CC0 1.0
   - title: Naše vlastní rozhodnutí
     sources:
       routeprint-methodology:
