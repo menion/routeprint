@@ -7,6 +7,7 @@ import { AIRCRAFT_NAMES, CABIN_CODES, MAX_PASSENGERS, parseTripLink, tripUrl } f
 import type { CabinCode, TripInput } from '../trip';
 import AirportInput from './AirportInput';
 import type { AirportValue } from './AirportInput';
+import { useFocusNext } from './useFocusNext';
 
 type Place = 'from' | 'stop' | 'to';
 
@@ -39,14 +40,7 @@ export default function TripForm({ locale, submitLabel, onSubmit, onCancel }: Pr
   const [isReady, setIsReady] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Place, MessageKey>>>({});
 
-  // A control that appears or goes away moves the focus, otherwise keyboard users lose their place.
-  const focusNext = useRef<string | null>(null);
-  useLayoutEffect(() => {
-    if (focusNext.current) {
-      document.getElementById(focusNext.current)?.focus();
-      focusNext.current = null;
-    }
-  });
+  const focusNext = useFocusNext();
 
   useLayoutEffect(() => {
     const read = (id: string) => (document.getElementById(id) as HTMLInputElement).value;

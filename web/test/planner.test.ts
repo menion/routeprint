@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
-import { budgetDate, budgetDays } from '../src/budget';
+import { budgetDate, budgetDays, budgetUse } from '../src/budget';
 import { calculateTrip, estimateNotes, loadCalculationData, nonCo2Values } from '../src/calculation';
 import { formatChange, formatMass, formatMassRange } from '../src/format';
 import { EXAMPLE_STOPS, tripLevers } from '../src/levers';
@@ -100,6 +100,8 @@ describe('numbers for reading', () => {
   });
 
   it('turns a footprint into days and a date of the budget year', () => {
+    expect([170, 1690, 1700, 1780, 1790].map((kg) => budgetUse(kg, { value: 1700, year: 2030 }).id))
+      .toEqual(['until', 'until', 'wholeBudget', 'wholeBudget', 'manyBudgets']);
     expect(budgetDays(1700, 1700, 2030)).toBe(365);
     expect(budgetDays(0.1, 1700, 2030)).toBe(1);
     expect(budgetDate(1, 2030, 'en-GB')).toBe('1 January');

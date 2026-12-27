@@ -11,7 +11,7 @@ interface Props {
 const { title } = Astro.props;
 const { locale, t } = useTranslations(Astro.currentLocale);
 const path = Astro.url.pathname.replace(/\/$/, '');
-const links = (['how-it-works', 'sources', 'about', 'privacy'] as const).map((page) => ({
+const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as const).map((page) => ({
   href: `/${locale}/${page}`, text: t(`nav.${page}`),
 }));
 ---
@@ -43,7 +43,7 @@ const links = (['how-it-works', 'sources', 'about', 'privacy'] as const).map((pa
           <span>{t('site.name')}</span>
         </a>
         <nav class="rp-nav" aria-label={t('nav.main')}>
-          {links.slice(0, 3).map(({ href, text }) => (
+          {links.slice(0, 4).map(({ href, text }) => (
             <a href={href} aria-current={href === path ? 'page' : undefined}>{text}</a>
           ))}
         </nav>

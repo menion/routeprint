@@ -225,6 +225,29 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
   .rp-map-card { order: -1; }
 }
 
+/* My flights */
+.rp-actions { display: flex; flex-wrap: wrap; gap: var(--rp-s2) var(--rp-s3); }
+.rp-add-flight { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rp-s2) var(--rp-s3); font-size: var(--rp-t-sm); color: var(--rp-ink-2); }
+.rp-date-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--rp-s2) var(--rp-s3); }
+.rp-date-form .rp-hint { flex-basis: 100%; }
+/* Stays in view, the controls it answers can be far down the page. */
+html:has(.rp-flights-status) { scroll-padding-top: 5.5rem; }
+.rp-flights-status { position: sticky; top: 0; z-index: 1; padding: var(--rp-s2) var(--rp-s3); border: 1px solid var(--rp-border); border-radius: var(--rp-radius-sm); background: var(--rp-surface); box-shadow: var(--rp-shadow); font-size: var(--rp-t-sm); }
+.rp-flights-status button { margin-inline-start: var(--rp-s2); }
+.rp-flight-year, .rp-flights-about { display: flex; flex-direction: column; gap: var(--rp-s2); }
+.rp-flight-year h2, .rp-flights-about h2 { font-size: var(--rp-t-lg); }
+.rp-flights-about p { max-width: 80ch; font-size: var(--rp-t-sm); color: var(--rp-ink-2); }
+.rp-flights-files { display: flex; flex-wrap: wrap; gap: var(--rp-s2) var(--rp-s3); }
+.rp-flight-list { margin: var(--rp-s2) 0 0; padding: 0; list-style: none; font-size: var(--rp-t-sm); }
+.rp-flight-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto auto; align-items: center; gap: var(--rp-s1) var(--rp-s4); padding-block: var(--rp-s2); border-top: 1px solid var(--rp-border); }
+.rp-flight-list time { color: var(--rp-ink-2); }
+.rp-flight-list b { white-space: nowrap; }
+.rp-flight-list .rp-date-form { grid-column: 1 / -1; }
+.rp-flight-route { display: flex; flex-direction: column; align-items: flex-start; font-size: var(--rp-t-md); }
+.rp-flight-route span { font-size: var(--rp-t-xs); color: var(--rp-ink-2); }
+.rp-flight-route .rp-error { color: var(--rp-error); }
+.rp-flight-actions { display: flex; gap: var(--rp-s4); }
+
 /* Landing page */
 .rp-hero { padding-block: var(--rp-s6) var(--rp-s5); }
 .rp-hero h1 { font-size: var(--rp-t-hero); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; max-width: 22ch; }
@@ -251,10 +274,13 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 .rp-source-list li:target { border-radius: var(--rp-radius-sm); background: var(--rp-accent-soft); }
 
 @media (max-width: 600px) {
-  .rp-header-in { flex-wrap: wrap; padding-block: var(--rp-s1); }
-  .rp-brand { flex-basis: 100%; min-height: 44px; }
-  .rp-nav { margin-inline: calc(-1 * var(--rp-s3)) auto; }
+  .rp-header-in { flex-wrap: wrap; padding-block: var(--rp-s1); reading-flow: flex-visual; }
+  .rp-brand { min-height: 44px; }
+  .rp-nav { order: 1; flex-basis: 100%; flex-wrap: wrap; margin-inline: calc(-1 * var(--rp-s2)); }
+  .rp-nav a { padding-inline: var(--rp-s2); white-space: nowrap; }
   :root { --rp-t-hero: 27px; --rp-t-num: 40px; }
+  .rp-flight-list li { grid-template-columns: 52px minmax(0, 1fr) auto; gap: var(--rp-s1) var(--rp-s3); }
+  .rp-flight-actions { grid-column: 2 / -1; }
   .rp-year { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: var(--rp-s2); }
   .rp-year-cell { height: 40px; }
   .rp-wrap { padding-inline: var(--rp-s4); }

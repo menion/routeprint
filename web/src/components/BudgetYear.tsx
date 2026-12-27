@@ -3,12 +3,12 @@ import { MS_PER_DAY } from '../budget';
 interface Props {
   locale: string;
   year: number;
-  /** Days of the year the trip uses up, at most a whole year is drawn. */
+  /** Days of the year the footprint uses up, at most a whole year is drawn. */
   days: number;
   label: string;
 }
 
-/** The year as twelve months, filled up to the day the trip uses the budget until. */
+/** The year as twelve months, filled up to the day the footprint uses the budget until. */
 export default function BudgetYear({ locale, year, days, label }: Props) {
   const format = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
   const months = Array.from({ length: 12 }, (_, month) => {

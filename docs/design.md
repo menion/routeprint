@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-12-27 (map of the route). Owner: Menion.
+Status: draft, updated 2026-12-27 (My flights). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -73,6 +73,7 @@ The calculator is split over two pages (D6): a light landing page and a separate
 |---|---|
 | Landing | Short intro, the From → To input and three short value points; CTA to the planner. No map, almost no JavaScript |
 | Planner / result | Result, assumption switch, map, levers — the page shareable links point to |
+| My flights | The visitor's own flights by year, compared with the yearly budget; kept only in the browser |
 | Explain (per result) | Step-by-step derivation generated from the engine trace |
 | How it works | The methodology in plain words: steps, every value with its source, assumed aircraft, range, what is not counted, version history. Describes the current version |
 | Sources | Bibliography: every paper, dataset and regulation used, with what it is used for and its licence (incl. the CC BY-SA notice for Google TIM figures) |
@@ -80,8 +81,10 @@ The calculator is split over two pages (D6): a light landing page and a separate
 | About | Why, independence, who, licence, how to report a mistake |
 | Privacy | What "No tracking" means (D7), what stays in the browser, what the hosting provider sees (the address of a result contains the trip) |
 
-The main navigation holds How it works, Sources and About, on phones in a second row under the name;
-the footer repeats them and adds Privacy. The texts are in `content/<locale>/`; values in How it
+The main navigation holds My flights, How it works, Sources and About; the footer repeats them and
+adds Privacy. On phones it is in a second row under the name and the theme button; the Tab key follows
+that only where the browser supports `reading-flow`, elsewhere the theme button comes last (accepted).
+The texts of How it works, Sources, About and Privacy are in `content/<locale>/`; values in How it
 works are filled in from the methodology files when the site is built, so they cannot differ from the
 calculation.
 
@@ -110,7 +113,7 @@ Planner page (desktop: two columns; mobile order in brackets):
 | Range 0.42 – 1.1 t …            (?) | Business   2.6 t +300%  |
 | [CO2 only | Recommended | High]     | Return     1.3 t +100%  |
 | ████████ ███ ██████  breakdown      | One stop   710 kg +8%   |
-| [Share]                             |                         |
+| [Share] [Add to my flights]         |                         |
 | > How is this calculated?           | (4) IN CONTEXT          |
 +-------------------------------------+-------------------------+
 ```
@@ -295,6 +298,21 @@ one way, 660 kg:
   threshold in every locale.
 - Avoid text in images; allow 30–40% string expansion; test with a pseudo-locale in CI.
 
+## My flights
+
+A tracker for the visitor's own flights, without an account (decided 2026-12-27; a login follows only
+if people use it).
+
+- **Adding:** "Add to my flights" below a result asks for the date, filled in with today. A return
+  trip becomes two flights with their own dates, so a trip over New Year counts in both years.
+- **By year:** total, range and the same budget sentence and months as a result, then the flights.
+  Each can be opened in the planner, moved to another date or deleted, with Undo.
+- **One person, one method:** always one passenger, the current methodology and data, and the
+  recommended high-altitude value, whatever the link of the result had. Otherwise years could not be
+  compared. The page says so, and that old flights are likely underestimated.
+- **Kept in the browser only:** the page says that browsers can delete the list and offers export to
+  a file and import. An import adds to the list and never replaces it.
+
 ## Support and funding
 
 Not set up yet: the links and texts below come once the GitHub Sponsors page exists; until then
@@ -316,7 +334,7 @@ undermine trust in every number on the site.
 
 ## Out of scope for v1
 
-- Accounts, saved trips, trip history.
+- Accounts and syncing flights between devices (My flights is kept in one browser).
 - Offsets of any kind.
 - Rail, bus, car (phase 3); map trip planner (phase 4).
 - Life-cycle layer (phase 2).
