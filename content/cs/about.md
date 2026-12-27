@@ -1,11 +1,11 @@
 ---
 title: O projektu
-lead: Routeprint ukazuje, jak moc let ohřívá klima, a nechá vás každé číslo ověřit.
+lead: Routeprint ukazuje, jak moc let ohřívá klima, a každé číslo se dá ověřit.
 ---
 
 ## Proč vznikl
 
-Výsledky kalkulaček letů se u stejné cesty mohou lišit [asi 2,5násobně](https://github.com/menion/routeprint/blob/main/docs/flight-footprint-landscape.md). Většinu rozdílu způsobují rozhodnutí, která nevidíte, především to, jestli se počítají kondenzační stopy a další účinky ve velké výšce. Routeprint vám tato rozhodnutí ukazuje, nejistotu neskrývá, ale vyjadřuje rozmezím, a u každé hodnoty uvádí zdroj.
+Výsledky kalkulaček letů se u stejné cesty mohou lišit [asi 2,5násobně](https://github.com/menion/routeprint/blob/main/docs/flight-footprint-landscape.md). Většinu rozdílu způsobují rozhodnutí, která nejsou vidět, především to, jestli se počítají kondenzační stopy a další účinky ve velké výšce. Routeprint tato rozhodnutí ukazuje, nejistotu vyjadřuje rozmezím a u každé hodnoty uvádí zdroj.
 
 ## Nezávislost
 

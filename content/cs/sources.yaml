@@ -41,7 +41,7 @@ groups:
         license: Bez otevřené licence; uvádíme jen hodnoty
       tim-readme:
         use: >-
-          CO2 ze spalování paliva a emise z jeho výroby, podíl obsazených sedadel a údaje, se kterými
+          CO₂ ze spalování paliva a emise z jeho výroby, podíl obsazených sedadel a údaje, se kterými
           naše výsledky porovnáváme.
         license: CC BY 4.0 pro dokumentaci, CC BY-SA 4.0 pro údaje
       uk-desnz-2025:
@@ -54,7 +54,7 @@ groups:
       lee-2021:
         use: >-
           Vysoký odhad účinků ve velké výšce: celkové oteplení způsobené letectvím ve srovnání s
-          oteplením, které způsobuje jeho CO2.
+          oteplením, které způsobuje jeho CO₂.
         license: Bez otevřené licence; uvádíme jen hodnoty
   - title: Srovnání
     sources:

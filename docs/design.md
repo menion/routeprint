@@ -305,7 +305,15 @@ one way, 660 kg:
   sentence stands where it needs no inflection: "With a stop: Amsterdam", if a language needs it.
 - Cities have their name in the page language ("Praha (PRG)"), the English one where none is known;
   the search accepts both. Airport names stay in English.
+- Form of address, in translations: speak to the user about their trip and their choices ("your
+  trip", "choose an airport"); state impersonally how the calculation works and what a number means
+  ("the emissions of producing the fuel are added"); say "we" for our decisions, for promises and for
+  what we do not know ("we do not know which aircraft flies this route"). The English text may say
+  "we" for a step of the calculation; a translation does not follow it there.
 - Titles of sources stay in their original language.
+- Texts write CO₂ and CO₂e, "CO₂ equivalent", with a subscript 2. A line below the first main
+  number of a page says what CO₂e means, as most people do not know the "e". The space between a
+  number and its unit is a no-break space.
 - Units: metric by default, imperial as a display preference; kg/t switch at a consistent
   threshold in every locale.
 - Avoid text in images; allow 30–40% string expansion; test with a pseudo-locale in CI.

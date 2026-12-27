@@ -83,23 +83,23 @@ describe('damaged links', () => {
 
 describe('numbers for reading', () => {
   it.each([
-    [617.938, '620 kg'], [83.374, '83 kg'], [995, '1 t'], [994, '990 kg'], [2471.75, '2.5 t'],
-    [12345, '12 t'],
+    [617.938, '620\u00a0kg'], [83.374, '83\u00a0kg'], [995, '1\u00a0t'], [994, '990\u00a0kg'], [2471.75, '2.5\u00a0t'],
+    [12345, '12\u00a0t'],
   ])('writes %d kg as %s', (kg, text) => {
     expect(formatMass(kg, 'en')).toBe(text);
   });
 
   it('writes a range in the unit of its upper end', () => {
-    expect(formatMassRange(420, 1080, 'en')).toBe('0.42–1.1 t');
-    expect(formatMassRange(420, 1080, 'cs')).toBe('0,42–1,1 t');
-    expect(formatMassRange(53.2, 125, 'en')).toBe('53–130 kg');
+    expect(formatMassRange(420, 1080, 'en')).toBe('0.42–1.1\u00a0t');
+    expect(formatMassRange(420, 1080, 'cs')).toBe('0,42–1,1\u00a0t');
+    expect(formatMassRange(53.2, 125, 'en')).toBe('53–130\u00a0kg');
   });
 
   it('writes a range in browsers without formatRange', () => {
     vi.spyOn(Intl, 'NumberFormat').mockImplementation(function (locale) {
       return { format: (value: number) => value.toLocaleString(locale) } as Intl.NumberFormat;
     });
-    expect(formatMassRange(420, 1080, 'cs')).toBe('0,42–1,1 t');
+    expect(formatMassRange(420, 1080, 'cs')).toBe('0,42–1,1\u00a0t');
   });
 
   it('writes a change with its sign, rounded once', () => {

@@ -5,11 +5,11 @@ lead: Routeprint odhadne, kolik paliva váš let spálí, spočítá váš podí
 
 ## V pěti krocích
 
-1. **Vzdálenost.** Vezmeme nejkratší vzdálenost mezi oběma letišti a přidáme {detour}, protože letadla málokdy letí nejkratší trasou.
+1. **Vzdálenost.** Základem je nejkratší vzdálenost mezi oběma letišti. Připočítá se k ní {detour}, protože letadla málokdy letí nejkratší trasou.
 2. **Palivo.** Výkonnostní model udává, kolik paliva letadlo spálí, zvlášť při pojíždění, vzletu a přistání a zvlášť při stoupání, letu v cestovní výšce a klesání. Při krátkém letu se vzlet rozloží na méně kilometrů, takže na každý kilometr připadá víc paliva.
 3. **Váš podíl.** Část paliva připadá na náklad. Zbytek se rozdělí mezi obsazená sedadla podle místa, které zabírají, takže sedadlo v business třídě se počítá víc než sedadlo v ekonomické.
-4. **CO2.** Počítáme CO2 ze spálení vašeho podílu paliva a emise z výroby tohoto paliva.
-5. **Účinky ve velké výšce.** Klima ohřívají také kondenzační stopy a oxidy dusíku. Přidáváme je jako násobek CO2 ze spálení paliva.
+4. **CO₂.** Počítá se CO₂ ze spálení vašeho podílu paliva a emise z výroby tohoto paliva.
+5. **Účinky ve velké výšce.** Klima ohřívají také kondenzační stopy a oxidy dusíku. Přičítají se jako násobek CO₂ ze spálení paliva.
 
 Každý výsledek ukazuje tyto kroky s vlastními čísly pod „Jak se to počítá?“. [Podívejte se na ně u letu z Prahy do New Yorku](/cs/flight?legs=PRG-JFK#explain).
 
@@ -18,41 +18,41 @@ Každý výsledek ukazuje tyto kroky s vlastními čísly pod „Jak se to poč�
 | Co | Hodnota | Zdroj |
 |---|---|---|
 | Poloha letišť | Jeden bod pro každé letiště | {source.airports} |
-| Poloměr Země, pro nejkratší vzdálenost | {earthRadius} km | {source.earthRadiusKm} |
+| Poloměr Země, pro nejkratší vzdálenost | {earthRadius}&nbsp;km | {source.earthRadiusKm} |
 | Uletěná vzdálenost | {distanceFactor} × nejkratší vzdálenost | {source.distanceFactor} |
 | Spálené palivo | Podle typu letadla a vzdálenosti | {source.fuel} |
 | Část paliva připadající na cestující, úzkotrupá letadla | {shareNarrow} | {source.passengerShare} |
-| Část paliva připadající na cestující, širokotrupá letadla | {shareWideShort}, když je nejkratší vzdálenost menší než {shareWideKm} km, jinak {shareWideLong} | {source.passengerShare} |
+| Část paliva připadající na cestující, širokotrupá letadla | {shareWideShort}, když je nejkratší vzdálenost menší než {shareWideKm}&nbsp;km, jinak {shareWideLong} | {source.passengerShare} |
 | Počet sedadel | Podle typu letadla | [Výrobci letadel a naše vlastní uspořádání sedadel](/cs/sources#aircraft-seats) |
 | Obsazená sedadla | {loadFactor} | {source.loadFactor} |
 | Plocha sedadla ve srovnání s ekonomickou třídou, úzkotrupá letadla: ekonomická, prémiová ekonomická, business, první | {cabinsNarrow} | {source.cabinWeights} |
 | Plocha sedadla ve srovnání s ekonomickou třídou, širokotrupá letadla: ekonomická, prémiová ekonomická, business, první | {cabinsWide} | {source.cabinWeights} |
-| CO2 ze spálení 1 kg paliva | {fuelCo2} kg | {source.fuelCo2} |
-| CO2e z výroby 1 kg paliva | {fuelWtt} kg | {source.fuelWtt} |
-| CO2 spolu s účinky ve velké výšce | {nonCo2} × CO2 ze spálení paliva | {source.nonCo2} |
-| Totéž, vysoký odhad | {nonCo2High} × CO2 ze spálení paliva | {source.nonCo2High} |
+| CO₂ ze spálení 1&nbsp;kg paliva | {fuelCo2}&nbsp;kg | {source.fuelCo2} |
+| CO₂e z výroby 1&nbsp;kg paliva | {fuelWtt}&nbsp;kg | {source.fuelWtt} |
+| CO₂ spolu s účinky ve velké výšce | {nonCo2} × CO₂ ze spálení paliva | {source.nonCo2} |
+| Totéž, vysoký odhad | {nonCo2High} × CO₂ ze spálení paliva | {source.nonCo2High} |
 
-CO2e sčítá CO2 a další vlivy na klima. Vyjadřuje je jako množství CO2, které ohřívá stejně.
+CO₂e sčítá CO₂ a další vlivy na klima. Vyjadřuje je jako množství CO₂, které ohřívá stejně.
 
 Úzkotrupé letadlo má jednu uličku a obvykle létá na krátké a střední vzdálenosti. Širokotrupé letadlo má dvě uličky a létá na dlouhé vzdálenosti.
 
 ## S jakým letadlem počítáme
 
-Letové řády leteckých společností nejsou otevřená data, takže nevíme, které letadlo na vaší trase létá. Pokud si žádné nevyberete, použijeme letadlo obvyklé pro uletěnou vzdálenost (zdroj: {source.defaultAircraft}):
+Letové řády leteckých společností nejsou otevřená data, takže nevíme, které letadlo na vaší trase létá. Když žádné není vybrané, použije se letadlo obvyklé pro uletěnou vzdálenost (zdroj: {source.defaultAircraft}):
 
 | Uletěná vzdálenost | Letadlo |
 |---|---|
-| Méně než {aircraftKm1} km | {aircraft1} |
-| {aircraftKm1} až {aircraftKm2} km | {aircraft2} |
-| {aircraftKm2} km a více | {aircraft3} |
+| Méně než {aircraftKm1}&nbsp;km | {aircraft1} |
+| {aircraftKm1} až {aircraftKm2}&nbsp;km | {aircraft2} |
+| {aircraftKm2}&nbsp;km a více | {aircraft3} |
 
-Proto mohou mít dvě téměř stejně dlouhé trasy zřetelně odlišné výsledky, když mezi jejich délkami leží hranice z této tabulky. Totéž se může stát u širokotrupých letadel při nejkratší vzdálenosti {shareWideKm} km, kde se mění část paliva připadající na cestující.
+Proto mohou mít dvě téměř stejně dlouhé trasy zřetelně odlišné výsledky, když mezi jejich délkami leží hranice z této tabulky. Totéž se může stát u širokotrupých letadel při nejkratší vzdálenosti {shareWideKm}&nbsp;km, kde se mění část paliva připadající na cestující.
 
-Mimo vzdálenosti, které jsme pro dané letadlo simulovali, odhadujeme palivo z nejbližších hodnot a výsledek na to upozorní.
+Mimo vzdálenosti, které jsme pro dané letadlo simulovali, se palivo odhaduje z nejbližších hodnot a výsledek na to upozorní.
 
 ## Proč uvádíme rozmezí
 
-Vědci se shodují, že létání ohřívá klima víc než jeho samotné CO2, ale zatím ne na tom, o kolik. Dolní mez rozmezí účinky ve velké výšce vynechává. Horní mez pro ně používá vysoký odhad. Číslo mezi nimi používá střední hodnotu, kterou uvádí britská vláda.
+Vědci se shodují, že létání ohřívá klima víc než jeho samotné CO₂, ale zatím ne na tom, o kolik. Dolní mez rozmezí účinky ve velké výšce vynechává. Horní mez pro ně používá vysoký odhad. Číslo mezi nimi používá střední hodnotu, kterou uvádí britská vláda.
 
 Rozmezí se týká jen této otázky. Nezohledňuje, jaké letadlo skutečně poletí a jak bude obsazené, ani počasí a trasu v daný den.
 
@@ -73,11 +73,11 @@ Není to úplně nezávislá kontrola: obvyklá letadla jsme vybrali s pomocí t
 
 | Srovnání | Hodnota | Zdroj |
 |---|---|---|
-| Roční klimatický rozpočet jednoho člověka v roce {budgetYear}, má-li oteplení zůstat do 1,5&nbsp;°C | {budget} kg CO2e | {source.yearlyBudget} |
-| Světový průměr na osobu, {worldYear} | {world} kg CO2e za rok | {source.worldAverage} |
-| Průměrné auto na britských silnicích, spálení a výroba paliva | {car} kg CO2e na km | {source.averageCar} |
+| Roční klimatický rozpočet jednoho člověka v roce {budgetYear}, má-li oteplení zůstat do 1,5&nbsp;°C | {budget}&nbsp;kg CO₂e | {source.yearlyBudget} |
+| Světový průměr na osobu, {worldYear} | {world}&nbsp;kg CO₂e za rok | {source.worldAverage} |
+| Průměrné auto na britských silnicích, spálení a výroba paliva | {car}&nbsp;kg CO₂e na km | {source.averageCar} |
 
-Rozpočet zahrnuje to, co domácnost spotřebuje, například jídlo, bydlení a veškeré cestování. Světový průměr zahrnuje všechny emise skleníkových plynů kromě emisí z využívání půdy, vydělené počtem lidí. Žádná z těchto tří hodnot neobsahuje účinky ve velké výšce, zatímco výsledek je zahrnuje, pokud nezvolíte „Jen CO2“.
+Rozpočet zahrnuje to, co domácnost spotřebuje, například jídlo, bydlení a veškeré cestování. Světový průměr zahrnuje všechny emise skleníkových plynů kromě emisí z využívání půdy, vydělené počtem lidí. Žádná z těchto tří hodnot neobsahuje účinky ve velké výšce, zatímco výsledek je zahrnuje, pokud nezvolíte „Jen CO₂“.
 
 ## Verze
 

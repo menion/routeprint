@@ -1,6 +1,6 @@
 ---
 title: Soukromí
-lead: Routeprint vás nesleduje. Na této stránce se dozvíte, co to znamená a co přesto vidí náš poskytovatel hostingu.
+lead: Routeprint vás nesleduje. Tato stránka popisuje, co to znamená a co přesto vidí náš poskytovatel hostingu.
 ---
 
 ## Co neděláme
