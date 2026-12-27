@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { changeFlights, mergeFlights, toFlights } from '../flights';
+import { changeFlights, flightKey, mergeFlights, toFlights } from '../flights';
 import { useTranslations } from '../i18n';
 import type { TripInput } from '../trip';
 import DateField from './DateField';
@@ -41,6 +41,11 @@ export default function AddFlight({ locale, trip }: Props) {
   function add(event: Event): void {
     event.preventDefault();
     const flights = toFlights(trip, [wayThere, wayBack]);
+    // A trip back to where it starts, and return: both ways are the same flights.
+    if (new Set(flights.map(flightKey)).size < flights.length) {
+      setMessage(t('add.sameDay'));
+      return;
+    }
     let added = 0;
     const isStored = changeFlights((list) => {
       const merged = mergeFlights(list, flights);

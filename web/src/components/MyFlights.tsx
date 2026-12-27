@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'preact/hooks';
 import { loadAirportLabels } from '../airports';
 import { budgetDate, budgetUse } from '../budget';
-import { calculateTrip, loadCalculationData } from '../calculation';
+import { calculateTrip, estimateNotes, loadCalculationData } from '../calculation';
 import type { CalculationData } from '../calculation';
 import {
   changeFlights, flightKey, loadFlights, mergeFlights, parseFlights, serializeFlights, tripOf,
@@ -9,6 +9,7 @@ import {
 import type { Flight } from '../flights';
 import { formatMass, formatMassRange, formatNumber, toTwoFigures } from '../format';
 import { useTranslations } from '../i18n';
+import type { MessageKey } from '../i18n';
 import { AIRCRAFT_NAMES, tripUrl } from '../trip';
 import { DATA_VERSION, METHODOLOGY_VERSION } from '../versions';
 import BudgetYear from './BudgetYear';
@@ -19,14 +20,20 @@ import { useFocusNext } from './useFocusNext';
 
 type Totals = Record<'total' | 'low' | 'high', number>;
 
+interface Footprint extends Totals {
+  /** What makes it a rougher estimate than usual. */
+  notes: MessageKey[];
+}
+
 /** One person's footprint of a flight; undefined when the current data cannot calculate it. */
-function footprintOf(flight: Flight, data: CalculationData): Totals | undefined {
+function footprintOf(flight: Flight, data: CalculationData): Footprint | undefined {
   const trip = tripOf(flight);
   if (!trip?.airports.every((code) => Object.hasOwn(data.reference.airports, code))) {
     return undefined;
   }
-  const { perPassenger, range } = calculateTrip(trip, undefined, data);
-  return { total: perPassenger.total, low: range.low, high: range.high };
+  const result = calculateTrip(trip, undefined, data);
+  const { perPassenger, range } = result;
+  return { total: perPassenger.total, low: range.low, high: range.high, notes: estimateNotes(result) };
 }
 
 /** The flights kept in this browser, by year, each year compared with the climate budget. */
@@ -60,7 +67,6 @@ export default function MyFlights({ locale }: { locale: string }) {
 
   async function load(): Promise<void> {
     setHasFailed(false);
-    loadAirportLabels().then(setLabels, () => undefined);
     try {
       setData(await loadCalculationData(METHODOLOGY_VERSION, DATA_VERSION));
     } catch {
@@ -75,6 +81,14 @@ export default function MyFlights({ locale }: { locale: string }) {
     }
   }, [hasFlights]);
 
+  // Only for the names, the totals do not wait for them; another change is a chance to try again.
+  const isNaming = hasFlights && !labels && (data !== undefined || hasFailed);
+  useEffect(() => {
+    if (isNaming) {
+      loadAirportLabels().then(setLabels, () => undefined);
+    }
+  }, [isNaming, flights]);
+
   function retry(): void {
     focusNext.current = 'my-flights-title';
     void load();
@@ -83,7 +97,11 @@ export default function MyFlights({ locale }: { locale: string }) {
   const focusNext = useFocusNext();
 
   const years = useMemo(() => {
-    const byYear = Map.groupBy(flights ?? [], ({ date }) => Number(date.slice(0, 4)));
+    const byYear = new Map<number, Flight[]>();
+    flights?.forEach((flight) => {
+      const year = Number(flight.date.slice(0, 4));
+      byYear.set(year, [...byYear.get(year) ?? [], flight]);
+    });
     return [...byYear].map(([year, ofYear]) => {
       const rows = ofYear.map((flight) => ({ flight, footprint: data && footprintOf(flight, data) }));
       const sum = (id: keyof Totals) => rows.reduce((kg, { footprint }) => kg + (footprint?.[id] ?? 0), 0);
@@ -119,6 +137,13 @@ export default function MyFlights({ locale }: { locale: string }) {
   function restore(flight: Flight): void {
     if (change((list) => [...list, flight])) {
       focusNext.current = `edit-${flightKey(flight)}`;
+    }
+  }
+
+  /** An answer to an earlier try would look like one to the next; Undo stays. */
+  function clearMessage(): void {
+    if (!deleted) {
+      setMessage('');
     }
   }
 
@@ -217,14 +242,21 @@ export default function MyFlights({ locale }: { locale: string }) {
           <span>{[
             t(`cabin.${flight.cabin}`), ...(trip?.aircraft ? [AIRCRAFT_NAMES[trip.aircraft]!] : []),
           ].join(' · ')}</span>
+          {footprint?.notes.map((note) => <span key={note}>{t(note)}</span>)}
           {data && !footprint && <span class="rp-error">{t('flights.notCalculated')}</span>}
         </div>
         <b>{footprint ? formatMass(footprint.total, locale) : '–'}</b>
         {edited?.key === key ? (
           <form class="rp-date-form" aria-label={t('flights.editOf', { name })} onSubmit={(event) => saveDate(event, flight)}>
-            <DateField id="edit-date" label={t('add.date')} value={edited.date} onChange={(date) => setEdited({ key, date })} />
+            <DateField id="edit-date" label={t('add.date')} value={edited.date} onChange={(date) => {
+              setEdited({ key, date });
+              clearMessage();
+            }} />
             <button class="rp-btn" type="submit">{t('flights.save')}</button>
-            <button class="rp-btn rp-btn-ghost" type="button" onClick={() => closeEdit(flight)}>{t('form.cancel')}</button>
+            <button class="rp-btn rp-btn-ghost" type="button" onClick={() => {
+              clearMessage();
+              closeEdit(flight);
+            }}>{t('form.cancel')}</button>
           </form>
         ) : (
           <div class="rp-flight-actions">
@@ -235,6 +267,7 @@ export default function MyFlights({ locale }: { locale: string }) {
               aria-label={t('flights.editOf', { name })}
               onClick={() => {
                 setEdited({ key, date: flight.date });
+                clearMessage();
                 focusNext.current = 'edit-date';
               }}
             >
@@ -291,16 +324,31 @@ export default function MyFlights({ locale }: { locale: string }) {
             <h2 id={`year-${year}`}>{year}</h2>
             {use && (
               <>
-                <p class="rp-number"><strong>{formatMass(total, locale)}</strong> CO2e</p>
-                <p class="rp-range">{use.text}</p>
-                <BudgetYear locale={locale} year={data!.yearlyBudget.year} days={use.days} label={use.text} />
                 <div class="rp-with-help">
-                  <p class="rp-hint">{t('result.range', { range: formatMassRange(low, high, locale) })}</p>
+                  <p class="rp-number"><strong>{formatMass(total, locale)}</strong> {t('flights.total')}</p>
+                  <Help id={`help-total-${year}`} label={t('help.number')}>
+                    <p>{t('flights.totalText')}</p>
+                    <SourceLinks locale={locale} ids={['routeprint-methodology']} />
+                  </Help>
+                </div>
+                <div class="rp-with-help">
+                  <p class="rp-range">{t('result.range', { range: formatMassRange(low, high, locale) })}</p>
                   <Help id={`help-range-${year}`} label={t('help.range')}>
                     <p>{t('help.rangeText')}</p>
                     <SourceLinks locale={locale} ids={data!.methodology.nonCo2.alternatives.map(({ source }) => source)} />
                   </Help>
                 </div>
+                <div class="rp-with-help">
+                  <p>{use.text}</p>
+                  <Help id={`help-budget-${year}`} label={t('help.budget')}>
+                    <p>{t('flights.aboutBudget', {
+                      budget: formatMass(data!.yearlyBudget.value, locale), year: String(data!.yearlyBudget.year),
+                    })}</p>
+                    <p>{t('flights.budgetDate')}</p>
+                    <SourceLinks locale={locale} ids={[data!.yearlyBudget.source]} />
+                  </Help>
+                </div>
+                <BudgetYear locale={locale} year={data!.yearlyBudget.year} days={use.days} label={use.text} />
               </>
             )}
             <ul class="rp-flight-list">{rows.map(row)}</ul>
@@ -311,10 +359,7 @@ export default function MyFlights({ locale }: { locale: string }) {
         <section class="rp-card rp-flights-about" aria-labelledby="flights-about">
           <h2 id="flights-about">{t('flights.about')}</h2>
           <p>{t('flights.aboutNumbers')}</p>
-          <p>{t('flights.aboutBudget', {
-            budget: formatMass(data.yearlyBudget.value, locale), year: String(data.yearlyBudget.year),
-          })}</p>
-          <SourceLinks locale={locale} ids={['routeprint-methodology', data.yearlyBudget.source]} />
+          <SourceLinks locale={locale} ids={['routeprint-methodology']} />
         </section>
       )}
       {!isBlocked && (

@@ -231,6 +231,7 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 .rp-date-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--rp-s2) var(--rp-s3); }
 .rp-date-form .rp-hint { flex-basis: 100%; }
 /* Stays in view, the controls it answers can be far down the page. */
+html:has(.rp-flights-status) { scroll-padding-top: 5.5rem; }
 .rp-flights-status { position: sticky; top: 0; z-index: 1; padding: var(--rp-s2) var(--rp-s3); border: 1px solid var(--rp-border); border-radius: var(--rp-radius-sm); background: var(--rp-surface); box-shadow: var(--rp-shadow); font-size: var(--rp-t-sm); }
 .rp-flights-status button { margin-inline-start: var(--rp-s2); }
 .rp-flight-year, .rp-flights-about { display: flex; flex-direction: column; gap: var(--rp-s2); }
@@ -275,7 +276,7 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 @media (max-width: 600px) {
   .rp-header-in { flex-wrap: wrap; padding-block: var(--rp-s1); reading-flow: flex-visual; }
   .rp-brand { min-height: 44px; }
-  .rp-nav { order: 1; flex-basis: 100%; margin-inline: calc(-1 * var(--rp-s2)); }
+  .rp-nav { order: 1; flex-basis: 100%; flex-wrap: wrap; margin-inline: calc(-1 * var(--rp-s2)); }
   .rp-nav a { padding-inline: var(--rp-s2); white-space: nowrap; }
   :root { --rp-t-hero: 27px; --rp-t-num: 40px; }
   .rp-flight-list li { grid-template-columns: 52px minmax(0, 1fr) auto; gap: var(--rp-s1) var(--rp-s3); }

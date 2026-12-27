@@ -144,7 +144,8 @@ raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──> we
 | `routes/<IATA>.json` | Per origin airport: route distance factors, Google TIM per-class figures | a few KB each | On demand, one file per origin |
 
 Sizes are measured on data version 2026.12, `routes/` is an estimate; the planner's data bytes are
-part of the performance budget (design.md). My flights loads all three when its list is not empty.
+part of the performance budget (design.md). My flights loads `coords.json`, `aircraft.json` and
+`airports.json` when its list is not empty.
 
 - **Distance is code, not data:** haversine with a fixed mean Earth radius, pinned in the
   methodology, runs client-side in microseconds. Only the correction factors are data.
@@ -343,7 +344,7 @@ added; API endpoints live next to pages (`src/pages/api/*.ts`).
 |---|---|---|
 | Blog | Markdown content collection in the repo, built statically, translatable like methodology pages | No |
 | Login | Firebase Authentication (email link, Google, Apple); ID token verified server-side | Only for token verification |
-| My flights (built) | `localStorage`, one JSON document that is also the export file: `legs` as in links, `cabin`, `date`. No result and no versions; recalculated on view (`web/src/flights.ts`). A list this version cannot read is never overwritten | No |
+| My flights (built) | `localStorage`, one JSON document that is also the export file: a format name and version, and per flight `legs` as in links, `cabin`, `date`. No result and no methodology or data version; recalculated on view (`web/src/flights.ts`). A list this version cannot read is never overwritten | No |
 | My flights on several devices | Firestore, the same entries as in the browser | Yes — API endpoints |
 | Saved calculations | Firestore, one document per saved trip: input `Trip` + methodology and data version, **not** the computed result; recomputed on view so it stays reproducible | Yes — API endpoints |
 | Public computation API | Same TS engine in an endpoint | Yes |
