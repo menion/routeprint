@@ -1,0 +1,227 @@
+code,city
+ACE,Lanzarote
+ADB,İzmir
+AJF,Sakakah
+AKJ,Asahikawa
+ANU,St. John's
+AOI,Ancona
+ATH,Athens
+BAY,Baia Mare
+BDJ,Banjarmasin
+BDU,Bardufoss
+BEB,Benbecula
+BEJ,Tanjung Redeb
+BEM,Beni Mellal
+BEN,Benghazi
+BGY,Bergamo
+BJX,León/Guanajuato
+BLB,Panama City
+BNX,Banja Luka
+BOB,Bora Bora
+BOC,Bocas del Toro
+BRR,Barra
+BRU,Brussels
+BSL,Basel/Mulhouse
+BVC,Boa Vista
+BWK,Brač
+BWX,Banyuwangi
+CAY,Cayenne
+CCS,Caracas
+CGY,Cagayan de Oro
+CHG,Chaoyang
+CHQ,Chania
+COV,Adana/Mersin
+CPC,San Martín de los Andes
+CRK,Angeles
+CRV,Crotone
+CUF,Cuneo
+CXR,Nha Trang
+CYI,Chiayi
+DJE,Djerba
+DJJ,Jayapura
+DPS,Denpasar
+DUE,Dundo
+DXN,Noida
+EAS,San Sebastián
+EDI,Edinburgh
+ENU,Enugu
+ESM,Esmeraldas
+ETZ,Metz/Nancy
+EVE,Harstad/Narvik
+FCN,Cuxhaven
+FEZ,Fez
+FKB,Karlsruhe/Baden-Baden
+FKS,Fukushima
+FMO,Münster/Osnabrück
+FNI,Nîmes
+FRS,Flores
+FSZ,Shizuoka
+FUE,Fuerteventura
+FUG,Fuyang
+GAJ,Yamagata
+GCN,Grand Canyon
+GDQ,Gondar
+GET,Geraldton
+GJL,Jijel
+GMZ,La Gomera
+GOI,Goa
+GOX,Goa
+GRY,Grímsey
+GRZ,Graz
+GTR,Columbus/West Point/Starkville
+GWD,Gwadar
+HAQ,Hanimaadhoo
+HAU,Haugesund
+HDF,Heringsdorf
+HEA,Herat
+HGI,Itanagar
+HWR,Ludhiana
+IAD,Washington
+IAR,Yaroslavl
+IBR,Mito
+IEG,Zielona Góra
+IGT,Magas
+ILO,Iloilo City
+IOM,Isle of Man
+ISB,Islamabad
+JEE,Jérémie
+JER,Jersey
+JNH,Jiaxing
+JYV,Jyväskylä
+KCZ,Kōchi
+KGI,Kalgoorlie
+KJB,Kurnool
+KNO,Medan
+KOK,Kokkola/Jakobstad
+KOS,Sihanoukville
+KRF,Kramfors
+KRK,Kraków
+KSA,Kosrae
+KSF,Kassel
+KSU,Kristiansund
+KUL,Kuala Lumpur
+KUO,Kuopio
+KUT,Kutaisi
+KUU,Kullu
+KZR,Kütahya
+LAQ,Al Bayda
+LCG,A Coruña
+LDE,Tarbes/Lourdes
+LEJ,Leipzig
+LEN,León
+LGG,Liège
+LIG,Limoges
+LIL,Lille
+LIN,Milan
+LJU,Ljubljana
+LLW,Lilongwe
+LPY,Le Puy-en-Velay
+LUG,Lugano
+LXA,Lhasa
+LYS,Lyon
+LZG,Langzhong
+MCT,Muscat
+MCY,Sunshine Coast
+MEB,Melbourne
+MFM,Macau
+MGZ,Myeik
+MOL,Molde
+MPA,Katima Mulilo
+MPL,Montpellier
+MQT,Marquette
+MRS,Marseille
+MTT,Minatitlán/Coatzacoalcos
+MVD,Montevideo
+MXP,Milan
+MZG,Magong
+MZI,Mopti
+NAH,Tahuna
+NCL,Newcastle
+NDR,Nador
+NGO,Nagoya
+NOC,Knock
+NTL,Newcastle
+OBN,Oban
+OGZ,Vladikavkaz
+ONJ,Ōdate/Noshiro
+ORN,Oran
+OSR,Ostrava
+OTP,Bucharest
+OUD,Oujda
+OUL,Oulu
+OVD,Oviedo
+PAC,Panama City
+PAD,Paderborn
+PCP,Príncipe
+PGF,Perpignan
+PIB,Hattiesburg/Laurel
+PIE,St. Petersburg
+PIS,Poitiers
+PTY,Panama City
+PUF,Pau
+PWE,Pevek
+PXO,Porto Santo
+PZO,Ciudad Guayana
+QRW,Warri
+RDZ,Rodez
+RGO,Chongjin
+RJA,Rajahmundry
+RLG,Rostock
+RMU,Murcia
+RNS,Rennes
+RTB,Roatán
+RTG,Ruteng
+RTI,Ba'a
+RUN,Saint-Denis
+RZE,Rzeszów
+SAG,Shirdi
+SAW,Istanbul
+SCR,Sälen
+SCT,Socotra
+SDJ,Sendai
+SHO,Manzini
+SKN,Stokmarknes
+SKP,Skopje
+SPC,Santa Cruz de La Palma
+SPN,Saipan
+SPX,Giza
+SRP,Stord
+SSJ,Sandnessjøen
+SUV,Suva
+SZB,Kuala Lumpur
+SZY,Olsztyn
+TDX,Trat
+TGM,Târgu Mureș
+TIA,Tirana
+TLM,Tlemcen
+TLN,Toulon
+TLS,Toulouse
+TMP,Tampere
+TPE,Taipei
+TRE,Tiree
+TRN,Turin
+TRS,Trieste
+TTN,Trenton
+TZL,Tuzla
+ULY,Ulyanovsk
+USM,Ko Samui
+UYU,Uyuni
+VBS,Brescia
+VIT,Vitoria-Gasteiz
+VOL,Volos
+VRA,Varadero
+VRN,Verona
+VVO,Vladivostok
+VXE,Mindelo
+WGA,Wagga Wagga
+WMI,Warsaw
+WUZ,Wuzhou
+XIC,Xichang
+XNN,Xining
+XPL,Comayagua
+YIN,Yining
+YNY,Yangyang
+YSQ,Songyuan
+ZAG,Zagreb
+ZBF,Bathurst
+ZBR,Chabahar

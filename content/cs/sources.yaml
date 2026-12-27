@@ -8,7 +8,7 @@ groups:
   - title: Výpočet
     sources:
       ourairports:
-        use: Názvy a poloha letišť.
+        use: Názvy a poloha letišť. Místo předměstí ukazujeme město, kterému letiště slouží.
         license: Volné dílo (public domain)
       iugg-mean-radius:
         use: Poloměr Země, pro nejkratší vzdálenost mezi dvěma letišti.

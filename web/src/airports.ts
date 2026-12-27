@@ -159,7 +159,9 @@ function score(
   }
   // After a city: Salvador is in Brazil. In the country, airports named after it go first: Mexico City.
   if (search.countries.includes(query)) {
-    return `${search.title}${search.others}`.includes(` ${query}`) ? 1.2 : 1.4;
+    // In any language: "Mexiko" is Mexico City too.
+    return search.countries.some((name) => `${search.title}${search.others}`.includes(` ${name}`))
+      ? 1.2 : 1.4;
   }
   if (search.cities.some((city) => city.startsWith(query))) {
     return 2;
