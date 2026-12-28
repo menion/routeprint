@@ -188,6 +188,53 @@ describe('airport search', () => {
     });
   });
 
+  describe('on Spanish pages', () => {
+    const spanish = toAirports(
+      data<AirportRow[]>('airports.json'), 'es', data<CityNames>('cities/es.json'),
+    );
+
+    it.each([
+      ['a Spanish name', 'Ginebra', 'GVA'],
+      ['a Spanish name without its accents', 'pekin', 'PEK'],
+      ['a letter with a tilde', 'La Coruna', 'LCG'],
+      ['the usual name of a Mexican city', 'Querétaro', 'QRO'],
+      ['a Spanish name of a city that keeps its own', 'San Pablo', 'CGH'],
+      ['a former name of a city', 'Puerto Elizabeth', 'PLZ'],
+      ['an island', 'Creta', 'CHQ'],
+      ['the Argentine side of the falls', 'Iguazú', 'IGR'],
+      ['their Brazilian side', 'Foz de Iguazú', 'IGU'],
+      ['a longer name of a city', 'Salvador de Bahía', 'SSA'],
+      ['the city of an island', 'Las Palmas de Gran Canaria', 'LPA'],
+      ['an abbreviation of a city', 'CDMX', 'MEX'],
+      ['the full name of a city', 'Oaxaca de Juárez', 'OAX'],
+      ['a city before the country of the same name', 'Granada', 'GRX'],
+      ['an island that is not in the name of its airport', 'Tahití', 'PPT'],
+      ['an English name', 'Seville', 'SVQ'],
+    ])('finds %s: %s', (_, text, code) => {
+      expect(searchAirports(spanish, text)[0]?.code).toBe(code);
+    });
+
+    it('asks whether "Cos" is the island or the code of Colorado Springs', () => {
+      expect(resolveAirport(spanish, 'Cos')).toBeUndefined();
+      expect(searchAirports(spanish, 'Cos').map(({ code }) => code)).toEqual(expect.arrayContaining(['COS', 'KGS']));
+    });
+
+    it('does not take a country for the code of an airport', () => {
+      expect(resolveAirport(spanish, 'EUA')).toBeUndefined();
+      expect(resolveAirport(spanish, 'EAU')).toBeUndefined();
+    });
+
+    it('finds the airports of a group of islands', () => {
+      const found = searchAirports(spanish, 'Islas Canarias').map(({ code }) => code);
+      expect(found.sort()).toEqual(['ACE', 'FUE', 'LPA', 'TFN', 'TFS']);
+    });
+
+    it('asks whether "Antioquia" is the region of Medellín or the Turkish city', () => {
+      expect(resolveAirport(spanish, 'Antioquia')).toBeUndefined();
+      expect(searchAirports(spanish, 'Antioquia').map(({ code }) => code)).toEqual(['HTY', 'MDE', 'EOH']);
+    });
+  });
+
   it.each([
     ['en', 'Great Britain', 'GB'],
     ['en', 'Ivory Coast', 'CI'],
@@ -200,12 +247,22 @@ describe('airport search', () => {
     ['de', 'Birma', 'MM'],
     ['de', 'Mazedonien', 'MK'],
     ['de', 'DR Kongo', 'CD'],
+    ['es', 'Costa de Marfil', 'CI'],
+    ['es', 'República Checa', 'CZ'],
+    ['es', 'Arabia Saudita', 'SA'],
+    ['es', 'EE. UU.', 'US'],
+    ['es', 'Islas Maldivas', 'MV'],
     ['cs', 'Slovenská republika', 'SK'],
   ])('finds a country by its usual name on pages in %s: %s', (locale, text, country) => {
     const rows = data<AirportRow[]>('airports.json');
     const countryOf = new Map(rows.map(([code, , , of]) => [code, of]));
     const found = searchAirports(toAirports(rows, locale), text);
     expect(new Set(found.map(({ code }) => countryOf.get(code)))).toEqual(new Set([country]));
+  });
+
+  it('does not search the country names of other languages', () => {
+    // "EE. UU." is the United States in Spanish.
+    expect(codes('Lake E')).toEqual(['LEL']);
   });
 
   it('gives the airports of a country for its whole name, a city of that name first', () => {

@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-12-28 (German). Owner: Menion.
+Status: draft, updated 2026-12-28 (Spanish). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -293,8 +293,9 @@ one way, 660 kg:
 
 ## Internationalisation (UX side)
 
-- English is the reference. Czech (2026-12-27) and German (2026-12-28, with "Sie") are done; before
-  publishing follow Spanish, French and Brazilian Portuguese.
+- English is the reference. Czech (2026-12-27), German (2026-12-28, with "Sie") and Spanish
+  (2026-12-28, with "tú" and words that are usual in both Spain and Latin America) are done; before
+  publishing follow French and Brazilian Portuguese.
 - The language button in the header lists every language by its own name and keeps the page and the
   trip; fields that are not submitted yet are lost, as with any other link. The start page `/` opens
   the language chosen before, else the first one the browser asks for that we have. Every other
