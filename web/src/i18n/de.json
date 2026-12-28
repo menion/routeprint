@@ -75,7 +75,7 @@
   "result.parts": "Woraus sich die Zahl zusammensetzt",
   "result.assumedAircraft": "Übliches Flugzeug für die Entfernung: {aircraft}.",
   "result.notInLayout": "Für mindestens ein Flugzeug auf dieser Reise liegt kein Sitzplan mit dieser Klasse vor. Dieser Fußabdruck ist deshalb anhand der Fläche geschätzt, die ein solcher Sitz einnimmt.",
-  "result.extrapolated": "Ein Flug ist länger oder kürzer als die Entfernungen, für die Verbrauchsdaten seines Flugzeugs vorliegen. Der Verbrauch ist deshalb nur grob geschätzt.",
+  "result.extrapolated": "Ein Flug ist länger oder kürzer als die Entfernungen, für die Verbrauchsdaten seines Flugzeugs vorliegen. Die Schätzung des Verbrauchs ist deshalb ungenauer.",
   "result.explain": "Wie wird das berechnet?",
   "nonCo2.low": "Nur CO₂",
   "nonCo2.recommended": "Empfohlen",

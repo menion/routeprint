@@ -47,8 +47,29 @@ function normalize(text: string): string {
     .trim();
 }
 
-// Short names people add to a city; the data has only the long ones.
-const COUNTRY_ALIASES: Record<string, string> = { AE: 'uae', GB: 'uk', US: 'usa' };
+// "Muenchen", typed where a keyboard has no umlauts.
+const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue' };
+
+/** The name, and how it is written without its umlauts. */
+function spellings(name: string): string[] {
+  return [...new Set([name, name.replace(/[äöü]/gi, (letter) => UMLAUTS[letter.toLowerCase()]!)])];
+}
+
+// Usual names in the languages of the site that Intl does not give.
+const COUNTRY_ALIASES: Record<string, string[]> = {
+  AE: ['UAE'],
+  BY: ['Weißrussland'],
+  CI: ['Ivory Coast', 'Elfenbeinküste'],
+  CV: ['Kap Verde', 'Kapverden'],
+  CZ: ['Czech Republic', 'Česká republika', 'Tschechische Republik'],
+  GB: ['UK', 'Great Britain', 'Velká Británie', 'Großbritannien'],
+  MD: ['Moldawien'],
+  MM: ['Birma'],
+  NL: ['Holland', 'Holandsko'],
+  SZ: ['Swaziland', 'Svazijsko', 'Swasiland'],
+  TL: ['East Timor', 'Osttimor'],
+  US: ['USA'],
+};
 
 function labelOf(code: string, name: string, city: string): string {
   return `${city || name} (${code})`;
@@ -64,8 +85,8 @@ export function toAirports(
     if (!countries.has(code)) {
       const name = regions.of(code) ?? code;
       // The airport names are in English, so people may type the country in English too.
-      const names = new Set([name, english.of(code) ?? code].map(normalize));
-      countries.set(code, { name, search: [...names, COUNTRY_ALIASES[code] ?? ''].filter(Boolean) });
+      const names = [name, english.of(code) ?? code, ...COUNTRY_ALIASES[code] ?? []];
+      countries.set(code, { name, search: [...new Set(names.flatMap(spellings).map(normalize))] });
     }
   });
   // By country: English city as a word of a text, and its local name.
@@ -80,13 +101,14 @@ export function toAirports(
   return rows.map(([code, name, city, countryCode, rank, others]) => {
     const country = countries.get(countryCode)!;
     const localCity = cityNames[code] ?? city;
-    const cities = [...new Set([localCity, city].map(normalize))].filter(Boolean);
+    const cityNamesHere = [...spellings(localCity), city];
+    const cities = [...new Set(cityNamesHere.map(normalize))].filter(Boolean);
     const title = [...cities, normalize(name)].join(' ');
     // Tokyo is among the other names of Narita, so its local name must find Narita too.
     const texts = ` ${title} ${normalize(others)} `;
     const localOthers = [...localNames.get(countryCode) ?? []]
       .filter(([english, local]) => local !== localCity && texts.includes(english))
-      .map(([, local]) => local);
+      .flatMap(([, local]) => spellings(local));
     const search = { code: normalize(code), others: normalize([others, ...localOthers].join(' ')) };
     return {
       code,
@@ -94,7 +116,7 @@ export function toAirports(
       label: labelOf(code, name, localCity),
       country: country.name,
       rank,
-      placeNames: [localCity, city, name, ...others.split(',')],
+      placeNames: [...cityNamesHere, name, ...others.split(',')],
       search: {
         code: search.code,
         cities,

@@ -3,7 +3,7 @@
 A transparent travel-footprint calculator whose every number traces back to a cited source,
 starting with flights and built to grow into rail, road and a map-based trip planner.
 
-Status: draft, updated 2026-12-27. Owner: Menion. Background:
+Status: draft, updated 2026-12-28. Owner: Menion. Background:
 [flight-footprint-landscape.md](flight-footprint-landscape.md). UX: [design.md](design.md).
 
 ## Principles
@@ -141,7 +141,7 @@ raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──> we
 |---|---|---|---|
 | `coords.json` | IATA code + lat/lon only | 46 KB | Eagerly on the planner: the first result needs it, also from a shared link |
 | `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 104 KB | Lazily, on first input focus (autocomplete), or at once when the form already has text; on the planner after the result, for the city names |
-| `cities/<locale>.json` | IATA code + city name, only where it differs from the English one | 5–7 KB | With `airports.json`, on pages in that language; none in English |
+| `cities/<locale>.json` | IATA code + city name, only where it differs from the English one | 4–7 KB | With `airports.json`, on pages in that language; none in English |
 | `aircraft.json` | Simulated fuel burn per type and distance band, seats | 1 KB | Eagerly on the planner, like `coords.json` |
 | `routes/<IATA>.json` | Per origin airport: route distance factors, Google TIM per-class figures | a few KB each | On demand, one file per origin |
 
@@ -311,8 +311,8 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
   that every language has all texts, values, sources and links of the English one.
 - A language also needs its city names, `cities/<locale>.json` in the current data version; a test checks it.
 - Layout tolerant of longer strings and RTL (logical CSS properties).
-- Locale in the URL path (`/en/`, `/cs/`, `/de/`) for shareable, indexable pages, which point to each other
-  with `hreflang`. One set of page files in `web/src/pages/[locale]/` serves all languages.
+- Locale in the URL path (`/en/`, `/cs/`, `/de/`) for shareable, indexable pages, which point to
+  each other with `hreflang`. One set of page files in `web/src/pages/[locale]/` serves all languages.
 
 ### 7. Later phases — room left in the design
 

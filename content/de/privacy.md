@@ -13,7 +13,7 @@ lead: Routeprint betreibt kein Tracking. Diese Seite beschreibt, was das bedeute
 ## Was in Ihrem Browser bleibt
 
 - Die Berechnung läuft in Ihrem Browser. Wir speichern Ihre Reisen nicht.
-- Wenn Sie Flüge zu [Meine Flüge](/de/my-flights) hinzufügen, speichert Ihr Browser die Liste: die Flughäfen, das Datum, die Klasse und das Flugzeug, falls Sie eines gewählt haben. Sie wird nicht an uns gesendet. Wenn Sie einen Flug daraus öffnen, wird die Adresse seines Ergebnisses geladen, siehe unten; das Datum gehört nicht dazu. Einzelne Flüge können Sie dort löschen. Eine exportierte Datei liegt nur dort, wo Sie sie speichern.
+- Wenn Sie Flüge zu [Meine Flüge](/de/my-flights) hinzufügen, speichert Ihr Browser die Liste: die Flughäfen, das Datum, die Klasse und das Flugzeug, falls Sie eines gewählt haben. Sie wird nicht an uns gesendet. Wenn Sie einen Flug daraus öffnen, wird die Adresse seines Ergebnisses geladen, siehe unten; das Datum gehört nicht dazu. Auf der Seite „Meine Flüge“ können Sie einzelne Flüge löschen. Eine exportierte Datei liegt nur dort, wo Sie sie speichern.
 - Wenn Sie zwischen hellem und dunklem Design wechseln oder eine Sprache wählen, merkt sich Ihr Browser die Wahl. Die gespeicherte Wahl wird nicht an uns gesendet, aber die Sprache einer Seite ist Teil ihrer Adresse.
 - Wenn Sie die Daten dieser Website in Ihrem Browser löschen, wird all das entfernt.
 

@@ -1,8 +1,9 @@
 # Texts of the Sources page: use and license of each entry in sources/bibliography.json.
 title: Quellen
 lead: >-
-  Jeder Wert in unserer Berechnung stammt aus einer dieser Veröffentlichungen oder Datensätzen oder
-  ist eine Entscheidung, die wir erklären. Auch die Quellen der Karte und der Städtenamen stehen hier.
+  Jeder Wert in unserer Berechnung stammt aus einer dieser Veröffentlichungen, aus einem dieser
+  Datensätze oder ist eine Entscheidung, die wir erklären. Auch die Quellen der Karte und der
+  Städtenamen stehen hier.
   Die Titel der Quellen sind nicht übersetzt.
 # The names of licenses in web/src/sources.ts become links.
 groups:

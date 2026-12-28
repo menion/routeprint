@@ -155,16 +155,47 @@ describe('airport search', () => {
     });
   });
 
+  describe('on German pages', () => {
+    const german = toAirports(
+      data<AirportRow[]>('airports.json'), 'de', data<CityNames>('cities/de.json'),
+    );
+
+    it.each([
+      ['a German name', 'Genf', 'GVA'],
+      ['a German name that we added', 'Ulan-Bator', 'UBN'],
+      ['an umlaut written with e', 'Muenchen', 'MUC'],
+      ['the start of a name with an umlaut written with e', 'Zuer', 'ZRH'],
+      ['ss for ß', 'Strassburg', 'SXB'],
+      ['an English name', 'Cologne', 'CGN'],
+      ['a country', 'Österreich', 'GRZ'],
+      ['a country with an umlaut written with e', 'Oesterreich', 'GRZ'],
+    ])('finds %s: %s', (_, text, code) => {
+      expect(searchAirports(german, text)[0]?.code).toBe(code);
+    });
+
+    it('takes both spellings of an umlaut for the same city', () => {
+      const codesOf = (text: string) => searchAirports(german, text).map(({ code }) => code);
+      expect(codesOf('Muenchen')).toEqual(codesOf('München'));
+      expect(resolveAirport(german, 'Zuerich')).toBe(resolveAirport(german, 'Zürich'));
+      expect(resolveAirport(german, 'Nuernberg')?.code).toBe('NUE');
+    });
+  });
+
   it.each([
-    ['a German name', 'Genf', 'GVA'],
-    ['a German name that we added', 'Ulan-Bator', 'UBN'],
-    ['an umlaut written with e', 'Muenchen', 'MUC'],
-    ['ss for ß', 'Strassburg', 'SXB'],
-    ['an English name', 'Cologne', 'CGN'],
-    ['a country', 'Österreich', 'GRZ'],
-  ])('finds on German pages %s: %s', (_, text, code) => {
-    const german = toAirports(data<AirportRow[]>('airports.json'), 'de', data<CityNames>('cities/de.json'));
-    expect(searchAirports(german, text)[0]?.code).toBe(code);
+    ['en', 'Great Britain', 'GB'],
+    ['en', 'Ivory Coast', 'CI'],
+    ['en', 'Czech Republic', 'CZ'],
+    ['cs', 'Velká Británie', 'GB'],
+    ['cs', 'Holandsko', 'NL'],
+    ['de', 'Großbritannien', 'GB'],
+    ['de', 'Weißrussland', 'BY'],
+    ['de', 'Kap Verde', 'CV'],
+    ['de', 'Birma', 'MM'],
+  ])('finds a country by its usual name on pages in %s: %s', (locale, text, country) => {
+    const rows = data<AirportRow[]>('airports.json');
+    const countryOf = new Map(rows.map(([code, , , of]) => [code, of]));
+    const found = searchAirports(toAirports(rows, locale), text);
+    expect(new Set(found.map(({ code }) => countryOf.get(code)))).toEqual(new Set([country]));
   });
 
   it('gives the airports of a country for its whole name, a city of that name first', () => {
