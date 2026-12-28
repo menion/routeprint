@@ -117,7 +117,8 @@ groups:
           de Wikipédia dans cette langue, tel qu’il figure dans Wikidata, avec quelques corrections
           et des noms supplémentaires de notre part. Pour le portugais du Brésil, le nom brésilien dans Wikidata est prioritaire,
           s’il existe. Là où nous n’avons pas trouvé de nom, ou seulement un nom
-          très peu utilisé, le nom anglais est conservé. Les noms n’influencent pas le calcul.
+          très peu utilisé, le nom anglais est conservé. La liste des régions et des îles et leurs noms anglais sont établis par nos soins.
+          Les noms n’influencent pas le calcul.
         license: CC0 1.0
   - title: Nos propres décisions
     sources:

@@ -10,20 +10,24 @@ Run: python build_regions.py regions.json airports.csv YYYY-MM-DD(retrieved)
 """
 
 import csv
+import hashlib
+import io
 import json
 import re
 import sys
 from pathlib import Path
 
-from build_airports import record_source, write
+from build_airports import is_in_data, record_source, write
 from build_cities import LOCALES, URL, local_name
 
 # "Autonome Region Sizilien", "Estado de Bahía", "Préfecture d'Okinawa"
 OFFICIAL = re.compile(
-    r'^(?:Autonome (?:Region|Gemeinschaft)|Land|Präfektur|Prefektura'
+    r'^(?:(?:Autonome (?:Region|Gemeinschaft)|Land|Präfektur|Prefektura'
     r'|(?:Estado|Provincia|Prefectura|Región) del?'
-    r'|(?:État|Province|Région|Communauté forale) de|Préfecture d[\'’]'
-    r'|(?:Região Autônoma|Comunidade Autónoma) d[ao])\s*')
+    r'|(?:État|Province|Région|Communauté forale) de'
+    r'|(?:Região Autônoma|Comunidade Autónoma) d[ao])\s+|Préfecture d[\'’])')
+# Reviewed: these airports have the code of a neighboring region in OurAirports.
+REGION_OF = {'LLV': 'CN-14', 'PGH': 'IN-UT', 'YCU': 'CN-14'}
 # By language and Wikidata id: the title is not the usual name, or it means another place, such as
 # "Vancouver" for the island and "Nordkap" for the Northern Cape.
 CORRECTIONS = {
@@ -35,35 +39,51 @@ CORRECTIONS = {
 # Further usual names for the search, by language; the English ones count on every page.
 OTHER_NAMES = {
     'en': {
+        'Q782': ['Hawaiian Islands'],
+        'Q1223': ['Washington State'],
         'Q1237': ['Alto Adige'],
         'Q1447': ['Puglia'],
+        'Q3812': ['Celebes'],
+        'Q5765': ['Balearics'],
+        'Q5813': ['Canaries'],
         'Q8828': ['Majorca'],
         'Q22048': ['Orissa'],
         'Q25231': ['Spitsbergen'],
+        'Q42314': ['Channel Isles'],
+        'Q47134': ['Shetlands'],
+        'Q165956': ['North West Province'],
         'Q18578267': ['Burgundy'],
     },
     'cs': {
         'Q782': ['Havajské ostrovy'],
         'Q1237': ['Jižní Tyrolsko'],
         'Q5765': ['Baleárské ostrovy'],
+        'Q19770': ["S'-čchuan"],
         'Q25263': ['Azorské ostrovy'],
         'Q38095': ['Galapážské ostrovy'],
         'Q40888': ['Andamanské ostrovy'],
         'Q47134': ['Shetlandské ostrovy'],
         'Q100166': ['Orknejské ostrovy'],
+        'Q171132': ['Kykladské ostrovy'],
         'Q186822': ['Lofotské ostrovy'],
     },
     'de': {
         'Q1198': ['NRW'],
+        'Q1522': ['Neumexiko'],
         'Q1952': ['Neuschottland'],
         'Q1965': ['Neubraunschweig'],
         'Q1973': ['Britisch-Kolumbien'],
         'Q1978': ['Prinz-Edward-Insel'],
         'Q2007': ['Nordwestterritorien'],
         'Q3206': ['Westaustralien'],
+        'Q3224': ['Neusüdwales'],
+        'Q4478': ['Pandschab'],
         'Q5813': ['Kanaren'],
+        'Q19770': ['Sezuan'],
+        'Q22424': ['Pandschab'],
         'Q35715': ['Südaustralien'],
         'Q100166': ['Orkneyinseln'],
+        'Q170479': ['Vancouver-Insel', 'Insel Vancouver'],
         'Q18578267': ['Burgund'],
     },
     'es': {
@@ -72,6 +92,7 @@ OTHER_NAMES = {
         'Q1371': ['Virginia del Oeste'],
         'Q3934': ['Principado de Asturias'],
         'Q3995': ['Euskadi'],
+        'Q4018': ['Comunidad Foral de Navarra'],
         'Q35715': ['Australia del Sur'],
         'Q42314': ['Islas Anglonormandas'],
         'Q118863': ['Isla del Norte'],
@@ -89,6 +110,7 @@ OTHER_NAMES = {
         'Q35715': ['Austrália do Sul'],
         'Q118863': ['Ilha do Norte'],
         'Q120755': ['Ilha do Sul'],
+        'Q170479': ['Ilha de Vancouver'],
     },
 }
 
@@ -99,11 +121,14 @@ def main(source: str, airports: str, retrieved: str, out: str) -> None:
     folder = Path(out)
     rows = json.loads((folder / 'airports.json').read_text(encoding='utf-8'))
     codes = {code for code, *_ in rows}
+    csv_raw = Path(airports).read_bytes()
+    sources = json.loads((folder / 'sources.json').read_text(encoding='utf-8'))
+    if hashlib.sha256(csv_raw).hexdigest() != sources['airports']['sha256']:
+        raise SystemExit('airports.csv is not the one that airports.json was built from')
     by_region: dict[str, list[str]] = {}
-    with Path(airports).open(encoding='utf-8', newline='') as file:
-        for row in csv.DictReader(file):
-            if row['iata_code'] in codes and row['scheduled_service'] == 'yes':
-                by_region.setdefault(row['iso_region'], []).append(row['iata_code'])
+    for row in filter(is_in_data, csv.DictReader(io.StringIO(csv_raw.decode('utf-8'), newline=''))):
+        code = row['iata_code']
+        by_region.setdefault(REGION_OF.get(code, row['iso_region']), []).append(code)
 
     text = Path(__file__).with_name('regions.csv').read_text(encoding='utf-8')
     regions = []
@@ -111,6 +136,8 @@ def main(source: str, airports: str, retrieved: str, out: str) -> None:
         inside = by_region.get(row['region'], []) if row['region'] else row['airports'].split()
         if not inside or set(inside) - codes:
             raise SystemExit(f'{row["name"]}: no airports, or some that are not in the data')
+        if not titles[row['id']]:
+            raise SystemExit(f'{row["name"]}: no names in Wikidata, check the id')
         regions.append((row['id'], row['name'], ' '.join(sorted(inside))))
 
     (folder / 'regions').mkdir(exist_ok=True)

@@ -101,7 +101,8 @@ groups:
           v angličtině: název článku na Wikipedii v daném jazyce, jak ho uvádí Wikidata, s některými našimi
           opravami a s dalšími názvy, které jsme doplnili. V brazilské portugalštině má přednost brazilský
           název z Wikidat, pokud existuje. Kde jsme název
-          nenašli nebo se téměř nepoužívá, zůstává anglický. Názvy výpočet neovlivňují.
+          nenašli nebo se téměř nepoužívá, zůstává anglický. Seznam regionů a ostrovů a jejich anglické názvy jsou naše.
+          Názvy výpočet neovlivňují.
         license: CC0 1.0
   - title: Naše vlastní rozhodnutí
     sources:

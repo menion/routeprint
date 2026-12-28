@@ -306,16 +306,19 @@ const KIND_BEFORE = new RegExp([
   /^\s*(?:(?:islands?|isles?)\s+of|ostrovy?|inseln?|islas?|[iî]les?|ilhas?|(?:region|región|région|região)(?=\s+d))/,
   /\s+(?:(?:de la|del|de|da|do|dos|das)\s+|d['’])?/,
 ].map(({ source }) => source).join(''), 'i');
-const KIND_AFTER = /[\s-]+(?:islands?|isles|ostrovy?|inseln?)\s*$/i;
+const KIND_AFTER = / (?:islands?|isles|ostrovy?|inseln?)$/i;
 
-/** The name of a place without its article and words such as "island of". */
-function placeIn(text: string): string {
-  return normalize(text.replace(ANY_ARTICLE, '').replace(KIND_BEFORE, '').replace(KIND_AFTER, ''));
+/** What a typed place may be called: without its article, then also without "island of". */
+function shorterNames(text: string): string[] {
+  // One space each: KIND_AFTER would be slow on a long run of them.
+  const name = text.trim().replace(/[\s-]+/g, ' ').replace(ANY_ARTICLE, '');
+  const names = [name, name.replace(KIND_BEFORE, '').replace(KIND_AFTER, '')].map(normalize);
+  return [...new Set(names)].filter((short) => short.length > 1 && short !== normalize(text));
 }
 
 /** How well an airport fits, 0 is best; undefined when it does not match. */
 function score(
-  { search }: Airport, query: string, country: string, region: string, canBeCode: boolean,
+  { search }: Airport, query: string, country: string, shorter: string[], canBeCode: boolean,
 ): number | undefined {
   if (canBeCode && search.code === query) {
     return 0;
@@ -330,7 +333,8 @@ function score(
       ? 1.2 : 1.4;
   }
   // Sicily, also "La Sicile" and "Isla de Sicilia"; the North Island has its kind in the name.
-  const regionPoints = search.regions.get(query) ?? search.regions.get(region);
+  const region = [query, ...shorter].find((name) => search.regions.has(name));
+  const regionPoints = region === undefined ? undefined : search.regions.get(region);
   if (regionPoints === REGION_POINTS) {
     return regionPoints;
   }
@@ -355,8 +359,11 @@ function score(
   if (hasWords(search.all)) {
     return WORDS_POINTS;
   }
-  // "Valencia, Spain" is the city before Alicante, which is in the region.
-  return hasWords(search.allWithRegions) ? WORDS_POINTS + 0.1 : undefined;
+  if ([...search.regions.keys()].some((name) => name.startsWith(query))) {
+    return WORDS_POINTS + 0.1;
+  }
+  // "Jammu, India" is the city before Srinagar, a larger airport in the region.
+  return hasWords(search.allWithRegions) ? WORDS_POINTS + 3.1 : undefined;
 }
 
 /** Edit distances from a to each start of b; swapping two neighboring letters is one typo. */
@@ -400,12 +407,21 @@ function typosToStart(word: string, candidate: string, allowed: number): number 
 
 /** Like score, but each word may have a typo: one from 4 letters, two from 8. */
 function typoScore({ search }: Airport, query: string, words: string[]): number | undefined {
-  const candidates = search.allWithRegions.trim().split(' ');
+  const candidates = search.all.trim().split(' ');
+  const regionWords = [...search.regions.keys()].flatMap((name) => name.split(' '));
+  let isInRegion = false;
   let total = 0;
   let allowedTotal = 0;
   for (const word of words) {
     const allowed = allowedTypos(word);
-    const best = Math.min(...candidates.map((candidate) => typosToStart(word, candidate, allowed)));
+    const fewest = (all: string[]) => {
+      return Math.min(...all.map((candidate) => typosToStart(word, candidate, allowed)));
+    };
+    let best = fewest(candidates);
+    if (best === Infinity) {
+      best = fewest(regionWords);
+      isInRegion = true;
+    }
     if (best === Infinity) {
       return undefined;
     }
@@ -416,7 +432,8 @@ function typoScore({ search }: Airport, query: string, words: string[]): number 
   const isCityStart = search.cities.some((city) => {
     return typosToStart(query, city, allowedTotal) !== Infinity;
   });
-  return isCityStart ? total : total + 1;
+  // "Jersy" means Jersey rather than New Jersey.
+  return total + (isCityStart ? 0 : 1) + (isInRegion ? 1 : 0);
 }
 
 /** The best matches for what someone typed; typos count only when nothing else matches. */
@@ -427,14 +444,19 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
   }
   const words = query.split(' ');
   const bare = normalize(text.replace(ARTICLE, ''));
-  const place = placeIn(text);
+  const shorter = shorterNames(text);
   // "Kiš" is a city, not the code KIS; "EUA" is the United States in Portuguese.
   const isCountry = airports.some(({ search }) => search.countryNames.includes(query));
   const canBeCode = text.trim().toLowerCase() === query && !isCountry;
+  // The airports called La Florida go before those in Florida.
+  const isRegionWithArticle = bare !== query && airports.some(({ search }) => search.regions.has(bare));
   // Size counts too: a large airport matching in its name goes before a heliport in the right city.
   const order = ({ airport, points }: { airport: Airport; points: number }): number => {
     const isCode = canBeCode && airport.search.code === query;
-    return isCode ? -1 : points + airport.rank * 1.5;
+    if (isCode || (isRegionWithArticle && airport.search.title.includes(` ${query}`))) {
+      return -1;
+    }
+    return points + airport.rank * 1.5;
   };
   const rate = (rater: (airport: Airport) => number | undefined) => {
     return airports
@@ -442,11 +464,11 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
       .filter((match): match is { airport: Airport; points: number } => match.points !== undefined)
       .sort((a, b) => order(a) - order(b));
   };
-  const find = (name: string) => {
+  const find = (name: string, isCodeAllowed = canBeCode) => {
     // "London St" is the start of Stansted, "Sault Ste" of Sainte.
     const readings = [...new Set([name, name.replace(/(^| )st(?=e?$)/, '$1saint')])];
     return rate((airport) => {
-      const points = readings.map((reading) => score(airport, reading, bare, place, canBeCode))
+      const points = readings.map((reading) => score(airport, reading, bare, shorter, isCodeAllowed))
         .filter((value) => value !== undefined);
       return points.length > 0 ? Math.min(...points) : undefined;
     });
@@ -456,17 +478,26 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
   // La Paz has its article in the name; in "La Provence", "la" would only be the start of La Mole.
   const isName = withArticle.some(({ points }) => points < WORDS_POINTS);
   const withoutArticle = !isName && bare !== query && bare.length > 1 ? find(bare) : [];
-  const matches = best(withoutArticle.length > 0 ? withoutArticle : withArticle);
+  // "The Bahamas", "Insel Sylt"; a part of a name does not count, it could be a typo of another.
+  const isRegion = withArticle.some(({ points }) => points === REGION_LIKE_CITY_POINTS);
+  const named = isName || isRegion ? [] : shorter
+    .map((name) => rate(({ search }) => {
+      return search.cities.includes(name) || search.countries.includes(name) ? 1 : undefined;
+    }))
+    .find((found) => found.length > 0) ?? [];
+  // In "The Netherlands", both words are also in the names of Rotterdam, which serves The Hague.
+  const matches = best([named, withoutArticle, withArticle].find((found) => found.length > 0) ?? []);
   if (matches.length > 0) {
     // The airport with the code EUA is the last one, after those of the country.
-    const named = isCountry && airports.find((airport) => airport.search.code === query);
-    return named && !matches.includes(named) ? [...matches.slice(0, limit - 1), named] : matches;
+    const coded = isCountry && airports.find((airport) => airport.search.code === query);
+    return coded && !matches.includes(coded) ? [...matches.slice(0, limit - 1), coded] : matches;
   }
-  // "The Bahamas", "Insel Sylt": only a whole name, as a part of one could be a typo of another.
-  const named = place === query ? [] : rate(({ search }) => {
-    return search.cities.includes(place) || search.countries.includes(place) ? 1 : undefined;
-  });
-  return best(named.length > 0 ? named : rate((airport) => typoScore(airport, query, words)));
+  const withTypo = rate((airport) => typoScore(airport, query, words));
+  if (withTypo.length > 0) {
+    return best(withTypo);
+  }
+  // Unfinished, or with its country: "The Azor", "Ilha da Madeira, Portugal".
+  return best(shorter.map((name) => find(name, false)).find((found) => found.length > 0) ?? []);
 }
 
 /** "Kos International Airport" and "Kos Island" are both the place "kos". */

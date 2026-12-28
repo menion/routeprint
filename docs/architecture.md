@@ -111,7 +111,7 @@ The non-CO2 default is provisional and will be revisited during the methodology 
 | Dataset | Use | Licence |
 |---|---|---|
 | OurAirports | Airport coordinates, IATA codes, names; where it has a suburb, a small town or a name that is not English as the city, `data-pipeline/airports/served_cities.csv` has the English name of the city the airport serves, and further names for the search, such as "Salonique" (634 airports, reviewed against Wikidata or the airport's name) | Public domain |
-| Wikidata | City names in the other languages, does not affect a result: titles of the Wikipedia articles, matched by English name and distance to the airport (`data-pipeline/airports/build_cities.py`). Not Wikidata's own labels, which contain errors ("Cuchillo amarillo" for Yellowknife in Spanish); only Brazilian Portuguese, which has no own Wikipedia, takes them first. Also the names of 304 regions and islands for the search: `data-pipeline/airports/regions.csv` lists official regions, mainly of large countries and popular destinations, by their code in OurAirports, and islands by their airports; areas without an agreed border, such as Patagonia, are left out | CC0 |
+| Wikidata | City names in the other languages, does not affect a result: titles of the Wikipedia articles, matched by English name and distance to the airport (`data-pipeline/airports/build_cities.py`). Not Wikidata's own labels, which contain errors ("Cuchillo amarillo" for Yellowknife in Spanish); only Brazilian Portuguese, which has no own Wikipedia, takes them first. Also the names of 305 regions and islands for the search: `data-pipeline/airports/regions.csv` lists official regions, mainly of large countries and popular destinations, by their code in OurAirports, and islands by their airports; areas without an agreed border, such as Patagonia, are left out | CC0 |
 | Poll–Schumann aircraft performance model in [pycontrails](https://github.com/contrailcirrus/pycontrails) | Fuel burn per aircraft type and distance (LTO + CCD), simulated offline by `data-pipeline/fuel/` | Apache-2.0 (code and bundled coefficients); method papers without an open licence, cited only |
 | Teoh et al. ADS-B distance statistics (Zenodo record 8369564, referenced by the Google TIM README) | Route/country distance correction; also the list of origin–destination pairs actually flown | CC BY 4.0 |
 | Google TIM API emission figures | Typical per-class figure per route, model version 2, as comparison and CI cross-check (A3) | CC BY-SA 4.0 — share-alike for files built from them |
@@ -313,7 +313,8 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
   that every language has all texts, values, sources and links of the English one.
 - A language also needs its names of cities and regions, `cities/<locale>.json` and
   `regions/<locale>.json` in the current data version (a test checks it), and the usual
-  country names that `Intl` does not give, in `web/src/airports.ts`.
+  country names that `Intl` does not give, its articles and its words for island and region, in
+  `web/src/airports.ts`.
 - Layout tolerant of longer strings and RTL (logical CSS properties).
 - Locale in the URL path (`/en/`, `/cs/`, `/de/`, `/es/`, `/fr/`, `/pt-br/`) for shareable, indexable
   pages, which point to each other with `hreflang`, `/pt-br/` also for Portuguese without a region.

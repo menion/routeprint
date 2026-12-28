@@ -133,7 +133,8 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
   calculation, and "Direct flight" appears as a lever.
 - Airport input accepts city names, airport names and IATA codes, with fuzzy matching and
   keyboard navigation. Typing "Prague" must just work. A country, region or island lists its
-  airports, "Sicily" or "Hawaii"; one with the name of a city comes after it.
+  airports, "Sicily" or "Hawaii"; a region or island with the name of a larger city comes after
+  that city.
 - The optional aircraft type sits under "More precise" and is never required. No airline field in
   v1: no open data makes the result depend on it.
 - Defaults are announced, not hidden: "Aircraft: typical for this distance (Boeing 787-9)",

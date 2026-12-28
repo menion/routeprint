@@ -104,7 +104,8 @@ groups:
           artículo de Wikipedia en ese idioma, según figura en Wikidata, con algunas correcciones
           y nombres adicionales nuestros. Para el portugués de Brasil, tiene prioridad el nombre brasileño de Wikidata, si lo
           hay. Donde no encontramos ningún nombre, o solo uno que apenas se usa, se mantiene el
-          nombre en inglés. Los nombres no afectan al cálculo.
+          nombre en inglés. La lista de regiones e islas y sus nombres en inglés son nuestros.
+          Los nombres no afectan al cálculo.
         license: CC0 1.0
   - title: Decisiones propias
     sources:

@@ -41,6 +41,11 @@ def record_source(
     path.write_text(json.dumps(sources, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
+def is_in_data(row: dict[str, str]) -> bool:
+    """Only open airports with a code and scheduled flights."""
+    return bool(row['iata_code']) and row['scheduled_service'] == 'yes' and row['type'] != 'closed'
+
+
 def city_and_other_names(row: dict[str, str], served: dict[str, str]) -> tuple[str, str]:
     """Shows the city the airport serves; the town in the data and its region are other names.
 
@@ -63,8 +68,7 @@ def city_and_other_names(row: dict[str, str], served: dict[str, str]) -> tuple[s
 def main(source: str, retrieved: str, out: str) -> None:
     raw = Path(source).read_bytes()
     airports = sorted(
-        (row for row in csv.DictReader(io.StringIO(raw.decode('utf-8'), newline=''))
-         if row['iata_code'] and row['scheduled_service'] == 'yes' and row['type'] != 'closed'),
+        filter(is_in_data, csv.DictReader(io.StringIO(raw.decode('utf-8'), newline=''))),
         key=lambda row: row['iata_code'],
     )
     codes = [row['iata_code'] for row in airports]

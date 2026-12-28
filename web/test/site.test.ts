@@ -398,6 +398,13 @@ describe('airport search', () => {
     ['en', 'Gauteng', ['JNB']],
     ['en', 'Honshu', ['HND', 'KIX']],
     ['en', 'Vancouver Island', ['YYJ', 'YCD']],
+    ['en', 'The Canary Islands', ['LPA', 'GMZ']],
+    ['en', 'The North Island', ['AKL', 'WLG']],
+    ['en', 'The Big Island', ['KOA', 'ITO']],
+    ['en', 'The Azor', ['PDL', 'TER']],
+    ['en', 'Shanxi', ['TYN', 'YCU', 'LLV']],
+    ['de', 'Insel Vancouver', ['YYJ', 'YCD']],
+    ['pt-br', 'Ilha da Madeira, Portugal', ['FNC', 'PXO']],
     ['cs', 'Sicílie', ['CTA', 'PMO']],
     ['cs', 'Toskánsko', ['FLR', 'PSA']],
     ['de', 'Sizilien', ['CTA', 'PMO']],
@@ -442,6 +449,9 @@ describe('airport search', () => {
     expect(codes('New York')).toEqual(expect.arrayContaining(['SWF', 'HPN']));
     expect(codes('New York, USA')[0]).toBe('EWR');
     expect(codes('Valencia, Spain')[0]).toBe('VLC');
+    expect(codes('Jammu, India')[0]).toBe('IXJ');
+    expect(codes('Vancouver, Canada')).toContain('CXH');
+    expect(codes('Jersy')[0]).toBe('JER');
     expect(codes('Quebec')[0]).toBe('YQB');
     expect(codes('Quebec')).toContain('YUL');
   });
@@ -456,6 +466,8 @@ describe('airport search', () => {
   it('finds a place with its article or kind, and still a typo', () => {
     expect(codes('The Bahamas')).toContain('NAS');
     expect(codes('El Dordo')).toContain('BOG');
+    expect(codes('the netherlands')[0]).toBe('AMS');
+    expect(codes('La Florida')).toEqual(expect.arrayContaining(['LSC', 'MCO']));
   });
 
   it('offers saints for "St."', () => {
