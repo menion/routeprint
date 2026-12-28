@@ -25,7 +25,7 @@ RANK = {'large_airport': 0, 'medium_airport': 1}
 
 
 def write(path: Path, rows: list[str], brackets: str) -> None:
-    """One airport per line keeps the files readable in diffs."""
+    """One entry per line keeps the files readable in diffs."""
     path.write_text(brackets[0] + '\n' + ',\n'.join(rows) + '\n' + brackets[1] + '\n',
                     encoding='utf-8', newline='\n')
 
@@ -39,6 +39,11 @@ def record_source(
         'name': name, 'url': url, 'retrieved': retrieved, 'sha256': hashlib.sha256(raw).hexdigest(),
     }
     path.write_text(json.dumps(sources, indent=2) + '\n', encoding='utf-8', newline='\n')
+
+
+def is_in_data(row: dict[str, str]) -> bool:
+    """Only open airports with a code and scheduled flights."""
+    return bool(row['iata_code']) and row['scheduled_service'] == 'yes' and row['type'] != 'closed'
 
 
 def city_and_other_names(row: dict[str, str], served: dict[str, str]) -> tuple[str, str]:
@@ -63,8 +68,7 @@ def city_and_other_names(row: dict[str, str], served: dict[str, str]) -> tuple[s
 def main(source: str, retrieved: str, out: str) -> None:
     raw = Path(source).read_bytes()
     airports = sorted(
-        (row for row in csv.DictReader(io.StringIO(raw.decode('utf-8'), newline=''))
-         if row['iata_code'] and row['scheduled_service'] == 'yes' and row['type'] != 'closed'),
+        filter(is_in_data, csv.DictReader(io.StringIO(raw.decode('utf-8'), newline=''))),
         key=lambda row: row['iata_code'],
     )
     codes = [row['iata_code'] for row in airports]
@@ -94,7 +98,7 @@ def main(source: str, retrieved: str, out: str) -> None:
         for row in airports
         for city, others in [city_and_other_names(row, served.get(row['iata_code'], {}))]
     ], '[]')
-    # The city names depend on this data: run fetch_places.py and build_cities.py again.
+    # The names of cities and regions depend on this data: run their scripts again.
     record_source(folder, 'airports', 'OurAirports', URL, retrieved, raw)
     print(f'{len(airports)} airports')
 

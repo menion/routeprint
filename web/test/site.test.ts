@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { resolveAirport, searchAirports, toAirports } from '../src/airports';
-import type { AirportRow, CityNames } from '../src/airports';
+import type { AirportRow, CityNames, RegionRow } from '../src/airports';
 import { DEFAULT_LOCALE, LOCALES } from '../src/i18n/locales';
 import { AIRCRAFT_NAMES, tripUrl } from '../src/trip';
 import { DATA_VERSION, METHODOLOGY_VERSION } from '../src/versions';
@@ -66,8 +66,21 @@ it('has city names for every language of the site', () => {
   });
 });
 
+it.each(Object.keys(LOCALES))('has the same regions with airports we have in %s', (locale) => {
+  const known = new Set(data<AirportRow[]>('airports.json').map(([code]) => code));
+  const regions = data<RegionRow[]>(`regions/${locale}.json`);
+  const codesAndEnglish = (rows: RegionRow[]) => rows.map((row) => [row[0], row.at(-1)]);
+  expect(codesAndEnglish(regions)).toEqual(codesAndEnglish(data<RegionRow[]>('regions/en.json')));
+  regions.forEach(([codes, ...names]) => {
+    expect(codes.split(' ').filter((code) => !known.has(code)), names[0]).toEqual([]);
+    names.forEach((name) => expect(name).toMatch(/^[^(),]*\p{L}[^(),]*$/u));
+  });
+});
+
 describe('airport search', () => {
-  const airports = toAirports(data<AirportRow[]>('airports.json'), 'en');
+  const airports = toAirports(
+    data<AirportRow[]>('airports.json'), 'en', {}, data<RegionRow[]>('regions/en.json'),
+  );
   const codes = (text: string) => searchAirports(airports, text).map((airport) => airport.code);
 
   it.each([
@@ -105,7 +118,10 @@ describe('airport search', () => {
   });
 
   describe('on Czech pages', () => {
-    const czech = toAirports(data<AirportRow[]>('airports.json'), 'cs', data<CityNames>('cities/cs.json'));
+    const czech = toAirports(
+      data<AirportRow[]>('airports.json'), 'cs', data<CityNames>('cities/cs.json'),
+      data<RegionRow[]>('regions/cs.json'),
+    );
 
     it.each([
       ['a city and its country in Czech', 'praha česko', 'PRG'],
@@ -119,6 +135,11 @@ describe('airport search', () => {
       ['an English name', 'Vienna', 'VIE'],
     ])('finds %s: %s', (_, text, code) => {
       expect(searchAirports(czech, text)[0]?.code).toBe(code);
+    });
+
+    it('puts the airports of Vancouver before those of the island', () => {
+      const found = searchAirports(czech, 'Vancouver').map(({ code }) => code);
+      expect(found.slice(0, 2)).toEqual(['YVR', 'CXH']);
     });
 
     it('labels and resolves a city by its Czech name, and resolves the English one', () => {
@@ -164,6 +185,7 @@ describe('airport search', () => {
   describe('on German pages', () => {
     const german = toAirports(
       data<AirportRow[]>('airports.json'), 'de', data<CityNames>('cities/de.json'),
+      data<RegionRow[]>('regions/de.json'),
     );
 
     it.each([
@@ -197,6 +219,7 @@ describe('airport search', () => {
   describe('on Spanish pages', () => {
     const spanish = toAirports(
       data<AirportRow[]>('airports.json'), 'es', data<CityNames>('cities/es.json'),
+      data<RegionRow[]>('regions/es.json'),
     );
 
     it.each([
@@ -233,7 +256,7 @@ describe('airport search', () => {
 
     it('finds the airports of a group of islands', () => {
       const found = searchAirports(spanish, 'Islas Canarias').map(({ code }) => code);
-      expect(found.sort()).toEqual(['ACE', 'FUE', 'LPA', 'TFN', 'TFS']);
+      expect(found.sort()).toEqual(['ACE', 'FUE', 'GMZ', 'LPA', 'SPC', 'TFN', 'TFS', 'VDE']);
     });
 
     it('asks whether "Antioquia" is the region of Medellín or the Turkish city', () => {
@@ -245,6 +268,7 @@ describe('airport search', () => {
   describe('on French pages', () => {
     const french = toAirports(
       data<AirportRow[]>('airports.json'), 'fr', data<CityNames>('cities/fr.json'),
+      data<RegionRow[]>('regions/fr.json'),
     );
 
     it.each([
@@ -258,7 +282,7 @@ describe('airport search', () => {
       ['a country with its article and usual name', 'La Guyane', 'CAY'],
       ['a city that starts with an article', 'La Rochelle', 'LRH'],
       ['a country with an elided article', 'L’Inde', 'AMD'],
-      ['a region with its article', 'La Corse', 'FSC'],
+      ['a region with its article', 'La Corse', 'BIA'],
       ['islands with their article', 'Les Canaries', 'ACE'],
       ['an unfinished country with its article', 'Le Portug', 'FAO'],
       ['an abbreviated saint', 'St-Denis', 'RUN'],
@@ -281,6 +305,7 @@ describe('airport search', () => {
   describe('on Portuguese pages', () => {
     const portuguese = toAirports(
       data<AirportRow[]>('airports.json'), 'pt-br', data<CityNames>('cities/pt-br.json'),
+      data<RegionRow[]>('regions/pt-br.json'),
     );
 
     it.each([
@@ -357,6 +382,92 @@ describe('airport search', () => {
     const countryOf = new Map(rows.map(([code, , , of]) => [code, of]));
     const found = searchAirports(toAirports(rows, locale), text);
     expect(new Set(found.map(({ code }) => countryOf.get(code)))).toEqual(new Set([country]));
+  });
+
+  it.each([
+    ['en', 'Sicily', ['CTA', 'PMO']],
+    ['en', 'England', ['LGW', 'LHR']],
+    ['en', 'Hawaii', ['HNL', 'OGG']],
+    ['en', 'Java', ['CGK', 'SUB']],
+    ['en', 'Wales', ['CWL']],
+    ['en', 'Majorca', ['PMI']],
+    ['en', 'The Azores', ['PDL', 'TER']],
+    ['en', 'Shetland Islands', ['LSI', 'LWK']],
+    ['en', 'North Island', ['AKL', 'WLG']],
+    ['en', 'Palawan', ['PPS', 'USU']],
+    ['en', 'Gauteng', ['JNB']],
+    ['en', 'Honshu', ['HND', 'KIX']],
+    ['en', 'Vancouver Island', ['YYJ', 'YCD']],
+    ['en', 'The Canary Islands', ['LPA', 'GMZ']],
+    ['en', 'The North Island', ['AKL', 'WLG']],
+    ['en', 'The Big Island', ['KOA', 'ITO']],
+    ['en', 'The Azor', ['PDL', 'TER']],
+    ['en', 'Shanxi', ['TYN', 'YCU', 'LLV']],
+    ['de', 'Insel Vancouver', ['YYJ', 'YCD']],
+    ['pt-br', 'Ilha da Madeira, Portugal', ['FNC', 'PXO']],
+    ['cs', 'Sicílie', ['CTA', 'PMO']],
+    ['cs', 'Toskánsko', ['FLR', 'PSA']],
+    ['de', 'Sizilien', ['CTA', 'PMO']],
+    ['de', 'Azoren', ['PDL', 'TER']],
+    ['de', 'Kanaren', ['TFS', 'SPC']],
+    ['de', 'Insel Kreta', ['HER', 'CHQ']],
+    ['es', 'Hawái', ['HNL', 'OGG']],
+    ['es', 'Isla de Sicilia', ['CTA', 'PMO']],
+    ['es', 'Australia del Sur', ['ADL']],
+    ['fr', 'La Sicile', ['CTA', 'PMO']],
+    ['fr', "L'Angleterre", ['LGW', 'LHR']],
+    ['fr', 'La Sicil', ['CTA', 'PMO']],
+    ['fr', 'La Provence', ['MRS', 'NCE']],
+    ['fr', 'Les Baléares', ['PMI', 'IBZ', 'MAH']],
+    ['pt-br', 'Açores', ['PDL', 'TER']],
+    ['pt-br', 'Ilha da Madeira', ['FNC', 'PXO']],
+    ['pt-br', 'Ilha de Bali', ['DPS']],
+    ['pt-br', 'Inglaterra', ['LGW', 'LHR']],
+  ])('finds the airports of a region or island on pages in %s: %s', (locale, text, expected) => {
+    const regions = data<RegionRow[]>(`regions/${locale}.json`);
+    const inside = regions.find(([codes]) => expected.every((code) => codes.includes(code)))![0];
+    const cities = locale === 'en' ? {} : data<CityNames>(`cities/${locale}.json`);
+    const rows = data<AirportRow[]>('airports.json');
+    const found = searchAirports(toAirports(rows, locale, cities, regions), text)
+      .map(({ code }) => code);
+    expect(found).toEqual(expect.arrayContaining(expected));
+    expect(inside).toContain(found[0]);
+  });
+
+  it('finds a city with its region, and an unfinished region', () => {
+    expect(codes('Buffalo, New York')[0]).toBe('BUF');
+    expect(codes('Portland Maine')).toEqual(['PWM']);
+    expect(codes('Tusca')).toEqual(expect.arrayContaining(['FLR', 'PSA']));
+  });
+
+  it('finds regions of the same name in two countries', () => {
+    expect(codes('Punjab')).toEqual(expect.arrayContaining(['ATQ', 'LHE']));
+  });
+
+  it('puts the airports of a city before the region of the same name', () => {
+    expect(codes('New York').slice(0, 3)).toEqual(['JFK', 'LGA', 'EWR']);
+    expect(codes('New York')).toEqual(expect.arrayContaining(['SWF', 'HPN']));
+    expect(codes('New York, USA')[0]).toBe('EWR');
+    expect(codes('Valencia, Spain')[0]).toBe('VLC');
+    expect(codes('Jammu, India')[0]).toBe('IXJ');
+    expect(codes('Vancouver, Canada')).toContain('CXH');
+    expect(codes('Jersy')[0]).toBe('JER');
+    expect(codes('Quebec')[0]).toBe('YQB');
+    expect(codes('Quebec')).toContain('YUL');
+  });
+
+  it('resolves a city in the region of the same name, not one that is elsewhere', () => {
+    expect(resolveAirport(airports, 'Oaxaca')?.code).toBe('OAX');
+    expect(resolveAirport(airports, 'Jersey')?.code).toBe('JER');
+    expect(resolveAirport(airports, 'Ontario')).toBeUndefined();
+    expect(resolveAirport(airports, 'Sicily')).toBeUndefined();
+  });
+
+  it('finds a place with its article or kind, and still a typo', () => {
+    expect(codes('The Bahamas')).toContain('NAS');
+    expect(codes('El Dordo')).toContain('BOG');
+    expect(codes('the netherlands')[0]).toBe('AMS');
+    expect(codes('La Florida')).toEqual(expect.arrayContaining(['LSC', 'MCO']));
   });
 
   it('offers saints for "St."', () => {

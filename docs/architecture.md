@@ -111,7 +111,7 @@ The non-CO2 default is provisional and will be revisited during the methodology 
 | Dataset | Use | Licence |
 |---|---|---|
 | OurAirports | Airport coordinates, IATA codes, names; where it has a suburb, a small town or a name that is not English as the city, `data-pipeline/airports/served_cities.csv` has the English name of the city the airport serves, and further names for the search, such as "Salonique" (634 airports, reviewed against Wikidata or the airport's name) | Public domain |
-| Wikidata | City names in the other languages, does not affect a result: titles of the Wikipedia articles, matched by English name and distance to the airport (`data-pipeline/airports/build_cities.py`). Not Wikidata's own labels, which contain errors ("Cuchillo amarillo" for Yellowknife in Spanish); only Brazilian Portuguese, which has no own Wikipedia, takes them first | CC0 |
+| Wikidata | City names in the other languages, does not affect a result: titles of the Wikipedia articles, matched by English name and distance to the airport (`data-pipeline/airports/build_cities.py`). Not Wikidata's own labels, which contain errors ("Cuchillo amarillo" for Yellowknife in Spanish); only Brazilian Portuguese, which has no own Wikipedia, takes them first. Also the names of 305 regions and islands for the search: `data-pipeline/airports/regions.csv` lists official regions, mainly of large countries and popular destinations, by their code in OurAirports, and islands by their airports; areas without an agreed border, such as Patagonia, are left out | CC0 |
 | Poll–Schumann aircraft performance model in [pycontrails](https://github.com/contrailcirrus/pycontrails) | Fuel burn per aircraft type and distance (LTO + CCD), simulated offline by `data-pipeline/fuel/` | Apache-2.0 (code and bundled coefficients); method papers without an open licence, cited only |
 | Teoh et al. ADS-B distance statistics (Zenodo record 8369564, referenced by the Google TIM README) | Route/country distance correction; also the list of origin–destination pairs actually flown | CC BY 4.0 |
 | Google TIM API emission figures | Typical per-class figure per route, model version 2, as comparison and CI cross-check (A3) | CC BY-SA 4.0 — share-alike for files built from them |
@@ -122,7 +122,7 @@ The non-CO2 default is provisional and will be revisited during the methodology 
 
 Each data file carries its sources' licence in `REUSE.toml`: route files CC BY-SA 4.0 (TIM figures)
 together with CC BY 4.0 (distance statistics), `aircraft.json` Apache-2.0 with pycontrails
-attribution, `airports.json` / `coords.json`, `cities/` and the map outlines public domain.
+attribution, `airports.json` / `coords.json`, `cities/`, `regions/` and the map outlines public domain.
 
 #### Data delivery: a read-only database baked into the deploy
 
@@ -132,7 +132,7 @@ pipeline turns raw datasets into validated, versioned static files served from t
 ```
 raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──> web/public/data/<data-version>/
 (OurAirports CSV, Wikidata,                                               coords.json
- pycontrails PS model,                                                    airports.json, cities/
+ pycontrails PS model,                                                    airports.json, cities/, regions/
  distance statistics,                                                     aircraft.json
  TIM API snapshots)                                                       routes/<IATA>.json
 ```
@@ -142,6 +142,7 @@ raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──> we
 | `coords.json` | IATA code + lat/lon only | 46 KB | Eagerly on the planner: the first result needs it, also from a shared link |
 | `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 104 KB | Lazily, on first input focus (autocomplete), or at once when the form already has text; on the planner after the result, for the city names |
 | `cities/<locale>.json` | IATA code + city name, only where it differs from the English one | 3–7 KB | With `airports.json`, on pages in that language; none in English |
+| `regions/<locale>.json` | Airports of a region or island, its names in the page language and in English | 8–9 KB | With `airports.json` for the search, not for the city names alone |
 | `aircraft.json` | Simulated fuel burn per type and distance band, seats | 1 KB | Eagerly on the planner, like `coords.json` |
 | `routes/<IATA>.json` | Per origin airport: route distance factors, Google TIM per-class figures | a few KB each | On demand, one file per origin |
 
@@ -310,8 +311,10 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
   (`content/<locale>/...`, separate from the message catalogs, which the landing page, the
   planner and My flights send to the browser), English as the reference. A test checks
   that every language has all texts, values, sources and links of the English one.
-- A language also needs its city names, `cities/<locale>.json` in the current data version (a test
-  checks it), and the usual country names that `Intl` does not give, in `web/src/airports.ts`.
+- A language also needs its names of cities and regions, `cities/<locale>.json` and
+  `regions/<locale>.json` in the current data version (a test checks it), and the usual
+  country names that `Intl` does not give, its articles and its words for island and region, in
+  `web/src/airports.ts`.
 - Layout tolerant of longer strings and RTL (logical CSS properties).
 - Locale in the URL path (`/en/`, `/cs/`, `/de/`, `/es/`, `/fr/`, `/pt-br/`) for shareable, indexable
   pages, which point to each other with `hreflang`, `/pt-br/` also for Portuguese without a region.

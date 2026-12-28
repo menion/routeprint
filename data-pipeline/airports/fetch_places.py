@@ -105,6 +105,17 @@ def id_of(address: str) -> str:
     return address.rsplit('/', 1)[1]
 
 
+def titles_of(ids: list[str]) -> dict[str, dict[str, str]]:
+    """The names of each place by language: article titles, and the Brazilian name."""
+    values = [f'wd:{place}' for place in sorted(ids)]
+    titles: dict[str, dict[str, str]] = {place: {} for place in ids}
+    for place, wiki, title in ask_all('titles', TITLES, values, 400):
+        titles[id_of(place)][wiki.removeprefix('https://').split('.')[0]] = title
+    for place, name in ask_all('Brazilian names', BRAZILIAN, values, 400):
+        titles[id_of(place)]['pt-br'] = name
+    return titles
+
+
 def main(folder: str, out: str) -> None:
     airports = json.loads(Path(folder, 'airports.json').read_text(encoding='utf-8'))
     coords = json.loads(Path(folder, 'coords.json').read_text(encoding='utf-8'))
@@ -124,7 +135,7 @@ def main(folder: str, out: str) -> None:
         if all(distance_km(at, airport) > MAX_KM for airport in airports_of[name]):
             continue
         entry = places.setdefault(id_of(place), {
-            'at': at, 'articles': int(articles), 'label': [], 'alias': [], 'titles': {}})
+            'at': at, 'articles': int(articles), 'label': [], 'alias': []})
         if name not in entry[kind]:
             entry[kind].append(name)
 
@@ -141,11 +152,8 @@ def main(folder: str, out: str) -> None:
     places = {place: {**entry, 'isCity': True in kinds[place]}
               for place, entry in places.items() if place in kinds}
 
-    ids = [f'wd:{place}' for place in sorted(places)]
-    for place, wiki, title in ask_all('titles', TITLES, ids, 400):
-        places[id_of(place)]['titles'][wiki.removeprefix('https://').split('.')[0]] = title
-    for place, name in ask_all('Brazilian names', BRAZILIAN, ids, 400):
-        places[id_of(place)]['titles']['pt-br'] = name
+    for place, titles in titles_of(list(places)).items():
+        places[place]['titles'] = titles
     for entry in places.values():
         entry['label'].sort()
         entry['alias'].sort()

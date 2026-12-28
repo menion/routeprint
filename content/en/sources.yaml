@@ -2,7 +2,7 @@
 title: Sources
 lead: >-
   Every value in our calculation comes from one of these publications or datasets, or is a decision
-  we explain. The sources of the map and of the city names are listed here too.
+  we explain. The sources of the map and of the place names are listed here too.
 # The names of licenses in web/src/sources.ts become links.
 groups:
   - title: Calculation
@@ -93,14 +93,15 @@ groups:
           recognized are dashed. Which ones they are follows the international (ISO) view of Natural Earth, with a few
           lines from its data on disputed areas. The map does not affect the calculation.
         license: Public domain
-  - title: City names
+  - title: Place names
     sources:
       wikidata:
         use: >-
-          City names on the pages in languages other than English: the title of the Wikipedia article in that
-          language, as listed in Wikidata, with some corrections by us. For Brazilian Portuguese, the Brazilian
-          name in Wikidata goes first, if there is one. Where we
-          found no name, or only one that is hardly used, the English one stays. The names do not affect the calculation.
+          Names of cities, and of regions and islands in the airport search, on the pages in languages other
+          than English: the title of the Wikipedia article in that language, as listed in Wikidata, with some
+          corrections and further names by us. For Brazilian Portuguese, the Brazilian name in Wikidata goes
+          first, if there is one. Where we found no name, or only one that is hardly used, the English one stays. The list of regions and islands and their English names are ours.
+          The names do not affect the calculation.
         license: CC0 1.0
   - title: Our own decisions
     sources:

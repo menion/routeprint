@@ -3,7 +3,7 @@ title: Quellen
 lead: >-
   Jeder Wert in unserer Berechnung stammt aus einer dieser Veröffentlichungen, aus einem dieser
   Datensätze oder ist eine Entscheidung, die wir erklären. Auch die Quellen der Karte und der
-  Städtenamen stehen hier.
+  Ortsnamen stehen hier.
   Die Titel der Quellen sind nicht übersetzt.
 # The names of licenses in web/src/sources.ts become links.
 groups:
@@ -96,14 +96,16 @@ groups:
           Natural Earth, mit einigen Linien aus dessen Daten zu umstrittenen Gebieten. Die Karte hat keinen
           Einfluss auf die Berechnung.
         license: Gemeinfrei (public domain)
-  - title: Städtenamen
+  - title: Ortsnamen
     sources:
       wikidata:
         use: >-
-          Städtenamen auf den Seiten in anderen Sprachen als Englisch: der Titel des Wikipedia-Artikels in dieser
-          Sprache, wie er in Wikidata steht, mit einigen Korrekturen von uns. Für
+          Namen von Städten und, in der Flughafensuche, von Regionen und Inseln auf den Seiten in
+          anderen Sprachen als Englisch: der Titel des Wikipedia-Artikels in dieser
+          Sprache, wie er in Wikidata steht, mit einigen Korrekturen und weiteren Namen von uns. Für
           brasilianisches Portugiesisch hat der brasilianische Name in Wikidata Vorrang, falls es einen gibt.
           Wo wir keinen Namen gefunden haben oder nur einen kaum gebräuchlichen, bleibt der englische.
+          Die Liste der Regionen und Inseln und ihre englischen Namen stammen von uns.
           Die Namen haben keinen Einfluss auf die Berechnung.
         license: CC0 1.0
   - title: Unsere eigenen Entscheidungen

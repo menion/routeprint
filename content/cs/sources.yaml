@@ -2,7 +2,7 @@
 title: Zdroje
 lead: >-
   Každá hodnota v našem výpočtu pochází z některé z těchto publikací nebo datových sad, nebo je to
-  rozhodnutí, které vysvětlujeme. Jsou tu uvedené i zdroje mapy a názvů měst. Názvy zdrojů nepřekládáme.
+  rozhodnutí, které vysvětlujeme. Jsou tu uvedené i zdroje mapy a názvů míst. Názvy zdrojů nepřekládáme.
 # The names of licenses in web/src/sources.ts become links.
 groups:
   - title: Výpočet
@@ -93,14 +93,16 @@ groups:
           uznávané, jsou čárkované. Které to jsou, určuje mezinárodní pohled (ISO) v datech Natural Earth
           spolu s několika čarami z jejich dat o sporných územích. Mapa výpočet neovlivňuje.
         license: Volné dílo (public domain)
-  - title: Názvy měst
+  - title: Názvy míst
     sources:
       wikidata:
         use: >-
-          Názvy měst na stránkách v jiných jazycích než v angličtině: název článku na Wikipedii v daném jazyce,
-          jak ho uvádí Wikidata, s některými našimi opravami. V brazilské portugalštině má přednost brazilský
+          Názvy měst, a ve vyhledávání letišť i regionů a ostrovů, na stránkách v jiných jazycích než
+          v angličtině: název článku na Wikipedii v daném jazyce, jak ho uvádí Wikidata, s některými našimi
+          opravami a s dalšími názvy, které jsme doplnili. V brazilské portugalštině má přednost brazilský
           název z Wikidat, pokud existuje. Kde jsme název
-          nenašli nebo se téměř nepoužívá, zůstává anglický. Názvy výpočet neovlivňují.
+          nenašli nebo se téměř nepoužívá, zůstává anglický. Seznam regionů a ostrovů a jejich anglické názvy jsou naše.
+          Názvy výpočet neovlivňují.
         license: CC0 1.0
   - title: Naše vlastní rozhodnutí
     sources:

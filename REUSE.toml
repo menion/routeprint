@@ -45,9 +45,9 @@ precedence = "override"
 SPDX-FileCopyrightText = "OurAirports contributors"
 SPDX-License-Identifier = "CC0-1.0"
 
-# Our list of the cities the airports serve, part of airports.json.
+# Our lists of the cities the airports serve and of regions and islands, part of the airport files.
 [[annotations]]
-path = "data-pipeline/airports/served_cities.csv"
+path = ["data-pipeline/airports/served_cities.csv", "data-pipeline/airports/regions.csv"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Menion"
 SPDX-License-Identifier = "CC0-1.0"
@@ -57,6 +57,13 @@ SPDX-License-Identifier = "CC0-1.0"
 path = "web/public/data/**/cities/*.json"
 precedence = "override"
 SPDX-FileCopyrightText = "Wikidata contributors"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Names from Wikidata and from us, airports by region from OurAirports.
+[[annotations]]
+path = "web/public/data/**/regions/*.json"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Menion", "OurAirports contributors", "Wikidata contributors"]
 SPDX-License-Identifier = "CC0-1.0"
 
 # Enable with the first route files (see docs/architecture.md, "Reference data"); verify each

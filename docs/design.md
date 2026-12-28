@@ -132,7 +132,9 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
 - "+ Add stop" adds a Stop field between From and To; the stop shows on the map and in the
   calculation, and "Direct flight" appears as a lever.
 - Airport input accepts city names, airport names and IATA codes, with fuzzy matching and
-  keyboard navigation. Typing "Prague" must just work.
+  keyboard navigation. Typing "Prague" must just work. A country, region or island lists its
+  airports, "Sicily" or "Hawaii"; a region or island with the name of a larger city comes after
+  that city.
 - The optional aircraft type sits under "More precise" and is never required. No airline field in
   v1: no open data makes the result depend on it.
 - Defaults are announced, not hidden: "Aircraft: typical for this distance (Boeing 787-9)",
@@ -308,7 +310,8 @@ one way, 660 kg:
   sentence stands where it needs no inflection: "With a stop: Amsterdam", if a language needs it.
 - Cities have their name in the page language ("Praha (PRG)"), the English one where none is known
   or the local one is hardly used; the search accepts both, also with ae, oe and ue for umlauts, with
-  "St" and "Ste" for "Saint" and "Sainte" and with a French article, and the usual names of countries.
+  "St" and "Ste" for "Saint" and "Sainte", with an article or a word such as "island of", and the
+  usual names of countries and regions.
   Airport names stay in English.
 - Form of address, in translations: speak to the user about their trip and their choices ("your
   trip", "choose an airport"); state impersonally how the calculation works and what a number means
