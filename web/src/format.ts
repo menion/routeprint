@@ -3,14 +3,17 @@ export function toTwoFigures(value: number): number {
   return Number(value.toPrecision(2));
 }
 
-/** Like Intl.DateTimeFormat, which writes "1 janvier" in French instead of "1er janvier". */
+// The first of a month, which Intl writes as a plain 1.
+const FIRST_DAY: Record<string, string> = { fr: '1er ', 'pt-br': '1º ' };
+
+/** Like Intl.DateTimeFormat, but with "1er janvier" in French and "1º de janeiro" in Portuguese. */
 export function dateFormatter(
   locale: string, options: Intl.DateTimeFormatOptions,
 ): (date: Date) => string {
   const format = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
   return (date) => {
     const text = format.format(date);
-    return locale === 'fr' ? text.replace(/^1 /, '1er ') : text;
+    return text.replace(/^1 /, FIRST_DAY[locale] ?? '1 ');
   };
 }
 

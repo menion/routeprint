@@ -495,6 +495,153 @@ CORRECTIONS = {
         'ZAH': 'Zahedan',
         'ZFN': 'Tulita',
     },
+    'pt-br': {
+        'AHE': 'Ahe',
+        'AIU': 'Atiu',
+        'AOK': 'Karpathos',
+        'ASW': 'Assuã',
+        'AUQ': 'Hiva Oa',
+        'BCD': 'Bacolod',
+        'BDD': 'Ilha Badu',
+        'BKK': 'Bangcoc',
+        'BRU': 'Bruxelas',
+        'BTI': 'Ilha Barter',
+        'BUA': 'Buka',
+        'BYW': 'Ilha Blakely',
+        'CAH': 'Ca Mau',
+        'CBO': 'Cotabato',
+        'CHT': 'Ilhas Chatham',
+        'COL': 'Coll',
+        'CSH': 'Ilhas Solovetsky',
+        'DEL': 'Nova Délhi',
+        'DMK': 'Bangcoc',
+        'EBD': 'El Obeid',
+        'EIS': 'Ilha Beef',
+        'EUA': 'Eua',
+        'FBD': 'Faizabad',
+        'FRA': 'Frankfurt',
+        'FRE': 'Ilha Fera',
+        'GHA': 'Ghardaia',
+        'GIC': 'Ilha Boigu',
+        'GKK': 'Atol Huvadhu',
+        'GMI': 'Gasmata',
+        'HHN': 'Frankfurt',
+        'HIS': 'Ilha Hayman',
+        'HTI': 'Ilha Hamilton',
+        'HUI': 'Hue',
+        'ICC': 'Ilha de Coche',
+        'ILO': 'Iloilo',
+        'ILP': 'Ilha dos Pinheiros',
+        'IOM': 'Ilha de Man',
+        'IXE': 'Mangalore',
+        'JFK': 'Nova York',
+        'JKL': 'Kalymnos',
+        'JRA': 'Nova York',
+        'JSY': 'Syros',
+        'JTY': 'Astypalea',
+        'KAT': 'Kaitaia',
+        'KDM': 'Atol Huvadhu',
+        'KEF': 'Reykjavik',
+        'KGS': 'Kos',
+        'KIH': 'Kish',
+        'KIO': 'Kili',
+        'KRW': 'Turkmenbashi',
+        'KTM': 'Katmandu',
+        'KWI': 'Cidade do Kuwait',
+        'KXF': 'Koro',
+        'LCJ': 'Lodz',
+        'LGA': 'Nova York',
+        'LIK': 'Likiep',
+        'LPA': 'Gran Canaria',
+        'MHX': 'Manihiki',
+        'MIS': 'Ilha Misima',
+        'MNF': 'Ilha Mana',
+        'MOI': 'Mitiaro',
+        'MRU': 'Ilhas Maurício',
+        'MSY': 'Nova Orleans',
+        'MUK': 'Mauke',
+        'MYI': 'Ilha Murray',
+        'NDJ': "N'Djamena",
+        'NLI': 'Nikolayevsk do Amur',
+        'NLK': 'Ilha Norfolk',
+        'NNB': 'Santa Ana',
+        'NYS': 'Nova York',
+        'OIR': 'Okushiri',
+        'OST': 'Ostende',
+        'OTD': 'Ilha Contadora',
+        'PDA': 'Inírida',
+        'PKG': 'Ilha Pangkor',
+        'POS': 'Porto de Espanha',
+        'POZ': 'Poznan',
+        'PQC': 'Phu Quoc',
+        'RAK': 'Marrakech',
+        'RKI': 'Sipora',
+        'RKV': 'Reykjavik',
+        'RMO': 'Chisinau',
+        'RNI': 'Ilhas do Milho',
+        'RNP': 'Rongelap',
+        'RUH': 'Riad',
+        'SAQ': 'Ilha de Andros',
+        'SBR': 'Ilha Saibai',
+        'SKG': 'Tessalônica',
+        'SNP': 'Ilha Saint Paul',
+        'SSR': 'Ilha de Pentecostes',
+        'SUG': 'Surigao',
+        'SYF': 'Ilha Gabriola',
+        'TAH': 'Tanna',
+        'TBH': 'Ilha Tablas',
+        'TIQ': 'Tinian',
+        'TOD': 'Ilha Tioman',
+        'TQR': 'Ilhas Tremiti',
+        'TRA': 'Ilha Tarama',
+        'TRW': 'Tarawa do Sul',
+        'TSS': 'Nova York',
+        'TTT': 'Taitung',
+        'TUO': 'Taupo',
+        'UIT': 'Jaluit',
+        'UJE': 'Ujae',
+        'UNI': 'Ilha Union',
+        'URC': 'Urumqi',
+        'VAV': "Vava'u",
+        'WHK': 'Whakatane',
+        'WKA': 'Wanaka',
+        'WNI': 'Wangi-wangi',
+        'WRO': 'Wroclaw',
+        'XMY': 'Ilha Yam',
+        'XSC': 'Caicos do Sul',
+        'YAJ': 'Ilha Saturna',
+        'YAP': 'Yap',
+        'YAS': 'Yasawa',
+        'YBQ': 'Ilha Thetis',
+        'YGR': 'Ilhas da Madalena',
+        'YKS': 'Iakutsk',
+        'YMF': 'Ilha Galiano',
+    },
+}
+# Cities that keep the English name, by language: the title is a form that hardly anybody uses there,
+# "Esquixequir" for Eskişehir in Portuguese.
+ENGLISH_NAMES = {
+    'pt-br': set('''
+        AAN ABD ABJ ACH ADF AHB AHU AJF AJL AKF AKR AKU AKX ANU AOE ARH ASB ASR AVN AWZ AXD
+        AXM AXU AYJ AYP AYT AZD AZN BAL BBA BDT BEK BEM BEN BFV BGG BHK BHO BHV BIO BJA BKO
+        BLZ BNI BOD BOM BOY BSR BSZ BTC BUS BWA BYN BZI BZV CAE CBH CCJ CCK CDT CFG CGP CKZ
+        CLO CLP CNN COK COO COR COV CPC CSY CTC CVU CXI CYO DED DGO DIR DIY DKA DLA DLU DMM
+        DPS DQM DVO DWO DYU DZN EAM EAS EBL ELF ELU ERC ERS ESU EVN EZS FDF FIE FIH FJR FKI
+        FOC FTU GAY GEA GGR GID GIL GIZ GLK GND GNY GOU GPA GPI GRQ GUM GXF GYE GZT HAC HDD
+        HDM HEA HER HGH HMI HOF HPH HSA HTN IAM IBA IFJ IGD ILR INB INU IOA IRJ ISE ISU IXC
+        IXD IXG IXL IXU JAF JED JHB JIJ JSH JSI KAB KAC KAN KCM KDZ KER KFS KGF KGI KGP KHG
+        KHI KHS KIK KKS KKW KLG KLH KLU KLX KMN KND KOA KQT KRR KSH KSL KSN KSO KSQ KSY KTD
+        KUU KVA KWZ KYA KYS KZI KZN KZO KZR KZS LAQ LBD LCG LEB LEI LEN LGZ LHE LJG LKA LLW
+        LTD LUN LWN LXA LYP MAH MAK MAM MBI MBT MCX MDK MHD MJM MLG MLX MNC MNU MQC MQM MQP
+        MQX MRV MSR MUH MUX MVQ MWQ MYD MYE MYQ MZH MZS NAJ NAL NAV NBN NCL NCU NDB NGO NIM
+        NJF NKM NKT NLD NMA NMI NOS NOU NSI NYK NYM NYT NYU OAX ODB OGX OHD OHO OHS OMH ONQ
+        OUD OZZ PAT PBC PEN PES PEW PGF PGK PHC PHG PIE PIU PLM PLX PLZ PNL POG PPS PYK QSF
+        RAS REG REN RES RGA RGN RIY RJH RJL RLK RUN RVY SAH SCT SCZ SEB SEZ SGY SHJ SHL SJC
+        SKO SKT SKU SKX SKZ SLL SNX SPC SSY STG STV STW SUB SUI SVI SWL SXM SXP SXR SYZ SZF
+        SZZ TAI TBJ TBS TBU TCR TEQ TGR TIF TJK TKQ TLM TLQ TOM TPE TPS TRR TRV TSA TUU TZX
+        UGC UKB UKK ULG ULH UPG UST UTH UYL VBS VLI VOL VPE VTE VTZ WDH WUU XIY YIN YNB YSG
+        YTE YTW YUT YUX YWH YYJ ZAH ZTH ZYL
+    '''.split()),
 }
 
 
@@ -565,6 +712,8 @@ def main(source: str, retrieved: str, out: str) -> None:
     for locale in LOCALES:
         rows = []
         for code, _, city, *_ in airports:
+            if code in ENGLISH_NAMES.get(locale, ()):
+                continue
             english = re.split(r'\s*/\s*', city)
             correction = CORRECTIONS.get(locale, {}).get(code)
             names = re.split(r'\s*/\s*', correction) if correction else [

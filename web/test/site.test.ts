@@ -277,6 +277,43 @@ describe('airport search', () => {
     });
   });
 
+  describe('on Portuguese pages', () => {
+    const portuguese = toAirports(
+      data<AirportRow[]>('airports.json'), 'pt-br', data<CityNames>('cities/pt-br.json'),
+    );
+
+    it.each([
+      ['a Brazilian name', 'Nova York', 'JFK'],
+      ['the European one', 'Nova Iorque', 'JFK'],
+      ['a name without its accents', 'amsterda', 'AMS'],
+      ['a city before the country of the same name', 'Granada', 'GRX'],
+      ['a city that keeps its English name', 'Eskisehir', 'AOE'],
+      ['islands', 'Ilhas Canárias', 'ACE'],
+      ['the usual name of an airport', 'Confins', 'CNF'],
+      ['a city with its country', 'Santiago do Chile', 'SCL'],
+      ['a traditional name of a city', 'Breslávia', 'WRO'],
+      ['a code that is a country without its accent', 'OMA', 'OMA'],
+      ['an English name', 'Cologne', 'CGN'],
+    ])('finds %s: %s', (_, text, code) => {
+      expect(searchAirports(portuguese, text)[0]?.code).toBe(code);
+    });
+
+    it('takes a code for a code, and a country for a country', () => {
+      expect(resolveAirport(portuguese, 'OMA')?.code).toBe('OMA');
+      expect(resolveAirport(portuguese, 'oma')).toBeUndefined();
+      expect(resolveAirport(portuguese, 'EUA')).toBeUndefined();
+      expect(resolveAirport(portuguese, 'Da Lat')?.code).toBe('DLI');
+    });
+
+    it.each([
+      ['Sidney', 'SYD'],
+      ['São Martinho', 'SXM'],
+    ])('offers the best known place of a name that a smaller one has too: %s', (text, code) => {
+      expect(resolveAirport(portuguese, text)).toBeUndefined();
+      expect(searchAirports(portuguese, text).map((airport) => airport.code)).toContain(code);
+    });
+  });
+
   it.each([
     ['en', 'Great Britain', 'GB'],
     ['en', 'Ivory Coast', 'CI'],
@@ -295,6 +332,11 @@ describe('airport search', () => {
     ['es', 'EE. UU.', 'US'],
     ['es', 'Islas Maldivas', 'MV'],
     ['fr', 'Île Maurice', 'MU'],
+    ['pt-br', 'EUA', 'US'],
+    ['pt-br', 'República Tcheca', 'CZ'],
+    ['pt-br', 'Holanda', 'NL'],
+    ['pt-br', 'Benim', 'BJ'],
+    ['pt-br', 'Turquemenistão', 'TM'],
     ['fr', 'République tchèque', 'CZ'],
     ['fr', 'Centrafrique', 'CF'],
     ['cs', 'Slovenská republika', 'SK'],

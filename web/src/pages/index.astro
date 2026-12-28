@@ -30,16 +30,21 @@ const { t } = useTranslations(DEFAULT_LOCALE);
     {Object.entries(LOCALES).map(([code, { name }]) => (
       <p><a href={`/${code}/`} lang={code} hreflang={code}>{name}</a></p>
     ))}
-    <!-- The language chosen before, else the first one the browser asks for that we have. -->
+    <!--
+      The language chosen before, else the first one the browser asks for that we have. Without the
+      region: "pt-PT" opens Brazilian Portuguese.
+    -->
     <script is:inline>
       const links = [...document.links];
       let chosen;
       try {
         chosen = localStorage.getItem('locale');
       } catch {}
-      const wanted = [chosen, ...navigator.languages.map((language) => language.split('-')[0])];
-      const code = wanted.find((language) => links.some(({ lang }) => lang === language));
-      location.replace(links.find(({ lang }) => lang === code) ?? links[0]);
+      const linkFor = (language) => {
+        return links.find(({ lang }) => lang.split('-')[0] === language.toLowerCase().split('-')[0]);
+      };
+      const wanted = [chosen, ...navigator.languages].filter(Boolean);
+      location.replace(wanted.map(linkFor).find(Boolean) ?? links[0]);
     </script>
   </body>
 </html>

@@ -1,0 +1,126 @@
+# Texts of the Sources page: use and license of each entry in sources/bibliography.json.
+title: Fontes
+lead: >-
+  Cada valor do nosso cálculo vem de uma destas publicações ou de um destes conjuntos de dados, ou é
+  uma decisão que explicamos. As fontes do mapa e dos nomes das cidades também estão aqui. Os
+  títulos das fontes não estão traduzidos.
+# The names of licenses in web/src/sources.ts become links.
+groups:
+  - title: Cálculo
+    sources:
+      ourairports:
+        use: >-
+          Nomes e posições dos aeroportos. Em vez de um município vizinho, costuma ser indicada a
+          cidade atendida pelo aeroporto.
+        license: Domínio público
+      iugg-mean-radius:
+        use: Raio da Terra, para a menor distância entre dois aeroportos.
+        license: Sem licença aberta; citamos apenas o valor
+      teoh-adsb-distance:
+        use: Quanto os aviões voam além da menor distância, medido pelos sinais que eles emitem.
+        license: CC BY 4.0
+      pycontrails-ps:
+        use: >-
+          Combustível queimado por cada tipo de avião em cada distância, que simulamos com este
+          modelo.
+        license: Apache License 2.0
+      poll-schumann-2021-1:
+        use: O método por trás do modelo de combustível, primeira parte.
+        license: Sem licença aberta; citamos apenas o método
+      poll-schumann-2021-2:
+        use: >-
+          O método por trás do modelo de combustível, segunda parte, com os valores de cada tipo de
+          avião.
+        license: Sem licença aberta; citamos apenas o método
+      dray-2024:
+        use: >-
+          Quanta carga consideramos a bordo ao simular o combustível, como incluída no modelo de
+          combustível.
+        license: CC BY 4.0
+      icao-annex-16-2:
+        use: >-
+          Tempos padrão de taxiamento e decolagem, para o combustível queimado perto do aeroporto.
+        license: Sem licença aberta; citamos apenas os valores
+      bts-t100-2025:
+        use: >-
+          Como o peso transportado em um voo se divide entre passageiros e carga, com base em voos
+          com destino aos Estados Unidos, com origem no país ou dentro dele.
+        license: Obra do governo dos Estados Unidos
+      iata-rp-1726:
+        use: >-
+          Quanto espaço um assento ocupa em cada classe, como documentado pelo Travel Impact Model
+          do Google.
+        license: Sem licença aberta; citamos apenas os valores
+      tim-readme:
+        use: >-
+          O CO₂ da queima do combustível e as emissões da produção dele, a proporção de assentos
+          ocupados e os números com os quais comparamos nossos resultados.
+        license: CC BY 4.0 para a documentação, CC BY-SA 4.0 para os números
+      uk-desnz-2025:
+        use: >-
+          O valor central para os efeitos em grandes altitudes e as emissões médias de um carro nas
+          estradas do Reino Unido, incluindo as da produção do combustível (combustível
+          desconhecido, planilhas “Passenger vehicles” e “WTT- pass vehs & travel- land”).
+        license: Contém informações do setor público licenciadas sob a Open Government Licence v3.0.
+      lee-2021:
+        use: >-
+          A estimativa alta para os efeitos em grandes altitudes: o aquecimento total causado pela
+          aviação, em comparação com o aquecimento causado pelo CO₂ dela.
+        license: Sem licença aberta; citamos apenas os valores
+  - title: Comparações
+    sources:
+      hot-or-cool-2025:
+        use: O orçamento climático anual de uma pessoa, figura ES3 e página 29.
+        license: Sem licença aberta; citamos apenas o valor
+      edgar-2025:
+        use: As emissões anuais médias por pessoa no mundo, página 21 e tabela 1.
+        license: CC BY 4.0
+  - title: Assentos dos aviões
+    id: aircraft-seats
+    sources:
+      boeing-d6-38a004:
+        use: Número de assentos do Boeing 737 MAX 8, página 2-18.
+        license: Sem licença aberta; citamos apenas os números
+      boeing-d6-58333:
+        use: Número de assentos do Boeing 787-9, página 2-11.
+        license: Sem licença aberta; citamos apenas os números
+      boeing-d6-58329-2:
+        use: Número de assentos do Boeing 777-300ER, página 2-12.
+        license: Sem licença aberta; citamos apenas os números
+      airbus-ac-a330:
+        use: Número de assentos do Airbus A330, seção 2-4-1.
+        license: Sem licença aberta; citamos apenas os números
+      airbus-ac-a350:
+        use: Número de assentos do Airbus A350, seção 2-4-0.
+        license: Sem licença aberta; citamos apenas os números
+      routeprint-narrow-layout:
+        use: Número de assentos do Airbus A320, do Airbus A320neo e do Boeing 737-800.
+        license: CC BY 4.0
+  - title: Mapa
+    sources:
+      natural-earth:
+        use: >-
+          Linhas costeiras, grandes lagos e fronteiras no mapa de uma rota. As fronteiras em disputa
+          ou sem reconhecimento geral são tracejadas. Para definir quais são, o mapa segue a visão
+          internacional (ISO) do Natural Earth, com algumas linhas dos dados dele sobre áreas em
+          disputa. O mapa não afeta o cálculo.
+        license: Domínio público
+  - title: Nomes das cidades
+    sources:
+      wikidata:
+        use: >-
+          Nomes das cidades nas páginas em idiomas diferentes do inglês: o título do artigo da
+          Wikipédia nesse idioma, como consta no Wikidata, com algumas correções nossas. Para o
+          português do Brasil, tem prioridade o nome brasileiro no Wikidata, se houver. Onde não
+          encontramos nenhum nome, fica o nome em inglês. Os nomes não afetam o cálculo.
+        license: CC0 1.0
+  - title: Nossas próprias decisões
+    sources:
+      routeprint-methodology:
+        use: >-
+          Como combinamos valores de outras fontes, e o limite inferior da faixa, que não inclui os
+          efeitos em grandes altitudes.
+        license: CC BY 4.0
+      routeprint-a9:
+        use: O avião típico para cada distância.
+        license: CC BY 4.0

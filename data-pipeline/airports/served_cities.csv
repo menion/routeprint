@@ -2,10 +2,10 @@ code,city,others
 AAZ,Quetzaltenango,
 ABX,Albury,
 ACA,Acapulco,Acapulco de Juárez
-ACE,Lanzarote,"Islas Canarias, Îles Canaries"
+ACE,Lanzarote,"Islas Canarias, Îles Canaries, Ilhas Canárias"
 ACI,Alderney,
 ADB,İzmir,
-AJA,Ajaccio,Corse
+AJA,Ajaccio,"Corse, Córsega"
 AJF,Sakakah,
 AKJ,Asahikawa,
 ANU,St. John's,
@@ -27,8 +27,10 @@ BEJ,Tanjung Redeb,
 BEM,Beni Mellal,
 BEN,Benghazi,
 BGY,Bergamo,
-BIA,Bastia,Corse
+BIA,Bastia,"Corse, Córsega"
+BIO,Bilbao,Bilbau
 BJX,León/Guanajuato,
+BKK,Bangkok,Banguecoque
 BKM,Ba'kelalan,
 BKW,Beckley,
 BLB,Panama City,
@@ -39,7 +41,9 @@ BNN,Brønnøysund,
 BNX,Banja Luka,
 BOB,Bora Bora,
 BOC,Bocas del Toro,
+BOD,Bordeaux,Bordéus
 BOG,Bogotá,
+BOM,Mumbai,Bombaim
 BOY,Bobo-Dioulasso,
 BPX,Chamdo,
 BQS,Blagoveshchensk,
@@ -56,7 +60,7 @@ CAP,Cap-Haïtien,
 CAY,Cayenne,
 CBO,Cotabato City,
 CCA,Chimoré,
-CCJ,Kozhikode,
+CCJ,Kozhikode,Calicute
 CCP,Concepción,
 CCS,Caracas,
 CFU,Corfu,
@@ -69,9 +73,12 @@ CHT,Chatham Islands,
 CIU,Sault Ste. Marie,
 CKB,Clarksburg,
 CKH,Chokurdakh,
-CLY,Calvi,Corse
+CLY,Calvi,"Corse, Córsega"
 CMI,Champaign/Urbana,
 CMW,Camagüey,
+CNF,Belo Horizonte,Confins
+CNN,Kannur,Cananor
+COK,Kochi,Cochim
 COR,Córdoba,
 COV,Adana/Mersin,
 CPC,San Martín de los Andes,
@@ -97,6 +104,8 @@ DIE,Antsiranana,
 DIG,Shangri-La,
 DJE,Djerba,
 DJJ,Jayapura,
+DME,Moscow,Moscovo
+DMK,Bangkok,Banguecoque
 DMM,Dammam,
 DOM,Roseau,
 DPS,Denpasar,
@@ -107,7 +116,7 @@ DTD,Datah Dawai,
 DUE,Dundo,
 DUJ,DuBois,
 DXN,Noida,
-EAS,San Sebastián,Donostia
+EAS,San Sebastián,"Donostia, São Sebastião"
 EBA,Elba,
 EBL,Erbil,
 EDI,Edinburgh,
@@ -133,9 +142,10 @@ FMO,Münster/Osnabrück,
 FNI,Nîmes,
 FRA,Frankfurt am Main,Francfort-sur-le-Main
 FRS,Flores,
+FSC,Figari,Córsega
 FSZ,Shizuoka,
 FTI,Fitiuta,
-FUE,Fuerteventura,"Islas Canarias, Îles Canaries"
+FUE,Fuerteventura,"Islas Canarias, Îles Canaries, Ilhas Canárias"
 FUG,Fuyang,
 FUJ,Gotō,
 GAJ,Yamagata,
@@ -216,10 +226,13 @@ IUI,Innaarsuit,
 IXD,Prayagraj,
 IXI,North Lakhimpur,
 IZT,Ixtepec,Ciudad Ixtepec
+JED,Jeddah,Jidá
 JEE,Jérémie,
 JEJ,Ailinglaplap Atoll,
 JER,Jersey,
+JFK,New York,Nova Iorque
 JNH,Jiaxing,
+JRA,New York,Nova Iorque
 JSH,Sitia,"Kréta, Creta"
 JSI,Skiathos,Escíato
 JYV,Jyväskylä,
@@ -255,16 +268,17 @@ KUO,Kuopio,
 KUT,Kutaisi,
 KUU,Kullu,
 KUZ,Kuummiit,
-KWI,Kuwait City,Ciudad de Kuwait
+KWI,Kuwait City,"Ciudad de Kuwait, Cidade do Kuwait"
 KZR,Kütahya,
 KZS,Kastellorizo,
 LAQ,Al Bayda,
-LCG,A Coruña,
+LCG,A Coruña,Corunha
 LDE,Tarbes/Lourdes,
 LEJ,Leipzig,
 LEN,León,
 LEU,La Seu d'Urgell,
 LEV,Levuka,
+LGA,New York,Nova Iorque
 LGG,Liège,
 LIG,Limoges,
 LIL,Lille,
@@ -274,7 +288,7 @@ LKA,Larantuka,
 LLW,Lilongwe,
 LMA,Lake Minchumina,
 LOH,Loja,
-LPA,Gran Canaria Island,"Las Palmas de Gran Canaria, Islas Canarias, Îles Canaries"
+LPA,Gran Canaria Island,"Las Palmas de Gran Canaria, Islas Canarias, Îles Canaries, Ilhas Canárias"
 LPQ,Luang Prabang,
 LPU,Long Apung,
 LPY,Le Puy-en-Velay,
@@ -287,7 +301,7 @@ LXA,Lhasa,
 LXS,Lemnos,
 LYS,Lyon,
 LZG,Langzhong,
-MAH,Mahón,Minorque
+MAH,Mahón,"Minorque, Minorca"
 MAM,Matamoros,Heroica Matamoros
 MAZ,Mayagüez,
 MBD,Mahikeng,
@@ -318,6 +332,7 @@ MQX,Mekelle,
 MRS,Marseille,
 MRU,Mauritius,Port Louis
 MRV,Mineralnye Vody,
+MSY,New Orleans,Nova Orleães
 MTT,Minatitlán/Coatzacoalcos,
 MVD,Montevideo,
 MXP,Milan,
@@ -344,6 +359,7 @@ NPO,Nanga Pinoh,
 NTL,Newcastle,
 NTX,Ranai,
 NYK,Nanyuki,
+NYS,New York,Nova Iorque
 NYT,Naypyidaw,
 NYU,Bagan,
 OAJ,Jacksonville,
@@ -383,6 +399,7 @@ PMI,Palma de Mallorca,Majorque
 PMV,Margarita Island,
 PNR,Pointe-Noire,
 POG,Port-Gentil,
+POZ,Poznań,Posnânia
 PPT,Papeete,Tahiti
 PRA,Paraná,
 PRN,Pristina,
@@ -399,10 +416,12 @@ QRO,Querétaro,Santiago de Querétaro
 QRW,Warri,
 QRY,Ikerasaarsuk,
 RAB,Rabaul,
+RAK,Marrakesh,Marraquexe
 RDZ,Rodez,
 REL,Trelew,
 RGA,Río Grande,
 RGL,Río Gallegos,
+RGN,Yangon,Rangum
 RGO,Chongjin,
 RJA,Rajahmundry,
 RKI,Sipora Island,
@@ -416,13 +435,15 @@ RQA,Ruoqiang,
 RTB,Roatán,
 RTG,Ruteng,
 RTI,Ba'a,
+RTM,Rotterdam,Haia
+RUH,Riyadh,Riade
 RUN,Saint-Denis,
 RYO,Río Turbio,
 RZE,Rzeszów,
 SAB,Saba,
 SAG,Shirdi,
 SAW,Istanbul,
-SCL,Santiago,Santiago du Chili
+SCL,Santiago,"Santiago du Chili, Santiago do Chile, Santiago de Chile"
 SCR,Sälen,
 SCT,Socotra,
 SCU,Santiago de Cuba,
@@ -434,6 +455,7 @@ SHD,Staunton,
 SHO,Manzini,
 SJE,San José del Guaviare,
 SJK,São José dos Campos,
+SJO,San José,"São José da Costa Rica, San José de Costa Rica"
 SKG,Thessaloniki,Salonique
 SKN,Stokmarknes,
 SKP,Skopje,
@@ -452,10 +474,14 @@ STD,San Cristóbal,
 STG,St. George,
 STI,Santiago de los Caballeros,
 STL,St. Louis,
+STV,Surat,Surate
 SUV,Suva,
 SVI,San Vicente del Caguán,
+SVO,Moscow,Moscovo
 SVZ,San Antonio del Táchira,
 SXK,Saumlaki,
+SXM,Sint Maarten,São Martinho
+SYD,Sydney,"Sidney, Sídnei"
 SYO,Shōnai,
 SYQ,San José,
 SZB,Kuala Lumpur,
@@ -466,14 +492,15 @@ TCR,Thoothukudi,
 TCZ,Tengchong,
 TDX,Trat,
 TEE,Tébessa,
-TFN,Tenerife,"Islas Canarias, Îles Canaries"
-TFS,Tenerife,"Islas Canarias, Îles Canaries"
+TFN,Tenerife,"Islas Canarias, Îles Canaries, Ilhas Canárias"
+TFS,Tenerife,"Islas Canarias, Îles Canaries, Ilhas Canárias"
 TGM,Târgu Mureș,
 TIA,Tirana,
 TJS,Tanjung Selor,
 TLC,Toluca,Toluca de Lerdo
 TLE,Toliara,Tuléar
 TLI,Tolitoli,
+TLL,Tallinn,Talin
 TLM,Tlemcen,
 TLN,Toulon,
 TLS,Toulouse,
@@ -485,13 +512,16 @@ TMT,Porto Trombetas,
 TNJ,Tanjungpinang,
 TNR,Antananarivo,Tananarive
 TOG,Togiak,
-TPE,Taipei,Tchao-jüan
+TOM,Timbuktu,Tombuctu
+TPE,Taipei,"Tchao-jüan, Taipé"
 TQI,Tiilerilaaq,
 TRE,Tiree,
 TRI,Johnson City/Kingsport,
 TRN,Turin,
 TRS,Trieste,
+TSA,Taipei,Taipé
 TSR,Timișoara,
+TSS,New York,Nova Iorque
 TTA,Tan-Tan,
 TTN,Trenton,
 TTU,Tetouan,
@@ -513,6 +543,8 @@ VBS,Brescia,
 VCE,Venice,
 VHV,Verkhnevilyuysk,
 VIT,Vitoria-Gasteiz,
+VKO,Moscow,Moscovo
+VNO,Vilnius,Vilna
 VNX,Vilankulo,
 VOL,Volos,
 VPE,Ondjiva,
@@ -531,6 +563,8 @@ WKA,Wānaka,
 WMI,Warsaw,
 WNS,Nawabshah,
 WRE,Whangārei,
+WRO,Wrocław,Breslávia
+WSI,Sydney,"Sidney, Sídnei"
 WUZ,Wuzhou,
 XCH,Christmas Island,
 XCR,Châlons-en-Champagne,
@@ -559,4 +593,5 @@ ZBR,Chabahar,
 ZEM,Eastmain,
 ZFM,Fort McPherson,
 ZGS,La Romaine,
+ZIA,Moscow,Moscovo
 ZPC,Pucón,

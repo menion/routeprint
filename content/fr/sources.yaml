@@ -114,7 +114,8 @@ groups:
         use: >-
           Noms des villes sur les pages dans d’autres langues que l’anglais : le titre de l’article
           de Wikipédia dans cette langue, tel qu’il figure dans Wikidata, avec quelques corrections
-          de notre part. Là où nous n’avons pas trouvé de nom, le nom anglais est conservé. Les noms
+          de notre part. Pour le portugais du Brésil, le nom brésilien dans Wikidata est prioritaire,
+          s’il existe. Là où nous n’avons pas trouvé de nom, le nom anglais est conservé. Les noms
           n’influencent pas le calcul.
         license: CC0 1.0
   - title: Nos propres décisions

@@ -12,6 +12,7 @@ export const LOCALES: Record<string, Locale> = {
   de: { name: 'Deutsch', isReviewed: false },
   es: { name: 'Español', isReviewed: false },
   fr: { name: 'Français', isReviewed: false },
+  'pt-br': { name: 'Português (Brasil)', isReviewed: false },
 };
 
 export const DEFAULT_LOCALE = 'en';

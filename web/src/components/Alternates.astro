@@ -12,5 +12,9 @@ const urlOf = (path: string) => new URL(path, Astro.site);
 {Object.keys(LOCALES).map((locale) => (
   <link rel="alternate" hreflang={locale} href={urlOf(`/${locale}${page}`)}>
 ))}
+<!-- "pt-br" is also for people from other countries that speak Portuguese. -->
+{Object.keys(LOCALES).filter((locale) => locale.includes('-')).map((locale) => (
+  <link rel="alternate" hreflang={locale.split('-')[0]} href={urlOf(`/${locale}${page}`)}>
+))}
 <!-- For any other language; only the first page has an address that chooses one. -->
 <link rel="alternate" hreflang="x-default" href={urlOf(page === '/' ? '/' : `/${DEFAULT_LOCALE}${page}`)}>

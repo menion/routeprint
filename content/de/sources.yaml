@@ -101,8 +101,9 @@ groups:
       wikidata:
         use: >-
           Städtenamen auf den Seiten in anderen Sprachen als Englisch: der Titel des Wikipedia-Artikels in dieser
-          Sprache, wie er in Wikidata steht, mit einigen Korrekturen von uns. Wo wir keinen Namen gefunden haben,
-          bleibt der englische. Die Namen haben keinen Einfluss auf die Berechnung.
+          Sprache, wie er in Wikidata steht, mit einigen Korrekturen von uns. Für
+          brasilianisches Portugiesisch hat der brasilianische Name in Wikidata Vorrang, falls es einen gibt.
+          Wo wir keinen Namen gefunden haben, bleibt der englische. Die Namen haben keinen Einfluss auf die Berechnung.
         license: CC0 1.0
   - title: Unsere eigenen Entscheidungen
     sources:
