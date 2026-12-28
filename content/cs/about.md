@@ -16,7 +16,7 @@ Výsledky kalkulaček letů se u stejné cesty mohou lišit [asi 2,5násobně](h
 
 ## <span id="support"></span>Z čeho se Routeprint platí
 
-Web platí Menion. Pokud vám Routeprint pomohl, můžete ho [podpořit na Ko-fi](https://ko-fi.com/menionasamm). Podporu přijímáme jen od jednotlivců. Peníze jdou na web a práci na něm. Váš let tím nekompenzujete.
+Web platí Menion. Pokud vám Routeprint pomohl, můžete ho [podpořit na Ko-fi](https://ko-fi.com/menionasamm). Podporu přijímáme jen od jednotlivců. Peníze jdou na web a práci na něm. Svůj let tím nekompenzujete.
 
 Pomoct můžete i bez peněz: [dejte projektu hvězdičku na GitHubu](https://github.com/menion/routeprint), sdílejte výsledek nebo [nahlaste chybu](https://github.com/menion/routeprint/issues).
 

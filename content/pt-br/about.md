@@ -16,7 +16,7 @@ Para a mesma viagem, o resultado de uma calculadora de voos pode ser [cerca de 2
 
 ## <span id="support"></span>Como o Routeprint se mantém
 
-Menion paga o site. Se o Routeprint ajudou você, é possível [apoiá-lo no Ko-fi](https://ko-fi.com/menionasamm). Só aceitamos apoio de pessoas físicas, e ele vai para o site e para o trabalho que ele exige. O apoio não compensa o seu voo.
+Menion paga o site. Se o Routeprint foi útil, você pode [apoiá-lo no Ko-fi](https://ko-fi.com/menionasamm). Só aceitamos apoio de pessoas físicas, e ele vai para o site e para o trabalho que ele exige. O apoio não compensa o seu voo.
 
 Você também pode ajudar sem dinheiro: [dê uma estrela ao projeto no GitHub](https://github.com/menion/routeprint), compartilhe um resultado ou [avise sobre um erro](https://github.com/menion/routeprint/issues).
 
