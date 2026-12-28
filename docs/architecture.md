@@ -3,7 +3,7 @@
 A transparent travel-footprint calculator whose every number traces back to a cited source,
 starting with flights and built to grow into rail, road and a map-based trip planner.
 
-Status: draft, updated 2026-12-27. Owner: Menion. Background:
+Status: draft, updated 2026-12-28. Owner: Menion. Background:
 [flight-footprint-landscape.md](flight-footprint-landscape.md). UX: [design.md](design.md).
 
 ## Principles
@@ -110,7 +110,7 @@ The non-CO2 default is provisional and will be revisited during the methodology 
 
 | Dataset | Use | Licence |
 |---|---|---|
-| OurAirports | Airport coordinates, IATA codes, names; where it has a suburb, a small town or a name that is not English as the city, `data-pipeline/airports/served_cities.csv` has the English name of the city the airport serves (511, reviewed against Wikidata or the airport's name) | Public domain |
+| OurAirports | Airport coordinates, IATA codes, names; where it has a suburb, a small town or a name that is not English as the city, `data-pipeline/airports/served_cities.csv` has the English name of the city the airport serves (512, reviewed against Wikidata or the airport's name) | Public domain |
 | Wikidata | City names in the other languages, does not affect a result: titles of the Wikipedia articles, matched by English name and distance to the airport (`data-pipeline/airports/build_cities.py`). Not Wikidata's own labels, which contain errors ("Cuchillo amarillo" for Yellowknife in Spanish); only Brazilian Portuguese, which has no own Wikipedia, takes them first | CC0 |
 | Poll–Schumann aircraft performance model in [pycontrails](https://github.com/contrailcirrus/pycontrails) | Fuel burn per aircraft type and distance (LTO + CCD), simulated offline by `data-pipeline/fuel/` | Apache-2.0 (code and bundled coefficients); method papers without an open licence, cited only |
 | Teoh et al. ADS-B distance statistics (Zenodo record 8369564, referenced by the Google TIM README) | Route/country distance correction; also the list of origin–destination pairs actually flown | CC BY 4.0 |
@@ -141,7 +141,7 @@ raw datasets ──> data-pipeline/ (scripts: filter, join, validate) ──> we
 |---|---|---|---|
 | `coords.json` | IATA code + lat/lon only | 46 KB | Eagerly on the planner: the first result needs it, also from a shared link |
 | `airports.json` | Airports with IATA code and scheduled service: code, name, city, country, size rank, other names | 104 KB | Lazily, on first input focus (autocomplete), or at once when the form already has text; on the planner after the result, for the city names |
-| `cities/<locale>.json` | IATA code + city name, only where it differs from the English one | 5–7 KB | With `airports.json`, on pages in that language; none in English |
+| `cities/<locale>.json` | IATA code + city name, only where it differs from the English one | 4–7 KB | With `airports.json`, on pages in that language; none in English |
 | `aircraft.json` | Simulated fuel burn per type and distance band, seats | 1 KB | Eagerly on the planner, like `coords.json` |
 | `routes/<IATA>.json` | Per origin airport: route distance factors, Google TIM per-class figures | a few KB each | On demand, one file per origin |
 
@@ -309,10 +309,11 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
   (`content/<locale>/...`, separate from the message catalogs, which the landing page, the
   planner and My flights send to the browser), English as the reference. A test checks
   that every language has all texts, values, sources and links of the English one.
-- A language also needs its city names, `cities/<locale>.json` in the current data version; a test checks it.
+- A language also needs its city names, `cities/<locale>.json` in the current data version (a test
+  checks it), and the usual country names that `Intl` does not give, in `web/src/airports.ts`.
 - Layout tolerant of longer strings and RTL (logical CSS properties).
-- Locale in the URL path (`/en/`, `/cs/`) for shareable, indexable pages, which point to each other
-  with `hreflang`. One set of page files in `web/src/pages/[locale]/` serves all languages.
+- Locale in the URL path (`/en/`, `/cs/`, `/de/`) for shareable, indexable pages, which point to
+  each other with `hreflang`. One set of page files in `web/src/pages/[locale]/` serves all languages.
 
 ### 7. Later phases — room left in the design
 

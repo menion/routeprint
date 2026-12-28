@@ -1,0 +1,114 @@
+# Texts of the Sources page: use and license of each entry in sources/bibliography.json.
+title: Quellen
+lead: >-
+  Jeder Wert in unserer Berechnung stammt aus einer dieser Veröffentlichungen, aus einem dieser
+  Datensätze oder ist eine Entscheidung, die wir erklären. Auch die Quellen der Karte und der
+  Städtenamen stehen hier.
+  Die Titel der Quellen sind nicht übersetzt.
+# The names of licenses in web/src/sources.ts become links.
+groups:
+  - title: Berechnung
+    sources:
+      ourairports:
+        use: Namen und Lage der Flughäfen. Statt eines Vororts ist meist die Stadt angegeben, die der Flughafen bedient.
+        license: Gemeinfrei (public domain)
+      iugg-mean-radius:
+        use: Radius der Erde, für die kürzeste Entfernung zwischen zwei Flughäfen.
+        license: Keine offene Lizenz; wir nennen nur den Wert
+      teoh-adsb-distance:
+        use: Wie viel weiter Flugzeuge fliegen als die kürzeste Entfernung, gemessen anhand der Signale, die sie senden.
+        license: CC BY 4.0
+      pycontrails-ps:
+        use: Treibstoff, den jeder Flugzeugtyp bei jeder Entfernung verbrennt; wir haben ihn mit diesem Modell simuliert.
+        license: Apache License 2.0
+      poll-schumann-2021-1:
+        use: Die Methode hinter dem Treibstoffmodell, erster Teil.
+        license: Keine offene Lizenz; wir nennen nur die Methode
+      poll-schumann-2021-2:
+        use: Die Methode hinter dem Treibstoffmodell, zweiter Teil, mit den Werten für jeden Flugzeugtyp.
+        license: Keine offene Lizenz; wir nennen nur die Methode
+      dray-2024:
+        use: Wie viel Fracht an Bord wir bei der Simulation des Treibstoffs annehmen; der Wert ist im Treibstoffmodell enthalten.
+        license: CC BY 4.0
+      icao-annex-16-2:
+        use: Standardzeiten für Rollen und Start, für den Treibstoff, der in der Nähe des Flughafens verbrannt wird.
+        license: Keine offene Lizenz; wir nennen nur die Werte
+      bts-t100-2025:
+        use: >-
+          Wie sich die Nutzlast eines Fluges auf Passagiere und Fracht aufteilt, anhand von Flügen in die USA,
+          aus den USA und innerhalb der USA.
+        license: Werk der US-Regierung (US Government work)
+      iata-rp-1726:
+        use: Wie viel Fläche ein Sitz in jeder Klasse einnimmt, wie im Travel Impact Model von Google dokumentiert.
+        license: Keine offene Lizenz; wir nennen nur die Werte
+      tim-readme:
+        use: >-
+          CO₂ aus der Verbrennung des Treibstoffs und Emissionen aus seiner Herstellung, der Anteil der
+          besetzten Sitze und die Zahlen, mit denen wir unsere Ergebnisse vergleichen.
+        license: CC BY 4.0 für die Dokumentation, CC BY-SA 4.0 für die Zahlen
+      uk-desnz-2025:
+        use: >-
+          Der mittlere Wert für die Wirkungen in großer Höhe und die Emissionen eines durchschnittlichen
+          Autos auf britischen Straßen, einschließlich der Emissionen aus der Herstellung seines
+          Kraftstoffs (Kraftstoff unbekannt, Tabellenblätter „Passenger vehicles“ und „WTT- pass vehs & travel- land“).
+        license: >-
+          Enthält Informationen des öffentlichen Sektors, lizenziert unter der Open Government Licence v3.0.
+      lee-2021:
+        use: >-
+          Die hohe Schätzung für die Wirkungen in großer Höhe: die gesamte Erwärmung durch den Luftverkehr
+          im Vergleich zur Erwärmung durch sein CO₂.
+        license: Keine offene Lizenz; wir nennen nur die Werte
+  - title: Vergleiche
+    sources:
+      hot-or-cool-2025:
+        use: Das jährliche Klimabudget einer Person, Abbildung ES3 und Seite 29.
+        license: Keine offene Lizenz; wir nennen nur den Wert
+      edgar-2025:
+        use: Die jährlichen Emissionen pro Person im weltweiten Durchschnitt, Seite 21 und Tabelle 1.
+        license: CC BY 4.0
+  - title: Sitze im Flugzeug
+    id: aircraft-seats
+    sources:
+      boeing-d6-38a004:
+        use: Zahl der Sitze in der Boeing 737 MAX 8, Seite 2-18.
+        license: Keine offene Lizenz; wir nennen nur die Zahlen
+      boeing-d6-58333:
+        use: Zahl der Sitze in der Boeing 787-9, Seite 2-11.
+        license: Keine offene Lizenz; wir nennen nur die Zahlen
+      boeing-d6-58329-2:
+        use: Zahl der Sitze in der Boeing 777-300ER, Seite 2-12.
+        license: Keine offene Lizenz; wir nennen nur die Zahlen
+      airbus-ac-a330:
+        use: Zahl der Sitze im Airbus A330, Abschnitt 2-4-1.
+        license: Keine offene Lizenz; wir nennen nur die Zahlen
+      airbus-ac-a350:
+        use: Zahl der Sitze im Airbus A350, Abschnitt 2-4-0.
+        license: Keine offene Lizenz; wir nennen nur die Zahlen
+      routeprint-narrow-layout:
+        use: Zahl der Sitze im Airbus A320, im Airbus A320neo und in der Boeing 737-800.
+        license: CC BY 4.0
+  - title: Karte
+    sources:
+      natural-earth:
+        use: >-
+          Küsten, große Seen und Grenzen auf der Karte einer Strecke. Grenzen, die umstritten oder nicht allgemein
+          anerkannt sind, sind gestrichelt. Welche das sind, richtet sich nach der internationalen Sicht (ISO) von
+          Natural Earth, mit einigen Linien aus dessen Daten zu umstrittenen Gebieten. Die Karte hat keinen
+          Einfluss auf die Berechnung.
+        license: Gemeinfrei (public domain)
+  - title: Städtenamen
+    sources:
+      wikidata:
+        use: >-
+          Städtenamen auf den Seiten in anderen Sprachen als Englisch: der Titel des Wikipedia-Artikels in dieser
+          Sprache, wie er in Wikidata steht, mit einigen Korrekturen von uns. Wo wir keinen Namen gefunden haben,
+          bleibt der englische. Die Namen haben keinen Einfluss auf die Berechnung.
+        license: CC0 1.0
+  - title: Unsere eigenen Entscheidungen
+    sources:
+      routeprint-methodology:
+        use: Wie wir Werte aus anderen Quellen kombinieren, und das untere Ende der Spanne, das die Wirkungen in großer Höhe weglässt.
+        license: CC BY 4.0
+      routeprint-a9:
+        use: Das übliche Flugzeug für jede Entfernung.
+        license: CC BY 4.0
