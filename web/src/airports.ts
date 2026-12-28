@@ -36,8 +36,8 @@ const LETTERS: Record<string, string> = {
 // "D.C.", which is searched as one word.
 const ABBREVIATION = /(^|[^\p{L}\p{N}])((?:\p{L}\.)+(?:\p{L}(?![\p{L}\p{N}]))?)/gu;
 
-// "St. John's" and "Ste-Lucie"; a first "st" alone can be an unfinished word.
-const SAINT = /(^(?=ste? )| )st(?=e?(?: |$))/g;
+// "St. John's" and "Ste-Lucie"; a last "st" can be an unfinished word.
+const SAINT = /(^| )st(?=e? )/g;
 
 function normalize(text: string): string {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
@@ -240,9 +240,12 @@ export async function loadAirportLabels(locale: string): Promise<Map<string, str
   }));
 }
 
+// French places have an article: "La Guadeloupe", "L'Inde".
+const ARTICLE = /^\s*(?:l['’]|(?:la|le|les)\s+)/i;
+
 /** How well an airport fits, 0 is best; undefined when it does not match. */
 function score(
-  { search }: Airport, query: string, words: string[], canBeCode: boolean,
+  { search }: Airport, query: string, country: string, canBeCode: boolean,
 ): number | undefined {
   if (canBeCode && search.code === query) {
     return 0;
@@ -250,8 +253,6 @@ function score(
   if (search.cities.includes(query)) {
     return 1;
   }
-  // French countries have an article: "La Guadeloupe".
-  const country = query.replace(/^(?:la|le|les) /, '');
   // After a city: Salvador is in Brazil. In the country, airports named after it go first: Mexico City.
   if (search.countries.includes(country)) {
     // In any language: "Mexiko" is Mexico City too.
@@ -267,7 +268,7 @@ function score(
   if (search.others.includes(` ${query}`)) {
     return 4;
   }
-  return words.every((word) => search.all.includes(` ${word}`)) ? 5 : undefined;
+  return query.split(' ').every((word) => search.all.includes(` ${word}`)) ? 5 : undefined;
 }
 
 /** Edit distances from a to each start of b; swapping two neighboring letters is one typo. */
@@ -352,8 +353,24 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
       .slice(0, limit)
       .map((match) => match.airport);
   };
-  const matches = rate((airport) => score(airport, query, words, canBeCode));
-  return matches.length > 0 ? matches : rate((airport) => typoScore(airport, query, words));
+  const bare = normalize(text.replace(ARTICLE, ''));
+  const find = (name: string): Airport[] => {
+    // "London St" is the start of Stansted, "Sault Ste" of Sainte.
+    const readings = [...new Set([name, name.replace(/(^| )st(?=e?$)/, '$1saint')])];
+    return rate((airport) => {
+      const points = readings.map((reading) => score(airport, reading, bare, canBeCode))
+        .filter((value) => value !== undefined);
+      return points.length > 0 ? Math.min(...points) : undefined;
+    });
+  };
+  const matches = find(query);
+  if (matches.length > 0) {
+    return matches;
+  }
+  // "La Corse"; "La Paz" was found above.
+  const withoutArticle = bare !== query && bare.length > 1 ? find(bare) : [];
+  return withoutArticle.length > 0
+    ? withoutArticle : rate((airport) => typoScore(airport, query, words));
 }
 
 /** "Kos International Airport" and "Kos Island" are both the place "kos". */

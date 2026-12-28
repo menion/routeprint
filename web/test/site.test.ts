@@ -85,6 +85,8 @@ describe('airport search', () => {
     ['a saint in full', 'Saint Louis', 'STL'],
     ['a city written as one word', 'Hongkong', 'HKG'],
     ['a saint at the end of an unfinished name', 'Sault Ste', 'CIU'],
+    ['an unfinished word that looks like a saint', 'London St', 'STN'],
+    ['a street', 'East 34th St', 'TSS'],
     ['the start of a word like the short saint', 'sto', 'ARN'],
     ['another name of the city', 'Praha', 'PRG'],
     ['a name without its accents', 'malaga', 'AGP'],
@@ -254,6 +256,10 @@ describe('airport search', () => {
       ['a country with its article', 'La Guadeloupe', 'PTP'],
       ['a country with its article and usual name', 'La Guyane', 'CAY'],
       ['a city that starts with an article', 'La Rochelle', 'LRH'],
+      ['a country with an elided article', 'L’Inde', 'AMD'],
+      ['a region with its article', 'La Corse', 'FSC'],
+      ['islands with their article', 'Les Canaries', 'ACE'],
+      ['an unfinished country with its article', 'Le Portug', 'FAO'],
       ['an abbreviated saint', 'St-Denis', 'RUN'],
       ['its feminine', 'Ste Lucie', 'UVF'],
       ['the other spelling of a city', 'AlUla', 'ULH'],
@@ -297,6 +303,10 @@ describe('airport search', () => {
     const countryOf = new Map(rows.map(([code, , , of]) => [code, of]));
     const found = searchAirports(toAirports(rows, locale), text);
     expect(new Set(found.map(({ code }) => countryOf.get(code)))).toEqual(new Set([country]));
+  });
+
+  it('offers saints for "St."', () => {
+    expect(codes('St.')).toContain('STL');
   });
 
   it('finds both countries called Congo, not a name that starts so', () => {

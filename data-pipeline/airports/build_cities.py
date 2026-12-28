@@ -408,6 +408,7 @@ CORRECTIONS = {
         'MNU': 'Mawlamyine',
         'MPC': 'Mukomuko',
         'MRX': 'Mahchahr',
+        'MRU': 'Île Maurice',
         'MVQ': 'Moguilev',
         'MWQ': 'Magway',
         'MYE': 'Miyakejima',
@@ -570,7 +571,10 @@ def main(source: str, retrieved: str, out: str) -> None:
                 place and local_name(place, locale) or name
                 for place, name in zip(found.get(code, []), english)]
             if names and names != english:
-                rows.append(f'"{code}":{json.dumps(" / ".join(names), ensure_ascii=False)}')
+                name = ' / '.join(names)
+                if locale == 'fr':
+                    name = name.replace("'", '’')
+                rows.append(f'"{code}":{json.dumps(name, ensure_ascii=False)}')
         write(folder / 'cities' / f'{locale}.json', rows, '{}')
         print(f'{locale}: {len(rows)} names')
 
