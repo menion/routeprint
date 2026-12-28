@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-12-28 (Spanish). Owner: Menion.
+Status: draft, updated 2026-12-28 (French). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -293,9 +293,9 @@ one way, 660 kg:
 
 ## Internationalisation (UX side)
 
-- English is the reference. Czech (2026-12-27), German (2026-12-28, with "Sie") and Spanish
-  (2026-12-28, with "tú" and words that are usual in both Spain and Latin America) are done; before
-  publishing follow French and Brazilian Portuguese.
+- English is the reference. Czech (2026-12-27), German (2026-12-28, with "Sie"), Spanish
+  (2026-12-28, with "tú" and words that are usual in both Spain and Latin America) and French
+  (2026-12-28, with "vous") are done; before publishing follows Brazilian Portuguese.
 - The language button in the header lists every language by its own name and keeps the page and the
   trip; fields that are not submitted yet are lost, as with any other link. The start page `/` opens
   the language chosen before, else the first one the browser asks for that we have. Every other
@@ -305,8 +305,8 @@ one way, 660 kg:
 - No sentence may need a plural form: "Passengers: 3", not "3 passengers". A name filled into a
   sentence stands where it needs no inflection: "With a stop: Amsterdam", if a language needs it.
 - Cities have their name in the page language ("Praha (PRG)"), the English one where none is known;
-  the search accepts both, also with ae, oe and ue for umlauts, and the usual names of countries.
-  Airport names stay in English.
+  the search accepts both, also with ae, oe and ue for umlauts, with "St" and "Ste" for "Saint" and
+  "Sainte" and with a French article, and the usual names of countries. Airport names stay in English.
 - Form of address, in translations: speak to the user about their trip and their choices ("your
   trip", "choose an airport"); state impersonally how the calculation works and what a number means
   ("the emissions of producing the fuel are added"); say "we" for our decisions, for promises and for
@@ -315,7 +315,7 @@ one way, 660 kg:
 - Titles of sources stay in their original language.
 - Texts write CO₂ and CO₂e, "CO₂ equivalent", with a subscript 2. A line below the first main
   number of a page says what CO₂e means, as most people do not know the "e". The space between a
-  number and its unit is a no-break space.
+  number and its unit is a no-break space; in French also the one before : ; ? ! % and inside « ».
 - Units: metric by default, imperial as a display preference; kg/t switch at a consistent
   threshold in every locale.
 - Every page is checked at 360 px in a new language. A long word that makes a table too wide gets an

@@ -7,7 +7,7 @@ import {
   changeFlights, flightKey, loadFlights, mergeFlights, parseFlights, serializeFlights, tripOf,
 } from '../flights';
 import type { Flight } from '../flights';
-import { formatMass, formatMassRange, formatNumber, toTwoFigures } from '../format';
+import { dateFormatter, formatMass, formatMassRange, formatNumber, toTwoFigures } from '../format';
 import { useTranslations } from '../i18n';
 import type { MessageKey } from '../i18n';
 import { AIRCRAFT_NAMES, tripUrl } from '../trip';
@@ -226,16 +226,16 @@ export default function MyFlights({ locale }: { locale: string }) {
     };
   }
 
-  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
-  const dayFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const formatDate = dateFormatter(locale, { dateStyle: 'medium' });
+  const formatDay = dateFormatter(locale, { day: 'numeric', month: 'short' });
 
   function row({ flight, footprint }: (typeof years)[number]['rows'][number]) {
     const key = flightKey(flight);
     const trip = tripOf(flight);
-    const day = dayFormat.format(new Date(flight.date));
+    const day = formatDay(new Date(flight.date));
     const places = trip?.airports.map((code) => labels?.get(code) ?? code);
     const route = places?.join(trip!.isReturn ? ' ⇄ ' : ' → ') ?? flight.legs;
-    const name = `${route}, ${dateFormat.format(new Date(flight.date))}`;
+    const name = `${route}, ${formatDate(new Date(flight.date))}`;
     return (
       <li key={key}>
         <time dateTime={flight.date}>{day}</time>

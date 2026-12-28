@@ -82,6 +82,12 @@ describe('airport search', () => {
     ['a city that has only its suburb in the source', 'Taipei', 'TPE'],
     ['an abbreviation with dots', 'Washington, D.C.', 'DCA'],
     ['an airport name', 'heathrow', 'LHR'],
+    ['a saint in full', 'Saint Louis', 'STL'],
+    ['a city written as one word', 'Hongkong', 'HKG'],
+    ['a saint at the end of an unfinished name', 'Sault Ste', 'CIU'],
+    ['an unfinished word that looks like a saint', 'London St', 'STN'],
+    ['a street', 'East 34th St', 'TSS'],
+    ['the start of a word like the short saint', 'sto', 'ARN'],
     ['another name of the city', 'Praha', 'PRG'],
     ['a name without its accents', 'malaga', 'AGP'],
     ['a letter that is not an accent', 'Tromso', 'TOS'],
@@ -235,6 +241,42 @@ describe('airport search', () => {
     });
   });
 
+  describe('on French pages', () => {
+    const french = toAirports(
+      data<AirportRow[]>('airports.json'), 'fr', data<CityNames>('cities/fr.json'),
+    );
+
+    it.each([
+      ['a French name', 'Genève', 'GVA'],
+      ['a French name without its accents', 'pekin', 'PEK'],
+      ['the usual name of a city', 'Bruxelles', 'BRU'],
+      ['a name with an apostrophe', "Port-d’Espagne", 'POS'],
+      ['a city before the country of the same name', 'Grenade', 'GRX'],
+      ['another name of a city', 'Salonique', 'SKG'],
+      ['a country with its article', 'La Guadeloupe', 'PTP'],
+      ['a country with its article and usual name', 'La Guyane', 'CAY'],
+      ['a city that starts with an article', 'La Rochelle', 'LRH'],
+      ['a country with an elided article', 'L’Inde', 'AMD'],
+      ['a region with its article', 'La Corse', 'FSC'],
+      ['islands with their article', 'Les Canaries', 'ACE'],
+      ['an unfinished country with its article', 'Le Portug', 'FAO'],
+      ['an abbreviated saint', 'St-Denis', 'RUN'],
+      ['its feminine', 'Ste Lucie', 'UVF'],
+      ['the other spelling of a city', 'AlUla', 'ULH'],
+      ['a traditional name of a city', 'Tananarive', 'TNR'],
+      ['the short name of a city', 'Francfort', 'FRA'],
+      ['its long name', 'Francfort-sur-le-Main', 'FRA'],
+      ['an English name', 'Venice', 'VCE'],
+    ])('finds %s: %s', (_, text, code) => {
+      expect(searchAirports(french, text)[0]?.code).toBe(code);
+    });
+
+    it('finds all large airports of Corsica', () => {
+      const found = searchAirports(french, 'Corse').map(({ code }) => code);
+      expect(found.sort()).toEqual(['AJA', 'BIA', 'CLY', 'FSC']);
+    });
+  });
+
   it.each([
     ['en', 'Great Britain', 'GB'],
     ['en', 'Ivory Coast', 'CI'],
@@ -252,12 +294,25 @@ describe('airport search', () => {
     ['es', 'Arabia Saudita', 'SA'],
     ['es', 'EE. UU.', 'US'],
     ['es', 'Islas Maldivas', 'MV'],
+    ['fr', 'Île Maurice', 'MU'],
+    ['fr', 'République tchèque', 'CZ'],
+    ['fr', 'Centrafrique', 'CF'],
     ['cs', 'Slovenská republika', 'SK'],
   ])('finds a country by its usual name on pages in %s: %s', (locale, text, country) => {
     const rows = data<AirportRow[]>('airports.json');
     const countryOf = new Map(rows.map(([code, , , of]) => [code, of]));
     const found = searchAirports(toAirports(rows, locale), text);
     expect(new Set(found.map(({ code }) => countryOf.get(code)))).toEqual(new Set([country]));
+  });
+
+  it('offers saints for "St."', () => {
+    expect(codes('St.')).toContain('STL');
+  });
+
+  it('finds both countries called Congo, not a name that starts so', () => {
+    const rows = data<AirportRow[]>('airports.json');
+    const countryOf = new Map(rows.map(([code, , , of]) => [code, of]));
+    expect(new Set(codes('Congo').map((code) => countryOf.get(code)))).toEqual(new Set(['CD', 'CG']));
   });
 
   it('does not search the country names of other languages', () => {
