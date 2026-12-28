@@ -55,24 +55,64 @@ function spellings(name: string): string[] {
   return [...new Set([name, name.replace(/[äöü]/gi, (letter) => UMLAUTS[letter.toLowerCase()]!)])];
 }
 
-// Usual names in the languages of the site that Intl does not give.
-const COUNTRY_ALIASES: Record<string, string[]> = {
-  AE: ['UAE', 'SAE', 'VAE'],
-  BY: ['Weißrussland'],
-  CD: ['DR Congo', 'DR Kongo', 'Konžská demokratická republika', 'Demokratische Republik Kongo'],
-  CG: ['Republic of the Congo', 'Konžská republika', 'Republik Kongo'],
-  CI: ['Ivory Coast', 'Elfenbeinküste'],
-  CV: ['Kap Verde', 'Kapverden'],
-  CZ: ['Czech Republic', 'Česká republika', 'Tschechische Republik'],
-  GB: ['UK', 'Great Britain', 'Velká Británie', 'Großbritannien'],
-  MD: ['Moldawien'],
-  MK: ['Mazedonien'],
-  MM: ['Birma'],
-  NL: ['Holland', 'Holandsko'],
-  SK: ['Slovak Republic', 'Slovenská republika', 'Slowakische Republik'],
-  SZ: ['Swaziland', 'Svazijsko', 'Swasiland'],
-  TL: ['East Timor', 'Osttimor'],
-  US: ['USA'],
+// Usual names, by language, that Intl does not give.
+const COUNTRY_ALIASES: Record<string, Record<string, string[]>> = {
+  en: {
+    AE: ['UAE'],
+    CD: ['DR Congo'],
+    CG: ['Republic of the Congo'],
+    CI: ['Ivory Coast'],
+    CZ: ['Czech Republic'],
+    GB: ['UK', 'Great Britain'],
+    NL: ['Holland'],
+    SK: ['Slovak Republic'],
+    SZ: ['Swaziland'],
+    TL: ['East Timor'],
+    US: ['USA'],
+  },
+  cs: {
+    AE: ['SAE'],
+    CD: ['DR Kongo', 'Konžská demokratická republika'],
+    CG: ['Konžská republika'],
+    CZ: ['Česká republika'],
+    GB: ['Velká Británie'],
+    NL: ['Holandsko'],
+    SK: ['Slovenská republika'],
+    SZ: ['Svazijsko'],
+  },
+  de: {
+    AE: ['VAE'],
+    BY: ['Weißrussland'],
+    CD: ['DR Kongo', 'Demokratische Republik Kongo'],
+    CG: ['Republik Kongo'],
+    CI: ['Elfenbeinküste'],
+    CV: ['Kap Verde', 'Kapverden'],
+    CZ: ['Tschechische Republik'],
+    GB: ['Großbritannien'],
+    MD: ['Moldawien'],
+    MK: ['Mazedonien'],
+    MM: ['Birma'],
+    SK: ['Slowakische Republik'],
+    SZ: ['Swasiland'],
+    TL: ['Osttimor'],
+  },
+  es: {
+    AE: ['EAU'],
+    CD: ['RD Congo'],
+    CG: ['República del Congo'],
+    CI: ['Costa de Marfil'],
+    CZ: ['República Checa'],
+    GB: ['Gran Bretaña'],
+    KZ: ['Kazajstán'],
+    MU: ['Islas Mauricio'],
+    MV: ['Islas Maldivas'],
+    NL: ['Holanda'],
+    SA: ['Arabia Saudita'],
+    SK: ['República Eslovaca'],
+    SZ: ['Suazilandia'],
+    TL: ['Timor Oriental'],
+    US: ['EE. UU.', 'EEUU', 'Estados Unidos de América'],
+  },
 };
 
 function labelOf(code: string, name: string, city: string): string {
@@ -89,7 +129,8 @@ export function toAirports(
     if (!countries.has(code)) {
       const name = regions.of(code) ?? code;
       // The airport names are in English, so people may type the country in English too.
-      const names = [name, english.of(code) ?? code, ...COUNTRY_ALIASES[code] ?? []];
+      const aliases = [DEFAULT_LOCALE, locale].flatMap((id) => COUNTRY_ALIASES[id]?.[code] ?? []);
+      const names = [name, english.of(code) ?? code, ...aliases];
       countries.set(code, { name, search: [...new Set(names.flatMap(spellings).map(normalize))] });
     }
   });
