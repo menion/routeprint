@@ -15,11 +15,11 @@ export interface Airport {
   label: string;
   country: string;
   rank: number;
-  /** City in both languages, airport name and other names, as in the data. */
+  /** City in both languages, airport name and other names, also with ae, oe and ue for umlauts. */
   placeNames: string[];
   search: {
     code: string;
-    /** In the page language and in English. */
+    /** In the page language, also with ae, oe and ue for umlauts, and in English. */
     cities: string[];
     title: string;
     others: string;
@@ -57,15 +57,19 @@ function spellings(name: string): string[] {
 
 // Usual names in the languages of the site that Intl does not give.
 const COUNTRY_ALIASES: Record<string, string[]> = {
-  AE: ['UAE'],
+  AE: ['UAE', 'SAE', 'VAE'],
   BY: ['Weißrussland'],
+  CD: ['DR Congo', 'DR Kongo', 'Konžská demokratická republika', 'Demokratische Republik Kongo'],
+  CG: ['Republic of the Congo', 'Konžská republika', 'Republik Kongo'],
   CI: ['Ivory Coast', 'Elfenbeinküste'],
   CV: ['Kap Verde', 'Kapverden'],
   CZ: ['Czech Republic', 'Česká republika', 'Tschechische Republik'],
   GB: ['UK', 'Great Britain', 'Velká Británie', 'Großbritannien'],
   MD: ['Moldawien'],
+  MK: ['Mazedonien'],
   MM: ['Birma'],
   NL: ['Holland', 'Holandsko'],
+  SK: ['Slovak Republic', 'Slovenská republika', 'Slowakische Republik'],
   SZ: ['Swaziland', 'Svazijsko', 'Swasiland'],
   TL: ['East Timor', 'Osttimor'],
   US: ['USA'],
@@ -109,14 +113,17 @@ export function toAirports(
     const localOthers = [...localNames.get(countryCode) ?? []]
       .filter(([english, local]) => local !== localCity && texts.includes(english))
       .flatMap(([, local]) => spellings(local));
-    const search = { code: normalize(code), others: normalize([others, ...localOthers].join(' ')) };
+    const search = {
+      code: normalize(code),
+      others: normalize([...spellings(others), ...localOthers].join(' ')),
+    };
     return {
       code,
       name,
       label: labelOf(code, name, localCity),
       country: country.name,
       rank,
-      placeNames: [...cityNamesHere, name, ...others.split(',')],
+      placeNames: [...cityNamesHere, name, ...others.split(',').flatMap(spellings)],
       search: {
         code: search.code,
         cities,

@@ -166,8 +166,11 @@ describe('airport search', () => {
       ['an umlaut written with e', 'Muenchen', 'MUC'],
       ['the start of a name with an umlaut written with e', 'Zuer', 'ZRH'],
       ['ss for ß', 'Strassburg', 'SXB'],
+      ['a longer name of a city', 'Tel Aviv-Jaffa', 'TLV'],
+      ['the Basque name of a city', 'Donostia', 'EAS'],
       ['an English name', 'Cologne', 'CGN'],
       ['a country', 'Österreich', 'GRZ'],
+      ['a short country name', 'VAE', 'AAN'],
       ['a country with an umlaut written with e', 'Oesterreich', 'GRZ'],
     ])('finds %s: %s', (_, text, code) => {
       expect(searchAirports(german, text)[0]?.code).toBe(code);
@@ -176,6 +179,10 @@ describe('airport search', () => {
     it('takes both spellings of an umlaut for the same city', () => {
       const codesOf = (text: string) => searchAirports(german, text).map(({ code }) => code);
       expect(codesOf('Muenchen')).toEqual(codesOf('München'));
+      expect(codesOf('Duesseldorf')).toEqual(['DUS', 'NRN']);
+      expect(codesOf('Malmoe')).toEqual(codesOf('Malmö'));
+      expect(resolveAirport(german, 'Duesseldorf')).toBeUndefined();
+      expect(resolveAirport(german, 'Malmoe')).toBeUndefined();
       expect(resolveAirport(german, 'Zuerich')).toBe(resolveAirport(german, 'Zürich'));
       expect(resolveAirport(german, 'Nuernberg')?.code).toBe('NUE');
     });
@@ -191,6 +198,9 @@ describe('airport search', () => {
     ['de', 'Weißrussland', 'BY'],
     ['de', 'Kap Verde', 'CV'],
     ['de', 'Birma', 'MM'],
+    ['de', 'Mazedonien', 'MK'],
+    ['de', 'DR Kongo', 'CD'],
+    ['cs', 'Slovenská republika', 'SK'],
   ])('finds a country by its usual name on pages in %s: %s', (locale, text, country) => {
     const rows = data<AirportRow[]>('airports.json');
     const countryOf = new Map(rows.map(([code, , , of]) => [code, of]));
