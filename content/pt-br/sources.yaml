@@ -2,7 +2,7 @@
 title: Fontes
 lead: >-
   Cada valor do nosso cálculo vem de uma destas publicações ou de um destes conjuntos de dados, ou é
-  uma decisão que explicamos. As fontes do mapa e dos nomes das cidades também estão aqui. Os
+  uma decisão que explicamos. As fontes do mapa e dos nomes de lugares também estão aqui. Os
   títulos das fontes não estão traduzidos.
 # The names of licenses in web/src/sources.ts become links.
 groups:
@@ -105,12 +105,13 @@ groups:
           internacional (ISO) do Natural Earth, com algumas linhas dos dados dele sobre áreas em
           disputa. O mapa não afeta o cálculo.
         license: Domínio público
-  - title: Nomes das cidades
+  - title: Nomes de lugares
     sources:
       wikidata:
         use: >-
-          Nomes das cidades nas páginas em idiomas diferentes do inglês: o título do artigo da
-          Wikipédia nesse idioma, como consta no Wikidata, com algumas correções nossas. Para o
+          Nomes das cidades e, na busca de aeroportos, das regiões e ilhas, nas páginas em idiomas
+          diferentes do inglês: o título do artigo da
+          Wikipédia nesse idioma, como consta no Wikidata, com algumas correções e nomes adicionais nossos. Para o
           português do Brasil, tem prioridade o nome brasileiro no Wikidata, se houver. Onde não
           encontramos nenhum nome, ou só um nome quase não usado, fica o nome em inglês.
           Os nomes não afetam o cálculo.

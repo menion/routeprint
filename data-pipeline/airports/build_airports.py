@@ -25,7 +25,7 @@ RANK = {'large_airport': 0, 'medium_airport': 1}
 
 
 def write(path: Path, rows: list[str], brackets: str) -> None:
-    """One airport per line keeps the files readable in diffs."""
+    """One entry per line keeps the files readable in diffs."""
     path.write_text(brackets[0] + '\n' + ',\n'.join(rows) + '\n' + brackets[1] + '\n',
                     encoding='utf-8', newline='\n')
 
@@ -94,7 +94,7 @@ def main(source: str, retrieved: str, out: str) -> None:
         for row in airports
         for city, others in [city_and_other_names(row, served.get(row['iata_code'], {}))]
     ], '[]')
-    # The city names depend on this data: run fetch_places.py and build_cities.py again.
+    # The names of cities and regions depend on this data: run their scripts again.
     record_source(folder, 'airports', 'OurAirports', URL, retrieved, raw)
     print(f'{len(airports)} airports')
 
