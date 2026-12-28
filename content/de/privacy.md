@@ -26,7 +26,8 @@ Google gibt an, dass Firebase Hosting IP-Adressen verwendet, um Missbrauch zu er
 ## Links
 
 - Wenn Sie ein Ergebnis teilen, können alle, die den Link haben, die Reise sehen.
-- Links zu Quellen und zu GitHub führen zu anderen Websites mit eigenen Datenschutzregeln.
+- Links zu Quellen, zu GitHub und zu Ko-fi führen zu anderen Websites mit eigenen Datenschutzregeln.
+- Wenn Sie Routeprint auf Ko-fi unterstützen, findet die Zahlung dort statt. Wir sehen dann den Namen und die Nachricht, die Sie eingeben, Ihre E-Mail-Adresse und Angaben des Zahlungsdienstes, zum Beispiel Ihren bürgerlichen Namen. Der Name erscheint auch öffentlich auf unserer Ko-fi-Seite, ebenso die Nachricht, sofern Sie sie nicht als privat kennzeichnen. Siehe [was Unterstützende teilen](https://help.ko-fi.com/hc/en-us/articles/360009392953) bei Ko-fi (auf Englisch).
 
 ## Fragen
 

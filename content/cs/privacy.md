@@ -26,7 +26,8 @@ Google uvádí, že Firebase Hosting používá IP adresy k odhalování zneuži
 ## Odkazy
 
 - Když sdílíte výsledek, cestu uvidí každý, kdo má odkaz.
-- Odkazy na zdroje a na GitHub vedou na jiné weby, které mají vlastní pravidla ochrany soukromí.
+- Odkazy na zdroje, na GitHub a na Ko-fi vedou na jiné weby, které mají vlastní pravidla ochrany soukromí.
+- Pokud Routeprint podpoříte na Ko-fi, platba proběhne tam. My pak uvidíme jméno a zprávu, které zadáte, vaši e-mailovou adresu a údaje od platební služby, například vaše občanské jméno. Jméno se zobrazí i veřejně na naší stránce na Ko-fi, stejně jako zpráva, pokud ji neoznačíte jako soukromou. Viz [co podporovatelé sdílejí](https://help.ko-fi.com/hc/en-us/articles/360009392953) na Ko-fi (anglicky).
 
 ## Dotazy
 

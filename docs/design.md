@@ -78,12 +78,13 @@ The calculator is split over two pages (D6): a light landing page and a separate
 | How it works | The methodology in plain words: steps, every value with its source, assumed aircraft, range, what is not counted, version history. Describes the current version |
 | Sources | Bibliography: every paper, dataset and regulation used, with what it is used for and its licence (incl. the CC BY-SA notice for Google TIM figures) |
 | Learn | Short explainers: non-CO2 effects, why calculators disagree, class and aircraft impact, why short flights use more fuel per km |
-| About | Why, independence, who, licence, how to report a mistake |
-| Privacy | What "No tracking" means (D7), what stays in the browser, what the hosting provider sees (the address of a result contains the trip) |
+| About | Why, independence, how it is funded, who, licence, how to report a mistake |
+| Privacy | What "No tracking" means (D7), what stays in the browser, what the hosting provider sees (the address of a result contains the trip), what we see of a supporter |
 
 The main navigation holds My flights, How it works, Sources and About; the footer repeats them and
-adds Privacy. On phones it is in a second row under the name and the two buttons; the Tab key follows
-that only where the browser supports `reading-flow`, elsewhere the buttons come last (accepted).
+adds Privacy, the source code and "Support Routeprint". On phones the main navigation is in a second
+row under the name and the two buttons; the Tab key follows that only where the browser supports
+`reading-flow`, elsewhere the buttons come last (accepted).
 The texts of How it works, Sources, About and Privacy are in `content/<locale>/`; values in How it
 works are filled in from the methodology files when the site is built, so they cannot differ from the
 calculation.
@@ -346,21 +347,22 @@ if people use it).
 
 ## Support and funding
 
-Not set up yet: the links and texts below come once the GitHub Sponsors page exists; until then
-About states the rule. Routeprint will be funded by **individual support only, through GitHub
-Sponsors**. No company sponsorship, no advertising — one airline or offset-seller sponsor would
-undermine trust in every number on the site.
+Routeprint is funded by its author and by **individual support only, through
+[Ko-fi](https://ko-fi.com/menionasamm)**. No company sponsorship, no advertising — one airline or
+offset-seller sponsor would undermine trust in every number on the site.
 
 | Placement | Content |
 |---|---|
-| Footer, every page | "Support Routeprint" link, same weight as other footer links |
-| About → "How Routeprint is funded" | Running costs, income, the individual-only policy, link to GitHub Sponsors |
-| End of the explain view | One line: "This calculation is free and open. If it helped you, you can support the work." |
+| Footer, every page | "Support Routeprint" link to that part of About, same weight as other footer links |
+| About → "How Routeprint is funded" | Who pays, the individual-only policy, the only link to our Ko-fi page; running costs and income once the site is published |
+| End of the explain view | One line: "This calculation is free, and its methodology is public. Support Routeprint" |
 
 - **Never** next to the result number or the share button, never in a popup or modal, no reminders
   after N visits. Next to a footprint figure, any money button reads as "compensate your flight".
-- Wording: "Support Routeprint", not "Donate". The support page states: "This supports the
-  website. It does not offset your flight."
+- The other links lead to About rather than to Ko-fi, so that everyone reads the policy first. No
+  Ko-fi button or widget: it would send a request to Ko-fi from our pages.
+- Wording: "Support Routeprint", not "Donate". About states that support goes toward the website and
+  does not offset the flight; Privacy states what we see of a supporter.
 - Ways to help without money sit alongside: star on GitHub, share a result, report a data error.
 
 ## Out of scope for v1

@@ -14,7 +14,11 @@ Para a mesma viagem, o resultado de uma calculadora de voos pode ser [cerca de 2
 - Sem empresas patrocinadoras. Se uma companhia aérea ou um vendedor de compensações pagasse por este site, você não poderia confiar nos números.
 - Sem rastreamento. Veja [Privacidade](/pt-br/privacy).
 
-Se um dia o Routeprint aceitar apoio financeiro, ele virá apenas de pessoas físicas. O dinheiro cobriria os custos do site e não compensaria o voo de ninguém.
+## <span id="support"></span>Como o Routeprint se mantém
+
+Menion paga o site. Se o Routeprint ajudou você, é possível [apoiá-lo no Ko-fi](https://ko-fi.com/menionasamm). Só aceitamos apoio de pessoas físicas, e ele vai para o site e para o trabalho que ele exige. O apoio não compensa o seu voo.
+
+Você também pode ajudar sem dinheiro: [dê uma estrela ao projeto no GitHub](https://github.com/menion/routeprint), compartilhe um resultado ou [avise sobre um erro](https://github.com/menion/routeprint/issues).
 
 ## Quem faz
 

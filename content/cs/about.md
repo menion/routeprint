@@ -14,7 +14,11 @@ Výsledky kalkulaček letů se u stejné cesty mohou lišit [asi 2,5násobně](h
 - Žádní firemní sponzoři. Kdyby tento web platila letecká společnost nebo prodejce kompenzací, nemohli byste jeho číslům věřit.
 - Žádné sledování. Viz [Soukromí](/cs/privacy).
 
-Pokud Routeprint jednou začne přijímat podporu, bude jen od jednotlivců. Platil by se z ní web a žádný let by tím nebyl kompenzován.
+## <span id="support"></span>Z čeho se Routeprint platí
+
+Web platí Menion. Pokud vám Routeprint pomohl, můžete ho [podpořit na Ko-fi](https://ko-fi.com/menionasamm). Podporu přijímáme jen od jednotlivců. Peníze jdou na web a práci na něm. Váš let tím nekompenzujete.
+
+Pomoct můžete i bez peněz: [dejte projektu hvězdičku na GitHubu](https://github.com/menion/routeprint), sdílejte výsledek nebo [nahlaste chybu](https://github.com/menion/routeprint/issues).
 
 ## Kdo za ním stojí
 

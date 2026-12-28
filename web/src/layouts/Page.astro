@@ -77,6 +77,7 @@ const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as 
             <a href={href} aria-current={href === path ? 'page' : undefined}>{text}</a>
           ))}
           <a href="https://github.com/menion/routeprint">{t('footer.source')}</a>
+          <a href={`/${locale}/about#support`}>{t('footer.support')}</a>
         </nav>
       </div>
     </footer>
