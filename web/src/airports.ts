@@ -200,8 +200,6 @@ export function toAirports(
     const localOthers = [...localNames.get(countryCode) ?? []]
       .filter(([english, local]) => local !== localCity && texts.includes(english))
       .flatMap(([, local]) => spellings(local));
-    // Without the "da" of "Estados Unidos da América", which is the start of Da Lat.
-    const countryWords = country.search.join(' ').replace(/ d[aeo](?= )/g, '');
     const search = {
       code: normalize(code),
       others: normalize([...spellings(others), ...localOthers].join(' ')),
@@ -220,7 +218,7 @@ export function toAirports(
         others: ` ${search.others}`,
         countries: country.search,
         countryNames: country.names.map((written) => written.toLowerCase()),
-        all: ` ${[search.code, title, search.others, countryWords].filter(Boolean).join(' ')}`,
+        all: ` ${[search.code, title, search.others, ...country.search].filter(Boolean).join(' ')}`,
       },
     };
   });
@@ -294,7 +292,11 @@ function score(
   if (search.others.includes(` ${query}`)) {
     return 4;
   }
-  return query.split(' ').every((word) => search.all.includes(` ${word}`)) ? 5 : undefined;
+  return query.split(' ').every((word, i) => {
+    // The "da" of "Estados Unidos da América" is not the start of Da Lat.
+    const text = i === 0 && /^d[aeo]$/.test(word) ? `${search.title}${search.others}` : search.all;
+    return text.includes(` ${word}`);
+  }) ? 5 : undefined;
 }
 
 /** Edit distances from a to each start of b; swapping two neighboring letters is one typo. */
@@ -366,8 +368,8 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
   const words = query.split(' ');
   const bare = normalize(text.replace(ARTICLE, ''));
   // "Kiš" is a city, not the code KIS; "EUA" is the United States in Portuguese.
-  const canBeCode = text.trim().toLowerCase() === query
-    && !airports.some(({ search }) => search.countryNames.includes(query));
+  const isCountry = airports.some(({ search }) => search.countryNames.includes(query));
+  const canBeCode = text.trim().toLowerCase() === query && !isCountry;
   // Size counts too: a large airport matching in its name goes before a heliport in the right city.
   const order = ({ airport, points }: { airport: Airport; points: number }): number => {
     const isCode = canBeCode && airport.search.code === query;
@@ -392,7 +394,9 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
   };
   const matches = find(query);
   if (matches.length > 0) {
-    return matches;
+    // The airport with the code EUA is the last one, after those of the country.
+    const named = isCountry && airports.find((airport) => airport.search.code === query);
+    return named && !matches.includes(named) ? [...matches.slice(0, limit - 1), named] : matches;
   }
   // "La Corse"; "La Paz" was found above.
   const withoutArticle = bare !== query && bare.length > 1 ? find(bare) : [];

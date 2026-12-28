@@ -306,9 +306,10 @@ one way, 660 kg:
   has read one, every page of it says so and links the English version (`web/src/i18n/locales.ts`).
 - No sentence may need a plural form: "Passengers: 3", not "3 passengers". A name filled into a
   sentence stands where it needs no inflection: "With a stop: Amsterdam", if a language needs it.
-- Cities have their name in the page language ("Praha (PRG)"), the English one where none is known;
-  the search accepts both, also with ae, oe and ue for umlauts, with "St" and "Ste" for "Saint" and
-  "Sainte" and with a French article, and the usual names of countries. Airport names stay in English.
+- Cities have their name in the page language ("Praha (PRG)"), the English one where none is known
+  or the local one is hardly used; the search accepts both, also with ae, oe and ue for umlauts, with
+  "St" and "Ste" for "Saint" and "Sainte" and with a French article, and the usual names of countries.
+  Airport names stay in English.
 - Form of address, in translations: speak to the user about their trip and their choices ("your
   trip", "choose an airport"); state impersonally how the calculation works and what a number means
   ("the emissions of producing the fuel are added"); say "we" for our decisions, for promises and for

@@ -99,7 +99,8 @@ groups:
         use: >-
           Názvy měst na stránkách v jiných jazycích než v angličtině: název článku na Wikipedii v daném jazyce,
           jak ho uvádí Wikidata, s některými našimi opravami. V brazilské portugalštině má přednost brazilský
-          název z Wikidat, pokud existuje. Kde jsme název nenašli, zůstává anglický. Názvy výpočet neovlivňují.
+          název z Wikidat, pokud existuje. Kde jsme název
+          nenašli nebo se téměř nepoužívá, zůstává anglický. Názvy výpočet neovlivňují.
         license: CC0 1.0
   - title: Naše vlastní rozhodnutí
     sources:

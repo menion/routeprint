@@ -112,7 +112,8 @@ groups:
           Nomes das cidades nas páginas em idiomas diferentes do inglês: o título do artigo da
           Wikipédia nesse idioma, como consta no Wikidata, com algumas correções nossas. Para o
           português do Brasil, tem prioridade o nome brasileiro no Wikidata, se houver. Onde não
-          encontramos nenhum nome, fica o nome em inglês. Os nomes não afetam o cálculo.
+          encontramos nenhum nome, ou só um nome quase não usado, fica o nome em inglês.
+          Os nomes não afetam o cálculo.
         license: CC0 1.0
   - title: Nossas próprias decisões
     sources:

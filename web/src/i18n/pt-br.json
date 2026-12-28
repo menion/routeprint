@@ -93,7 +93,7 @@
   "lever.cabinText": "O combustível é dividido de acordo com o espaço dos assentos. Em comparação com um assento da classe econômica, um assento desta classe conta como {space}, e o seu assento atual, como {current}.",
   "lever.cabinSize": "Há dois valores porque os aviões desta viagem têm tamanhos diferentes.",
   "lever.sameRounded": "Arredondadas, as duas quantidades são iguais. A variação percentual é calculada antes do arredondamento.",
-  "lever.stop": "Com escala em {place}",
+  "lever.stop": "Com escala: {place}",
   "lever.stopText": "A escala é um exemplo: de uma lista de grandes aeroportos de conexão, é usado o que menos aumenta a distância, com voos de pelo menos 300\u00a0km.",
   "lever.stopOneWay": "Você voaria {km}\u00a0km no total em vez de {current}\u00a0km, com uma decolagem e um pouso a mais.",
   "lever.stopReturn": "Você voaria {km}\u00a0km no total em vez de {current}\u00a0km, com uma decolagem e um pouso a mais em cada sentido.",

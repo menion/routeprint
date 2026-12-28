@@ -3,7 +3,8 @@
 A name is the title of the Wikipedia article about the place, as Wikidata lists it. The place must
 have the English name our data shows and lie near the airport; of several, a city goes before an
 island, then the one with the most articles counts. Cities without an article in a language, or
-with the same name, keep the English name, and an airport with only such cities is left out.
+with the same name, keep the English name, as do those whose title is hardly used (ENGLISH_NAMES);
+an airport with only such cities is left out.
 Brazilian Portuguese has no own Wikipedia: it takes the Brazilian name in Wikidata, else the title
 in the Portuguese one.
 Input: places.json by fetch_places.py.
@@ -712,10 +713,10 @@ def main(source: str, retrieved: str, out: str) -> None:
     for locale in LOCALES:
         rows = []
         for code, _, city, *_ in airports:
-            if code in ENGLISH_NAMES.get(locale, ()):
+            correction = CORRECTIONS.get(locale, {}).get(code)
+            if not correction and code in ENGLISH_NAMES.get(locale, ()):
                 continue
             english = re.split(r'\s*/\s*', city)
-            correction = CORRECTIONS.get(locale, {}).get(code)
             names = re.split(r'\s*/\s*', correction) if correction else [
                 place and local_name(place, locale) or name
                 for place, name in zip(found.get(code, []), english)]

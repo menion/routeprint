@@ -3,6 +3,7 @@ AAZ,Quetzaltenango,
 ABX,Albury,
 ACA,Acapulco,Acapulco de Juárez
 ACE,Lanzarote,"Islas Canarias, Îles Canaries, Ilhas Canárias"
+ACH,St. Gallen,São Galo
 ACI,Alderney,
 ADB,İzmir,
 AJA,Ajaccio,"Corse, Córsega"
@@ -14,8 +15,10 @@ AOR,Alor Setar,
 APO,Apartadó,
 ARD,Kalabahi,
 ARH,Arkhangelsk,
+ASB,Ashgabat,Asgabade
 ASI,Ascension Island,
 ATH,Athens,
+AVN,Avignon,Avinhão
 AYJ,Ayodhya,
 AZS,Samaná,
 BAY,Baia Mare,
@@ -25,8 +28,9 @@ BDU,Bardufoss,
 BEB,Benbecula,
 BEJ,Tanjung Redeb,
 BEM,Beni Mellal,
-BEN,Benghazi,
+BEN,Benghazi,Bengasi
 BGY,Bergamo,
+BHK,Bukhara,Bucara
 BIA,Bastia,"Corse, Córsega"
 BIO,Bilbao,Bilbau
 BJX,León/Guanajuato,
@@ -50,6 +54,8 @@ BQS,Blagoveshchensk,
 BRR,Barra,
 BRU,Brussels,
 BSL,Basel/Mulhouse,
+BSR,Basra,Baçorá
+BSZ,Bishkek,Bisqueque
 BTW,Batulicin,
 BVC,Boa Vista,
 BVE,Brive-la-Gaillarde,
@@ -79,7 +85,7 @@ CMW,Camagüey,
 CNF,Belo Horizonte,Confins
 CNN,Kannur,Cananor
 COK,Kochi,Cochim
-COR,Córdoba,
+COR,Córdoba,Córdova
 COV,Adana/Mersin,
 CPC,San Martín de los Andes,
 CPE,Campeche,San Francisco de Campeche
@@ -116,6 +122,7 @@ DTD,Datah Dawai,
 DUE,Dundo,
 DUJ,DuBois,
 DXN,Noida,
+DYU,Dushanbe,Duxambé
 EAS,San Sebastián,"Donostia, São Sebastião"
 EBA,Elba,
 EBL,Erbil,
@@ -127,6 +134,7 @@ ENF,Enontekiö,
 ENT,Enewetak Atoll,
 ENU,Enugu,
 EOH,Medellín,Antioquia
+ERS,Windhoek,Vinduque
 ESM,Esmeraldas,
 ETR,Machala,
 ETZ,Metz/Nancy,
@@ -134,7 +142,9 @@ EUN,Laayoune,
 EUX,Sint Eustatius,
 EVE,Harstad/Narvik,
 FCN,Cuxhaven,
+FDF,Fort-de-France,Forte da França
 FEZ,Fez,
+FIH,Kinshasa,Quinxassa
 FKB,Karlsruhe/Baden-Baden,
 FKS,Fukushima,
 FLR,Florence,
@@ -181,6 +191,7 @@ HAJ,Hanover,
 HAQ,Hanimaadhoo,
 HAS,Ha'il,
 HAU,Haugesund,
+HDD,Hyderabad,Haiderabade
 HDF,Heringsdorf,
 HDN,Steamboat Springs,
 HEA,Herat,
@@ -201,6 +212,7 @@ HTT,Mangnai,
 HTY,Antakya,Antioche
 HUE,Humera,
 HWR,Ludhiana,
+HYD,Hyderabad,Haiderabade
 IAD,Washington,
 IAM,In Amenas,
 IAO,Siargao,
@@ -217,6 +229,7 @@ ILO,Iloilo City,
 ILP,Isle of Pines,
 IMT,Iron Mountain,
 INQ,Inisheer,
+IOA,Ioannina,Janina
 IOM,Isle of Man,
 IOQ,Isertoq,
 IOR,Inishmore,
@@ -226,7 +239,7 @@ IUI,Innaarsuit,
 IXD,Prayagraj,
 IXI,North Lakhimpur,
 IZT,Ixtepec,Ciudad Ixtepec
-JED,Jeddah,Jidá
+JED,Jeddah,"Jidá, Gidá"
 JEE,Jérémie,
 JEJ,Ailinglaplap Atoll,
 JER,Jersey,
@@ -243,8 +256,10 @@ KBU,Kotabaru,
 KCZ,Kōchi,
 KGI,Kalgoorlie,
 KGT,Kangding,
+KHG,Kashgar,Casgar
 KHK,Kharg Island,
 KHM,Hkamti,
+KIK,Kirkuk,Quircuque
 KIT,Kythira,
 KJB,Kurnool,
 KLP,Kuala Pembuang,
@@ -269,13 +284,14 @@ KUT,Kutaisi,
 KUU,Kullu,
 KUZ,Kuummiit,
 KWI,Kuwait City,"Ciudad de Kuwait, Cidade do Kuwait"
+KZN,Kazan,Cazã
 KZR,Kütahya,
 KZS,Kastellorizo,
 LAQ,Al Bayda,
 LCG,A Coruña,Corunha
 LDE,Tarbes/Lourdes,
 LEJ,Leipzig,
-LEN,León,
+LEN,León,Leão
 LEU,La Seu d'Urgell,
 LEV,Levuka,
 LGA,New York,Nova Iorque
@@ -297,7 +313,7 @@ LSP,Punto Fijo,
 LSW,Lhokseumawe,
 LUD,Lüderitz,
 LUG,Lugano,
-LXA,Lhasa,
+LXA,Lhasa,Lassa
 LXS,Lemnos,
 LYS,Lyon,
 LZG,Langzhong,
@@ -316,6 +332,7 @@ MFA,Mafia Island,
 MFM,Macau,
 MGZ,Myeik,Mergui
 MHC,Castro,
+MHD,Mashhad,Mexede
 MJM,Mbuji-Mayi,
 MJN,Mahajanga,Majunga
 MMD,Minamidaitō,
@@ -337,6 +354,7 @@ MTT,Minatitlán/Coatzacoalcos,
 MVD,Montevideo,
 MXP,Milan,
 MYG,Abraham's Bay,
+MYQ,Mysore,Maiçor
 MZG,Magong,
 MZI,Mopti,
 MZT,Mazatlán,
@@ -348,6 +366,7 @@ NDR,Nador,
 NGE,Ngaoundéré,
 NGO,Nagoya,
 NIU,Niau Atoll,
+NLD,Nuevo Laredo,Novo Laredo
 NLI,Nikolayevsk-on-Amur,
 NLK,Norfolk Island,
 NLU,Mexico City,CDMX
@@ -356,6 +375,7 @@ NOB,Nosara,
 NOC,Knock,
 NOS,Nosy Be,Nossi-Bé
 NPO,Nanga Pinoh,
+NSI,Yaoundé,Iaundé
 NTL,Newcastle,
 NTX,Ranai,
 NYK,Nanyuki,
@@ -366,7 +386,9 @@ OAJ,Jacksonville,
 OAX,Oaxaca,Oaxaca de Juárez
 OBN,Oban,
 OCJ,Ocho Rios,
+ODB,Córdoba,Córdova
 OGZ,Vladikavkaz,
+OHD,Ohrid,Ocrida
 OHS,Sohar,
 OIM,Izu Ōshima,
 OIT,Ōita,
@@ -385,6 +407,7 @@ PAZ,Poza Rica,Poza Rica de Hidalgo
 PCN,Picton,
 PCP,Príncipe,
 PDO,Pendopo,
+PEW,Peshawar,Pexauar
 PGF,Perpignan,
 PGK,Pangkalpinang,
 PGU,Asaluyeh,
@@ -418,6 +441,7 @@ QRY,Ikerasaarsuk,
 RAB,Rabaul,
 RAK,Marrakesh,Marraquexe
 RDZ,Rodez,
+REG,Reggio Calabria,Reggio di Calabria
 REL,Trelew,
 RGA,Río Grande,
 RGL,Río Gallegos,
@@ -437,7 +461,7 @@ RTG,Ruteng,
 RTI,Ba'a,
 RTM,Rotterdam,Haia
 RUH,Riyadh,Riade
-RUN,Saint-Denis,
+RUN,Saint-Denis,São Dinis
 RYO,Río Turbio,
 RZE,Rzeszów,
 SAB,Saba,
@@ -449,9 +473,11 @@ SCT,Socotra,
 SCU,Santiago de Cuba,
 SDJ,Sendai,
 SDL,Sundsvall/Härnösand,
+SEZ,Victoria,Vitória
 SFC,Saint-François,
 SGU,St. George,
 SHD,Staunton,
+SHJ,Sharjah,Xarja
 SHO,Manzini,
 SJE,San José del Guaviare,
 SJK,São José dos Campos,
@@ -475,6 +501,7 @@ STG,St. George,
 STI,Santiago de los Caballeros,
 STL,St. Louis,
 STV,Surat,Surate
+SUI,Sukhumi,Sucumi
 SUV,Suva,
 SVI,San Vicente del Caguán,
 SVO,Moscow,Moscovo
@@ -484,8 +511,10 @@ SXM,Sint Maarten,São Martinho
 SYD,Sydney,"Sidney, Sídnei"
 SYO,Shōnai,
 SYQ,San José,
+SYZ,Shiraz,Xiraz
 SZB,Kuala Lumpur,
 SZY,Olsztyn,
+SZZ,Szczecin,Estetino
 TAM,Tampico,
 TBM,Tumbang Samba,
 TCR,Thoothukudi,
@@ -501,7 +530,7 @@ TLC,Toluca,Toluca de Lerdo
 TLE,Toliara,Tuléar
 TLI,Tolitoli,
 TLL,Tallinn,Talin
-TLM,Tlemcen,
+TLM,Tlemcen,Tremecém
 TLN,Toulon,
 TLS,Toulouse,
 TLV,Tel Aviv,Tel Aviv-Jaffa
@@ -526,6 +555,7 @@ TTA,Tan-Tan,
 TTN,Trenton,
 TTU,Tetouan,
 TUO,Taupō,
+TUU,Tabuk,Tabuque
 TZL,Tuzla,
 TZX,Trabzon,Trébizonde
 UIH,Quy Nhon,
@@ -533,6 +563,7 @@ UIT,Jaluit Atoll,
 UKK,Oskemen,Oust-Kamenogorsk
 ULH,Al-Ula,AlUla
 ULY,Ulyanovsk,
+UPG,Makassar,Macáçar
 UPN,Uruapan,Uruapan del Progreso
 URA,Oral,
 USM,Ko Samui,
@@ -544,6 +575,7 @@ VCE,Venice,
 VHV,Verkhnevilyuysk,
 VIT,Vitoria-Gasteiz,
 VKO,Moscow,Moscovo
+VLI,Port Vila,Porto Vila
 VNO,Vilnius,Vilna
 VNX,Vilankulo,
 VOL,Volos,
@@ -551,12 +583,14 @@ VPE,Ondjiva,
 VPS,Destin/Fort Walton Beach,
 VRA,Varadero,
 VRN,Verona,
+VTZ,Visakhapatnam,Visagapatão
 VUS,Veliky Ustyug,
 VVI,Santa Cruz de la Sierra,
 VVO,Vladivostok,
 VXE,Mindelo,
 VYI,Vilyuysk,
 WAG,Whanganui,
+WDH,Windhoek,Vinduque
 WGA,Wagga Wagga,
 WGP,Waingapu,
 WKA,Wānaka,
@@ -570,6 +604,7 @@ XCH,Christmas Island,
 XCR,Châlons-en-Champagne,
 XEQ,Tasiusaq,
 XIC,Xichang,
+XIY,Xi'an,Xiam
 XNN,Xining,
 XPL,Comayagua,
 YAM,Sault Ste. Marie,
@@ -586,7 +621,9 @@ YSQ,Songyuan,
 YTE,Kinngait,Cabo Dorset
 YUL,Montreal,
 YUT,Naujaat,
+YWH,Victoria,Vitória
 YXJ,Fort St. John,
+YYJ,Victoria,Vitória
 ZAG,Zagreb,
 ZBF,Bathurst,
 ZBR,Chabahar,
@@ -595,3 +632,4 @@ ZFM,Fort McPherson,
 ZGS,La Romaine,
 ZIA,Moscow,Moscovo
 ZPC,Pucón,
+ZTH,Zakynthos,Zacinto
