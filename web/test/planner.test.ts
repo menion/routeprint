@@ -116,6 +116,7 @@ describe('numbers for reading', () => {
     expect(budgetDate(365, 2030, 'en-GB')).toBe('31 December');
     expect(budgetDate(1, 2030, 'fr')).toBe('1er janvier');
     expect(budgetDate(11, 2030, 'fr')).toBe('11 janvier');
+    expect(budgetDate(1, 2030, 'pt-br')).toBe('1º de janeiro');
     expect(dateFormatter('fr', { dateStyle: 'medium' })(new Date('2026-04-01'))).toBe('1er avr. 2026');
   });
 });

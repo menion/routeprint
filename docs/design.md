@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-12-28 (French). Owner: Menion.
+Status: draft, updated 2026-12-28 (Brazilian Portuguese). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -294,19 +294,22 @@ one way, 660 kg:
 ## Internationalisation (UX side)
 
 - English is the reference. Czech (2026-12-27), German (2026-12-28, with "Sie"), Spanish
-  (2026-12-28, with "tú" and words that are usual in both Spain and Latin America) and French
-  (2026-12-28, with "vous") are done; before publishing follows Brazilian Portuguese.
+  (2026-12-28, with "tú" and words that are usual in both Spain and Latin America), French
+  (2026-12-28, with "vous") and Brazilian Portuguese (2026-12-28, with "você") are done: all
+  languages planned before publishing.
 - The language button in the header lists every language by its own name and keeps the page and the
   trip; fields that are not submitted yet are lost, as with any other link. The start page `/` opens
-  the language chosen before, else the first one the browser asks for that we have. Every other
-  address opens in its own language, so a shared link never changes.
+  the language chosen before, else the first one the browser asks for that we have, whatever its
+  region: European Portuguese opens the Brazilian pages. Every other address opens in its own
+  language, so a shared link never changes.
 - Translations are made with AI and proofread in a second, independent pass. Until a native speaker
   has read one, every page of it says so and links the English version (`web/src/i18n/locales.ts`).
 - No sentence may need a plural form: "Passengers: 3", not "3 passengers". A name filled into a
   sentence stands where it needs no inflection: "With a stop: Amsterdam", if a language needs it.
-- Cities have their name in the page language ("Praha (PRG)"), the English one where none is known;
-  the search accepts both, also with ae, oe and ue for umlauts, with "St" and "Ste" for "Saint" and
-  "Sainte" and with a French article, and the usual names of countries. Airport names stay in English.
+- Cities have their name in the page language ("Praha (PRG)"), the English one where none is known
+  or the local one is hardly used; the search accepts both, also with ae, oe and ue for umlauts, with
+  "St" and "Ste" for "Saint" and "Sainte" and with a French article, and the usual names of countries.
+  Airport names stay in English.
 - Form of address, in translations: speak to the user about their trip and their choices ("your
   trip", "choose an airport"); state impersonally how the calculation works and what a number means
   ("the emissions of producing the fuel are added"); say "we" for our decisions, for promises and for

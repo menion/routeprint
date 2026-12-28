@@ -101,8 +101,9 @@ groups:
         use: >-
           Nombres de las ciudades en las páginas en idiomas distintos del inglés: el título del
           artículo de Wikipedia en ese idioma, según figura en Wikidata, con algunas correcciones
-          nuestras. Donde no encontramos ningún nombre, se mantiene el nombre en inglés. Los nombres no
-          afectan al cálculo.
+          nuestras. Para el portugués de Brasil, tiene prioridad el nombre brasileño de Wikidata, si lo
+          hay. Donde no encontramos ningún nombre, o solo uno que apenas se usa, se mantiene el
+          nombre en inglés. Los nombres no afectan al cálculo.
         license: CC0 1.0
   - title: Decisiones propias
     sources:

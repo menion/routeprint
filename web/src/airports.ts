@@ -24,6 +24,8 @@ export interface Airport {
     title: string;
     others: string;
     countries: string[];
+    /** As they are written, in lower case: "omã", which is not the code OMA. */
+    countryNames: string[];
     all: string;
   };
 }
@@ -133,10 +135,31 @@ const COUNTRY_ALIASES: Record<string, Record<string, string[]>> = {
     SK: ['République slovaque'],
     US: ["États-Unis d'Amérique"],
   },
+  'pt-br': {
+    AE: ['EAU'],
+    BH: ['Bahrein', 'Barém'],
+    BJ: ['Benim'],
+    CD: ['RDC', 'RD Congo', 'República Democrática do Congo'],
+    CZ: ['República Tcheca', 'República Checa'],
+    FJ: ['Ilhas Fiji'],
+    GB: ['Grã-Bretanha'],
+    IR: ['Irão'],
+    KW: ['Koweit'],
+    MK: ['Macedônia'],
+    MU: ['Ilhas Maurício'],
+    MV: ['Ilhas Maldivas'],
+    NL: ['Holanda'],
+    RE: ['Ilha da Reunião'],
+    SK: ['República Eslovaca'],
+    SZ: ['Suazilândia'],
+    TM: ['Turquemenistão'],
+    US: ['EUA', 'Estados Unidos da América'],
+    VN: ['Vietname'],
+  },
 };
 
 // By language, a city that goes before a country of the same name: Granada in Spain and Grenada.
-const CITY_BEFORE_COUNTRY: Record<string, string> = { es: 'GRX', fr: 'GRX' };
+const CITY_BEFORE_COUNTRY: Record<string, string> = { es: 'GRX', fr: 'GRX', 'pt-br': 'GRX' };
 
 function labelOf(code: string, name: string, city: string): string {
   return `${city || name} (${code})`;
@@ -147,14 +170,14 @@ export function toAirports(
 ): Airport[] {
   const regions = new Intl.DisplayNames(locale, { type: 'region' });
   const english = new Intl.DisplayNames('en', { type: 'region' });
-  const countries = new Map<string, { name: string; search: string[] }>();
+  const countries = new Map<string, { names: string[]; search: string[] }>();
   rows.forEach(([, , , code]) => {
     if (!countries.has(code)) {
       const name = regions.of(code) ?? code;
       // The airport names are in English, so people may type the country in English too.
       const aliases = [DEFAULT_LOCALE, locale].flatMap((id) => COUNTRY_ALIASES[id]?.[code] ?? []);
       const names = [name, english.of(code) ?? code, ...aliases];
-      countries.set(code, { name, search: [...new Set(names.flatMap(spellings).map(normalize))] });
+      countries.set(code, { names, search: [...new Set(names.flatMap(spellings).map(normalize))] });
     }
   });
   // By country: English city as a word of a text, and its local name.
@@ -185,7 +208,7 @@ export function toAirports(
       code,
       name,
       label: labelOf(code, name, localCity),
-      country: country.name,
+      country: country.names[0]!,
       rank: code === CITY_BEFORE_COUNTRY[locale] ? 0 : rank,
       placeNames: [...cityNamesHere, name, ...others.split(',').flatMap(spellings)],
       search: {
@@ -194,6 +217,7 @@ export function toAirports(
         title: ` ${title}`,
         others: ` ${search.others}`,
         countries: country.search,
+        countryNames: country.names.map((written) => written.toLowerCase()),
         all: ` ${[search.code, title, search.others, ...country.search].filter(Boolean).join(' ')}`,
       },
     };
@@ -268,7 +292,11 @@ function score(
   if (search.others.includes(` ${query}`)) {
     return 4;
   }
-  return query.split(' ').every((word) => search.all.includes(` ${word}`)) ? 5 : undefined;
+  return query.split(' ').every((word, i) => {
+    // The "da" of "Estados Unidos da América" is not the start of Da Lat.
+    const text = i === 0 && /^d[aeo]$/.test(word) ? `${search.title}${search.others}` : search.all;
+    return text.includes(` ${word}`);
+  }) ? 5 : undefined;
 }
 
 /** Edit distances from a to each start of b; swapping two neighboring letters is one typo. */
@@ -338,8 +366,10 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
     return [];
   }
   const words = query.split(' ');
-  // "Kiš" is a city, not the code KIS.
-  const canBeCode = text.trim().toLowerCase() === query;
+  const bare = normalize(text.replace(ARTICLE, ''));
+  // "Kiš" is a city, not the code KIS; "EUA" is the United States in Portuguese.
+  const isCountry = airports.some(({ search }) => search.countryNames.includes(query));
+  const canBeCode = text.trim().toLowerCase() === query && !isCountry;
   // Size counts too: a large airport matching in its name goes before a heliport in the right city.
   const order = ({ airport, points }: { airport: Airport; points: number }): number => {
     const isCode = canBeCode && airport.search.code === query;
@@ -353,7 +383,6 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
       .slice(0, limit)
       .map((match) => match.airport);
   };
-  const bare = normalize(text.replace(ARTICLE, ''));
   const find = (name: string): Airport[] => {
     // "London St" is the start of Stansted, "Sault Ste" of Sainte.
     const readings = [...new Set([name, name.replace(/(^| )st(?=e?$)/, '$1saint')])];
@@ -365,7 +394,9 @@ export function searchAirports(airports: Airport[], text: string, limit = 8): Ai
   };
   const matches = find(query);
   if (matches.length > 0) {
-    return matches;
+    // The airport with the code EUA is the last one, after those of the country.
+    const named = isCountry && airports.find((airport) => airport.search.code === query);
+    return named && !matches.includes(named) ? [...matches.slice(0, limit - 1), named] : matches;
   }
   // "La Corse"; "La Paz" was found above.
   const withoutArticle = bare !== query && bare.length > 1 ? find(bare) : [];
@@ -409,7 +440,9 @@ export function resolveAirport(airports: Airport[], text: string): Airport | und
     return searchAirports(airports, text, 2).length === 1 ? airport : undefined;
   }
   // "EUA" is the United States in Spanish and the code of an airport in Tonga.
-  if (airports.some(({ search }) => search.countries.includes(query))) {
+  if (airports.some(({ search }) => {
+    return (isCode ? search.countryNames : search.countries).includes(query);
+  })) {
     return undefined;
   }
   // "Kos" is a Greek island and the code of an airport in Cambodia.
