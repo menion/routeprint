@@ -14,7 +14,7 @@ Status: draft, updated 2026-12-28. Owner: Menion. Background:
 | Methodology is data, not code | Factors live in versioned, cited parameter files; code only applies them. |
 | Assumptions are visible and switchable | Contested choices (non-CO2 multiplier, distance correction, allocation) are named parameters with alternative values, each cited. |
 | Reproducible | A result URL pins the methodology and data versions. Every engine behaviour that changes an output belongs to the methodology version, so the same input and versions always give the same output. |
-| No commercial bias | No offsets, no affiliate links, no tracking that sells data. Any funding comes from individuals only (GitHub Sponsors, not set up yet); no company sponsorship. |
+| No commercial bias | No offsets, no affiliate links, no tracking that sells data. Any funding comes from individuals only, through Ko-fi; no company sponsorship. |
 | Private and cheap to run | Calculation runs client-side; v1 needs no backend and no accounts. |
 | Mode-agnostic core | A trip is a list of legs; a leg has a mode. Flight is the first mode, not the only one. |
 

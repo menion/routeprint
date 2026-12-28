@@ -12,6 +12,7 @@ const files = (locale: string) => readdirSync(new URL(`${locale}/`, content)).so
 const placeholders = (text: string) => (text.match(/\{[\w.]+\}/g) ?? []).sort();
 const headings = (text: string) => text.match(/^#+ /gm);
 const rows = (text: string) => text.match(/^(\||- |\d\. )/gm);
+const anchors = (text: string) => text.match(/id="[\w-]+"/g);
 const paragraphs = (text: string) => text.trim().split(/(?:\r?\n){2,}/).length;
 const expectText = (text: string, name: string) => expect(text, name).toMatch(/\S/);
 /** Addresses in a text, without the language of the pages. */
@@ -33,6 +34,10 @@ it.each(Object.keys(LOCALES))('writes CO₂ with a subscript and keeps units on 
     // Not \s, which is also the no-break space.
     expect(text, name).not.toMatch(/CO2|[\d}][ \r\n]+(km|kg|t|°C)(?!\p{L})/u);
   });
+});
+
+it('has the part of About that the support links lead to', () => {
+  expect(read(DEFAULT_LOCALE, 'about.md')).toContain('id="support"');
 });
 
 it('keeps French punctuation on the line of its word', () => {
@@ -58,7 +63,7 @@ describe.each(Object.keys(LOCALES).filter((id) => id !== DEFAULT_LOCALE))('texts
     expect(files(locale)).toEqual(files(DEFAULT_LOCALE));
     files(locale).filter((file) => file.endsWith('.md')).forEach((file) => {
       const [text, english] = [read(locale, file), read(DEFAULT_LOCALE, file)];
-      [placeholders, headings, rows, paragraphs].forEach((part) => expect(part(text), file).toEqual(part(english)));
+      [placeholders, headings, anchors, rows, paragraphs].forEach((part) => expect(part(text), file).toEqual(part(english)));
       expect(links(text, locale), file).toEqual(links(english, DEFAULT_LOCALE));
       const { title, lead } = parse(text.split('---')[1]!) as Record<'title' | 'lead', string>;
       [title, lead].forEach((part) => expectText(part, file));

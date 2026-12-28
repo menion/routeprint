@@ -14,7 +14,11 @@ Para un mismo viaje, los resultados de las calculadoras de vuelos pueden diferir
 - Sin empresas patrocinadoras. Si una aerolínea o un vendedor de compensaciones pagara este sitio web, no podrías fiarte de sus cifras.
 - Sin rastreo. Consulta [Privacidad](/es/privacy).
 
-Si algún día Routeprint acepta apoyo económico, vendrá solo de particulares. Serviría para pagar el sitio web y no compensaría el vuelo de nadie.
+## <span id="support"></span>Cómo se financia Routeprint
+
+Menion paga el sitio web. Si Routeprint te ha ayudado, puedes [apoyarlo en Ko-fi](https://ko-fi.com/menionasamm). Solo aceptamos apoyo de particulares, y se destina al sitio web y al trabajo que requiere. No compensa tu vuelo.
+
+También puedes ayudar sin dinero: [dale una estrella al proyecto en GitHub](https://github.com/menion/routeprint), comparte un resultado o [avisa de un error](https://github.com/menion/routeprint/issues).
 
 ## Quién lo hace
 

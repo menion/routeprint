@@ -14,7 +14,11 @@ Flugrechner können für dieselbe Reise [etwa um den Faktor 2,5](https://github.
 - Keine Firmensponsoren. Würde eine Fluggesellschaft oder ein Anbieter von Kompensationen diese Website bezahlen, könnten Sie ihren Zahlen nicht vertrauen.
 - Kein Tracking. Siehe [Datenschutz](/de/privacy).
 
-Falls Routeprint eines Tages Unterstützung annimmt, dann nur von Einzelpersonen. Damit würde die Website bezahlt und kein Flug kompensiert.
+## <span id="support"></span>Wie sich Routeprint finanziert
+
+Menion bezahlt die Website. Wenn Routeprint Ihnen geholfen hat, können Sie es [auf Ko-fi unterstützen](https://ko-fi.com/menionasamm). Unterstützung nehmen wir nur von Einzelpersonen an; sie fließt in die Website und die Arbeit daran. Ihr Flug wird damit nicht kompensiert.
+
+Sie können auch ohne Geld helfen: [Geben Sie dem Projekt einen Stern auf GitHub](https://github.com/menion/routeprint), teilen Sie ein Ergebnis oder [melden Sie einen Fehler](https://github.com/menion/routeprint/issues).
 
 ## Wer dahintersteht
 

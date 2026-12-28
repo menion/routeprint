@@ -65,6 +65,9 @@ export default function Calculation({ locale, trip, result }: Props) {
         {t('step.versions', { methodology: result.methodology, data: result.data })}
         {' '}<a href={`/${locale}/how-it-works`}>{t('step.howItWorks')}</a>
       </p>
+      <p class="rp-hint">
+        {t('step.free')}{' '}<a href={`/${locale}/about#support`}>{t('footer.support')}</a>
+      </p>
     </div>
   );
 }

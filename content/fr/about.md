@@ -14,7 +14,11 @@ Pour un même voyage, les résultats des calculateurs d’empreinte peuvent vari
 - Pas de financement par des entreprises. Si une compagnie aérienne ou un vendeur de compensations finançait ce site, vous ne pourriez pas vous fier à ses chiffres.
 - Pas de pistage. Voir [Confidentialité](/fr/privacy).
 
-Si Routeprint accepte un jour un soutien financier, il viendra uniquement de particuliers. Il servirait à payer le site et ne compenserait le vol de personne.
+## <span id="support"></span>Comment Routeprint est financé
+
+C’est Menion qui paie le site. Si Routeprint vous a aidé, vous pouvez [le soutenir sur Ko-fi](https://ko-fi.com/menionasamm). Nous n’acceptons que le soutien de particuliers&nbsp;; il sert au site et au travail qu’il demande. Il ne compense pas votre vol.
+
+Vous pouvez aussi aider sans argent&nbsp;: [donnez une étoile au projet sur GitHub](https://github.com/menion/routeprint), partagez un résultat ou [signalez une erreur](https://github.com/menion/routeprint/issues).
 
 ## Qui est derrière Routeprint
 
