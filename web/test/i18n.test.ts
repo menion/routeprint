@@ -35,6 +35,13 @@ it.each(Object.keys(LOCALES))('writes CO₂ with a subscript and keeps units on 
   });
 });
 
+it('keeps French punctuation on the line of its word', () => {
+  const texts = files('fr').map((file) => [file, read('fr', file)] as const);
+  [...Object.entries(catalogOf('fr')), ...texts].forEach(([name, text]) => {
+    expect(text, name).not.toMatch(/[ \r\n](?:[;?%»]|:(?!-)|!(?!\[))|«[ \r\n]/);
+  });
+});
+
 describe.each(Object.keys(LOCALES).filter((id) => id !== DEFAULT_LOCALE))('texts in %s', (locale) => {
   const original = catalogOf(DEFAULT_LOCALE);
   const translated = catalogOf(locale);

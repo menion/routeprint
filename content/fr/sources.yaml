@@ -1,0 +1,129 @@
+# Texts of the Sources page: use and license of each entry in sources/bibliography.json.
+title: Sources
+lead: >-
+  Chaque valeur de notre calcul vient de l’une de ces publications ou de l’un de ces jeux de
+  données, ou résulte d’une décision que nous expliquons. Les sources de la carte et des noms de
+  villes figurent aussi ici. Les titres des sources ne sont pas traduits.
+# The names of licenses in web/src/sources.ts become links.
+groups:
+  - title: Calcul
+    sources:
+      ourairports:
+        use: >-
+          Noms et positions des aéroports. Au lieu d’une localité de banlieue, c’est en général la
+          ville desservie par l’aéroport qui est indiquée.
+        license: Domaine public
+      iugg-mean-radius:
+        use: Rayon de la Terre, pour la distance la plus courte entre deux aéroports.
+        license: Pas de licence ouverte ; nous ne citons que la valeur
+      teoh-adsb-distance:
+        use: >-
+          Distance que les avions parcourent en plus de la distance la plus courte, mesurée d’après
+          les signaux qu’ils émettent.
+        license: CC BY 4.0
+      pycontrails-ps:
+        use: >-
+          Carburant brûlé par chaque type d’avion sur chaque distance, que nous avons simulé avec ce
+          modèle.
+        license: Apache License 2.0
+      poll-schumann-2021-1:
+        use: La méthode sur laquelle repose le modèle de carburant, première partie.
+        license: Pas de licence ouverte ; nous ne citons que la méthode
+      poll-schumann-2021-2:
+        use: >-
+          La méthode sur laquelle repose le modèle de carburant, deuxième partie, avec les valeurs
+          pour chaque type d’avion.
+        license: Pas de licence ouverte ; nous ne citons que la méthode
+      dray-2024:
+        use: >-
+          La quantité de fret que nous supposons à bord pour simuler le carburant, telle qu’elle
+          figure dans le modèle de carburant.
+        license: CC BY 4.0
+      icao-annex-16-2:
+        use: >-
+          Durées standard du roulage et du décollage, pour le carburant brûlé près de l’aéroport.
+        license: Pas de licence ouverte ; nous ne citons que les valeurs
+      bts-t100-2025:
+        use: >-
+          Répartition du poids transporté par un vol entre les passagers et le fret, d’après les
+          vols à destination, au départ et à l’intérieur des États-Unis.
+        license: Œuvre du gouvernement des États-Unis
+      iata-rp-1726:
+        use: >-
+          La place que prend un siège dans chaque classe, telle que documentée par le Travel Impact
+          Model de Google.
+        license: Pas de licence ouverte ; nous ne citons que les valeurs
+      tim-readme:
+        use: >-
+          Le CO₂ de la combustion du carburant et les émissions de sa production, la part de sièges
+          occupés et les chiffres auxquels nous comparons nos résultats.
+        license: CC BY 4.0 pour la documentation, CC BY-SA 4.0 pour les chiffres
+      uk-desnz-2025:
+        use: >-
+          La valeur centrale pour les effets en haute altitude, et les émissions d’une voiture
+          moyenne sur les routes du Royaume-Uni, y compris celles de la production de son carburant
+          (carburant inconnu, feuilles « Passenger vehicles » et « WTT- pass vehs & travel- land »).
+        license: >-
+          Contient des informations du secteur public sous licence Open Government Licence v3.0.
+      lee-2021:
+        use: >-
+          L’estimation haute pour les effets en haute altitude : le réchauffement total causé par
+          l’aviation, par rapport au réchauffement causé par son CO₂.
+        license: Pas de licence ouverte ; nous ne citons que les valeurs
+  - title: Comparaisons
+    sources:
+      hot-or-cool-2025:
+        use: Le budget climatique annuel d’une personne, figure ES3 et page 29.
+        license: Pas de licence ouverte ; nous ne citons que la valeur
+      edgar-2025:
+        use: Les émissions annuelles moyennes par personne dans le monde, page 21 et tableau 1.
+        license: CC BY 4.0
+  - title: Sièges des avions
+    id: aircraft-seats
+    sources:
+      boeing-d6-38a004:
+        use: Nombre de sièges du Boeing 737 MAX 8, page 2-18.
+        license: Pas de licence ouverte ; nous ne citons que les nombres
+      boeing-d6-58333:
+        use: Nombre de sièges du Boeing 787-9, page 2-11.
+        license: Pas de licence ouverte ; nous ne citons que les nombres
+      boeing-d6-58329-2:
+        use: Nombre de sièges du Boeing 777-300ER, page 2-12.
+        license: Pas de licence ouverte ; nous ne citons que les nombres
+      airbus-ac-a330:
+        use: Nombre de sièges de l’Airbus A330, section 2-4-1.
+        license: Pas de licence ouverte ; nous ne citons que les nombres
+      airbus-ac-a350:
+        use: Nombre de sièges de l’Airbus A350, section 2-4-0.
+        license: Pas de licence ouverte ; nous ne citons que les nombres
+      routeprint-narrow-layout:
+        use: Nombre de sièges de l’Airbus A320, de l’Airbus A320neo et du Boeing 737-800.
+        license: CC BY 4.0
+  - title: Carte
+    sources:
+      natural-earth:
+        use: >-
+          Côtes, grands lacs et frontières sur la carte d’un itinéraire. Les frontières contestées
+          ou qui ne sont pas généralement reconnues sont en pointillé. Pour déterminer lesquelles,
+          la carte suit le point de vue international (ISO) de Natural Earth, avec quelques lignes
+          de ses données sur les zones contestées. La carte n’influence pas le calcul.
+        license: Domaine public
+  - title: Noms des villes
+    sources:
+      wikidata:
+        use: >-
+          Noms des villes sur les pages dans d’autres langues que l’anglais : le titre de l’article
+          de Wikipédia dans cette langue, tel qu’il figure dans Wikidata, avec quelques corrections
+          de notre part. Là où nous n’avons pas trouvé de nom, le nom anglais est conservé. Les noms
+          n’influencent pas le calcul.
+        license: CC0 1.0
+  - title: Nos propres décisions
+    sources:
+      routeprint-methodology:
+        use: >-
+          Notre façon de combiner les valeurs d’autres sources, et le bas de la fourchette, qui ne
+          compte pas les effets en haute altitude.
+        license: CC BY 4.0
+      routeprint-a9:
+        use: L’avion habituel pour chaque distance.
+        license: CC BY 4.0

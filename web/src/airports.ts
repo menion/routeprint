@@ -36,6 +36,9 @@ const LETTERS: Record<string, string> = {
 // "D.C.", which is searched as one word.
 const ABBREVIATION = /(^|[^\p{L}\p{N}])((?:\p{L}\.)+(?:\p{L}(?![\p{L}\p{N}]))?)/gu;
 
+// "St. John's" and "Ste-Lucie"; a first "st" alone can be an unfinished word.
+const SAINT = /(^(?=ste? )| )st(?=e?(?: |$))/g;
+
 function normalize(text: string): string {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
     .replace(/[ßæøłđðþıə]/g, (letter) => LETTERS[letter]!)
@@ -44,7 +47,8 @@ function normalize(text: string): string {
       return `${before}${letters.replaceAll('.', '')} `;
     })
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim();
+    .trim()
+    .replace(SAINT, '$1saint');
 }
 
 // "Muenchen", typed where a keyboard has no umlauts.
@@ -59,8 +63,8 @@ function spellings(name: string): string[] {
 const COUNTRY_ALIASES: Record<string, Record<string, string[]>> = {
   en: {
     AE: ['UAE'],
-    CD: ['DR Congo'],
-    CG: ['Republic of the Congo'],
+    CD: ['Congo', 'DR Congo'],
+    CG: ['Congo', 'Republic of the Congo'],
     CI: ['Ivory Coast'],
     CZ: ['Czech Republic'],
     GB: ['UK', 'Great Britain'],
@@ -113,10 +117,26 @@ const COUNTRY_ALIASES: Record<string, Record<string, string[]>> = {
     TL: ['Timor Oriental'],
     US: ['EE. UU.', 'EEUU', 'EUA', 'Estados Unidos de América'],
   },
+  fr: {
+    AE: ['EAU'],
+    CD: ['RDC', 'RD Congo', 'République démocratique du Congo'],
+    CF: ['Centrafrique'],
+    CG: ['République du Congo'],
+    CZ: ['République tchèque'],
+    GB: ['Grande-Bretagne'],
+    GF: ['Guyane'],
+    KG: ['Kirghizistan'],
+    MU: ['Île Maurice'],
+    MV: ['Îles Maldives'],
+    NL: ['Hollande'],
+    RE: ['Île de la Réunion'],
+    SK: ['République slovaque'],
+    US: ["États-Unis d'Amérique"],
+  },
 };
 
 // By language, a city that goes before a country of the same name: Granada in Spain and Grenada.
-const CITY_BEFORE_COUNTRY: Record<string, string> = { es: 'GRX' };
+const CITY_BEFORE_COUNTRY: Record<string, string> = { es: 'GRX', fr: 'GRX' };
 
 function labelOf(code: string, name: string, city: string): string {
   return `${city || name} (${code})`;
@@ -230,8 +250,10 @@ function score(
   if (search.cities.includes(query)) {
     return 1;
   }
+  // French countries have an article: "La Guadeloupe".
+  const country = query.replace(/^(?:la|le|les) /, '');
   // After a city: Salvador is in Brazil. In the country, airports named after it go first: Mexico City.
-  if (search.countries.includes(query)) {
+  if (search.countries.includes(country)) {
     // In any language: "Mexiko" is Mexico City too.
     return search.countries.some((name) => `${search.title}${search.others}`.includes(` ${name}`))
       ? 1.2 : 1.4;

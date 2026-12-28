@@ -3,6 +3,17 @@ export function toTwoFigures(value: number): number {
   return Number(value.toPrecision(2));
 }
 
+/** Like Intl.DateTimeFormat, which writes "1 janvier" in French instead of "1er janvier". */
+export function dateFormatter(
+  locale: string, options: Intl.DateTimeFormatOptions,
+): (date: Date) => string {
+  const format = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
+  return (date) => {
+    const text = format.format(date);
+    return locale === 'fr' ? text.replace(/^1 /, '1er ') : text;
+  };
+}
+
 /** A footprint for reading: "660 kg", "1.1 t"; the unit stays on the line of its number. */
 export function formatMass(kg: number, locale: string): string {
   const value = toTwoFigures(kg);

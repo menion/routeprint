@@ -2,9 +2,10 @@ code,city,others
 AAZ,Quetzaltenango,
 ABX,Albury,
 ACA,Acapulco,Acapulco de Juárez
-ACE,Lanzarote,Islas Canarias
+ACE,Lanzarote,"Islas Canarias, Îles Canaries"
 ACI,Alderney,
 ADB,İzmir,
+AJA,Ajaccio,Corse
 AJF,Sakakah,
 AKJ,Asahikawa,
 ANU,St. John's,
@@ -26,6 +27,7 @@ BEJ,Tanjung Redeb,
 BEM,Beni Mellal,
 BEN,Benghazi,
 BGY,Bergamo,
+BIA,Bastia,Corse
 BJX,León/Guanajuato,
 BKM,Ba'kelalan,
 BKW,Beckley,
@@ -67,6 +69,7 @@ CHT,Chatham Islands,
 CIU,Sault Ste. Marie,
 CKB,Clarksburg,
 CKH,Chokurdakh,
+CLY,Calvi,Corse
 CMI,Champaign/Urbana,
 CMW,Camagüey,
 COR,Córdoba,
@@ -128,10 +131,11 @@ FKS,Fukushima,
 FLR,Florence,
 FMO,Münster/Osnabrück,
 FNI,Nîmes,
+FRA,Frankfurt am Main,Francfort-sur-le-Main
 FRS,Flores,
 FSZ,Shizuoka,
 FTI,Fitiuta,
-FUE,Fuerteventura,Islas Canarias
+FUE,Fuerteventura,"Islas Canarias, Îles Canaries"
 FUG,Fuyang,
 FUJ,Gotō,
 GAJ,Yamagata,
@@ -175,13 +179,16 @@ HER,Heraklion,"Kréta, Creta"
 HFS,Hagfors,
 HGI,Itanagar,
 HGL,Heligoland,
+HHN,Frankfurt am Main,Francfort-sur-le-Main
 HID,Horn Island,
+HKG,Hong Kong,Hongkong
 HMB,Sohag,
 HOG,Holguín,
 HQL,Tashkurgan,
 HRI,Hambantota,
 HSA,Turkistan,
 HTT,Mangnai,
+HTY,Antakya,Antioche
 HUE,Humera,
 HWR,Ludhiana,
 IAD,Washington,
@@ -267,7 +274,7 @@ LKA,Larantuka,
 LLW,Lilongwe,
 LMA,Lake Minchumina,
 LOH,Loja,
-LPA,Gran Canaria Island,"Las Palmas de Gran Canaria, Islas Canarias"
+LPA,Gran Canaria Island,"Las Palmas de Gran Canaria, Islas Canarias, Îles Canaries"
 LPQ,Luang Prabang,
 LPU,Long Apung,
 LPY,Le Puy-en-Velay,
@@ -280,6 +287,7 @@ LXA,Lhasa,
 LXS,Lemnos,
 LYS,Lyon,
 LZG,Langzhong,
+MAH,Mahón,Minorque
 MAM,Matamoros,Heroica Matamoros
 MAZ,Mayagüez,
 MBD,Mahikeng,
@@ -292,10 +300,12 @@ MEQ,Meulaboh,
 MEX,Mexico City,CDMX
 MFA,Mafia Island,
 MFM,Macau,
-MGZ,Myeik,
+MGZ,Myeik,Mergui
 MHC,Castro,
 MJM,Mbuji-Mayi,
+MJN,Mahajanga,Majunga
 MMD,Minamidaitō,
+MNU,Mawlamyine,Moulmein
 MOF,Maumere,
 MOL,Molde,
 MOZ,Moorea,
@@ -329,6 +339,7 @@ NLU,Mexico City,CDMX
 NNM,Naryan-Mar,
 NOB,Nosara,
 NOC,Knock,
+NOS,Nosy Be,Nossi-Bé
 NPO,Nanga Pinoh,
 NTL,Newcastle,
 NTX,Ranai,
@@ -368,6 +379,7 @@ PJM,Puerto Jiménez,
 PKN,Pangkalan Bun,
 PKY,Palangka Raya,
 PLZ,Gqeberha,Puerto Elizabeth
+PMI,Palma de Mallorca,Majorque
 PMV,Margarita Island,
 PNR,Pointe-Noire,
 POG,Port-Gentil,
@@ -410,6 +422,7 @@ RZE,Rzeszów,
 SAB,Saba,
 SAG,Shirdi,
 SAW,Istanbul,
+SCL,Santiago,Santiago du Chili
 SCR,Sälen,
 SCT,Socotra,
 SCU,Santiago de Cuba,
@@ -421,6 +434,7 @@ SHD,Staunton,
 SHO,Manzini,
 SJE,San José del Guaviare,
 SJK,São José dos Campos,
+SKG,Thessaloniki,Salonique
 SKN,Stokmarknes,
 SKP,Skopje,
 SKU,Skyros,Esciros
@@ -452,21 +466,24 @@ TCR,Thoothukudi,
 TCZ,Tengchong,
 TDX,Trat,
 TEE,Tébessa,
-TFN,Tenerife,Islas Canarias
-TFS,Tenerife,Islas Canarias
+TFN,Tenerife,"Islas Canarias, Îles Canaries"
+TFS,Tenerife,"Islas Canarias, Îles Canaries"
 TGM,Târgu Mureș,
 TIA,Tirana,
 TJS,Tanjung Selor,
 TLC,Toluca,Toluca de Lerdo
+TLE,Toliara,Tuléar
 TLI,Tolitoli,
 TLM,Tlemcen,
 TLN,Toulon,
 TLS,Toulouse,
 TLV,Tel Aviv,Tel Aviv-Jaffa
 TMI,Tumlingtar,
+TMM,Toamasina,Tamatave
 TMP,Tampere,
 TMT,Porto Trombetas,
 TNJ,Tanjungpinang,
+TNR,Antananarivo,Tananarive
 TOG,Togiak,
 TPE,Taipei,Tchao-jüan
 TQI,Tiilerilaaq,
@@ -480,9 +497,11 @@ TTN,Trenton,
 TTU,Tetouan,
 TUO,Taupō,
 TZL,Tuzla,
+TZX,Trabzon,Trébizonde
 UIH,Quy Nhon,
 UIT,Jaluit Atoll,
-UKK,Oskemen,
+UKK,Oskemen,Oust-Kamenogorsk
+ULH,Al-Ula,AlUla
 ULY,Ulyanovsk,
 UPN,Uruapan,Uruapan del Progreso
 URA,Oral,
@@ -528,6 +547,7 @@ YKF,Kitchener/Waterloo,
 YMX,Montreal,
 YNY,Yangyang,
 YQB,Quebec City,
+YSJ,Saint John,Saint-Jean
 YSQ,Songyuan,
 YTE,Kinngait,Cabo Dorset
 YUL,Montreal,

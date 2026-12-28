@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
 import { budgetDate, budgetDays, budgetUse } from '../src/budget';
 import { calculateTrip, estimateNotes, loadCalculationData, nonCo2Values } from '../src/calculation';
-import { formatChange, formatMass, formatMassRange } from '../src/format';
+import { dateFormatter, formatChange, formatMass, formatMassRange } from '../src/format';
 import { EXAMPLE_STOPS, tripLevers } from '../src/levers';
 import { parseTripLink, tripUrl } from '../src/trip';
 import type { TripInput } from '../src/trip';
@@ -114,6 +114,9 @@ describe('numbers for reading', () => {
     expect(budgetDays(0.1, 1700, 2030)).toBe(1);
     expect(budgetDate(1, 2030, 'en-GB')).toBe('1 January');
     expect(budgetDate(365, 2030, 'en-GB')).toBe('31 December');
+    expect(budgetDate(1, 2030, 'fr')).toBe('1er janvier');
+    expect(budgetDate(11, 2030, 'fr')).toBe('11 janvier');
+    expect(dateFormatter('fr', { dateStyle: 'medium' })(new Date('2026-04-01'))).toBe('1er avr. 2026');
   });
 });
 
