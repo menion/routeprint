@@ -206,6 +206,8 @@ describe('airport search', () => {
       ['a longer name of a city', 'Salvador de Bahía', 'SSA'],
       ['the city of an island', 'Las Palmas de Gran Canaria', 'LPA'],
       ['an abbreviation of a city', 'CDMX', 'MEX'],
+      ['the full name of a city', 'Oaxaca de Juárez', 'OAX'],
+      ['a city before the country of the same name', 'Granada', 'GRX'],
       ['an island that is not in the name of its airport', 'Tahití', 'PPT'],
       ['an English name', 'Seville', 'SVQ'],
     ])('finds %s: %s', (_, text, code) => {
@@ -215,6 +217,16 @@ describe('airport search', () => {
     it('asks whether "Cos" is the island or the code of Colorado Springs', () => {
       expect(resolveAirport(spanish, 'Cos')).toBeUndefined();
       expect(searchAirports(spanish, 'Cos').map(({ code }) => code)).toEqual(expect.arrayContaining(['COS', 'KGS']));
+    });
+
+    it('does not take a country for the code of an airport', () => {
+      expect(resolveAirport(spanish, 'EUA')).toBeUndefined();
+      expect(resolveAirport(spanish, 'EAU')).toBeUndefined();
+    });
+
+    it('finds the airports of a group of islands', () => {
+      const found = searchAirports(spanish, 'Islas Canarias').map(({ code }) => code);
+      expect(found.sort()).toEqual(['ACE', 'FUE', 'LPA', 'TFN', 'TFS']);
     });
 
     it('asks whether "Antioquia" is the region of Medellín or the Turkish city', () => {

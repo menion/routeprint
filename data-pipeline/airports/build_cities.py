@@ -298,6 +298,7 @@ CORRECTIONS = {
         'WNI': 'Wangi-wangi',
         'WOS': 'Wonsan',
         'YAP': 'Yap',
+        'YGR': 'Islas de la Magdalena',
         'YSB': 'Sudbury',
         'YTE': 'Kinngait',
         'ZIH': 'Ixtapa / Zihuatanejo',
@@ -374,7 +375,7 @@ def main(source: str, retrieved: str, out: str) -> None:
         for code, _, city, *_ in airports:
             english = re.split(r'\s*/\s*', city)
             correction = CORRECTIONS.get(locale, {}).get(code)
-            names = [correction] if correction else [
+            names = re.split(r'\s*/\s*', correction) if correction else [
                 place and local_name(place, locale) or name
                 for place, name in zip(found.get(code, []), english)]
             if names and names != english:

@@ -111,9 +111,12 @@ const COUNTRY_ALIASES: Record<string, Record<string, string[]>> = {
     SK: ['República Eslovaca'],
     SZ: ['Suazilandia'],
     TL: ['Timor Oriental'],
-    US: ['EE. UU.', 'EEUU', 'Estados Unidos de América'],
+    US: ['EE. UU.', 'EEUU', 'EUA', 'Estados Unidos de América'],
   },
 };
+
+// By language, a city that goes before a country of the same name: Granada in Spain and Grenada.
+const CITY_BEFORE_COUNTRY: Record<string, string> = { es: 'GRX' };
 
 function labelOf(code: string, name: string, city: string): string {
   return `${city || name} (${code})`;
@@ -163,7 +166,7 @@ export function toAirports(
       name,
       label: labelOf(code, name, localCity),
       country: country.name,
-      rank,
+      rank: code === CITY_BEFORE_COUNTRY[locale] ? 0 : rank,
       placeNames: [...cityNamesHere, name, ...others.split(',').flatMap(spellings)],
       search: {
         code: search.code,
@@ -365,6 +368,10 @@ export function resolveAirport(airports: Airport[], text: string): Airport | und
   }
   if (airport.search.cities.includes(query)) {
     return searchAirports(airports, text, 2).length === 1 ? airport : undefined;
+  }
+  // "EUA" is the United States in Spanish and the code of an airport in Tonga.
+  if (airports.some(({ search }) => search.countries.includes(query))) {
+    return undefined;
   }
   // "Kos" is a Greek island and the code of an airport in Cambodia.
   const isOtherPlace = airports.some((other) => {
