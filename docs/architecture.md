@@ -311,7 +311,7 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
   that every language has all texts, values, sources and links of the English one.
 - A language also needs its city names, `cities/<locale>.json` in the current data version; a test checks it.
 - Layout tolerant of longer strings and RTL (logical CSS properties).
-- Locale in the URL path (`/en/`, `/cs/`) for shareable, indexable pages, which point to each other
+- Locale in the URL path (`/en/`, `/cs/`, `/de/`) for shareable, indexable pages, which point to each other
   with `hreflang`. One set of page files in `web/src/pages/[locale]/` serves all languages.
 
 ### 7. Later phases — room left in the design

@@ -155,6 +155,18 @@ describe('airport search', () => {
     });
   });
 
+  it.each([
+    ['a German name', 'Genf', 'GVA'],
+    ['a German name that we added', 'Ulan-Bator', 'UBN'],
+    ['an umlaut written with e', 'Muenchen', 'MUC'],
+    ['ss for ß', 'Strassburg', 'SXB'],
+    ['an English name', 'Cologne', 'CGN'],
+    ['a country', 'Österreich', 'GRZ'],
+  ])('finds on German pages %s: %s', (_, text, code) => {
+    const german = toAirports(data<AirportRow[]>('airports.json'), 'de', data<CityNames>('cities/de.json'));
+    expect(searchAirports(german, text)[0]?.code).toBe(code);
+  });
+
   it('gives the airports of a country for its whole name, a city of that name first', () => {
     const rows = data<AirportRow[]>('airports.json');
     const countryOf = new Map(rows.map(([code, , , country]) => [code, country]));

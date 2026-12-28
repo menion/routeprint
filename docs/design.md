@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-12-27 (languages). Owner: Menion.
+Status: draft, updated 2026-12-28 (German). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -293,8 +293,8 @@ one way, 660 kg:
 
 ## Internationalisation (UX side)
 
-- English is the reference. Czech is the second language (2026-12-27); before publishing follow
-  German, Spanish, French and Brazilian Portuguese.
+- English is the reference. Czech (2026-12-27) and German (2026-12-28, with "Sie") are done; before
+  publishing follow Spanish, French and Brazilian Portuguese.
 - The language button in the header lists every language by its own name and keeps the page and the
   trip; fields that are not submitted yet are lost, as with any other link. The start page `/` opens
   the language chosen before, else the first one the browser asks for that we have. Every other
@@ -316,6 +316,8 @@ one way, 660 kg:
   number and its unit is a no-break space.
 - Units: metric by default, imperial as a display preference; kg/t switch at a consistent
   threshold in every locale.
+- Every page is checked at 360 px in a new language. A long word that makes a table too wide gets an
+  optional hyphen (`&shy;`).
 - Avoid text in images; allow 30–40% string expansion; test with a pseudo-locale in CI.
 
 ## My flights
