@@ -3,7 +3,7 @@
 A transparent travel-footprint calculator whose every number traces back to a cited source,
 starting with flights and built to grow into rail, road and a map-based trip planner.
 
-Status: draft, updated 2026-12-28. Owner: Menion. Background:
+Status: in use, site online since 2026-12-29. Owner: Menion. Background:
 [flight-footprint-landscape.md](flight-footprint-landscape.md). UX: [design.md](design.md).
 
 ## Principles
@@ -55,8 +55,8 @@ Status: draft, updated 2026-12-28. Owner: Menion. Background:
   regulation. A test checks that every source id used has an entry. What each entry is used for
   and its license are in `content/<locale>/sources.yaml`; a test checks that both lists match.
 - Versioned (`2026.1`, `2026.2`). Any value change is a new version with a changelog entry; a
-  version that was never published is a draft and can still change in place (`2026.1` until launch). Old
-  versions stay loadable so shared links remain reproducible.
+  version that was never published is a draft and can still change in place. `2026.1` is published
+  (2026-12-29) and fixed. Old versions stay loadable so shared links remain reproducible.
 
 Initial flight parameters (v1):
 
@@ -161,6 +161,8 @@ part of the performance budget (design.md). My flights loads `coords.json`, `air
 - **Versioning:** each result pins a data version as well as a methodology version, so old links
   stay reproducible. `sources.json` records source URL, retrieval date and checksum of downloaded
   datasets.
+- **Fixed once published:** `coords.json` and `aircraft.json`, as they decide a result; `2026.12` is
+  published (2026-12-29). Names of airports, cities and regions can be corrected in place.
 - **Updates** mean rebuild and redeploy, e.g. quarterly or when a source publishes a new edition.
 
 A server or database becomes necessary only for: live per-flight lookups (TIM API by date and

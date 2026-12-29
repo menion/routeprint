@@ -1,10 +1,11 @@
 # Routeprint
 
-Transparent travel carbon footprint calculator: every number is traced to a cited source. Flights
-come first; rail, road and a map-based trip planner will follow.
+**[routeprint.org](https://routeprint.org)** – a transparent travel carbon footprint calculator:
+every number has a cited source or a stated reason. Flights come first; rail, road and a map-based
+trip planner will follow.
 
-**Status:** early development. The calculation engine works ([engine/](engine/)), the website is
-being built ([web/](web/)) after a clickable UI prototype ([prototype/](prototype/README.md)).
+**Status:** online since 2026-12-29, in six languages. The calculation is in [engine/](engine/), the
+website in [web/](web/), the numbers with their sources in [methodology/](methodology/).
 
 ## Why
 

@@ -1,4 +1,4 @@
-# Flight parameters, methodology 2026.1 (draft). Every value cites a source id from
+# Flight parameters, methodology 2026.1 (published 2026-12-29). Every value cites a source id from
 # sources/bibliography.json.
 # Changing any value that alters an output requires a new methodology version.
 version: "2026.1"

@@ -3,8 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-12-29 (new look). Owner: Menion.
-Architecture:
+Status: in use, site online since 2026-12-29. Owner: Menion. Architecture:
 [architecture.md](architecture.md).
 
 ## Audience
@@ -350,7 +349,7 @@ The motion itself is CSS, and none of it runs when the system asks for less moti
 - English is the reference. Czech (2026-12-27), German (2026-12-28, with "Sie"), Spanish
   (2026-12-28, with "tú" and words that are usual in both Spain and Latin America), French
   (2026-12-28, with "vous") and Brazilian Portuguese (2026-12-28, with "você") are done: all
-  languages planned before publishing.
+  languages planned for the start.
 - The language button in the header lists every language by its own name and keeps the page and the
   trip; fields that are not submitted yet are lost, as with any other link. The start page `/` opens
   the language chosen before, else the first one the browser asks for that we have, whatever its
@@ -405,7 +404,7 @@ offset-seller sponsor would undermine trust in every number on the site.
 | Placement | Content |
 |---|---|
 | Footer, every page except the one for wrong addresses | "Support Routeprint" link to that part of About, same weight as other footer links |
-| About → "How Routeprint is funded" | Who pays, the individual-only policy, the only link to our Ko-fi page; running costs and income once the site is published |
+| About → "How Routeprint is funded" | Who pays, the individual-only policy, the only link to our Ko-fi page; later the running costs and income, once there are any |
 | End of the explain view | One line: "This calculation is free, and its methodology is public. Support Routeprint" |
 
 - **Never** next to the result number or the share button, never in a popup or modal, no reminders
