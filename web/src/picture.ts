@@ -19,24 +19,30 @@ export interface PictureTexts {
 export const PICTURE_WIDTH = 1080;
 export const PICTURE_HEIGHT = 1350;
 const MARGIN = 72;
-const FONT = '"Hanken Grotesk Variable", system-ui, sans-serif';
+export const FONT = '"Hanken Grotesk Variable", system-ui, sans-serif';
 
 type Color = (token: string) => string;
 
-/** Colors of the light theme from the styles, also when the page is dark. */
-function lightColors(): { color: Color; remove: () => void } {
+/** Draws with the colors of the light theme from the styles, also when the page is dark. */
+export function withLightColors(draw: (color: Color) => void): void {
   const probe = document.createElement('span');
   probe.style.colorScheme = 'light';
   // With a contrast theme of the system all colors would come out the same.
   probe.style.forcedColorAdjust = 'none';
   document.body.append(probe);
-  return {
-    color: (token) => {
-      probe.style.color = `var(--rp-${token})`;
-      return getComputedStyle(probe).color;
-    },
-    remove: () => probe.remove(),
+  const color: Color = (token) => {
+    probe.style.color = `var(--rp-${token})`;
+    return getComputedStyle(probe).color;
   };
+  try {
+    // Older browsers do not know light-dark() and would draw everything in one color.
+    if (color('ink') === color('sky-1')) {
+      throw new Error('No colors');
+    }
+    draw(color);
+  } finally {
+    probe.remove();
+  }
 }
 
 /** Lines no wider than a limit; a single longer word stays whole. */
@@ -88,9 +94,11 @@ export function drawGlobe(
     context.stroke(new Path2D(path));
     context.globalAlpha = 1;
   };
-  const frame = new Path2D();
-  frame.roundRect(30, 6, WIDTH - 60, HEIGHT - 60, 150);
   const hasWindow = isInWindow(drawing, WIDTH);
+  const frame = new Path2D();
+  if (hasWindow) {
+    frame.roundRect(30, 6, WIDTH - 60, HEIGHT - 60, 150);
+  }
 
   context.save();
   context.lineCap = 'round';
@@ -164,6 +172,29 @@ export function drawGlobe(
   context.restore();
 }
 
+/** The logo in the current colors, in a box of 26 x 26 at this scale. */
+export function drawLogo(context: CanvasRenderingContext2D, x: number, y: number, scale: number): void {
+  context.save();
+  context.translate(x, y);
+  context.scale(scale, scale);
+  context.lineWidth = 2;
+  context.lineCap = 'round';
+  [[5, 19], [21, 7]].forEach(([x, y]) => {
+    context.beginPath();
+    context.arc(x!, y!, 3, 0, 2 * Math.PI);
+    context.stroke();
+  });
+  context.setLineDash([2, 3]);
+  context.stroke(new Path2D(LOGO));
+  context.restore();
+}
+
+export function toPng(canvas: HTMLCanvasElement): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('No picture')), 'image/png');
+  });
+}
+
 /** A picture of a result to send or save. Everything happens in the browser. */
 export async function drawPicture(
   texts: PictureTexts, drawing: RouteDrawing, codes: string[],
@@ -175,7 +206,6 @@ export async function drawPicture(
   // The page may not have used all parts of the font yet. Without it the next one is used.
   await withTimeLimit(document.fonts.load(`800 48px ${FONT}`, Object.values(texts).join('')), 3000)
     .catch(() => undefined);
-  const { color, remove } = lightColors();
   const limit = PICTURE_WIDTH - 2 * MARGIN;
   const write = (text: string, y: number, size: number, weight: number): void => {
     context.font = `${weight} ${size}px ${FONT}`;
@@ -185,45 +215,32 @@ export async function drawPicture(
     context.fillText(text, MARGIN, y);
   };
 
-  drawSky(context, PICTURE_WIDTH, PICTURE_HEIGHT, color);
-  context.save();
-  // A window needs all of its frame below the texts; a globe can leave the picture at the bottom.
-  const scale = isInWindow(drawing, WIDTH) ? 1.3 : 1.45;
-  context.translate((PICTURE_WIDTH - WIDTH * scale) / 2, isInWindow(drawing, WIDTH) ? 645 : 590);
-  context.scale(scale, scale);
-  drawGlobe(context, drawing, codes, color);
-  context.restore();
+  withLightColors((color) => {
+    drawSky(context, PICTURE_WIDTH, PICTURE_HEIGHT, color);
+    context.save();
+    // A window needs all of its frame below the texts; a globe can leave the picture at the bottom.
+    const scale = isInWindow(drawing, WIDTH) ? 1.3 : 1.45;
+    context.translate((PICTURE_WIDTH - WIDTH * scale) / 2, isInWindow(drawing, WIDTH) ? 645 : 590);
+    context.scale(scale, scale);
+    drawGlobe(context, drawing, codes, color);
+    context.restore();
 
-  context.fillStyle = color('ink');
-  context.strokeStyle = color('ink');
-  context.save();
-  context.translate(MARGIN - 4, 52);
-  context.scale(1.9, 1.9);
-  context.lineWidth = 2;
-  context.lineCap = 'round';
-  [[5, 19], [21, 7]].forEach(([x, y]) => {
-    context.beginPath();
-    context.arc(x!, y!, 3, 0, 2 * Math.PI);
-    context.stroke();
-  });
-  context.setLineDash([2, 3]);
-  context.stroke(new Path2D(LOGO));
-  context.restore();
-  context.font = `800 38px ${FONT}`;
-  context.fillText(new URL(import.meta.env.SITE).host, MARGIN + 62, 90);
+    context.fillStyle = color('ink');
+    context.strokeStyle = color('ink');
+    drawLogo(context, MARGIN - 4, 52, 1.9);
+    context.font = `800 38px ${FONT}`;
+    context.fillText(new URL(import.meta.env.SITE).host, MARGIN + 62, 90);
 
-  write(texts.route, 166, 44, 700);
-  write(texts.mass, 338, 190, 800);
-  write(texts.scope, 420, 32, 600);
-  write(texts.range, 462, 32, 600);
-  // Two lines, in smaller letters where the language needs them.
-  const [size, lines] = [48, 42, 36].map((size): [number, string[]] => {
-    context.font = `800 ${size}px ${FONT}`;
-    return [size, wrap(texts.headline, limit, (line) => context.measureText(line).width)];
-  }).find(([, { length }], i) => length <= 2 || i === 2)!;
-  lines.forEach((line, i) => write(line, 534 + i * size * 1.12, size, 800));
-  remove();
-  return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('No picture')), 'image/png');
+    write(texts.route, 166, 44, 700);
+    write(texts.mass, 338, 190, 800);
+    write(texts.scope, 420, 32, 600);
+    write(texts.range, 462, 32, 600);
+    // Two lines, in smaller letters where the language needs them.
+    const [size, lines] = [48, 42, 36].map((size): [number, string[]] => {
+      context.font = `800 ${size}px ${FONT}`;
+      return [size, wrap(texts.headline, limit, (line) => context.measureText(line).width)];
+    }).find(([, { length }], i) => length <= 2 || i === 2)!;
+    lines.forEach((line, i) => write(line, 534 + i * size * 1.12, size, 800));
   });
+  return toPng(canvas);
 }

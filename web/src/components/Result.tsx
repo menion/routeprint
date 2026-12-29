@@ -205,7 +205,7 @@ export default function Result({
                 range: [
                   t('share.range', { range: formatMassRange(range.low, range.high, locale) }),
                   ...(current === values.recommended ? []
-                    : [`${t('result.nonCo2')} – ${t(current === values.low ? 'nonCo2.low' : 'nonCo2.high')}`]),
+                    : [t(current === values.low ? 'share.lowNonCo2' : 'share.highNonCo2')]),
                 ].join(' · '),
                 headline,
               }}

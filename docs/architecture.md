@@ -247,6 +247,8 @@ independent check, shown to users and enforced in CI.
 ### 5. Web app
 
 - Static site, client-side calculation, deployable to any CDN. No accounts in v1.
+- The domain `routeprint.org` has to be registered before the first public deploy: every shared
+  picture and every preview of a link names it, and pictures already sent cannot be corrected.
 - State in the URL: every result is a shareable, reproducible link (see "Shareable links" below).
 - Map: an SVG drawn with d3-geo from Natural Earth outlines (`web/src/map/world.json`, built by
   `data-pipeline/map/`), 79 KB gzip in one file (A8). It is not part of a data version, because it
@@ -332,6 +334,7 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 | 3 | Car | `mode: road`; road router (Valhalla, GraphHopper or OSRM). Vehicle type and occupancy as parameters. |
 | 4 | Trip planner on the map | Multi-modal itinerary comparison using the same engine and trace. |
 | Later (wanted, 2026-12-29) | Public computation API (e.g. for Locus Map), usable with one simple `GET` address like a shared link | Same engine behind an HTTP endpoint (serverless/edge function); request = `Trip`, response = `Result` with trace. |
+| Dream (2026-12-29) | Android and iOS app with the same functions | Same API and login as the site (section 8), so My flights sync between devices. The engine has no web dependency, so the result stays the same everywhere. |
 | 5 | Any routing system (GraphHopper, Mapbox, Valhalla, MOTIS, …) | One `Router` adapter per provider; provider chosen per mode and region. Check each provider's terms on caching and displaying results on third-party maps. |
 | 5 | Live flight and train offers | `OfferSource` adapters (flight search APIs, rail operator APIs) return candidate itineraries with real schedules, aircraft types and prices. Server-side only (API keys, caching, rate limits). |
 | 6 | Carbon-optimised trip planner | Planner layer: routers + offer sources → candidate itineraries → engine → ranking. Shows the trade-off set (CO2e vs. time vs. price), not a single "greenest" answer. |

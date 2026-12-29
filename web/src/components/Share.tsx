@@ -17,6 +17,8 @@ interface Props {
 }
 
 interface Picture {
+  /** The trip it shows. */
+  link: string;
   file: File;
   url: string;
 }
@@ -46,20 +48,28 @@ export default function Share({ locale, link, codes, airports, texts }: Props) {
   const { t } = useTranslations(locale);
   const dialog = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [picture, setPicture] = useState<Picture>();
+  const [drawn, setDrawn] = useState<Picture>();
+  const picture = drawn?.link === link ? drawn : undefined;
   const [hasFailed, setHasFailed] = useState(false);
   /** Belongs to one link: a copy that finishes after the trip changed shows nothing. */
   const [message, setMessage] = useState({ link, text: '' });
 
-  // Coming back to the same link must not repeat the message.
-  useLayoutEffect(() => setMessage({ link, text: '' }), [link, isOpen]);
+  // Coming back to the same link must not repeat the message or show the old picture.
+  useLayoutEffect(() => {
+    setMessage({ link, text: '' });
+    setDrawn(undefined);
+  }, [link, isOpen]);
+  useEffect(() => () => {
+    if (drawn) {
+      URL.revokeObjectURL(drawn.url);
+    }
+  }, [drawn]);
 
   useEffect(() => {
     if (!isOpen) {
       return undefined;
     }
     let isCurrent = true;
-    let url: string | undefined;
     setHasFailed(false);
     withTimeLimit(Promise.all([loadMap(), import('../picture')]))
       .then(([{ code, outlines }, { drawPicture }]) => {
@@ -67,20 +77,16 @@ export default function Share({ locale, link, codes, airports, texts }: Props) {
       })
       .then((blob) => {
         if (isCurrent) {
-          url = URL.createObjectURL(blob);
-          setPicture({ file: new File([blob], `routeprint-${codes.join('-')}.png`, { type: 'image/png' }), url });
+          const file = new File([blob], `routeprint-${codes.join('-')}.png`, { type: 'image/png' });
+          setDrawn({ link, file, url: URL.createObjectURL(file) });
         }
       })
       .catch(() => isCurrent && setHasFailed(true));
     return () => {
       isCurrent = false;
-      setPicture(undefined);
-      if (url) {
-        URL.revokeObjectURL(url);
-      }
     };
     // The names of the cities can come after the window is open.
-  }, [isOpen, link, texts.route]);
+  }, [isOpen, link, Object.values(texts).join()]);
 
   const address = (): string => location.origin + link;
 
@@ -88,6 +94,7 @@ export default function Share({ locale, link, codes, airports, texts }: Props) {
     setMessage({ link, text: '' });
     if (!await openShareMenu({ files: [file], text: address() })) {
       download(file, file.name);
+      setMessage({ link, text: t('share.saved') });
     }
   }
 
@@ -122,9 +129,10 @@ export default function Share({ locale, link, codes, airports, texts }: Props) {
           <button class="rp-icon-btn" type="button" aria-label={t('share.close')} onClick={() => dialog.current!.close()}>×</button>
         </div>
         <div class="rp-picture">
-          {picture
-            ? <img src={picture.url} width="1080" height="1350" alt={t('share.alt', { ...texts })} />
-            : <p role="status">{t(hasFailed ? 'share.noPicture' : 'share.drawing')}</p>}
+          {picture && <img src={picture.url} width="1080" height="1350" alt={t('share.alt', { ...texts })} />}
+          <p class={picture ? 'rp-sr' : undefined} role="status">
+            {isOpen && t(picture ? 'share.ready' : hasFailed ? 'share.noPicture' : 'share.drawing')}
+          </p>
         </div>
         <div class="rp-share">
           <span role="status">{message.link === link ? message.text : ''}</span>
@@ -132,7 +140,7 @@ export default function Share({ locale, link, codes, airports, texts }: Props) {
             {t(isOpen && canSend({}) ? 'share.sendLink' : 'share.copyLink')}
           </button>
           <button class="rp-btn" type="button" disabled={!picture} onClick={() => void sharePicture(picture!)}>
-            {t(picture && canSend({ files: [picture.file] }) ? 'share.sendPicture' : 'share.savePicture')}
+            {t(isOpen && canSend({ files: [picture?.file ?? new File(['-'], 'a.png', { type: 'image/png' })] }) ? 'share.sendPicture' : 'share.savePicture')}
           </button>
         </div>
       </dialog>

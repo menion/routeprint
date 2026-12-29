@@ -5,5 +5,6 @@ export function download(file: Blob, name: string): void {
   link.href = url;
   link.download = name;
   link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  // Late, as a browser can ask before it starts to save.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }

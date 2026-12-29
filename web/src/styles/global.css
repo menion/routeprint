@@ -125,7 +125,8 @@ button { font: inherit; color: inherit; }
 .rp-form-main { display: flex; flex-wrap: wrap; gap: var(--rp-s3); align-items: flex-start; }
 .rp-form-main > .rp-field, .rp-form-main > .rp-removable { flex: 1 1 220px; }
 /* Level with the inputs, below the height of a label. */
-.rp-form-main > .rp-btn { margin-top: 22px; min-height: 52px; padding-inline: var(--rp-s5); font-size: var(--rp-t-lg); }
+.rp-form-main > .rp-form-buttons { margin-top: 22px; }
+.rp-form-main .rp-btn { flex: 1 0 auto; min-height: 52px; padding-inline: var(--rp-s5); font-size: var(--rp-t-lg); }
 .rp-form-main .rp-input { min-height: 52px; font-size: var(--rp-t-lg); font-weight: 600; }
 .rp-form-links { display: flex; flex-wrap: wrap; gap: 0 var(--rp-s4); margin-top: var(--rp-s1); }
 .rp-form-sub { display: flex; flex-wrap: wrap; gap: var(--rp-s2) var(--rp-s4); align-items: flex-end; margin-top: var(--rp-s2); padding-top: var(--rp-s3); border-top: 1px solid var(--rp-border); }
@@ -223,7 +224,7 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 .rp-steps .is-total { font-weight: 700; }
 .rp-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rp-s2) var(--rp-s3); font-size: var(--rp-t-sm); color: var(--rp-ink-2); }
 /* As wide as the picture can be with everything else in view: all of it has the same two edges. */
-.rp-dialog { width: min(440px, 100vw - 24px, max(320px, (100dvh - 200px) * 0.8 + 2 * var(--rp-s5))); max-height: calc(100dvh - 24px); padding: var(--rp-s5); border: 0; border-radius: var(--rp-radius); background: var(--rp-surface); color: var(--rp-ink); box-shadow: var(--rp-shadow); }
+.rp-dialog { width: min(440px, 100vw - 24px, max(320px, (100dvh - 200px) * 0.8 + 2 * var(--rp-s5))); max-height: calc(100dvh - 24px); padding: var(--rp-s5); border: 1px solid var(--rp-border); border-radius: var(--rp-radius); background: var(--rp-surface); color: var(--rp-ink); box-shadow: var(--rp-shadow); }
 .rp-dialog::backdrop { background: rgb(6 20 37 / 60%); }
 .rp-dialog-head { display: flex; align-items: center; justify-content: space-between; }
 .rp-dialog h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
@@ -318,7 +319,7 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 .rp-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--rp-s2) var(--rp-s3); font-size: var(--rp-t-sm); }
 .rp-add-flight { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--rp-s2) var(--rp-s3); font-size: var(--rp-t-sm); color: var(--rp-ink-2); }
 .rp-add-flight:has(form), .rp-date-form { flex: 1 1 100%; }
-.rp-form-buttons { display: flex; gap: var(--rp-s3); margin-inline-start: auto; }
+.rp-form-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--rp-s3); margin-inline-start: auto; }
 .rp-date-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--rp-s2) var(--rp-s3); }
 .rp-date-form .rp-hint { flex-basis: 100%; }
 /* Stays in view, the controls it answers can be far down the page. */
@@ -329,7 +330,7 @@ html:has(.rp-flights-status) { scroll-padding-top: 5.5rem; }
 .rp-flight-year h2, .rp-flights-about h2 { font-size: var(--rp-t-lg); }
 .rp-flight-year .rp-number strong { font-size: 52px; }
 .rp-flights-about p { max-width: 80ch; font-size: var(--rp-t-sm); color: var(--rp-ink-2); }
-.rp-flights-files { display: flex; flex-wrap: wrap; gap: var(--rp-s2) var(--rp-s3); }
+.rp-flights-files { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--rp-s2) var(--rp-s3); }
 .rp-flight-list { margin: var(--rp-s2) 0 0; padding: 0; list-style: none; font-size: var(--rp-t-sm); }
 .rp-flight-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto auto; align-items: center; gap: var(--rp-s1) var(--rp-s4); padding-block: var(--rp-s2); border-top: 1px solid var(--rp-border); }
 .rp-flight-list time { color: var(--rp-ink-2); }
@@ -350,7 +351,7 @@ html:has(.rp-flights-status) { scroll-padding-top: 5.5rem; }
 .rp-hero h1 { font-size: clamp(38px, 5.6vw, 72px); line-height: 1; letter-spacing: -0.035em; max-width: 12em; }
 .rp-hero p { font-size: 20px; font-weight: 500; line-height: 1.4; margin-top: var(--rp-s4); max-width: 34ch; }
 .rp-landing form { max-width: 600px; }
-.rp-landing .rp-form-main > .rp-btn { flex: 1 1 100%; margin-top: 0; }
+.rp-landing .rp-form-main > .rp-form-buttons { flex: 1 1 100%; margin-top: 0; }
 .rp-hero-globe { position: absolute; inset: 150px clamp(-140px, calc((1200px - 100vw) / 2 + 10px), 0px) auto auto; width: min(58vw, 760px); }
 .rp-pause { position: absolute; inset: 60% 9% auto auto; border-radius: 50%; border-color: transparent; background: var(--rp-surface); color: var(--rp-ink); }
 /* On the globe itself there is no color that always stands out. */
@@ -358,7 +359,6 @@ html:has(.rp-flights-status) { scroll-padding-top: 5.5rem; }
 .rp-pause[aria-pressed="false"] .rp-pause-off, .rp-pause[aria-pressed="true"] .rp-pause-on { display: none; }
 .rp-note { margin-top: var(--rp-s3); padding: var(--rp-s2) var(--rp-s3); border-radius: var(--rp-radius-sm); background: var(--rp-surface-2); color: var(--rp-ink-2); font-size: var(--rp-t-sm); }
 .rp-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--rp-s4); margin-top: 110px; }
-.rp-points > div { padding: var(--rp-s4); border: 1px solid var(--rp-border); border-radius: var(--rp-radius); background: var(--rp-surface); box-shadow: var(--rp-shadow); }
 .rp-points h2 { font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
 .rp-points p { margin-top: var(--rp-s2); color: var(--rp-ink-2); }
 
@@ -414,9 +414,9 @@ html:has(.rp-flights-status) { scroll-padding-top: 5.5rem; }
   .rp-year-cell { height: 40px; }
   .rp-wrap { padding-inline: var(--rp-s4); }
   .rp-languages { inset-inline-end: var(--rp-s4); }
-  .rp-form-main > .rp-field, .rp-form-main > .rp-removable, .rp-form-main > .rp-btn { flex: 1 1 100%; }
-  .rp-form-main > .rp-btn { margin-top: 0; }
-  .rp-form-main > .rp-btn-ghost, .rp-form-main > .rp-btn-ghost + .rp-btn { flex-basis: auto; padding-inline: var(--rp-s3); }
+  .rp-form-main > * { flex: 1 1 100%; }
+  .rp-form-main > .rp-form-buttons { margin-top: 0; }
+  .rp-form-main .rp-btn { padding-inline: var(--rp-s3); }
   /* The button is next to the details, below the route. */
   .rp-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; }
   .rp-summary p { display: contents; }

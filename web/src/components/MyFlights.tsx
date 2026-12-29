@@ -369,8 +369,8 @@ export default function MyFlights({ locale }: { locale: string }) {
           <h2 id="flights-keep">{t('flights.keep')}</h2>
           <p>{t('flights.keepText')}</p>
           <div class="rp-flights-files">
-            {hasFlights && <button class="rp-btn" type="button" onClick={exportFile}>{t('flights.export')}</button>}
             <button class="rp-btn rp-btn-ghost" type="button" onClick={() => document.getElementById('import-file')!.click()}>{t('flights.import')}</button>
+            {hasFlights && <button class="rp-btn" type="button" onClick={exportFile}>{t('flights.export')}</button>}
             <input id="import-file" type="file" accept=".json,application/json" hidden onChange={(event) => void importFile(event.currentTarget)} />
           </div>
         </section>

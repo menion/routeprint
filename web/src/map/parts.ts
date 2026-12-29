@@ -25,7 +25,7 @@ export function planeOn({ points, arcs }: RouteDrawing): { arc: string; size: nu
   return { arc: arcs[lengths.indexOf(length)]!, size: size > 0.3 ? size : 0 };
 }
 
-/** A globe that does not fit into the picture gets a window; only its lower part may be cut off. */
+/** A globe or flat map that does not fit gets a window; only its lower part may be cut off. */
 export function isInWindow({ horizon }: RouteDrawing, width: number): boolean {
   const { x, y, radius } = horizon;
   return radius > Math.min(x, width - x, y);

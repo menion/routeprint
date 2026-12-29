@@ -119,7 +119,7 @@ Planner page (desktop; mobile order in brackets):
 | Jan ... Dec  yearly budget          | Business   2.5 t +300%  |
 | [CO₂ only | Recommended | High]     | Return     1.2 t +100%  |
 | ████████ ███ ██████  breakdown      +-------------------------+
-| [Share] [Add to my flights]         | (5) IN CONTEXT          |
+|         [Add to my flights] [Share] | (5) IN CONTEXT          |
 | > How is this calculated?           |                         |
 +-------------------------------------+-------------------------+
 ```
@@ -204,7 +204,7 @@ result. Link format and versioning: [architecture.md](architecture.md), "Shareab
 - **Older methodology:** a calm notice, not a warning: "Calculated with methodology 2026.1. With
   the current version 2026.3: 640 kg (−3%). Show current."
 - **Previews** in chat apps and social networks: the title and one picture for all pages
-  (`web/public/preview.png`, 1200 × 630 px, made with `drawSky` and `drawGlobe`). The
+  (`web/public/preview.png`, 1200 × 630 px, made with `web/src/previewPicture.ts`). The
   page with a trip has a title for whoever gets the link and no `og:url`, as a network would then
   share it without the trip.
 - **Later, previews with the route and the number** (wanted, 2026-12-29). Networks read only the HTML
@@ -281,9 +281,9 @@ one way, 620 kg:
 - A drawn globe without zoom: coastlines, large lakes and borders from Natural Earth (architecture
   A8). A map people can move and zoom comes with the trip planner.
 - We look at the globe from the south of the route, so that the horizon and the sky are behind it.
-  A shorter flight comes closer, and the picture is then in the window of an airplane, as is a
-  globe that does not fit. A route that does not fit on one side of the globe is on a flat map in
-  the same colors.
+  A shorter flight comes closer, and the picture is then in the window of an airplane. A route
+  that does not fit on one side of the globe is on a flat map in the same colors, also in the window
+  when the edge of the map would be cut off.
 - The raised curve is a drawing, the shadow below it is the shortest way. The caption gives the
   shortest distance and says that aircraft usually fly a little farther.
 - Recognized borders are solid lines, disputed ones dashed. Which are which follows the ISO view of
@@ -308,7 +308,8 @@ one way, 620 kg:
 ### Alignment
 
 - What is in one card or window has the same left and right edges, icons included.
-- Buttons that act on a card, form or window are at its right edge, the main one last.
+- Buttons that act on a card, form or window are at its right edge, the main one last. A single
+  button that answers a message, such as "Calculate a flight", stays below its text.
 - The "?" of the texts next to a big number are in one column; after a short label it stays next to
   the label.
 
