@@ -1,6 +1,8 @@
 {
   "site.name": "Routeprint",
-  "site.description": "Ce qu’un vol ajoute au réchauffement climatique, avec la source de chaque chiffre.",
+  "site.description": "Ce qu’un vol ajoute au réchauffement climatique, avec la source ou la raison de chaque chiffre.",
+  "home.pageTitle": "Calculateur de l’empreinte carbone d’un vol",
+  "planner.pageTitle": "L’impact climatique de votre vol",
   "theme.toDark": "Passer au thème sombre",
   "theme.toLight": "Passer au thème clair",
   "language.title": "Langue",

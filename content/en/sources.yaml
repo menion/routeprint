@@ -1,5 +1,7 @@
 # Texts of the Sources page: use and license of each entry in sources/bibliography.json.
 title: Sources
+pageTitle: Sources behind our flight footprint calculation
+description: The publications and datasets behind the values in our calculation, and our own decisions, explained.
 lead: >-
   Every value in our calculation comes from one of these publications or datasets, or is a decision
   we explain. The sources of the map, of the place names and

@@ -1,6 +1,8 @@
 {
   "site.name": "Routeprint",
-  "site.description": "How much a flight warms the climate, with every number traced to its source.",
+  "site.description": "How much a flight warms the climate, with the source or the reason behind every number.",
+  "home.pageTitle": "Carbon footprint calculator for flights",
+  "planner.pageTitle": "The climate impact of your flight",
   "theme.toDark": "Switch to dark theme",
   "theme.toLight": "Switch to light theme",
   "language.title": "Language",

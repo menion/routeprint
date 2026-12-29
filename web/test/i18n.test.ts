@@ -65,19 +65,24 @@ describe.each(Object.keys(LOCALES).filter((id) => id !== DEFAULT_LOCALE))('texts
       const [text, english] = [read(locale, file), read(DEFAULT_LOCALE, file)];
       [placeholders, headings, anchors, rows, paragraphs].forEach((part) => expect(part(text), file).toEqual(part(english)));
       expect(links(text, locale), file).toEqual(links(english, DEFAULT_LOCALE));
-      const { title, lead } = parse(text.split('---')[1]!) as Record<'title' | 'lead', string>;
-      [title, lead].forEach((part) => expectText(part, file));
+      const [header, englishHeader] = [text, english].map((page) => {
+        return parse(page.split('---')[1]!) as Record<string, string>;
+      });
+      expect(Object.keys(header!), file).toEqual(Object.keys(englishHeader!));
+      Object.values(header!).forEach((part) => expectText(part, file));
     });
   });
 
   it('describe the same sources, in the same groups and with the same licenses', () => {
     const outline = (id: string) => {
-      const { title, lead, groups } = parse(read(id, 'sources.yaml')) as {
+      const { title, pageTitle, description, lead, groups } = parse(read(id, 'sources.yaml')) as {
         title: string;
+        pageTitle: string;
+        description: string;
         lead: string;
         groups: { title: string; id?: string; sources: Record<string, { use: string; license: string }> }[];
       };
-      [title, lead, ...groups.map((group) => group.title)].forEach((text) => expectText(text, id));
+      [title, pageTitle, description, lead, ...groups.map((group) => group.title)].forEach((text) => expectText(text, id));
       return groups.map(({ id: anchor, sources }) => ({
         anchor,
         sources: Object.entries(sources).map(([source, { use, license }]) => {

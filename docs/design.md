@@ -64,10 +64,10 @@ emissions", not "non-CO2 ERF multiplier". Technical terms appear from layer 3 on
 | Fonts | One variable font, loaded in parts by alphabet |
 | Lighthouse performance and accessibility | ≥ 95 |
 
-Measured with Lighthouse 13.9.1 on a simulated phone in the Firebase emulator (2026-12-29):
-accessibility 100 on all pages tried, performance 100 on the landing page, About and My flights. The
-result page reaches 78–86, held back by preparing and drawing the map; to be measured again on the
-real hosting, as the emulator has no HTTP/2.
+Measured with Lighthouse 13.9.1 on a simulated phone, on a preview address of the real hosting
+(2026-12-29): performance 100 on the landing page and My flights, but only 87–90 on the result page,
+where the result shows after 1.6–2.3 s and drawing the map then keeps the phone busy. Accessibility
+is 100 on all of them, and on About in the emulator.
 
 ## Information architecture
 
@@ -209,13 +209,27 @@ result. Link format and versioning: [architecture.md](architecture.md), "Shareab
   articles and discussions.
 - **Older methodology:** a calm notice, not a warning: "Calculated with methodology 2026.1. With
   the current version 2026.3: 640 kg (−3%). Show current."
-- **Previews** in chat apps and social networks: the title and one picture for all pages
-  (`web/public/preview.png`, 1200 × 630 px, made with `web/src/previewPicture.ts`). The
-  page with a trip has a title for whoever gets the link and no `og:url`, as a network would then
-  share it without the trip.
+- **Previews** in chat apps and social networks: title and description of the page, and one picture
+  for all pages (`web/public/preview.png`, 1200 × 630 px, made with `web/src/previewPicture.ts`). The
+  page with a trip has a title and a description for whoever gets the link, and no `og:url`, as a
+  network would then share it without the trip.
 - **Later, previews with the route and the number** (wanted, 2026-12-29). Networks read only the HTML
   they get from the server, so this needs the backend of [architecture.md](architecture.md),
   section 8.
+
+## Being found
+
+- **Titles for search results** (`pageTitle`) say what a page is about, in words people search for;
+  the headings on the pages stay short. Each page has its own description, mostly its lead.
+- **One main address per page** (`rel="canonical"`), except for the page with a trip: a network could
+  then share it without the trip.
+- `sitemap.xml` lists every page in every language, `robots.txt` lets every robot in, also those of AI
+  services. The start address gives machines the name of the site, and the start pages describe the
+  calculator (`StructuredData.astro`).
+- **Left out:** keywords, which Google does not use, and `llms.txt`, which it ignores (read
+  2026-12-29).
+- **Later:** pages for well-known routes, each with content of its own, and Google Search Console,
+  which needs no code on the pages.
 
 ## Levers ("What changes this")
 
@@ -419,4 +433,4 @@ offset-seller sponsor would undermine trust in every number on the site.
 | D4 | High-estimate label for non-CO2 3.0 | **Decided: "High"** as the short switch label; the full wording sits behind its "?" |
 | D5 | Logo, typeface and exact colour tokens | **Decided** (2026-12-29): "Above the clouds" with Hanken Grotesk, see "Visual tone"; the logo stays |
 | D6 | Page structure for the calculator | **Decided: B** (after the prototype, 2026-11-14). Landing with intro + From → To + CTA, leading to a separate planner page with result, map and levers. The user is not overwhelmed at the start; the landing stays fast, without map code (since 2026-12-29 with a drawn globe); the planner page is the share target. |
-| D7 | What "No tracking" promises | **Decided** (2026-11-14): no analytics, no cookies, no third-party requests (fonts and map data self-hosted); only the hosting provider's request logs, described on the Privacy page with their retention. **Agreed** (2026-12-29): for basic statistics, only counters of views per page and language made from these logs, without storing the logs; the Privacy page says so before they start |
+| D7 | What "No tracking" promises | **Decided** (2026-11-14): no analytics, no cookies, no third-party requests (fonts and map data self-hosted); only the hosting provider's request logs, described on the Privacy page with their retention. **Agreed** (2026-12-29): for basic statistics, only counters of views per page and language made from these logs, without storing the logs; the Privacy page says so before they start. **Postponed** (2026-12-29) until the backend, as they need a billing account; the site starts without them |

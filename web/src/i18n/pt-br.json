@@ -1,6 +1,8 @@
 {
   "site.name": "Routeprint",
-  "site.description": "Quanto um voo aquece o clima, com a fonte de cada número.",
+  "site.description": "Quanto um voo aquece o clima, com a fonte ou o motivo de cada número.",
+  "home.pageTitle": "Calculadora da pegada de carbono de voos",
+  "planner.pageTitle": "O impacto climático do seu voo",
   "theme.toDark": "Mudar para o tema escuro",
   "theme.toLight": "Mudar para o tema claro",
   "language.title": "Idioma",

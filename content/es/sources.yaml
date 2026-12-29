@@ -1,5 +1,7 @@
 # Texts of the Sources page: use and license of each entry in sources/bibliography.json.
 title: Fuentes
+pageTitle: Fuentes del cálculo de la huella de un vuelo
+description: Las publicaciones y los conjuntos de datos detrás de los valores de nuestro cálculo, y nuestras propias decisiones, explicadas.
 lead: >-
   Cada valor de nuestro cálculo procede de una de estas publicaciones o conjuntos de datos, o es una
   decisión que explicamos. Aquí figuran también las fuentes del mapa, de los nombres de lugares

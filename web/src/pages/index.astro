@@ -1,6 +1,7 @@
 ---
 import Alternates from '../components/Alternates.astro';
 import SocialTags from '../components/SocialTags.astro';
+import StructuredData from '../components/StructuredData.astro';
 import { useTranslations } from '../i18n';
 import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales';
 import { allowScript } from '../inlineScript';
@@ -33,7 +34,9 @@ location.replace(wanted.map(linkFor).find(Boolean) ?? links[0]);`);
     <script is:inline set:html={themeScript}></script>
     <title>{t('site.name')}</title>
     <meta name="description" content={t('site.description')}>
-    <SocialTags title={t('site.name')} path="/" />
+    <SocialTags title={t('site.name')} description={t('site.description')} path="/" />
+    {/* Search engines take the name of the site only from this page. */}
+    <StructuredData data={{ '@type': 'WebSite', name: t('site.name'), url: new URL('/', Astro.site).href }} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <Alternates page="" />
     <noscript><meta http-equiv="refresh" content={`0; url=/${DEFAULT_LOCALE}`}></noscript>

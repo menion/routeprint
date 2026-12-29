@@ -1,5 +1,6 @@
 ---
 title: Como funciona
+pageTitle: Como é calculada a pegada de carbono de um voo
 lead: O Routeprint estima quanto combustível o seu voo queima, calcula a parte que cabe a você e soma os efeitos disso sobre o clima.
 ---
 

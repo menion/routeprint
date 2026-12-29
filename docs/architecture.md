@@ -251,8 +251,8 @@ independent check, shown to users and enforced in CI.
   scripts and styles. A script written into a page (`is:inline`) needs `allowScript`. The other
   headers and the caching are in `firebase.json`.
 - Addresses have no slash at the end; the hosting redirects those that do.
-- To check on the preview address before the first deploy: which caching rule wins under `/_astro`,
-  and that an error page there is not kept for a year (the emulator ignores the rule for `404.html`).
+- Checked on a preview address (2026-12-29): files under `/_astro` are kept for a year, but the
+  error page for a missing one is not. The local emulator ignores that rule for `404.html`.
 - The domain `routeprint.org` is registered (2026-12-29); every shared picture and every preview of a
   link names it. Its DNS records have to point straight to Firebase: a proxy of another company would see
   each request, and the Privacy page names only Google.
@@ -380,11 +380,12 @@ Hosting on Google Cloud:
 - **Cloud Run** runs the Astro Node adapter for the few server routes and the API; Firebase
   Hosting rewrites `/api/**` and the account pages to it. Scales to zero, so it costs nothing
   while unused.
-- **Counters of views** (design.md D7) are log-based metrics of Cloud Logging. The filter that
-  excludes the request logs from storage comes first, and only then the link between Hosting and
-  Cloud Logging: otherwise Google stores each request with IP address and trip for 30 days, and the
-  Privacy page is untrue. The counters get only the path without its query, and the language.
-  Only addresses of existing pages count, or whatever someone types would become a counter.
+- **Counters of views** (design.md D7), later: log-based metrics of Cloud Logging. They need a billing
+  account, are free at our size (150 MiB a month), and keep their numbers for only 6 weeks. The
+  filter that excludes the request logs from storage comes first, and only then the link between
+  Hosting and Cloud Logging: otherwise Google stores each request with IP address and trip for 30
+  days. The counters get only the path without its query, and the language. Only addresses of
+  existing pages count, or whatever someone types would become a counter.
 - Firestore and Firebase Auth are pay-per-use with free tiers; no always-on database instance.
 
 Rule for v1 so the growth path stays cheap: keep the engine pure, keep reference data in static

@@ -4,20 +4,23 @@ import { LOCALES } from '../i18n/locales';
 
 interface Props {
   title: string;
-  /** Not for a trip: networks would share this address, without the trip. */
+  description: string;
+  /** The main address of the page. Not for a trip: networks would share it, without the trip. */
   path?: string | undefined;
 }
 
-const { title, path } = Astro.props;
+const { title, description, path } = Astro.props;
 const { locale, t } = useTranslations(Astro.currentLocale);
+const url = path && new URL(path, Astro.site).href;
 ---
-<!-- For links in chats and social networks. -->
+<!-- The canonical address is for search engines, the rest for links in chats and social networks. -->
+{url && <link rel="canonical" href={url}>}
 <meta property="og:site_name" content={t('site.name')}>
 <meta property="og:type" content="website">
 <meta property="og:locale" content={LOCALES[locale]!.social}>
-{path && <meta property="og:url" content={new URL(path, Astro.site).href}>}
+{url && <meta property="og:url" content={url}>}
 <meta property="og:title" content={title}>
-<meta property="og:description" content={t('site.description')}>
+<meta property="og:description" content={description}>
 <meta property="og:image" content={new URL('/preview.png', Astro.site).href}>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

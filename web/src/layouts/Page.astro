@@ -16,14 +16,22 @@ import { DATA_VERSION, METHODOLOGY_VERSION } from '../versions';
 
 interface Props {
   title: string;
+  /** For search results and the browser, where "How it works" says too little. */
+  pageTitle?: string;
+  /** For search results; else that of the site. */
+  description?: string;
   /** For pages with a globe. */
   hasTallSky?: boolean;
-  /** For a page with a trip in its address: the title of a link to it, for whoever gets the link. */
+  /**
+   * For a page with a trip in its address: the title of a link to it, for whoever gets the link. The
+   * link then has the description of the site.
+   */
   sharedTitle?: string;
 }
 
-const { title, hasTallSky = false, sharedTitle } = Astro.props;
+const { title, pageTitle = title, hasTallSky = false, sharedTitle } = Astro.props;
 const { locale, t } = useTranslations(Astro.currentLocale);
+const { description = t('site.description') } = Astro.props;
 /** Only Czech has letters outside the first part of the font on every page. */
 const fonts = locale === 'cs' ? [latinFont, latinExtFont] : [latinFont];
 const path = Astro.url.pathname.replace(/\/$/, '');
@@ -40,9 +48,13 @@ const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as 
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{title} – {t('site.name')}</title>
-    <meta name="description" content={t('site.description')}>
-    <SocialTags title={sharedTitle ?? title} path={sharedTitle ? undefined : pathIn(locale)} />
+    <title>{pageTitle} – {t('site.name')}</title>
+    <meta name="description" content={description}>
+    <SocialTags
+      title={sharedTitle ?? title}
+      description={sharedTitle ? t('site.description') : description}
+      path={sharedTitle ? undefined : pathIn(locale)}
+    />
     {fonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <Alternates page={page} />

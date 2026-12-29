@@ -1,5 +1,6 @@
 ---
 title: Comment ça marche
+pageTitle: Comment est calculée l’empreinte carbone d’un vol
 lead: Routeprint estime la quantité de carburant que brûle votre vol, calcule la part qui vous revient et additionne ses effets sur le climat.
 ---
 

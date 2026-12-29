@@ -9,6 +9,8 @@ export const getStaticPaths = localePaths;
 
 interface SourcesText {
   title: string;
+  pageTitle: string;
+  description: string;
   lead: string;
   groups: {
     title: string;
@@ -19,7 +21,7 @@ interface SourcesText {
 }
 
 const { locale, t } = useTranslations(Astro.currentLocale);
-const { title, lead, groups } = parse(readSources(locale)) as SourcesText;
+const { title, pageTitle, description, lead, groups } = parse(readSources(locale)) as SourcesText;
 const list = new Intl.ListFormat(locale);
 const licenseNames = new RegExp(`(${Object.keys(LICENSES).join('|')})`, 'g');
 /** The license as HTML, with links. */
@@ -34,7 +36,7 @@ function authorsOf({ author }: ReturnType<typeof findSource>): string {
   return names.length > 3 ? t('sources.andOthers', { name: names[0]! }) : list.format(names);
 }
 ---
-<Article title={title} lead={lead}>
+<Article title={title} pageTitle={pageTitle} lead={lead} description={description}>
   {groups.map((group) => (
     <section id={group.id}>
       <h2>{group.title}</h2>

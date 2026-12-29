@@ -158,7 +158,7 @@ export default function Planner({ locale }: { locale: string }) {
   const isResult = hasTrip && isValid;
 
   useEffect(() => {
-    document.title = `${isResult ? route : t('planner.title')} – ${t('site.name')}`;
+    document.title = `${isResult ? route : t('planner.pageTitle')} – ${t('site.name')}`;
   }, [isResult, route]);
 
   if (!isKnownVersion) {

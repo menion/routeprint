@@ -1,5 +1,7 @@
 # Texts of the Sources page: use and license of each entry in sources/bibliography.json.
 title: Zdroje
+pageTitle: Zdroje pro výpočet uhlíkové stopy letu
+description: Publikace a datové sady, ze kterých pocházejí hodnoty v našem výpočtu, a naše vlastní rozhodnutí s vysvětlením.
 lead: >-
   Každá hodnota v našem výpočtu pochází z některé z těchto publikací nebo datových sad, nebo je to
   rozhodnutí, které vysvětlujeme. Jsou tu uvedené i zdroje mapy, názvů míst a čísel na

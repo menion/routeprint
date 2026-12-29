@@ -74,6 +74,6 @@ const html = (await compiledContent()).replace(/\{([\w.]+)\}/g, (_, name: string
   return values[name];
 });
 ---
-<Article title={frontmatter.title} lead={frontmatter.lead}>
+<Article title={frontmatter.title} pageTitle={frontmatter.pageTitle} lead={frontmatter.lead}>
   <Fragment set:html={html} />
 </Article>
