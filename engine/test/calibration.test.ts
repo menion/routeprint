@@ -32,7 +32,7 @@ function median(values: number[]): number {
 }
 
 // A regression guard on the present agreement, not an accuracy claim. The default aircraft bands
-// were chosen by comparison with TIM; seats, cargo share, load factor and fuel were not.
+// were chosen by comparison with TIM, and the load factor is its default; seats and fuel are not.
 describe('comparison with Google TIM 2.0.0', () => {
   const compared = tim.typical.filter((t) => !t.excluded && !t.medium);
   const medium = tim.typical.filter((t) => t.medium);

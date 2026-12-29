@@ -18,8 +18,8 @@ function atGreatCircleKm(km: number): [string, number, number] {
   return [aircraft, economy!.perPassenger.total, business!.perPassenger.total];
 }
 
-// Exact outputs of methodology 2026.1 on the shipped tables. A change here changes published
-// results: it needs a new methodology or data version once 2026.1 is released.
+// Exact outputs of methodology 2026.1 on the shipped tables. It is published: a change here changes
+// published results, so it needs a new methodology or data version.
 describe('golden outputs, methodology 2026.1', () => {
   it.each([
     ['PRG', 'FRA', 'economy', undefined, 83.374],
