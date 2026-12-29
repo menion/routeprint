@@ -46,6 +46,7 @@ Routeprint ist ein persönliches Projekt von Menion und entsteht öffentlich [au
 - Der Code darf unter der [Apache License 2.0](https://github.com/menion/routeprint/blob/main/LICENSE) frei verwendet werden.
 - Unsere Texte dürfen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) frei verwendet werden, wenn Sie Routeprint als Quelle nennen.
 - Daten von anderen behalten ihre eigene Lizenz, die unter [Quellen](/de/sources) angegeben ist.
+- Die Schrift ist Hanken Grotesk mit der [SIL Open Font License](/hanken-grotesk-license.txt).
 
 ## Fehler gefunden?
 

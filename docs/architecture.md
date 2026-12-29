@@ -249,7 +249,7 @@ independent check, shown to users and enforced in CI.
 - State in the URL: every result is a shareable, reproducible link (see "Shareable links" below).
 - Map: an SVG drawn with d3-geo from Natural Earth outlines (`web/src/map/world.json`, built by
   `data-pipeline/map/`), 79 KB gzip in one file (A8). It is not part of a data version, because it
-  does not affect a result. Flights are great-circle arcs.
+  does not affect a result. The line on the ground is the great circle; the raised arc is a drawing.
 - The explain view is generated from the engine trace, so it can never drift from the calculation.
 
 #### Shareable links

@@ -81,114 +81,35 @@ export default function Result({
   }, []);
 
   return (
-    <div class="rp-columns">
-      <section class="rp-card rp-result" aria-label={t('result.title')}>
-        <h1 id="result-title" tabIndex={-1}>{headline}</h1>
-        <div class="rp-with-help">
-          <p class="rp-number" aria-live="polite">
-            <strong>{mass}</strong> {t(trip.isReturn ? 'result.perPassengerReturn' : 'result.perPassenger')}
-          </p>
-          <Help id="help-number" label={t('help.number')}>
-            <p>{t('help.numberText')}</p>
-            <p>{t('help.co2e')}</p>
-            {trip.passengers > 1 && <p>{t('help.all')}</p>}
-            <SourceLinks locale={locale} ids={['routeprint-methodology']} />
-          </Help>
-        </div>
-        <p class="rp-hint">{t('result.co2e')}</p>
-        <div class="rp-with-help">
-          <p class="rp-range">
-            {t('result.range', { range: formatMassRange(range.low, range.high, locale) })}
-          </p>
-          <Help id="help-range" label={t('help.range')}>
-            <p>{t('help.rangeText')}</p>
-            <SourceLinks locale={locale} ids={methodology.nonCo2.alternatives.map(({ source }) => source)} />
-          </Help>
-        </div>
-        {trip.passengers > 1 && (
-          <p>{t('result.all', { count: String(trip.passengers), mass: formatMass(result.trip.total, locale) })}</p>
-        )}
-
-        <BudgetYear locale={locale} year={yearlyBudget.year} days={days} label={headline} />
-        <div class="rp-with-help">
-          {t('result.budget', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}
-          <Help id="help-budget" label={t('help.budget')}>
-            <p>{t('help.budgetText', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}</p>
-            <p>{t('help.budgetDate')}</p>
-            <SourceLinks locale={locale} ids={[yearlyBudget.source]} />
-          </Help>
-        </div>
-
-        <div class="rp-field">
-          <div class="rp-label rp-with-help">
-            <span id="non-co2">{t('result.nonCo2')}</span>
-            <Help id="help-non-co2" label={t('help.nonCo2')}>
-              <p>{t('help.nonCo2Text')}</p>
-              <p>{t('help.nonCo2Values', {
-                recommended: formatNumber(values.recommended, locale), high: formatNumber(values.high, locale),
-              })}</p>
-              <SourceLinks locale={locale} ids={[methodology.nonCo2.source, ...methodology.nonCo2.alternatives.map(({ source }) => source)]} />
+    <>
+      <section id="result" class="rp-answer" aria-label={t('result.title')} tabIndex={-1}>
+        <div class="rp-answer-text">
+          <div class="rp-with-help">
+            <p class="rp-number" aria-live="polite">
+              <strong>{mass}</strong> {t(trip.isReturn ? 'result.perPassengerReturn' : 'result.perPassenger')}
+            </p>
+            <Help id="help-number" label={t('help.number')}>
+              <p>{t('help.numberText')}</p>
+              <p>{t('help.co2e')}</p>
+              {trip.passengers > 1 && <p>{t('help.all')}</p>}
+              <SourceLinks locale={locale} ids={['routeprint-methodology']} />
             </Help>
           </div>
-          <div class="rp-seg" role="group" aria-labelledby="non-co2">
-            {(['low', 'recommended', 'high'] as const).map((id) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={current === values[id]}
-                onClick={() => onNonCo2(id === 'recommended' ? undefined : values[id])}
-              >
-                {t(`nonCo2.${id}`)}
-              </button>
-            ))}
+          {trip.passengers > 1 && (
+            <p class="rp-group">{t('result.all', { count: String(trip.passengers), mass: formatMass(result.trip.total, locale) })}</p>
+          )}
+          <h1>{headline}</h1>
+          <p class="rp-hint">{t('result.co2e')}</p>
+          <div class="rp-with-help">
+            <p class="rp-range">
+              {t('result.range', { range: formatMassRange(range.low, range.high, locale) })}
+            </p>
+            <Help id="help-range" label={t('help.range')}>
+              <p>{t('help.rangeText')}</p>
+              <SourceLinks locale={locale} ids={methodology.nonCo2.alternatives.map(({ source }) => source)} />
+            </Help>
           </div>
         </div>
-
-        <div class="rp-label rp-with-help">
-          {t('result.parts')}
-          <Help id="help-parts" label={t('help.parts')}>
-            <p>{t('help.partsText')}</p>
-            <SourceLinks locale={locale} ids={[methodology.fuelCo2.source, methodology.fuelWtt.source, methodology.nonCo2.source]} />
-          </Help>
-        </div>
-        <div class="rp-bar" aria-hidden="true">
-          {parts.map(({ id, value }) => (
-            <div key={id} class={`rp-part-${id}`} style={{ width: `${value / perPassenger.total * 100}%` }} />
-          ))}
-        </div>
-        <ul class="rp-legend">
-          {parts.map(({ id, value }) => (
-            <li key={id}><i class={`rp-part-${id}`} />{t(`part.${id}`)} <b>{formatMass(value, locale)}</b></li>
-          ))}
-          <li class="rp-with-help">
-            <span><i />{t('part.lifeCycle')}</span>
-            <Help id="help-life-cycle" label={t('help.lifeCycle')}><p>{t('help.lifeCycleText')}</p></Help>
-          </li>
-        </ul>
-        {notes.map((note) => <p key={note} class="rp-hint">{note}</p>)}
-
-        <div class="rp-actions">
-          <Share locale={locale} link={linkTo(trip)} />
-          <AddFlight key={`${legsText(trip)} ${trip.cabin}`} locale={locale} trip={trip} />
-        </div>
-        <details id="explain" class="rp-explain" open={isExplained}>
-          <summary>{t('result.explain')}</summary>
-          <Calculation locale={locale} trip={trip} result={result} />
-        </details>
-      </section>
-      <div class="rp-side">
-        {!isEditing && (
-          <Levers
-            locale={locale}
-            trip={trip}
-            nonCo2={nonCo2}
-            result={result}
-            data={data}
-            placeOf={placeOf}
-            linkTo={linkTo}
-            onTry={onTry}
-          />
-        )}
         <RouteMap
           locale={locale}
           codes={trip.airports}
@@ -197,14 +118,99 @@ export default function Result({
           caption={t(trip.isReturn ? 'map.captionReturn' : 'map.caption', { distance })}
           sources={trace.find(({ id }) => id === 'greatCircle')!.sources}
         />
-        <Comparisons
-          locale={locale}
-          kind={kind}
-          kg={perPassenger.total}
-          passengers={trip.passengers}
-          data={data}
-        />
+      </section>
+      <div class="rp-columns">
+        <section class="rp-card rp-result" aria-labelledby="details-title">
+          <h2 id="details-title" class="rp-sr">{t('result.details')}</h2>
+          <BudgetYear locale={locale} year={yearlyBudget.year} days={days} label={headline} />
+          <div class="rp-with-help">
+            {t('result.budget', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}
+            <Help id="help-budget" label={t('help.budget')}>
+              <p>{t('help.budgetText', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}</p>
+              <p>{t('help.budgetDate')}</p>
+              <SourceLinks locale={locale} ids={[yearlyBudget.source]} />
+            </Help>
+          </div>
+
+          <div class="rp-field">
+            <div class="rp-label rp-with-help">
+              <span id="non-co2">{t('result.nonCo2')}</span>
+              <Help id="help-non-co2" label={t('help.nonCo2')}>
+                <p>{t('help.nonCo2Text')}</p>
+                <p>{t('help.nonCo2Values', {
+                  recommended: formatNumber(values.recommended, locale), high: formatNumber(values.high, locale),
+                })}</p>
+                <SourceLinks locale={locale} ids={[methodology.nonCo2.source, ...methodology.nonCo2.alternatives.map(({ source }) => source)]} />
+              </Help>
+            </div>
+            <div class="rp-seg" role="group" aria-labelledby="non-co2">
+              {(['low', 'recommended', 'high'] as const).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={current === values[id]}
+                  onClick={() => onNonCo2(id === 'recommended' ? undefined : values[id])}
+                >
+                  {t(`nonCo2.${id}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="rp-label rp-with-help">
+            {t('result.parts')}
+            <Help id="help-parts" label={t('help.parts')}>
+              <p>{t('help.partsText')}</p>
+              <SourceLinks locale={locale} ids={[methodology.fuelCo2.source, methodology.fuelWtt.source, methodology.nonCo2.source]} />
+            </Help>
+          </div>
+          <div class="rp-bar" aria-hidden="true">
+            {parts.map(({ id, value }) => (
+              <div key={id} class={`rp-part-${id}`} style={{ width: `${value / perPassenger.total * 100}%` }} />
+            ))}
+          </div>
+          <ul class="rp-legend">
+            {parts.map(({ id, value }) => (
+              <li key={id}><i class={`rp-part-${id}`} />{t(`part.${id}`)} <b>{formatMass(value, locale)}</b></li>
+            ))}
+            <li class="rp-with-help">
+              <span><i />{t('part.lifeCycle')}</span>
+              <Help id="help-life-cycle" label={t('help.lifeCycle')}><p>{t('help.lifeCycleText')}</p></Help>
+            </li>
+          </ul>
+          {notes.map((note) => <p key={note} class="rp-hint">{note}</p>)}
+
+          <div class="rp-actions">
+            <Share locale={locale} link={linkTo(trip)} />
+            <AddFlight key={`${legsText(trip)} ${trip.cabin}`} locale={locale} trip={trip} />
+          </div>
+          <details id="explain" class="rp-explain" open={isExplained}>
+            <summary>{t('result.explain')}</summary>
+            <Calculation locale={locale} trip={trip} result={result} />
+          </details>
+        </section>
+        <div class="rp-side">
+          {!isEditing && (
+            <Levers
+              locale={locale}
+              trip={trip}
+              nonCo2={nonCo2}
+              result={result}
+              data={data}
+              placeOf={placeOf}
+              linkTo={linkTo}
+              onTry={onTry}
+            />
+          )}
+          <Comparisons
+            locale={locale}
+            kind={kind}
+            kg={perPassenger.total}
+            passengers={trip.passengers}
+            data={data}
+          />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

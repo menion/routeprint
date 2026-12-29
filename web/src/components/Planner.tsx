@@ -46,10 +46,10 @@ export default function Planner({ locale }: { locale: string }) {
   // The first result and a retry replace the focused control too, but only once the data is there.
   const isFocusLost = useRef(false);
   useLayoutEffect(() => {
-    const title = document.getElementById('result-title');
-    if (isFocusLost.current && title) {
+    const result = document.getElementById('result');
+    if (isFocusLost.current && result) {
       if (document.activeElement === document.body) {
-        title.focus();
+        result.focus();
       }
       isFocusLost.current = false;
     }
@@ -130,7 +130,7 @@ export default function Planner({ locale }: { locale: string }) {
   function tryLever(trip: TripInput): void {
     show(linkTo(trip, link!.nonCo2), true);
     // The chosen change is no longer in the list, and the new result may be out of sight.
-    document.getElementById('result-title')?.focus();
+    document.getElementById('result')?.focus();
   }
 
   // Pins the versions and tidies up a link typed by hand.

@@ -45,7 +45,7 @@ groups:
           CO₂ from burning fuel and emissions from producing it, the share of occupied seats, and the
           figures we compare our results with.
         license: CC BY 4.0 for the documentation, CC BY-SA 4.0 for the figures
-      uk-desnz-2025:
+      uk-desnz-2026:
         use: >-
           The central value for high-altitude effects, and the emissions of an average car on UK
           roads, including those from producing its fuel (unknown fuel, sheets "Passenger vehicles" and
@@ -112,7 +112,7 @@ groups:
     sources:
       natural-earth:
         use: >-
-          Coastlines, large lakes and borders on the map of a route. Borders that are disputed or not generally
+          Coastlines, large lakes and borders on the globe of a route, and the land on the start page. Borders that are disputed or not generally
           recognized are dashed. Which ones they are follows the international (ISO) view of Natural Earth, with a few
           lines from its data on disputed areas. The map does not affect the calculation.
         license: Public domain

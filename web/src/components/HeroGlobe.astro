@@ -1,0 +1,33 @@
+---
+import { drawRoute, HEIGHT, prepare, WIDTH } from '../map/draw';
+import world from '../map/world.json';
+import { useTranslations } from '../i18n';
+import Globe from './Globe';
+
+const { t } = useTranslations(Astro.currentLocale);
+/** Prague to New York, as in the examples on the other pages. */
+const airports = [{ lat: 50.1, lon: 14.26 }, { lat: 40.64, lon: -73.78 }];
+const outlines = prepare({ ...world, lakes: [], borders: [], disputed: [] });
+// Islands of less than a point or two would only make the page larger.
+const land = outlines.land.filter(({ radius }) => radius > 0.008);
+const drawing = drawRoute({ ...outlines, land }, airports, 0);
+// Without decimals many points of a coast fall on the one before.
+const thinned = { ...drawing, land: drawing.land.replace(/(L-?\d+,-?\d+)(?=\1[LMZ])/g, '') };
+---
+<div class="rp-hero-globe">
+  <Globe drawing={thinned} width={WIDTH} height={HEIGHT} codes={['PRG', 'JFK']} label={t('home.globe')} />
+  <button class="rp-icon-btn rp-pause" type="button" aria-pressed="false" hidden aria-label={t('home.pause')}>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="rp-pause-on" d="M4 2h3v12H4zM9 2h3v12H9z"></path><path class="rp-pause-off" d="M4 2l10 6-10 6z"></path></svg>
+  </button>
+</div>
+
+<script>
+  // Endless motion needs this button, so it starts together with it.
+  const button = document.querySelector<HTMLButtonElement>('.rp-pause')!;
+  button.hidden = false;
+  document.body.classList.add('is-moving');
+  button.addEventListener('click', () => {
+    const isPaused = document.body.classList.toggle('is-paused');
+    button.setAttribute('aria-pressed', String(isPaused));
+  });
+</script>

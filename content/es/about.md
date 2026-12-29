@@ -46,6 +46,7 @@ Routeprint es un proyecto personal de Menion, desarrollado de forma abierta [en 
 - El código se puede usar libremente con la [Apache License 2.0](https://github.com/menion/routeprint/blob/main/LICENSE).
 - Nuestros textos se pueden usar libremente con la licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): indica Routeprint como fuente.
 - Los datos de terceros conservan su propia licencia, indicada en [Fuentes](/es/sources).
+- La tipografía es Hanken Grotesk, con la licencia [SIL Open Font License](/hanken-grotesk-license.txt).
 
 ## ¿Has encontrado un error?
 

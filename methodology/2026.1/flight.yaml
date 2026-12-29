@@ -35,7 +35,8 @@ distanceFactor:
 nonCo2:
   value: 1.7
   unit: multiplier on tank-to-wake CO2
-  source: uk-desnz-2025
+  source: uk-desnz-2026
+  ref: Methodology paper 2026, 2.10 and 8.42
   rationale: Central value of an official national methodology; provisional (A6).
   alternatives:
     - { value: 1.0, label: CO2 only, source: routeprint-methodology }

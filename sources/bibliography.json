@@ -125,10 +125,10 @@
     "URL": "https://doi.org/10.5281/zenodo.8369564"
   },
   {
-    "id": "uk-desnz-2025",
+    "id": "uk-desnz-2026",
     "type": "dataset",
-    "title": "Greenhouse gas reporting: conversion factors 2025",
-    "title-short": "UK Government conversion factors 2025",
+    "title": "Greenhouse gas reporting: conversion factors 2026",
+    "title-short": "UK Government conversion factors 2026",
     "author": [
       {
         "literal": "Department for Energy Security and Net Zero"
@@ -137,11 +137,11 @@
     "issued": {
       "date-parts": [
         [
-          2025
+          2026
         ]
       ]
     },
-    "URL": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025"
+    "URL": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
   },
   {
     "id": "lee-2021",

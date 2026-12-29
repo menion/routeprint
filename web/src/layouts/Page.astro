@@ -1,6 +1,10 @@
 ---
 import Alternates from '../components/Alternates.astro';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import latinFont from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import latinExtFont from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-ext-wght-normal.woff2?url';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
+import Sky from '../components/Sky.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import { useTranslations } from '../i18n';
 import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales';
@@ -9,10 +13,14 @@ import { DATA_VERSION, METHODOLOGY_VERSION } from '../versions';
 
 interface Props {
   title: string;
+  /** For pages with a globe. */
+  hasTallSky?: boolean;
 }
 
-const { title } = Astro.props;
+const { title, hasTallSky = false } = Astro.props;
 const { locale, t } = useTranslations(Astro.currentLocale);
+/** Only Czech has letters outside the first part of the font on every page. */
+const fonts = locale === 'cs' ? [latinFont, latinExtFont] : [latinFont];
 const path = Astro.url.pathname.replace(/\/$/, '');
 /** The same page in another language; the page for wrong addresses exists only once. */
 const isLocalized = path.startsWith(`/${locale}`);
@@ -29,6 +37,7 @@ const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as 
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{title} – {t('site.name')}</title>
     <meta name="description" content={t('site.description')}>
+    {fonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     {isLocalized && <Alternates page={page} />}
     <!-- Before the first paint, so the page does not flash in the other theme. -->
@@ -43,6 +52,7 @@ const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as 
     <slot name="head" />
   </head>
   <body>
+    <Sky isTall={hasTallSky} />
     <a class="rp-skip" href="#content">{t('skip')}</a>
     <header class="rp-header">
       <div class="rp-wrap rp-header-in">

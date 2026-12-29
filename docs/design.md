@@ -3,7 +3,7 @@
 What a person sees and does on Routeprint: get an honest footprint for a trip in seconds, then
 understand where every kilogram comes from and what would change it.
 
-Status: draft, updated 2026-12-28 (Brazilian Portuguese). Owner: Menion.
+Status: draft, updated 2026-12-29 (new look). Owner: Menion.
 Architecture:
 [architecture.md](architecture.md).
 
@@ -47,7 +47,7 @@ emissions", not "non-CO2 ERF multiplier". Technical terms appear from layer 3 on
 6. **Works for everyone.** Mobile first, keyboard and screen-reader accessible (WCAG 2.2 AA),
    readable in light and dark.
 7. **Modern, but fast.** Contemporary look without heavy frameworks or large images. A few small
-   animations are welcome (result number counting up, breakdown bar filling, map arc drawing,
+   animations are welcome (the airplane on the globe, breakdown bar filling, clouds,
    switch transitions) — optional, sparse, and off under `prefers-reduced-motion`. Speed is a
    feature (see "Performance budget").
 8. **Shareable by default.** The URL is the state; any result can be sent and reproduced.
@@ -61,7 +61,7 @@ emissions", not "non-CO2 ERF multiplier". Technical terms appear from layer 3 on
 | JavaScript on the planner page, excluding the map | < 120 KB gzip |
 | Data on the planner's critical path (coordinates, route file, aircraft table) | < 100 KB gzip |
 | Map code and outlines | < 100 KB gzip, loaded after the result is visible |
-| Fonts | System font stack or one subsetted variable font |
+| Fonts | One variable font, loaded in parts by alphabet |
 | Lighthouse performance and accessibility | ≥ 95 |
 
 ## Information architecture
@@ -71,7 +71,7 @@ The calculator is split over two pages (D6): a light landing page and a separate
 
 | Page | Purpose |
 |---|---|
-| Landing | Short intro, the From → To input and three short value points; CTA to the planner. No map, almost no JavaScript |
+| Landing | Short intro, the From → To input and three short value points; CTA to the planner. A globe drawn when the site is built, almost no JavaScript |
 | Planner / result | Result, assumption switch, map, levers — the page shareable links point to |
 | My flights | The visitor's own flights by year, compared with the yearly budget; kept only in the browser |
 | Explain (per result) | Step-by-step derivation generated from the engine trace |
@@ -102,21 +102,25 @@ How much does your flight really warm the climate?
 Trip [One way | Return]   Cabin [Economy ▾]   Passengers [1 ▾]
 ```
 
-Planner page (desktop: two columns; mobile order in brackets):
+Planner page (desktop; mobile order in brackets):
 
 ```
 +---------------------------------------------------------------+
-| Prague (PRG) → New York (JFK)                     [Edit trip] |  summary bar
+| Prague (PRG) → New York (JFK)                     [Edit trip] |  on the sky
 | One way · Economy · Passengers: 1                             |
+| (1) ANSWER                          | (2) GLOBE               |
+| 620 kg                          (?) |        ___---___        |
+| CO₂e per passenger, one way         |      /  .--✈--.  \      |
+| [All passengers together (4)]       |     |             |     |
+| [plain sentence giving meaning, D3] |     |  /       \  |     |
+| Range 0.39–1.0 t …              (?) |     | JFK     PRG |     |
 +-------------------------------------+-------------------------+
-| (1) RESULT, CALCULATION             | (3) MAP                 |
-| [plain sentence giving meaning, D3] |                         |
-| 660 kg CO₂e  per passenger, one way | (2) WHAT CHANGES THIS   |
-| Range 0.42–1.1 t …              (?) | Business   2.6 t +300%  |
-| [CO₂ only | Recommended | High]     | Return     1.3 t +100%  |
-| ████████ ███ ██████  breakdown      | One stop   710 kg +8%   |
-| [Share] [Add to my flights]         |                         |
-| > How is this calculated?           | (4) IN CONTEXT          |
+| (3) DETAILS, CALCULATION            | (4) WHAT CHANGES THIS   |
+| Jan ... Dec  yearly budget          | Business   2.5 t +300%  |
+| [CO₂ only | Recommended | High]     | Return     1.2 t +100%  |
+| ████████ ███ ██████  breakdown      +-------------------------+
+| [Share] [Add to my flights]         | (5) IN CONTEXT          |
+| > How is this calculated?           |                         |
 +-------------------------------------+-------------------------+
 ```
 
@@ -128,9 +132,8 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
   hidden.
 - Planner: the trip collapses into a one-line summary bar with "Edit trip"; the result is the
   first thing visible, also on mobile.
-- Mobile order on the planner: result with the collapsed calculation → what changes this → map → in
-  context. On desktop the map is above the levers; the Tab key follows that only where the browser
-  supports `reading-flow`, elsewhere it keeps the mobile order (accepted, the cards are independent).
+- Mobile order on the planner: answer → globe → details with the collapsed calculation → what changes
+  this → in context, the same as in the page, so the Tab key follows it.
 - "+ Add stop" adds a Stop field between From and To; the stop shows on the map and in the
   calculation, and "Direct flight" appears as a lever.
 - Airport input accepts city names, airport names and IATA codes, with fuzzy matching and
@@ -150,7 +153,7 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
 | Element | Rule |
 |---|---|
 | Headline | One plain sentence comparing the number with the yearly 1.5 °C personal budget (D3); above 100 % it says how many yearly budgets the trip takes |
-| Number | Right below the headline: default methodology, two significant figures, unit and per-passenger scope always stated; a line below it says what CO₂e means |
+| Number | The largest thing on the page, above the headline: default methodology, two significant figures, unit and per-passenger scope always stated; a line below it says what CO₂e means |
 | Year calendar | Twelve months, filled up to the day in the headline; full when the trip takes a whole yearly budget or more |
 | Range | Low–high from the switchable assumptions, shown next to the number, never hidden |
 | Assumption switch | Three short labels — "CO₂ only · Recommended · High" — the full explanation behind each "?" |
@@ -253,7 +256,7 @@ one way, 660 kg:
 |---|---|---|---|---|
 | Meaning line and first bar | Yearly personal budget compatible with 1.5 °C, 2030 | 1.7 t CO2e per person (1.1 t 2035, 0.3 t 2050); lifestyle (household consumption) footprint, all Kyoto gases | Hot or Cool Institute, "A Climate for Sufficiency: 1.5-Degree Lifestyles Report (2025 Update)", Fig. ES3 and p. 29; replaces the 2021 targets (2.5 t in 2030). Figures cited with attribution, charts not reused (no open licence) | "This flight uses your climate budget until May 22." (39 %) |
 | Bar | Average person worldwide, per year | 6.6 t CO2e (all greenhouse gases, excluding land use, AR5 GWP-100) | EDGAR (EU JRC) 2025 report, 2024 data (the 2026 report gives the same value for 2025); CC BY 4.0 | 10 % |
-| Distance in words | Driving alone in an average car | 0.21 kg CO2e per km (0.167 fuel burned + 0.044 fuel production, per vehicle-km) | UK Government GHG conversion factors 2025, average car, unknown fuel; Open Government Licence v3.0 | about 3,100 km |
+| Distance in words | Driving alone in an average car | 0.21 kg CO2e per km (0.166 fuel burned + 0.044 fuel production, per vehicle-km) | UK Government GHG conversion factors 2026, average car, unknown fuel; Open Government Licence v3.0 | about 3,100 km |
 | Later | Average person in the visitor's country (from the page locale, never from IP) | per country | EDGAR | — |
 
 - The "?" of the bars states the scope of each honestly: country averages count emissions where they occur and
@@ -265,35 +268,41 @@ one way, 660 kg:
 
 ## Map
 
-- A drawn map without zoom: coastlines, large lakes and borders from Natural Earth, calm and low-contrast so the
-  route is the focus (architecture A8). A map people can move and zoom comes with the trip planner.
-- Centered on the route, the airports as codes. A short flight does not fill the map, so that there
-  is something around it to recognize; on the longest routes the edge of the globe is in view.
-- Flights as great-circle arcs, drawn in once; the caption gives the shortest distance and says that
-  aircraft usually fly a little farther, rather than showing a fake track.
+- A drawn globe without zoom: coastlines, large lakes and borders from Natural Earth (architecture
+  A8). A map people can move and zoom comes with the trip planner.
+- We look at the globe from the south of the route, so that the horizon and the sky are behind it.
+  A shorter flight comes closer, and the picture is then in the window of an airplane. A route that does not fit on one side of the globe is on a flat map in the same colors.
+- The raised curve is a drawing, the shadow below it is the shortest way. The caption gives the
+  shortest distance and says that aircraft usually fly a little farther.
 - Recognized borders are solid lines, disputed ones dashed. Which are which follows the ISO view of
   Natural Earth, plus four borders from its file of disputed areas (`data-pipeline/map/`).
-- Map is supporting, not required: the result is fully usable without it (and for screen readers).
+- The globe is supporting, not required: the result is fully usable without it (and for screen
+  readers). The one on the landing page is drawn when the site is built and needs no code to load.
 
 ## Visual tone
 
-- Calm, factual, editorial. Closer to a good data-journalism piece than to a campaign site.
-- No red-alarm colours for results; use one blue scale for magnitude and reserve other colours for
-  categories in the breakdown.
-- Numbers in tabular figures; conservative, compact spacing — information-dense but uncluttered;
-  one typeface family with a clear numeric style.
-- Charts colour-blind safe and readable in both themes.
+"Above the clouds" (2026-12-29, chosen from three directions; replaces the calm navy look):
 
-### Colour direction
+- **A bright sky** on top of every page, tall on the landing page and the planner, at night in the
+  dark theme, with stars. White cards with large round corners lie on it.
+- **One picture per page:** the globe with the flight. The number of a result is the largest thing
+  on its page.
+- **Facts stay factual:** no red-alarm colors and no guilt; coral marks the flight and the
+  high-altitude effects only. Charts are safe for color-blind readers and work in both themes.
+- **Typeface:** Hanken Grotesk (SIL Open Font License 1.1), served from our own site (D7).
+- **Contrast first:** text meets WCAG AA (4.5:1) on the sky as well as on the cards. The exact
+  colors are the tokens in `web/src/styles/global.css`.
 
-- **Blue-led, pastel, not too bright.** Soft, slightly desaturated blues (powder, mist, steel) for
-  surfaces and fills; a deeper muted blue for primary actions and links.
-- **Contrast first:** pastels are for backgrounds, cards and chart fills only. Text and interactive
-  elements use darker tones that meet WCAG AA (4.5:1 for body text).
-- **Breakdown categories:** distinguishable within the calm palette — e.g. two blues plus a muted
-  sand or sage — and checked for colour blindness.
-- **Dark theme:** deep desaturated navy background, the same pastels slightly dimmed.
-- Exact tokens come out of the prototype (D5).
+### Motion
+
+| What | Where | How long |
+|---|---|---|
+| The flight is drawn and the airplane follows it | Result | Once, 2.4 s |
+| The airplane flies there and back, the clouds drift | Landing page | Until paused; the button is on the globe |
+| One page fades into the next; back to the landing page, the globe moves into its place | Where the browser supports it | 0.5 s |
+| The number rises | Result | Once, 0.5 s |
+
+All of it is CSS, and none of it runs when the system asks for less motion.
 
 ## Internationalisation (UX side)
 
@@ -379,8 +388,8 @@ offset-seller sponsor would undermine trust in every number on the site.
 |---|---|---|
 | D1 | Default display: one-way or return? | **Decided: one way** as the default; return is one tap away and doubles the trip |
 | D2 | Unit of the number for long trips: kg or t? | kg below 1,000, t above, consistently. Round to two significant figures first, then pick the unit (995 kg → "1 t"). A range uses the unit of its upper end ("420 kg – 1.1 t" becomes "0.42–1.1 t"), written as usual in the language |
-| D3 | Which context reference points? | **Decided** (2026-12-25, see "Context and comparisons"): 1.5 °C personal budget 1.7 t in 2030 (Hot or Cool 2025) for the meaning line; a bar for the global average person (6.6 t, EDGAR), average-car kilometres in words (0.21 kg/km, UK Government 2025); the visitor's country later |
+| D3 | Which context reference points? | **Decided** (2026-12-25, see "Context and comparisons"): 1.5 °C personal budget 1.7 t in 2030 (Hot or Cool 2025) for the meaning line; a bar for the global average person (6.6 t, EDGAR), average-car kilometres in words (0.21 kg/km, UK Government 2026); the visitor's country later |
 | D4 | High-estimate label for non-CO2 3.0 | **Decided: "High"** as the short switch label; the full wording sits behind its "?" |
-| D5 | Logo, typeface and exact colour tokens | Direction set (blue, pastel, calm); finalise after the clickable prototype |
-| D6 | Page structure for the calculator | **Decided: B** (after the prototype, 2026-11-14). Landing with intro + From → To + CTA, leading to a separate planner page with result, map and levers. The user is not overwhelmed at the start; the landing stays fast and map-free; the planner page is the share target. |
-| D7 | What "No tracking" promises | **Decided** (2026-11-14): no analytics, no cookies, no third-party requests (fonts and map data self-hosted); only the hosting provider's request logs, described on the Privacy page with their retention |
+| D5 | Logo, typeface and exact colour tokens | **Decided** (2026-12-29): "Above the clouds" with Hanken Grotesk, see "Visual tone"; the logo stays |
+| D6 | Page structure for the calculator | **Decided: B** (after the prototype, 2026-11-14). Landing with intro + From → To + CTA, leading to a separate planner page with result, map and levers. The user is not overwhelmed at the start; the landing stays fast, without map code (since 2026-12-29 with a drawn globe); the planner page is the share target. |
+| D7 | What "No tracking" promises | **Decided** (2026-11-14): no analytics, no cookies, no third-party requests (fonts and map data self-hosted); only the hosting provider's request logs, described on the Privacy page with their retention. **Agreed** (2026-12-29): for basic statistics, only counters of views per page and language made from these logs, without storing the logs; the Privacy page says so before they start |

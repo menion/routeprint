@@ -8,7 +8,7 @@ interface Locale {
 /** The languages of the site by their code in addresses; English is the reference. */
 export const LOCALES: Record<string, Locale> = {
   en: { name: 'English', isReviewed: true },
-  cs: { name: 'Čeština', isReviewed: false },
+  cs: { name: 'Čeština', isReviewed: true },
   de: { name: 'Deutsch', isReviewed: false },
   es: { name: 'Español', isReviewed: false },
   fr: { name: 'Français', isReviewed: false },

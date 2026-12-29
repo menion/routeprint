@@ -19,12 +19,12 @@ worldAverage:
     the same value for 2025.
 
 averageCar:
-  value: 0.21124
+  value: 0.2099
   unit: kg CO2e per km
-  source: uk-desnz-2025
+  source: uk-desnz-2026
   ref: >-
     Cars (by size), average car, unknown fuel, sheets "Passenger vehicles" and
     "WTT- pass vehs & travel- land"
   rationale: >-
-    0.16725 from driving plus 0.04399 from producing the fuel, for the whole car, the same scope
+    0.16591 from driving plus 0.04399 from producing the fuel, for the whole car, the same scope
     as the flight without high-altitude effects.
