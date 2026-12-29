@@ -87,7 +87,8 @@ row under the name and the two buttons; the Tab key follows that only where the 
 `reading-flow`, elsewhere the buttons come last (accepted).
 The texts of How it works, Sources, About and Privacy are in `content/<locale>/`; values in How it
 works are filled in from the methodology files when the site is built, so they cannot differ from the
-calculation.
+calculation. The two charts on About stand at `{chart.flights}` and `{chart.trips}`: their texts are
+in the message catalogs, their values in `web/src/aboutCharts.ts`.
 
 ## Core flow (v1, flights)
 

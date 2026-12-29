@@ -2,7 +2,8 @@
 title: Sources
 lead: >-
   Every value in our calculation comes from one of these publications or datasets, or is a decision
-  we explain. The sources of the map and of the place names are listed here too.
+  we explain. The sources of the map, of the place names and
+  of the figures on the About page are listed here too.
 # The names of licenses in web/src/sources.ts become links.
 groups:
   - title: Calculation
@@ -80,11 +81,11 @@ groups:
         license: No open license; we cite only the values
       gossling-2024:
         use: >-
-          Emissions of private jets in 2023 and their growth, on the About page. We compared them with the CO₂ of commercial flights from the ICCT, 851 Mt.
+          Emissions of private jets in 2023 and their growth, on the About page. We compared them with the CO₂ of commercial flights from the ICCT, 851 Mt. The study gives 15.6 Mt as a minimum.
         license: CC BY 4.0
       gossling-humpe-2020:
         use: >-
-          How many people fly and who causes most of the emissions, on the About page. An estimate for 2018, with few data for poorer countries.
+          How many people fly and who causes most of the emissions, on the About page. An estimate for 2018, with little data for poorer countries.
         license: CC BY 4.0
   - title: Aircraft seats
     id: aircraft-seats

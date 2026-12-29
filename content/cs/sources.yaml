@@ -2,7 +2,8 @@
 title: Zdroje
 lead: >-
   Každá hodnota v našem výpočtu pochází z některé z těchto publikací nebo datových sad, nebo je to
-  rozhodnutí, které vysvětlujeme. Jsou tu uvedené i zdroje mapy a názvů míst. Názvy zdrojů nepřekládáme.
+  rozhodnutí, které vysvětlujeme. Jsou tu uvedené i zdroje mapy, názvů míst a čísel na
+  stránce O projektu. Názvy zdrojů nepřekládáme.
 # The names of licenses in web/src/sources.ts become links.
 groups:
   - title: Výpočet
@@ -80,7 +81,7 @@ groups:
         license: Bez otevřené licence; uvádíme jen hodnoty
       gossling-2024:
         use: >-
-          Emise soukromých letadel v roce 2023 a jejich růst, na stránce O projektu. Porovnali jsme je s CO₂ komerčních letů podle ICCT, 851 Mt.
+          Emise soukromých letadel v roce 2023 a jejich růst, na stránce O projektu. Porovnali jsme je s CO₂ komerčních letů podle ICCT, 851 Mt. Studie uvádí 15,6 Mt jako minimum.
         license: CC BY 4.0
       gossling-humpe-2020:
         use: >-

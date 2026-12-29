@@ -1,6 +1,7 @@
 ---
 import { EXAMPLE_TRIPS, FLIGHT_SHARES } from '../../aboutCharts';
 import Bars, { referenceRows } from '../../components/Bars';
+import SourceLinks from '../../components/SourceLinks';
 import { readPage } from '../../content';
 import { formatMass, formatPercent } from '../../format';
 import { localePaths, useTranslations } from '../../i18n';
@@ -25,23 +26,26 @@ const trips = [
   ...referenceRows(t, context),
 ].map((row) => ({ ...row, text: formatMass(row.value, locale) }));
 
-const parts = (await compiledContent()).split(/<p>\{chart\.(?:flights|trips)\}<\/p>/);
-if (parts.length !== 3) {
-  throw new Error('about.md needs {chart.flights} and {chart.trips}, each as a paragraph');
+const [why, flightsName, person, tripsName, rest, ...others] = (await compiledContent())
+  .split(/<p>\{chart\.(\w+)\}<\/p>/);
+if (flightsName !== 'flights' || tripsName !== 'trips' || others.length > 0) {
+  throw new Error('about.md needs {chart.flights} and then {chart.trips}, each as a paragraph');
 }
 ---
 <Article title={frontmatter.title} lead={frontmatter.lead}>
-  <Fragment set:html={parts[0]} />
+  <Fragment set:html={why} />
   <figure class="rp-card rp-chart">
     <figcaption>{t('about.flights')}</figcaption>
     <Bars rows={flights} full={1} />
     <p class="rp-hint">{t('about.flightsNote')}</p>
+    <SourceLinks locale={locale} ids={['icct-2026', 'gossling-2024']} />
   </figure>
-  <Fragment set:html={parts[1]} />
+  <Fragment set:html={person} />
   <figure class="rp-card rp-chart">
     <figcaption>{t('about.trips')}</figcaption>
     <Bars rows={trips} />
     <p class="rp-hint">{t('about.tripsNote')}</p>
+    <SourceLinks locale={locale} ids={[context.yearlyBudget.source, context.worldAverage.source]} />
   </figure>
-  <Fragment set:html={parts[2]} />
+  <Fragment set:html={rest} />
 </Article>

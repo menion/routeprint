@@ -2,8 +2,8 @@
 title: Quellen
 lead: >-
   Jeder Wert in unserer Berechnung stammt aus einer dieser Veröffentlichungen, aus einem dieser
-  Datensätze oder ist eine Entscheidung, die wir erklären. Auch die Quellen der Karte und der
-  Ortsnamen stehen hier.
+  Datensätze oder ist eine Entscheidung, die wir erklären. Auch die Quellen der Karte, der
+  Ortsnamen und der Zahlen auf der Seite „Über das Projekt“ stehen hier.
   Die Titel der Quellen sind nicht übersetzt.
 # The names of licenses in web/src/sources.ts become links.
 groups:
@@ -82,7 +82,7 @@ groups:
         license: Keine offene Lizenz; wir nennen nur die Werte
       gossling-2024:
         use: >-
-          Die Emissionen von Privatjets 2023 und ihr Wachstum, auf der Seite „Über das Projekt“. Wir haben sie mit dem CO₂ kommerzieller Flüge laut ICCT verglichen, 851 Mt.
+          Die Emissionen von Privatjets 2023 und ihr Wachstum, auf der Seite „Über das Projekt“. Wir haben sie mit dem CO₂ kommerzieller Flüge laut ICCT verglichen, 851 Mt. Die Studie nennt 15,6 Mt als Mindestwert.
         license: CC BY 4.0
       gossling-humpe-2020:
         use: >-

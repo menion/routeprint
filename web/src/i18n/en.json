@@ -235,7 +235,7 @@
   "about.shortTrip": "Prague to Barcelona and back, economy",
   "about.longTrip": "Prague to New York and back, economy",
   "about.businessTrip": "Prague to New York and back, business",
-  "about.tripsNote": "The trips include high-altitude effects; the climate budget and the world average do not.",
+  "about.tripsNote": "The trips include high-altitude effects; the climate budget and the world average do not. The budget covers what a household consumes, the world average all greenhouse gas emissions without land use.",
   "sources.andOthers": "{name} and others",
   "sources.license": "License: {license}",
   "notFound.title": "Page not found",

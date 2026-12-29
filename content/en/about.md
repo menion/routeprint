@@ -15,7 +15,7 @@ lead: Routeprint shows how much a flight warms the climate, and lets you check e
 
 ### One person's part
 
-- **Few people cause most of it.** The newest worldwide estimate we found is for 2018. About 11% of the world's population took a flight that year, and the most frequent flyers, at most 1% of the population, likely caused more than half of the emissions from passenger flights ([Gössling & Humpe 2020](/en/sources#gossling-humpe-2020)).
+- **Few people cause most of the emissions.** The newest worldwide estimate we found is for 2018. About 11% of the world's population took a flight that year, and the most frequent flyers, at most 1% of the population, likely caused more than half of the emissions from passenger flights ([Gössling & Humpe 2020](/en/sources#gossling-humpe-2020)).
 - **A single trip counts.** Prague to New York and back comes to about [1.2&nbsp;t CO₂e in economy](/en/flight?legs=PRG-JFK,JFK-PRG) and [4.9&nbsp;t in business](/en/flight?legs=PRG-JFK,JFK-PRG&cabin=J), where a seat takes more space. The world average is 6.6&nbsp;t per person for a whole year ([EDGAR 2025](/en/sources#edgar-2025)), and one person's fair share for staying within 1.5&nbsp;°C is 1.7&nbsp;t in 2030 ([Hot or Cool Institute 2025](/en/sources#hot-or-cool-2025)).
 
 {chart.trips}

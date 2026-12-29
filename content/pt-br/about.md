@@ -7,7 +7,7 @@ lead: O Routeprint mostra quanto um voo aquece o clima e permite que você confi
 
 ### A aviação no mundo
 
-- **Uma parte pequena do CO₂, uma parte maior do aquecimento.** Em 2023, a aviação causou cerca de 2,5% das emissões mundiais de CO₂ ([EASA 2025](/pt-br/sources#easa-2025)). Os rastros de condensação e os óxidos de nitrogênio também aquecem o clima. Por isso, a parte dela no aquecimento global é maior, estimada em 4% até 2019 ([Klöwer et al. 2021](/pt-br/sources#klower-2021)).
+- **Uma parte pequena do CO₂, uma parte maior do aquecimento.** Em 2023, a aviação causou cerca de 2,5% das emissões mundiais de CO₂ ([EASA 2025](/pt-br/sources#easa-2025)). Os rastros de condensação e os óxidos de nitrogênio também aquecem o clima. Por isso, a parte da aviação no aquecimento global é maior, estimada em 4% até 2019 ([Klöwer et al. 2021](/pt-br/sources#klower-2021)).
 - **As emissões voltaram a crescer.** Em 2024, as companhias aéreas emitiram cerca de 3% mais CO₂ do que em 2019, o último ano antes da pandemia ([ICCT 2026](/pt-br/sources#icct-2026)).
 - **Principalmente passageiros.** Em 2023, 84% das emissões dos voos comerciais couberam aos passageiros. À carga couberam 16%, quase metade a bordo de voos de passageiros ([ICCT 2026](/pt-br/sources#icct-2026)). Os jatos particulares acrescentam cerca de 2%, e as emissões deles cresceram 46% de 2019 a 2023 ([Gössling et al. 2024](/pt-br/sources#gossling-2024)).
 

@@ -2,8 +2,8 @@
 title: Sources
 lead: >-
   Chaque valeur de notre calcul vient de l’une de ces publications ou de l’un de ces jeux de
-  données, ou résulte d’une décision que nous expliquons. Les sources de la carte et des noms de
-  lieux figurent aussi ici. Les titres des sources ne sont pas traduits.
+  données, ou résulte d’une décision que nous expliquons. Les sources de la carte, des noms de
+  lieux et des chiffres de la page « À propos du projet » figurent aussi ici. Les titres des sources ne sont pas traduits.
 # The names of licenses in web/src/sources.ts become links.
 groups:
   - title: Calcul
@@ -94,7 +94,7 @@ groups:
         license: Pas de licence ouverte ; nous ne citons que les valeurs
       gossling-2024:
         use: >-
-          Les émissions des jets privés en 2023 et leur hausse, sur la page « À propos du projet ». Nous les avons comparées au CO₂ des vols commerciaux selon l’ICCT, 851 Mt.
+          Les émissions des jets privés en 2023 et leur hausse, sur la page « À propos du projet ». Nous les avons comparées au CO₂ des vols commerciaux selon l’ICCT, 851 Mt. L’étude donne 15,6 Mt comme minimum.
         license: CC BY 4.0
       gossling-humpe-2020:
         use: >-

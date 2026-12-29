@@ -15,7 +15,7 @@ lead: Routeprint zeigt, wie stark ein Flug das Klima erwärmt, und jede Zahl lä
 
 ### Der Anteil einer Person
 
-- **Wenige Menschen verursachen das meiste.** Die neueste weltweite Schätzung, die wir gefunden haben, gilt für 2018. Damals flogen etwa 11&nbsp;% der Weltbevölkerung, und die Menschen, die am häufigsten fliegen, höchstens 1&nbsp;% der Bevölkerung, verursachten wahrscheinlich mehr als die Hälfte der Emissionen des Passagierverkehrs ([Gössling & Humpe 2020](/de/sources#gossling-humpe-2020)).
+- **Wenige Menschen verursachen das meiste.** Die neueste weltweite Schätzung, die wir gefunden haben, gilt für 2018. Damals flogen etwa 11&nbsp;% der Weltbevölkerung, und die Menschen, die am häufigsten fliegen, höchstens 1&nbsp;% der Bevölkerung, verursachten wahrscheinlich mehr als die Hälfte der Emissionen von Passagierflügen ([Gössling & Humpe 2020](/de/sources#gossling-humpe-2020)).
 - **Schon eine Reise zählt.** Prag–New York und zurück ergibt etwa [1,2&nbsp;t CO₂e in der Economy](/de/flight?legs=PRG-JFK,JFK-PRG) und [4,9&nbsp;t in der Business Class](/de/flight?legs=PRG-JFK,JFK-PRG&cabin=J), wo ein Sitz mehr Platz braucht. Der weltweite Durchschnitt liegt bei 6,6&nbsp;t pro Person für ein ganzes Jahr ([EDGAR 2025](/de/sources#edgar-2025)), und der faire Anteil einer Person, wenn sich die Erde um höchstens 1,5&nbsp;°C erwärmen soll, beträgt 1,7&nbsp;t im Jahr 2030 ([Hot or Cool Institute 2025](/de/sources#hot-or-cool-2025)).
 
 {chart.trips}
