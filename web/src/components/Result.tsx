@@ -107,10 +107,10 @@ export default function Result({
               <SourceLinks locale={locale} ids={['routeprint-methodology']} />
             </Help>
           </div>
+          <Analogy locale={locale} kg={perPassenger.total} passengers={trip.passengers} data={data} />
           {trip.passengers > 1 && (
             <p class="rp-group">{t('result.all', { count: String(trip.passengers), mass: formatMass(result.trip.total, locale) })}</p>
           )}
-          <Analogy locale={locale} kg={perPassenger.total} passengers={trip.passengers} data={data} />
           <div class="rp-with-help">
             <h1 id="result-headline">{headline}</h1>
             {budgetHelp('help-headline')}

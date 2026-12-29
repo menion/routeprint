@@ -77,7 +77,7 @@ Není to úplně nezávislá kontrola: obvyklá letadla jsme vybrali s pomocí t
 | Roční klimatický rozpočet jednoho člověka v roce {budgetYear}, má-li oteplení zůstat do 1,5&nbsp;°C | {budget}&nbsp;kg CO₂e | {source.yearlyBudget} |
 | Světový průměr na osobu, {worldYear} | {world}&nbsp;kg CO₂e za rok | {source.worldAverage} |
 | Průměrné benzinové SUV na britských silnicích, jízda a výroba benzinu | {suv}&nbsp;kg CO₂e na km | {source.averageSuv} |
-| Horká koupel, {bathLiters}&nbsp;litrů ohřátých z {bathCold}&nbsp;°C na {bathWarm}&nbsp;°C plynovým kotlem bez zásobníku teplé vody s účinností {boiler} | {bath}&nbsp;kg CO₂e | {source.bathWater}, {source.boilerEfficiency}, {source.naturalGas} |
+| Horká koupel, {bathLiters}&nbsp;litrů ohřátých z {bathCold}&nbsp;°C na {bathWarm}&nbsp;°C plynovým kotlem bez zásobníku teplé vody s odhadovanou účinností {boiler} | {bath}&nbsp;kg CO₂e | {source.bathWater}, {source.boilerEfficiency}, {source.naturalGas} |
 
 Rozpočet zahrnuje to, co domácnost spotřebuje, například jídlo, bydlení a veškeré cestování. Světový průměr zahrnuje všechny emise skleníkových plynů kromě emisí z využívání půdy, vydělené počtem lidí. Žádná z těchto hodnot neobsahuje účinky ve velké výšce, zatímco výsledek je zahrnuje, pokud nezvolíte „Jen CO₂“.
 

@@ -62,7 +62,7 @@ groups:
         license: CC BY 4.0 pour la documentation, CC BY-SA 4.0 pour les chiffres
       uk-desnz-2026:
         use: >-
-          La valeur centrale pour les effets en haute altitude, et les émissions d’un SUV essence moyen (ligne « Dual purpose 4X4 ») sur les routes du Royaume-Uni et du gaz naturel, y compris celles de la production du carburant et du gaz (feuilles « Passenger vehicles », « Fuels », « WTT- pass vehs & travel- land » et « WTT- fuels »).
+          La valeur centrale pour les effets en haute altitude, les émissions du gaz naturel et celles d’un SUV essence moyen (ligne « Dual purpose 4X4 ») sur les routes du Royaume-Uni, y compris celles de la production du carburant et du gaz (feuilles « Passenger vehicles », « Fuels », « WTT- pass vehs & travel- land » et « WTT- fuels »).
         license: >-
           Contient des informations du secteur public sous licence Open Government Licence v3.0.
       lee-2021:

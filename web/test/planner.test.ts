@@ -202,9 +202,11 @@ describe('calculation in the page', () => {
   });
 
   it('says how long one bath a day takes, in the grammar of the language', () => {
-    expect(dailyDuration(1, 'en')).toBe('1\u00a0month');
+    expect(dailyDuration(1, 'en')).toBe('1\u00a0day');
+    expect(dailyDuration(76, 'en')).toBe('76\u00a0days');
     expect(dailyDuration(230, 'en')).toBe('8\u00a0months');
     expect(dailyDuration(1788, 'en')).toBe('4.9\u00a0years');
+    expect(dailyDuration(76, 'cs')).toBe('76\u00a0dnů');
     expect(dailyDuration(230, 'cs')).toBe('8\u00a0měsíců');
     expect(dailyDuration(1788, 'cs')).toBe('4,9\u00a0roku');
   });

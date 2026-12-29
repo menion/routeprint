@@ -132,7 +132,7 @@ A button right below the number, for people whom tonnes tell nothing. It opens t
 | Example | Value | Source |
 |---|---|---|
 | Driving an average gasoline SUV | 0.246 kg CO₂e per km, 9.2 liters per 100 km | UK Government 2026 |
-| A hot bath, water heated with gas | 0.69 kg CO₂e: 73 liters from 13 to 41 °C, boiler without a hot water tank, with an efficiency of 73% | UK Government 2026, GASTEC at CRE 2009 |
+| A hot bath, water heated with gas | 0.69 kg CO₂e: 73 liters from 13 to 41 °C, boiler without a hot water tank, with an estimated efficiency of 73% | UK Government 2026, GASTEC at CRE 2009 |
 
 - Two, not more: one for people who drive, one for everybody. In a longer list, people compare the
   examples instead of understanding their flight.

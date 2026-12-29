@@ -28,7 +28,7 @@ export default function Analogy({ locale, kg, passengers, data }: Props) {
       <p>{t('analogy.suvText', { liters: formatExact(averageSuv.litersPer100Km, locale) })}</p>
       <p class="rp-analogy">{t('analogy.bath', { count: formatRounded(baths, locale) })}</p>
       <p>{t('analogy.bathText', { duration: dailyDuration(baths, locale) })}</p>
-      {passengers > 1 && <p>{t('context.perPassenger')}</p>}
+      {passengers > 1 && <p>{t('analogy.perPassenger')}</p>}
       <details class="rp-explain">
         <summary>{t('analogy.how')}</summary>
         <p>{t('analogy.suvHow', {
@@ -38,10 +38,11 @@ export default function Analogy({ locale, kg, passengers, data }: Props) {
           liters: formatExact(bathWater.value, locale),
           warm: formatExact(bathWater.warmCelsius, locale),
           cold: formatExact(bathWater.coldCelsius, locale),
-          heat: formatRounded(bath.kWh, locale),
+          heat: formatNumber(bath.kWh, locale),
           efficiency: formatPercent(boilerEfficiency.value, locale),
-          gas: formatRounded(naturalGas.value, locale),
-          factor: formatRounded(bath.kg, locale),
+          gas: formatExact(naturalGas.value, locale),
+          factor: formatNumber(bath.kg, locale),
+          kg: formatNumber(kg, locale),
         })}</p>
         <p>{t('analogy.nonCo2')}</p>
         <SourceLinks

@@ -61,10 +61,10 @@ groups:
         license: CC BY 4.0 para a documentação, CC BY-SA 4.0 para os números
       uk-desnz-2026:
         use: >-
-          O valor central para os efeitos em grandes altitudes e as emissões de um SUV
-          médio a gasolina (linha “Dual purpose 4X4”) nas estradas do Reino Unido e do gás
-          natural, incluindo as da produção do combustível (planilhas “Passenger
-          vehicles”, “Fuels”, “WTT- pass vehs & travel- land” e “WTT- fuels”).
+          O valor central para os efeitos em grandes altitudes, as emissões do gás natural e as
+          emissões médias de um SUV a gasolina (linha “Dual purpose 4X4”) nas estradas do Reino
+          Unido, incluindo as da produção do combustível (planilhas “Passenger vehicles”, “Fuels”,
+          “WTT- pass vehs & travel- land” e “WTT- fuels”).
         license: Contém informações do setor público licenciadas sob a Open Government Licence v3.0.
       lee-2021:
         use: >-

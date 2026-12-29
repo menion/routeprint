@@ -64,12 +64,15 @@ export function formatPercent(value: number, locale: string): string {
   return new Intl.NumberFormat(locale, { style: 'percent', maximumSignificantDigits: 3 }).format(value);
 }
 
-/** How long something done once a day takes: "8 months", from a year on "4.9 years". */
+/** How long something done once a day takes: "76 days", "8 months", "4.9 years". */
 export function dailyDuration(times: number, locale: string): string {
   const years = times / 365;
-  const [value, unit] = years < 1
-    ? [Math.max(1, Math.round(years * 12)), 'month']
-    : [toTwoFigures(years), 'year'];
+  let [value, unit] = [toTwoFigures(years), 'year'];
+  if (times < 90) {
+    [value, unit] = [toTwoFigures(times), 'day'];
+  } else if (years < 1) {
+    [value, unit] = [Math.round(years * 12), 'month'];
+  }
   return new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'long' })
     .format(value).replace(/ /g, '\u00a0');
 }

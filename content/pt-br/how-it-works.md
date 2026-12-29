@@ -76,8 +76,8 @@ Não é uma verificação totalmente independente: escolhemos os aviões típico
 |---|---|---|
 | Orçamento climático anual de uma pessoa em {budgetYear}, para que o aquecimento não passe de 1,5&nbsp;°C | {budget}&nbsp;kg de CO₂e | {source.yearlyBudget} |
 | Média mundial por pessoa, {worldYear} | {world}&nbsp;kg de CO₂e por ano | {source.worldAverage} |
-| SUV médio a gasolina nas estradas do Reino Unido, uso do carro e produção da gasolina | {suv}&nbsp;kg de CO₂e por km | {source.averageSuv} |
-| Banho quente de banheira, {bathLiters}&nbsp;litros aquecidos de {bathCold}&nbsp;°C a {bathWarm}&nbsp;°C por um aquecedor a gás sem reservatório de água quente, com eficiência de {boiler} | {bath}&nbsp;kg de CO₂e | {source.bathWater}, {source.boilerEfficiency}, {source.naturalGas} |
+| Média dos SUVs a gasolina nas estradas do Reino Unido, uso do carro e produção da gasolina | {suv}&nbsp;kg de CO₂e por km | {source.averageSuv} |
+| Banho quente de banheira, {bathLiters}&nbsp;litros aquecidos de {bathCold}&nbsp;°C a {bathWarm}&nbsp;°C por um aquecedor a gás sem reservatório de água quente, com eficiência estimada de {boiler} | {bath}&nbsp;kg de CO₂e | {source.bathWater}, {source.boilerEfficiency}, {source.naturalGas} |
 
 O orçamento inclui o consumo das famílias, como alimentação, moradia e todas as viagens e deslocamentos. A média mundial inclui todas as emissões de gases de efeito estufa, sem contar o uso da terra, divididas pelo número de pessoas. Nenhum desses valores inclui os efeitos em grandes altitudes, enquanto um resultado os inclui, a menos que você escolha “Só CO₂”.
 

@@ -75,9 +75,9 @@ groups:
           Contains public sector information licensed under the Open Government Licence v3.0.
       gastec-2009:
         use: >-
-          How much of the energy in the gas reaches the hot water with boilers without a
-          hot water tank, section 7.2.3. The authors corrected the measured values, which
-          include some space heating, and single boilers differ a lot.
+          How much of the energy in the natural gas reaches the hot water with boilers without a hot
+          water tank, section 7.2.3. The authors corrected the measured values, which include some
+          space heating, and single boilers differ a lot.
         license: No open license; we cite only the value
   - title: Flying worldwide
     sources:

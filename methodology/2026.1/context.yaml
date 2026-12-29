@@ -40,7 +40,8 @@ bathWater:
   ref: Section 6.4 with footnote 6, the table of fixed inputs and Table 2
   rationale: >-
     A standard bath, with a person in it. The cold water is the mean of the twelve monthly
-    temperatures of water from the mains.
+    temperatures of water from the mains. Warming a liter by 1 °C takes 4.18 kJ, a physical
+    constant.
 
 boilerEfficiency:
   value: 0.73
