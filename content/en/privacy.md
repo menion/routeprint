@@ -23,7 +23,7 @@ The site is hosted on Firebase Hosting, a service by Google. To deliver a page, 
 
 Google says that Firebase Hosting uses IP addresses to detect abuse and to give site owners, here us, an analysis of how the site is used, and that it keeps them for a few months. See [Privacy and Security in Firebase](https://firebase.google.com/support/privacy).
 
-We use the requests for one thing only: to count how often each page is opened, by language. The counters hold no IP addresses, no trips and nothing about your browser, and we do not keep the requests.
+From the requests for our pages, we take only one thing: how often each page is opened in each language. The counters hold no IP addresses, no trips and nothing about your browser, and we do not keep the requests themselves.
 
 ## Links
 

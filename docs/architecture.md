@@ -253,8 +253,9 @@ independent check, shown to users and enforced in CI.
 - Addresses have no slash at the end; the hosting redirects those that do.
 - To check on the preview address before the first deploy: which caching rule wins under `/_astro`,
   and that an error page there is not kept for a year (the emulator ignores the rule for `404.html`).
-- The domain `routeprint.org` has to be registered before the first public deploy: every shared
-  picture and every preview of a link names it, and pictures already sent cannot be corrected.
+- The domain `routeprint.org` is registered (2026-12-29); every shared picture and every preview of a
+  link names it. Its DNS records have to point straight to Firebase: a proxy of another company would see
+  each request, and the Privacy page names only Google.
 - State in the URL: every result is a shareable, reproducible link (see "Shareable links" below).
 - Map: an SVG drawn with d3-geo from Natural Earth outlines (`web/src/map/world.json`, built by
   `data-pipeline/map/`), 79 KB gzip in one file (A8). It is not part of a data version, because it
@@ -383,6 +384,7 @@ Hosting on Google Cloud:
   excludes the request logs from storage comes first, and only then the link between Hosting and
   Cloud Logging: otherwise Google stores each request with IP address and trip for 30 days, and the
   Privacy page is untrue. The counters get only the path without its query, and the language.
+  Only addresses of existing pages count, or whatever someone types would become a counter.
 - Firestore and Firebase Auth are pay-per-use with free tiers; no always-on database instance.
 
 Rule for v1 so the growth path stays cheap: keep the engine pure, keep reference data in static

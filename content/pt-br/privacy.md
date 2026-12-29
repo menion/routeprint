@@ -23,7 +23,7 @@ O site está hospedado no Firebase Hosting, um serviço do Google. Para entregar
 
 O Google informa que o Firebase Hosting usa endereços IP para detectar abusos e para dar aos donos de sites, neste caso nós, uma análise de como o site é usado, e que os mantém por alguns meses. Veja [Privacy and Security in Firebase](https://firebase.google.com/support/privacy) (em inglês).
 
-Usamos as solicitações para uma única coisa: contar quantas vezes cada página é aberta e em que idioma. Os contadores não contêm endereços IP, viagens nem nada sobre o seu navegador, e não guardamos as solicitações.
+Das solicitações das nossas páginas, extraímos uma única coisa: quantas vezes cada página é aberta em cada idioma. Os contadores não contêm endereços IP, viagens nem nada sobre o seu navegador, e não guardamos as solicitações em si.
 
 ## Links
 

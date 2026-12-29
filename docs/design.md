@@ -301,8 +301,8 @@ one way, 620 kg:
 
 "Above the clouds" (2026-12-29, chosen from three directions; replaces the calm navy look):
 
-- **A bright sky** on top of every page, tall on the landing page and the planner, at night in the
-  dark theme, with stars. White cards with large round corners lie on it.
+- **A bright sky** on top of every page, tall on the landing page, the planner and the page for wrong
+  addresses, at night in the dark theme, with stars. White cards with large round corners lie on it.
 - **One picture per page:** the globe with the flight. The number of a result is the largest thing
   on its page.
 - **Facts stay factual:** no red-alarm colors and no guilt; coral marks the flight and the
@@ -390,7 +390,7 @@ offset-seller sponsor would undermine trust in every number on the site.
 
 | Placement | Content |
 |---|---|
-| Footer, every page | "Support Routeprint" link to that part of About, same weight as other footer links |
+| Footer, every page except the one for wrong addresses | "Support Routeprint" link to that part of About, same weight as other footer links |
 | About → "How Routeprint is funded" | Who pays, the individual-only policy, the only link to our Ko-fi page; running costs and income once the site is published |
 | End of the explain view | One line: "This calculation is free, and its methodology is public. Support Routeprint" |
 
