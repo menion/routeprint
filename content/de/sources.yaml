@@ -2,8 +2,8 @@
 title: Quellen
 lead: >-
   Jeder Wert in unserer Berechnung stammt aus einer dieser Veröffentlichungen, aus einem dieser
-  Datensätze oder ist eine Entscheidung, die wir erklären. Auch die Quellen der Karte und der
-  Ortsnamen stehen hier.
+  Datensätze oder ist eine Entscheidung, die wir erklären. Auch die Quellen der Karte, der
+  Ortsnamen und der Zahlen auf der Seite „Über das Projekt“ stehen hier.
   Die Titel der Quellen sind nicht übersetzt.
 # The names of licenses in web/src/sources.ts become links.
 groups:
@@ -65,6 +65,28 @@ groups:
         license: Keine offene Lizenz; wir nennen nur den Wert
       edgar-2025:
         use: Die jährlichen Emissionen pro Person im weltweiten Durchschnitt, Seite 21 und Tabelle 1.
+        license: CC BY 4.0
+  - title: Fliegen weltweit
+    sources:
+      easa-2025:
+        use: >-
+          Der Anteil des Luftverkehrs an den weltweiten CO₂-Emissionen, auf der Seite „Über das Projekt“. Aus dem Kapitel über den Klimawandel.
+        license: Keine offene Lizenz; wir nennen nur die Werte
+      klower-2021:
+        use: >-
+          Der Anteil des Luftverkehrs an der globalen Erwärmung, auf der Seite „Über das Projekt“.
+        license: CC BY 4.0
+      icct-2026:
+        use: >-
+          Die Emissionen kommerzieller Flüge 2023, aufgeteilt auf Passagiere und Fracht, und ihr Wachstum, auf der Seite „Über das Projekt“: Tabelle 2 und Seite 9. Das Wachstum bis 2024 ist eine Angabe der IATA, die der Bericht zitiert.
+        license: Keine offene Lizenz; wir nennen nur die Werte
+      gossling-2024:
+        use: >-
+          Die Emissionen von Privatjets 2023 und ihr Wachstum, auf der Seite „Über das Projekt“. Wir haben sie mit dem CO₂ kommerzieller Flüge laut ICCT verglichen, 851 Mt. Die Studie nennt 15,6 Mt als Mindestwert.
+        license: CC BY 4.0
+      gossling-humpe-2020:
+        use: >-
+          Wie viele Menschen fliegen und wer die meisten Emissionen verursacht, auf der Seite „Über das Projekt“. Eine Schätzung für 2018, mit wenigen Daten für ärmere Länder.
         license: CC BY 4.0
   - title: Sitze im Flugzeug
     id: aircraft-seats

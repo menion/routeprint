@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
+import { EXAMPLE_TRIPS } from '../src/aboutCharts';
 import { budgetDate, budgetDays, budgetUse } from '../src/budget';
 import { calculateTrip, estimateNotes, loadCalculationData, nonCo2Values } from '../src/calculation';
 import { dateFormatter, formatChange, formatMass, formatMassRange } from '../src/format';
+import { LOCALES } from '../src/i18n/locales';
 import { EXAMPLE_STOPS, tripLevers } from '../src/levers';
 import { parseTripLink, tripUrl } from '../src/trip';
 import type { TripInput } from '../src/trip';
@@ -137,6 +139,23 @@ async function load() {
 }
 
 describe('calculation in the page', () => {
+  it('gives the footprints of the example trips on the About page', async () => {
+    const data = await load();
+    EXAMPLE_TRIPS.forEach(({ id, trip, kg }) => {
+      expect(Math.round(calculateTrip(trip, undefined, data).perPassenger.total), id).toBe(kg);
+    });
+  });
+
+  it.each(Object.keys(LOCALES))('has the values written on the About page: %s', async (locale) => {
+    const { yearlyBudget, worldAverage } = await load();
+    const text = file(`content/${locale}/about.md`).replaceAll('&nbsp;', '\u00a0');
+    const [, longTrip, businessTrip] = EXAMPLE_TRIPS;
+    [longTrip.kg, businessTrip.kg, yearlyBudget.value, worldAverage.value].forEach((kg) => {
+      expect(text).toContain(formatMass(kg, locale));
+    });
+    expect(text).toContain(String(yearlyBudget.year));
+  });
+
   it('gives the engine\'s locked result for Prague to New York', async () => {
     const data = await load();
     expect(calculateTrip(oneWay, undefined, data).perPassenger.total).toBeCloseTo(617.938, 3);

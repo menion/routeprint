@@ -1,13 +1,51 @@
 ---
+import { EXAMPLE_TRIPS, FLIGHT_SHARES } from '../../aboutCharts';
+import Bars, { referenceRows } from '../../components/Bars';
+import SourceLinks from '../../components/SourceLinks';
 import { readPage } from '../../content';
+import { formatMass, formatPercent } from '../../format';
 import { localePaths, useTranslations } from '../../i18n';
 import Article from '../../layouts/Article.astro';
+import { readMethodology } from '../../methodology';
+import { tripUrl } from '../../trip';
+import { METHODOLOGY_VERSION } from '../../versions';
 
 export const getStaticPaths = localePaths;
 
-const { locale } = useTranslations(Astro.currentLocale);
-const { Content, frontmatter } = readPage(locale, 'about');
+const { locale, t } = useTranslations(Astro.currentLocale);
+const { compiledContent, frontmatter } = readPage(locale, 'about');
+const { context } = readMethodology(METHODOLOGY_VERSION);
+
+const flights = FLIGHT_SHARES.map(({ id, value }) => ({
+  id, value, name: t(`about.${id}`), text: formatPercent(value, locale), color: 'trip' as const,
+}));
+const trips = [
+  ...EXAMPLE_TRIPS.map(({ id, trip, kg }) => ({
+    id, value: kg, name: t(`about.${id}`), href: tripUrl(locale, trip), color: 'trip' as const,
+  })),
+  ...referenceRows(t, context),
+].map((row) => ({ ...row, text: formatMass(row.value, locale) }));
+
+const [why, flightsName, person, tripsName, rest, ...others] = (await compiledContent())
+  .split(/<p>\{chart\.(\w+)\}<\/p>/);
+if (flightsName !== 'flights' || tripsName !== 'trips' || others.length > 0) {
+  throw new Error('about.md needs {chart.flights} and then {chart.trips}, each as a paragraph');
+}
 ---
 <Article title={frontmatter.title} lead={frontmatter.lead}>
-  <Content />
+  <Fragment set:html={why} />
+  <figure class="rp-card rp-chart">
+    <figcaption>{t('about.flights')}</figcaption>
+    <Bars rows={flights} full={1} />
+    <p class="rp-hint">{t('about.flightsNote')}</p>
+    <SourceLinks locale={locale} ids={['icct-2026', 'gossling-2024']} />
+  </figure>
+  <Fragment set:html={person} />
+  <figure class="rp-card rp-chart">
+    <figcaption>{t('about.trips')}</figcaption>
+    <Bars rows={trips} />
+    <p class="rp-hint">{t('about.tripsNote')}</p>
+    <SourceLinks locale={locale} ids={[context.yearlyBudget.source, context.worldAverage.source]} />
+  </figure>
+  <Fragment set:html={rest} />
 </Article>

@@ -442,6 +442,148 @@
     "URL": "https://doi.org/10.2760/9816914"
   },
   {
+    "id": "easa-2025",
+    "type": "report",
+    "title": "European Aviation Environmental Report 2025",
+    "title-short": "EASA 2025",
+    "author": [
+      {
+        "literal": "European Union Aviation Safety Agency"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "URL": "https://www.easa.europa.eu/en/domains/environment/eaer/aviation-environmental-impacts/climate-change"
+  },
+  {
+    "id": "klower-2021",
+    "type": "article-journal",
+    "title": "Quantifying aviation’s contribution to global warming",
+    "title-short": "Klöwer et al. 2021",
+    "author": [
+      {
+        "family": "Klöwer",
+        "given": "M."
+      },
+      {
+        "family": "Allen",
+        "given": "M.R."
+      },
+      {
+        "family": "Lee",
+        "given": "D.S."
+      },
+      {
+        "family": "Proud",
+        "given": "S.R."
+      },
+      {
+        "family": "Gallagher",
+        "given": "L."
+      },
+      {
+        "family": "Skowron",
+        "given": "A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Environmental Research Letters",
+    "volume": "16",
+    "page": "104027",
+    "DOI": "10.1088/1748-9326/ac286e",
+    "URL": "https://doi.org/10.1088/1748-9326/ac286e"
+  },
+  {
+    "id": "icct-2026",
+    "type": "report",
+    "title": "Greenhouse gas emissions from commercial aviation in 2023",
+    "title-short": "ICCT 2026",
+    "author": [
+      {
+        "literal": "International Council on Clean Transportation"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://theicct.org/publication/greenhouse-gas-emissions-from-commercial-aviation-in-2023-oct26/"
+  },
+  {
+    "id": "gossling-2024",
+    "type": "article-journal",
+    "title": "Private aviation is making a growing contribution to climate change",
+    "title-short": "Gössling et al. 2024",
+    "author": [
+      {
+        "family": "Gössling",
+        "given": "Stefan"
+      },
+      {
+        "family": "Humpe",
+        "given": "Andreas"
+      },
+      {
+        "family": "Leitão",
+        "given": "Jorge Cardoso"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Communications Earth & Environment",
+    "volume": "5",
+    "page": "666",
+    "DOI": "10.1038/s43247-024-01775-z",
+    "URL": "https://doi.org/10.1038/s43247-024-01775-z"
+  },
+  {
+    "id": "gossling-humpe-2020",
+    "type": "article-journal",
+    "title": "The global scale, distribution and growth of aviation: Implications for climate change",
+    "title-short": "Gössling & Humpe 2020",
+    "author": [
+      {
+        "family": "Gössling",
+        "given": "Stefan"
+      },
+      {
+        "family": "Humpe",
+        "given": "Andreas"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Global Environmental Change",
+    "volume": "65",
+    "page": "102194",
+    "DOI": "10.1016/j.gloenvcha.2020.102194",
+    "URL": "https://doi.org/10.1016/j.gloenvcha.2020.102194"
+  },
+  {
     "id": "boeing-d6-38a004",
     "type": "report",
     "title": "737 MAX Airplane Characteristics for Airport Planning, D6-38A004",

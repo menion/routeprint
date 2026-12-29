@@ -2,8 +2,8 @@
 title: Sources
 lead: >-
   Chaque valeur de notre calcul vient de l’une de ces publications ou de l’un de ces jeux de
-  données, ou résulte d’une décision que nous expliquons. Les sources de la carte et des noms de
-  lieux figurent aussi ici. Les titres des sources ne sont pas traduits.
+  données, ou résulte d’une décision que nous expliquons. Les sources de la carte, des noms de
+  lieux et des chiffres de la page « À propos du projet » figurent aussi ici. Les titres des sources ne sont pas traduits.
 # The names of licenses in web/src/sources.ts become links.
 groups:
   - title: Calcul
@@ -77,6 +77,28 @@ groups:
         license: Pas de licence ouverte ; nous ne citons que la valeur
       edgar-2025:
         use: Les émissions annuelles moyennes par personne dans le monde, page 21 et tableau 1.
+        license: CC BY 4.0
+  - title: L’aviation dans le monde
+    sources:
+      easa-2025:
+        use: >-
+          La part de l’aviation dans les émissions mondiales de CO₂, sur la page « À propos du projet ». Tirée du chapitre sur le changement climatique.
+        license: Pas de licence ouverte ; nous ne citons que les valeurs
+      klower-2021:
+        use: >-
+          La part de l’aviation dans le réchauffement mondial, sur la page « À propos du projet ».
+        license: CC BY 4.0
+      icct-2026:
+        use: >-
+          Les émissions des vols commerciaux en 2023, réparties entre passagers et fret, et leur hausse, sur la page « À propos du projet » : tableau 2 et page 9. La hausse jusqu’en 2024 est un chiffre de l’IATA repris par le rapport.
+        license: Pas de licence ouverte ; nous ne citons que les valeurs
+      gossling-2024:
+        use: >-
+          Les émissions des jets privés en 2023 et leur hausse, sur la page « À propos du projet ». Nous les avons comparées au CO₂ des vols commerciaux selon l’ICCT, 851 Mt. L’étude donne 15,6 Mt comme minimum.
+        license: CC BY 4.0
+      gossling-humpe-2020:
+        use: >-
+          Combien de personnes prennent l’avion et qui cause la plus grande partie des émissions, sur la page « À propos du projet ». Une estimation pour 2018, avec peu de données pour les pays plus pauvres.
         license: CC BY 4.0
   - title: Sièges des avions
     id: aircraft-seats

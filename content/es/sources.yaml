@@ -2,7 +2,8 @@
 title: Fuentes
 lead: >-
   Cada valor de nuestro cálculo procede de una de estas publicaciones o conjuntos de datos, o es una
-  decisión que explicamos. Aquí figuran también las fuentes del mapa y de los nombres de lugares.
+  decisión que explicamos. Aquí figuran también las fuentes del mapa, de los nombres de lugares
+  y de las cifras de la página «Sobre el proyecto».
   Los títulos de las fuentes no están traducidos.
 # The names of licenses in web/src/sources.ts become links.
 groups:
@@ -64,6 +65,28 @@ groups:
         license: Sin licencia abierta; solo citamos el valor
       edgar-2025:
         use: Las emisiones anuales medias por persona en el mundo, página 21 y tabla 1.
+        license: CC BY 4.0
+  - title: La aviación en el mundo
+    sources:
+      easa-2025:
+        use: >-
+          La parte de la aviación en las emisiones mundiales de CO₂, en la página «Sobre el proyecto». Del capítulo sobre el cambio climático.
+        license: Sin licencia abierta; solo citamos los valores
+      klower-2021:
+        use: >-
+          La parte de la aviación en el calentamiento global, en la página «Sobre el proyecto».
+        license: CC BY 4.0
+      icct-2026:
+        use: >-
+          Las emisiones de los vuelos comerciales en 2023, repartidas entre pasajeros y carga, y su crecimiento, en la página «Sobre el proyecto»: tabla 2 y página 9. El crecimiento hasta 2024 es un dato de la IATA que el informe cita.
+        license: Sin licencia abierta; solo citamos los valores
+      gossling-2024:
+        use: >-
+          Las emisiones de los aviones privados en 2023 y su crecimiento, en la página «Sobre el proyecto». Las comparamos con el CO₂ de los vuelos comerciales según el ICCT, 851 Mt. El estudio da 15,6 Mt como mínimo.
+        license: CC BY 4.0
+      gossling-humpe-2020:
+        use: >-
+          Cuántas personas vuelan y quién causa la mayor parte de las emisiones, en la página «Sobre el proyecto». Una estimación para 2018, con pocos datos de los países más pobres.
         license: CC BY 4.0
   - title: Asientos de los aviones
     id: aircraft-seats

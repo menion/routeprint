@@ -1,6 +1,7 @@
 import type { CalculationData } from '../calculation';
 import { formatMass, formatNumber, toTwoFigures } from '../format';
 import { useTranslations } from '../i18n';
+import Bars, { referenceRows } from './Bars';
 import Help from './Help';
 import SourceLinks from './SourceLinks';
 
@@ -19,11 +20,9 @@ export default function Comparisons({ locale, kind, kg, passengers, data }: Prop
   const { t } = useTranslations(locale);
   const { yearlyBudget, worldAverage, averageCar } = data;
   const rows = [
-    { id: 'trip', name: kind, value: kg },
-    { id: 'budget', name: t('context.budget', { year: String(yearlyBudget.year) }), value: yearlyBudget.value },
-    { id: 'world', name: t('context.world', { year: String(worldAverage.year) }), value: worldAverage.value },
+    { id: 'trip', color: 'trip' as const, name: kind, value: kg },
+    ...referenceRows(t, data),
   ];
-  const longest = Math.max(...rows.map(({ value }) => value));
   const distance = formatNumber(toTwoFigures(kg / averageCar.value), locale);
 
   return (
@@ -36,15 +35,7 @@ export default function Comparisons({ locale, kind, kg, passengers, data }: Prop
           <SourceLinks locale={locale} ids={[yearlyBudget.source, worldAverage.source]} />
         </Help>
       </div>
-      <ul class="rp-context">
-        {rows.map(({ id, name, value }) => (
-          <li key={id}>
-            <span>{name}</span>
-            <b>{formatMass(value, locale)}</b>
-            <div class="rp-bar" aria-hidden="true"><div class={`rp-context-${id}`} style={{ width: `${value / longest * 100}%` }} /></div>
-          </li>
-        ))}
-      </ul>
+      <Bars rows={rows.map((row) => ({ ...row, text: formatMass(row.value, locale) }))} />
       {passengers > 1 && <p class="rp-hint">{t('context.perPassenger')}</p>}
       <div class="rp-with-help">
         <p>{t('context.car', { distance })}</p>
