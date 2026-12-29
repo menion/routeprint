@@ -112,7 +112,7 @@ groups:
     sources:
       natural-earth:
         use: >-
-          Pobřeží, velká jezera a hranice na zeměkouli s trasou a pevnina na úvodní stránce. Hranice, které jsou sporné nebo nejsou všeobecně
+          Pobřeží, velká jezera a hranice na zeměkouli nebo mapě s trasou a pevnina na úvodní stránce. Hranice, které jsou sporné nebo nejsou všeobecně
           uznávané, jsou čárkované. Které to jsou, určuje mezinárodní pohled (ISO) v datech Natural Earth
           spolu s několika čarami z jejich dat o sporných územích. Mapa výpočet neovlivňuje.
         license: Volné dílo (public domain)

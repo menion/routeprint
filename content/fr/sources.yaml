@@ -125,7 +125,7 @@ groups:
     sources:
       natural-earth:
         use: >-
-          Côtes, grands lacs et frontières sur le globe avec un itinéraire, et les terres sur la page d’accueil. Les frontières contestées
+          Côtes, grands lacs et frontières sur le globe ou la carte avec un itinéraire, et les terres sur la page d’accueil. Les frontières contestées
           ou qui ne sont pas généralement reconnues sont en pointillé. Pour déterminer lesquelles,
           la carte suit le point de vue international (ISO) de Natural Earth, avec quelques lignes
           de ses données sur les zones contestées. La carte n’influence pas le calcul.

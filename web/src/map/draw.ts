@@ -150,6 +150,10 @@ export function drawRoute(outlines: Outlines, airports: LatLon[], digits = 1): R
     const [[x0, y0], [x1, y1]] = ROUTE_AREA;
     projection.translate([(x0 + x1 - left - right) / 2, (y0 + y1 - top - bottom) / 2]);
   }
+  if (isGlobe && wanted <= GLOBE_RADIUS) {
+    // The whole globe is in the picture, so it is the globe that has to be in the middle.
+    projection.translate([WIDTH / 2, projection.translate()[1]]);
+  }
   const frame: [Position, Position] = [[-1, -1], [WIDTH + 1, HEIGHT + 1]];
   projection.clipExtent(frame);
 

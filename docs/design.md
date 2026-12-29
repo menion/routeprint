@@ -24,7 +24,7 @@ public GitHub repository.
 
 | Layer | Where | Content |
 |---|---|---|
-| 1. Answer | Result card | One number, plain-language range, one sentence of meaning |
+| 1. Answer | Top of the result, on the sky | One number, plain-language range, one sentence of meaning |
 | 2. Hint | "?" icon next to a number or control | Two or three sentences: what it is, why it matters |
 | 3. Read more | Expandable section or explain view | Step-by-step derivation with values and short source names |
 | 4. Full detail | How it works and Sources pages, GitHub repository | Parameter files, sources, changelog, engine code |
@@ -250,13 +250,13 @@ Comparisons are easy to get wrong and easy to use for manipulation, so:
 - The car comparison is a distance in words, not a bar: it is not a yearly footprint.
 
 Reference points (D3, decided 2026-12-25, values checked at source), example Prague → New York,
-one way, 660 kg:
+one way, 620 kg:
 
 | Use | Reference point | Value | Source | Example |
 |---|---|---|---|---|
-| Meaning line and first bar | Yearly personal budget compatible with 1.5 °C, 2030 | 1.7 t CO2e per person (1.1 t 2035, 0.3 t 2050); lifestyle (household consumption) footprint, all Kyoto gases | Hot or Cool Institute, "A Climate for Sufficiency: 1.5-Degree Lifestyles Report (2025 Update)", Fig. ES3 and p. 29; replaces the 2021 targets (2.5 t in 2030). Figures cited with attribution, charts not reused (no open licence) | "This flight uses your climate budget until May 22." (39 %) |
-| Bar | Average person worldwide, per year | 6.6 t CO2e (all greenhouse gases, excluding land use, AR5 GWP-100) | EDGAR (EU JRC) 2025 report, 2024 data (the 2026 report gives the same value for 2025); CC BY 4.0 | 10 % |
-| Distance in words | Driving alone in an average car | 0.21 kg CO2e per km (0.166 fuel burned + 0.044 fuel production, per vehicle-km) | UK Government GHG conversion factors 2026, average car, unknown fuel; Open Government Licence v3.0 | about 3,100 km |
+| Meaning line and first bar | Yearly personal budget compatible with 1.5 °C, 2030 | 1.7 t CO2e per person (1.1 t 2035, 0.3 t 2050); lifestyle (household consumption) footprint, all Kyoto gases | Hot or Cool Institute, "A Climate for Sufficiency: 1.5-Degree Lifestyles Report (2025 Update)", Fig. ES3 and p. 29; replaces the 2021 targets (2.5 t in 2030). Figures cited with attribution, charts not reused (no open licence) | "This flight uses your climate budget until May 13." (36 %) |
+| Bar | Average person worldwide, per year | 6.6 t CO2e (all greenhouse gases, excluding land use, AR5 GWP-100) | EDGAR (EU JRC) 2025 report, 2024 data (the 2026 report gives the same value for 2025); CC BY 4.0 | 9 % |
+| Distance in words | Driving alone in an average car | 0.21 kg CO2e per km (0.166 fuel burned + 0.044 fuel production, per vehicle-km) | UK Government GHG conversion factors 2026, average car, unknown fuel; Open Government Licence v3.0 | about 2,900 km |
 | Later | Average person in the visitor's country (from the page locale, never from IP) | per country | EDGAR | — |
 
 - The "?" of the bars states the scope of each honestly: country averages count emissions where they occur and
@@ -297,12 +297,12 @@ one way, 660 kg:
 
 | What | Where | How long |
 |---|---|---|
-| The flight is drawn and the airplane follows it | Result | Once, 2.4 s |
-| The airplane flies there and back, the clouds drift | Landing page | Until paused; the button is on the globe |
-| One page fades into the next; back to the landing page, the globe moves into its place | Where the browser supports it | 0.5 s |
+| The globe fades in, the flight is drawn and the airplane follows it | Result | Once, 0.6 s and 2.4 s |
+| The flight is drawn; then the airplane flies there and back and the clouds drift | Landing page | Until paused with the button on the globe, or out of view |
+| One page fades into the next; back to the landing page, the globe moves into its place | Where the browser supports it | As the browser has it; the globe 0.5 s |
 | The number rises | Result | Once, 0.5 s |
 
-All of it is CSS, and none of it runs when the system asks for less motion.
+The motion itself is CSS, and none of it runs when the system asks for less motion.
 
 ## Internationalisation (UX side)
 

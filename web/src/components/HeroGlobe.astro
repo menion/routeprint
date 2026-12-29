@@ -30,4 +30,8 @@ const thinned = { ...drawing, land: drawing.land.replace(/(L-?\d+,-?\d+)(?=\1[LM
     const isPaused = document.body.classList.toggle('is-paused');
     button.setAttribute('aria-pressed', String(isPaused));
   });
+  // Nobody sees the airplane after scrolling down.
+  new IntersectionObserver(([globe]) => {
+    document.body.classList.toggle('is-away', !globe!.isIntersecting);
+  }).observe(button.parentElement!);
 </script>

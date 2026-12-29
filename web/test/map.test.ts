@@ -48,7 +48,7 @@ describe('map of a route', () => {
   });
 
   it('has the edge of the globe in the picture on a long flight only', () => {
-    ['PRG-JFK', 'LHR-JFK', 'CDG-YYZ', 'LHR-SYD'].forEach((route) => {
+    ['PRG-JFK', 'LHR-JFK', 'CDG-YYZ', 'LHR-SYD', 'LIS-YYZ-BOG', 'LHR-LOS-DXB', 'LAX-JFK-UIO'].forEach((route) => {
       const { x, y, radius } = draw(route).horizon;
       expect(y - radius, route).toBeGreaterThan(0);
       expect(x - radius, route).toBeGreaterThan(0);
@@ -58,13 +58,13 @@ describe('map of a route', () => {
   });
 
   it('raises every flight above its way on the ground', () => {
-    const { arcs, points } = draw('PRG-FRA-JFK');
-    expect(arcs).toHaveLength(2);
-    arcs.forEach((arc, i) => {
-      const [, y0, , middle, , y1] = arc.match(/-?[\d.]+/g)!.map(Number);
-      expect(y0).toBeCloseTo(points[i]!.y, 0);
-      expect(middle).toBeLessThan(Math.max(y0!, y1!));
-    });
+    const { arcs, points, route } = draw('PRG-JFK');
+    const [, y0, , control, , y1] = arcs[0]!.match(/-?[\d.]+/g)!.map(Number);
+    expect(y0).toBeCloseTo(points[0]!.y, 0);
+    expect(y1).toBeCloseTo(points[1]!.y, 0);
+    const heights = route.match(/-?[\d.]+/g)!.map(Number).filter((_, i) => i % 2 === 1);
+    expect((y0! + 2 * control! + y1!) / 4).toBeLessThan(Math.min(...heights) - 20);
+    expect(draw('PRG-FRA-JFK').arcs).toHaveLength(2);
   });
 
   it('has north at the top', () => {

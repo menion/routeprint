@@ -54,7 +54,8 @@ Status: draft, updated 2026-12-28. Owner: Menion. Background:
 - `sources/bibliography.json` is the bibliography (CSL-JSON): one entry per paper, dataset or
   regulation. A test checks that every source id used has an entry. What each entry is used for
   and its license are in `content/<locale>/sources.yaml`; a test checks that both lists match.
-- Versioned (`2026.1`, `2026.2`). Any value change is a new version with a changelog entry. Old
+- Versioned (`2026.1`, `2026.2`). Any value change is a new version with a changelog entry; a
+  version that was never published is a draft and can still change in place (`2026.1` until launch). Old
   versions stay loadable so shared links remain reproducible.
 
 Initial flight parameters (v1):

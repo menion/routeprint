@@ -112,7 +112,7 @@ groups:
     sources:
       natural-earth:
         use: >-
-          Coastlines, large lakes and borders on the globe of a route, and the land on the start page. Borders that are disputed or not generally
+          Coastlines, large lakes and borders on the globe or map of a route, and the land on the start page. Borders that are disputed or not generally
           recognized are dashed. Which ones they are follows the international (ISO) view of Natural Earth, with a few
           lines from its data on disputed areas. The map does not affect the calculation.
         license: Public domain

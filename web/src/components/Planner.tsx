@@ -130,7 +130,13 @@ export default function Planner({ locale }: { locale: string }) {
   function tryLever(trip: TripInput): void {
     show(linkTo(trip, link!.nonCo2), true);
     // The chosen change is no longer in the list, and the new result may be out of sight.
-    document.getElementById('result')?.focus();
+    const result = document.getElementById('result')!;
+    // focus() would center the result, which is taller than a small screen, and hide the number.
+    result.focus({ preventScroll: true });
+    const { top } = result.getBoundingClientRect();
+    if (top < 0 || top >= window.innerHeight) {
+      result.scrollIntoView();
+    }
   }
 
   // Pins the versions and tidies up a link typed by hand.

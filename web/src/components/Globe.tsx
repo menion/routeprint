@@ -26,7 +26,10 @@ function codePlace(points: Point[], codes: string[], index: number) {
 export default function Globe({ drawing, width, height, codes, label }: Props) {
   const { horizon, points, arcs } = drawing;
   const lengths = points.slice(1).map((to, i) => Math.hypot(to.x - points[i]!.x, to.y - points[i]!.y));
-  const longest = arcs[lengths.indexOf(Math.max(...lengths))]!;
+  const length = Math.max(...lengths);
+  const longest = arcs[lengths.indexOf(length)]!;
+  // Both airports stay visible: smaller on a very short flight, and none on the shortest ones.
+  const planeSize = Math.min(1, length / 130);
   // A globe larger than the picture gets a window.
   const isClose = horizon.radius > width / 2;
   const viewBox = `0 0 ${width} ${height}`;
@@ -48,6 +51,9 @@ export default function Globe({ drawing, width, height, codes, label }: Props) {
         <path class="rp-globe-border" d={drawing.borders} />
         <path class="rp-globe-border is-disputed" d={drawing.disputed} />
         <path class="rp-globe-ground" d={drawing.route} />
+      </svg>
+      {/* What moves is on its own, so that the land is not drawn again with it. */}
+      <svg class="rp-globe-front" viewBox={viewBox} aria-hidden="true">
         {arcs.map((arc) => (
           <g key={arc}>
             <path class="rp-globe-trail" d={arc} pathLength="1" />
@@ -60,12 +66,11 @@ export default function Globe({ drawing, width, height, codes, label }: Props) {
             <text x={x} {...codePlace(points, codes, i)}>{codes[i]}</text>
           </g>
         ))}
-      </svg>
-      {/* On its own, so that moving it does not draw the land again. */}
-      <svg class="rp-globe-front" viewBox={viewBox} aria-hidden="true">
-        <g class="rp-globe-plane" style={{ offsetPath: `path("${longest}")` }}>
-          <path d={PLANE} />
-        </g>
+        {planeSize > 0.3 && (
+          <g class="rp-globe-plane" style={{ offsetPath: `path("${longest}")` }}>
+            <path d={PLANE} transform={`scale(${planeSize.toFixed(2)})`} />
+          </g>
+        )}
       </svg>
     </div>
   );

@@ -80,12 +80,23 @@ export default function Result({
     }
   }, []);
 
+  /** The same next to the headline and to the budget itself. */
+  function budgetHelp(id: string) {
+    return (
+      <Help id={id} label={t('help.budget')}>
+        <p>{t('help.budgetText', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}</p>
+        <p>{t('help.budgetDate')}</p>
+        <SourceLinks locale={locale} ids={[yearlyBudget.source]} />
+      </Help>
+    );
+  }
+
   return (
     <>
-      <section id="result" class="rp-answer" aria-label={t('result.title')} tabIndex={-1}>
+      <section id="result" class="rp-answer" aria-label={t('result.title')} aria-describedby="result-number result-headline" tabIndex={-1}>
         <div class="rp-answer-text">
           <div class="rp-with-help">
-            <p class="rp-number" aria-live="polite">
+            <p id="result-number" class="rp-number" aria-live="polite">
               <strong>{mass}</strong> {t(trip.isReturn ? 'result.perPassengerReturn' : 'result.perPassenger')}
             </p>
             <Help id="help-number" label={t('help.number')}>
@@ -98,7 +109,10 @@ export default function Result({
           {trip.passengers > 1 && (
             <p class="rp-group">{t('result.all', { count: String(trip.passengers), mass: formatMass(result.trip.total, locale) })}</p>
           )}
-          <h1>{headline}</h1>
+          <div class="rp-with-help">
+            <h1 id="result-headline">{headline}</h1>
+            {budgetHelp('help-headline')}
+          </div>
           <p class="rp-hint">{t('result.co2e')}</p>
           <div class="rp-with-help">
             <p class="rp-range">
@@ -125,11 +139,7 @@ export default function Result({
           <BudgetYear locale={locale} year={yearlyBudget.year} days={days} label={headline} />
           <div class="rp-with-help">
             {t('result.budget', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}
-            <Help id="help-budget" label={t('help.budget')}>
-              <p>{t('help.budgetText', { budget: formatMass(yearlyBudget.value, locale), year: String(yearlyBudget.year) })}</p>
-              <p>{t('help.budgetDate')}</p>
-              <SourceLinks locale={locale} ids={[yearlyBudget.source]} />
-            </Help>
+            {budgetHelp('help-budget')}
           </div>
 
           <div class="rp-field">

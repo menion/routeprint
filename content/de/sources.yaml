@@ -113,7 +113,7 @@ groups:
     sources:
       natural-earth:
         use: >-
-          Küsten, große Seen und Grenzen auf der Erdkugel mit einer Strecke, und das Land auf der Startseite. Grenzen, die umstritten oder nicht allgemein
+          Küsten, große Seen und Grenzen auf der Erdkugel oder Karte mit einer Strecke sowie die Landflächen auf der Startseite. Grenzen, die umstritten oder nicht allgemein
           anerkannt sind, sind gestrichelt. Welche das sind, richtet sich nach der internationalen Sicht (ISO) von
           Natural Earth, mit einigen Linien aus dessen Daten zu umstrittenen Gebieten. Die Karte hat keinen
           Einfluss auf die Berechnung.

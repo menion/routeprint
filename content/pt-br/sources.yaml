@@ -123,7 +123,7 @@ groups:
     sources:
       natural-earth:
         use: >-
-          Linhas costeiras, grandes lagos e fronteiras no globo com uma rota, e a terra na página inicial. As fronteiras em disputa
+          Linhas costeiras, grandes lagos e fronteiras no globo ou no mapa com uma rota, e a terra na página inicial. As fronteiras em disputa
           ou sem reconhecimento geral são tracejadas. Para definir quais são, o mapa segue a visão
           internacional (ISO) do Natural Earth, com algumas linhas dos dados dele sobre áreas em
           disputa. O mapa não afeta o cálculo.
