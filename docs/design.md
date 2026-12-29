@@ -64,10 +64,10 @@ emissions", not "non-CO2 ERF multiplier". Technical terms appear from layer 3 on
 | Fonts | One variable font, loaded in parts by alphabet |
 | Lighthouse performance and accessibility | ≥ 95 |
 
-Measured with Lighthouse 13.9.1 on a simulated phone in the Firebase emulator (2026-12-29):
-accessibility 100 on all pages tried, performance 100 on the landing page, About and My flights. The
-result page reaches 78–86, held back by preparing and drawing the map; to be measured again on the
-real hosting, as the emulator has no HTTP/2.
+Measured with Lighthouse 13.9.1 on a simulated phone, on a preview address of the real hosting
+(2026-12-29): performance 100 on the landing page and My flights, 87–90 on the result page, where the
+result shows after 1.6–2.3 s and drawing the map then keeps the phone busy. Accessibility is 100 on
+all of them, and on About in the emulator.
 
 ## Information architecture
 
