@@ -31,14 +31,14 @@ history.
 | What | Notes |
 |---|---|
 | Detour per route | Factors per route and country from Teoh et al. instead of 5.2% for all, one file per origin airport |
-| Google TIM next to our result | As an independent check in the calculation and the levers: `computeScope3FlightEmissions`, model version 2, saved when the data is built, labeled with version and year. Its figure can include connections, so never "matches" on short routes. Files with TIM figures are CC BY-SA 4.0 |
+| Google TIM next to our result | As an independent check in the calculation and the levers: `computeScope3FlightEmissions`, model version 2, saved when the data is built, labeled with version and year. Its figure can include connections, so never "matches" on short routes. Data files with TIM figures are CC BY-SA 4.0. If Google retires version 2, the last snapshot stays, marked with its date |
 | Regional aircraft | ATR 72, Dash 8-400 and E195 for flights below about 600 km, with the rail comparison |
 | Life cycle | Aircraft, airports, luggage and service on board, after ATP-DEC; a layer of its own. Until then the result says "not counted yet" |
 | High-altitude effects in detail | A model per effect instead of one multiplier, as a new methodology version (A6) |
 | Load factors by region | Where published averages exist |
 | Second baseline | ICAO's calculator (CO₂ only, has an API) |
 | Real data per flight | EU Flight Emissions Label, once more airlines take part |
-| Terms of the T-100 data | Its data.gov record says CC0 but also "otherRestrictions"; we use only shares computed from it |
+| Terms of the T-100 data | Not clarified at the release (2026-12-29): its data.gov record says CC0 but also "otherRestrictions"; we use only shares computed from it |
 
 ## Site
 
@@ -50,7 +50,10 @@ history.
 - Miles and pounds as a display option; the calculation as text or CSV.
 - More languages: Italian, Polish, Dutch, Japanese, Korean and simplified Chinese; much later Arabic
   and Hindi, which need work on the layout.
-- CI: a pseudo-language for long texts, and a schema for the parameter files.
+- About: what the site costs and what support brings in, once there is something to show.
+- Short links (`/s/<id>`), only if links get too long.
+- CI: a pseudo-language for long texts, a schema for the parameter files, and tests against
+  published worked examples (TIM fuel table, EASA label, ATP-DEC).
 
 ## Accounts
 

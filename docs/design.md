@@ -102,10 +102,13 @@ Sorted by the size of the effect for this trip, each with the new value, the cha
   offer.
 - **Direct flight, return or one way.**
 - **Newer aircraft:** only when the whole trip uses one type and there is data for its successor
-  (A320, 737-800). It does not claim who flies the route.
-- **Hidden** when the difference can come from our assumptions: another typical aircraft on shorter
-  flights, or a flight beyond the fuel data. Real savings stay, on very long flights that burn fuel
-  to carry fuel.
+  (A320, 737-800). It does not claim who flies the route. A chosen aircraft shows the way back to
+  the typical one.
+- **Hidden:** an example stop that looks better, when that can come from our assumptions: another
+  typical aircraft on the shorter flights, or a direct flight beyond the fuel data. Real savings
+  stay, on very long flights that burn fuel to carry fuel.
+- **Also hidden:** a direct flight that looks worse, when it gets another typical aircraft. A
+  business seat counts for more on a wide-body, which says nothing about flying direct.
 - An arrow opens the changed trip as a new step in the browser history, in the same versions.
 
 ### In context
@@ -203,6 +206,8 @@ globe.
   Airport names and titles of sources stay as they are.
 - CO₂ and CO₂e have a subscript 2. Numbers and units are joined by a no-break space, in French also
   before : ; ? ! % and inside « ».
+- Layout uses logical CSS properties and leaves room for texts 30–40% longer than English; no image
+  file holds text to translate.
 - A new language is checked at 360 px; long words in tables get an optional hyphen (`&shy;`).
 
 ## My flights
@@ -232,6 +237,7 @@ every number.
 
 | # | Question | Decision |
 |---|---|---|
+| D0 | Name | Routeprint, as it fits every kind of travel. "Wayprint" was rejected: a travel product uses it (2026-11-05) |
 | D1 | One way or return by default | One way; return is one tap away |
 | D2 | kg or t | kg below 1,000, else t, after rounding to two figures |
 | D3 | What to compare with | Climate budget for 1.5 °C, average person, average car (2026-12-25) |

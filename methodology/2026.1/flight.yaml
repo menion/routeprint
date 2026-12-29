@@ -27,7 +27,7 @@ distanceFactor:
   value: 1.052
   unit: flown / great-circle
   source: teoh-adsb-distance
-  ref: Zenodo record 8369564, global mean; route factors replace it when available
+  ref: Zenodo record 8369564, global mean of all routes
   rationale: Aircraft fly detours; measured from ADS-B flight tracks.
   alternatives:
     - { value: 1.0, label: Great-circle distance, source: routeprint-methodology }
@@ -37,7 +37,7 @@ nonCo2:
   unit: multiplier on tank-to-wake CO2
   source: uk-desnz-2026
   ref: Methodology paper 2026, 2.10 and 8.42
-  rationale: Central value of an official national methodology; provisional (A6).
+  rationale: Central value of an official national methodology.
   alternatives:
     - { value: 1.0, label: CO2 only, source: routeprint-methodology }
     # Net aviation ERF / CO2 ERF = 100.9 / 34.3, rounded.

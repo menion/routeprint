@@ -52,12 +52,13 @@ data-pipeline/ ──> web/public/data/ ─────────────�
 | Seats | Wide-bodies and 737 MAX 8: a published layout, e.g. B787-9 with 262 economy and 28 business seats. Other narrow-bodies: 176–180 seats, 12 of them business (assumption) | Airbus and Boeing airport planning documents; totals of narrow-bodies: median in pycontrails. Only counts are cited, nothing is copied |
 | Space of a seat | Narrow-body 1 / 1 / 1.5 / 1.5, wide-body 1 / 1.5 / 4 / 5 (economy / premium / business / first) | IATA RP 1726, as documented by Google TIM |
 | Occupied seats | 83% | Default of Google TIM 4.0.0; US T-100 2025 as a check: 79% narrow-body, 83% wide-body |
-| Passengers' part of the payload | Narrow-body 0.995; wide-body 0.85 below 5,500 km, 0.77 above | US T-100 2025, computed by `data-pipeline/cargo/` at 100 kg per passenger; flights touching the US only |
+| Passengers' part of the payload | Narrow-body 0.995; wide-body 0.85 below 5,500 km shortest distance, 0.77 above | US T-100 2025, computed by `data-pipeline/cargo/` at 100 kg per passenger; flights touching the US only |
 
 ### 2. Calculation engine
 
 - A pure library: `calculate(trip, methodology, data)` returns the result. It loads nothing and
-  knows nothing of the site, so it can also run on a server.
+  knows nothing of the site, so it can also run on a server. The code of the site uses nothing that
+  only one hosting has.
 - **Trip:** `legs`, `passengers`, `cabin`. A leg has a mode, two airports and optionally an
   aircraft; a stop is always two legs. There is no airline, as no open data makes the result depend
   on it.
@@ -155,7 +156,8 @@ https://routeprint.org/en/flight?legs=PRG-JFK,JFK-PRG&cabin=J&pax=2&m=2026.1&d=2
   is the reference. Tests check that every language has all texts, values, sources and links.
 - A visitor gets one language only: pages are built per language, and those with components carry
   its texts (5–7 KB).
-- Numbers, dates and units through `Intl`, except "1er" and "1º" (`format.ts`).
+- Numbers and dates through `Intl`, except "1er" and "1º" (`format.ts`). The units kg, t and km are
+  written in the code and the texts.
 - **A new language needs** both text folders, `cities/` and `regions/` files, an entry in
   `web/src/i18n/locales.ts`, and in `web/src/airports.ts` its usual country names, articles and
   words for island and region.
@@ -165,7 +167,9 @@ https://routeprint.org/en/flight?legs=PRG-JFK,JFK-PRG&cabin=J&pax=2&m=2026.1&d=2
 - **Firebase Hosting**, free plan: up to 10 GB of traffic a month, then the site pauses. Commands
   are in the [README](../README.md#publishing).
 - `firebase.json`: addresses without `.html` and without a slash at the end, security headers, a
-  year of caching for files with a hash in their name, `no-cache` for the rest.
+  year of caching for files with a hash in their name, `no-cache` for the rest. `404.html` has its
+  own rule, so that the error page for a missing file with a hash is not kept for a year; the local
+  emulator ignores it.
 - **Domain:** `routeprint.org` at Cloudflare, "DNS only". A proxy would see each request, and the
   Privacy page names only Google. `www` redirects.
 
@@ -181,7 +185,7 @@ comparison with TIM, a source for every value, complete languages, links, search
 | A1 | Language of the engine | **TypeScript.** Kotlin Multiplatform would help native apps only |
 | A2 | Framework | **Astro** with Preact islands: mostly text, some interaction, and single pages can move to a server later |
 | A3 | Google TIM | **Version 2.0.0 as comparison**, never as input: it covers the same scope, while 4.0.0 adds other pollutants |
-| A4 | License | Code Apache-2.0, own texts CC BY 4.0, files with TIM figures CC BY-SA 4.0, per path with REUSE |
+| A4 | License | Code Apache-2.0, own texts CC BY 4.0, data files with TIM figures CC BY-SA 4.0, per path with REUSE |
 | A5 | Hosting | **Firebase Hosting**: free while small, and Cloud Run can join it without moving |
 | A6 | High-altitude effects | **One multiplier on the CO₂ from burning**; a model per effect can come as a later version |
 | A8 | Map | **A drawn map** (2026-12-26): a route needs no zoom, and it stays below 100 KB, against 280 KB of code plus tiles for MapLibre |
@@ -190,7 +194,7 @@ comparison with TIM, a source for every value, complete languages, links, search
 **A9 in detail.** The types are common current aircraft, not the newest, so the default does not
 flatter (2026-12-25). For each band the candidate stays whose results match Google TIM best on fixed
 routes, as TIM reflects the fleet that really flies. The A320 ends at 3,700 km because its simulated
-range does.
+range does. Also considered: A320neo, A330-300, B777-300ER and A350-900.
 
 Known limits:
 
@@ -198,7 +202,7 @@ Known limits:
   seat 4 instead of 1.5 times. Economy / business go from 464 / 696 to 508 / 762 kg at 3,700 km, and
   from 623 / 934 to 442 / 1,767 kg at 4,500 km. Both kinds fly these distances, so the result names
   the assumed aircraft, and another one can be chosen.
-- **A step at 5,500 km**, where the measured cargo share changes: economy from 570 to 516 kg.
-  LHR–JFK therefore comes out below the slightly shorter LHR–DXB.
+- **A step at 5,500 km shortest distance**, where the measured cargo share changes: economy from 570
+  to 516 kg. LHR–JFK therefore comes out below the slightly shorter LHR–DXB.
 - **Beyond 12,038 km flown** (about 11,443 km shortest distance) the B787-9 is extrapolated, for
   example SIN–JFK, and the result says so.

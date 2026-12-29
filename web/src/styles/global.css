@@ -1,4 +1,4 @@
-/* Design tokens and shared components (docs/design.md, "Visual tone"). */
+/* Design tokens and shared components (docs/design.md, "Look"). */
 
 :root {
   color-scheme: light dark;
@@ -233,7 +233,7 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 /* Its place is there before the picture is, so that the buttons do not move. */
 .rp-picture { display: grid; place-items: center; aspect-ratio: 4 / 5; margin: var(--rp-s3) 0 var(--rp-s4); text-align: center; }
 .rp-dialog .rp-share { justify-content: flex-end; }
-.rp-dialog .rp-share [role="status"] { margin-right: auto; }
+.rp-dialog .rp-share [role="status"] { margin-inline-end: auto; }
 .rp-picture img { display: block; width: 100%; height: auto; border-radius: var(--rp-radius-sm); animation: rp-rise 400ms ease-out; }
 .rp-columns { display: grid; gap: var(--rp-s4); align-items: start; }
 .rp-columns > * { min-width: 0; }

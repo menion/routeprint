@@ -1,7 +1,7 @@
 # Routeprint — validation
 
-How our results compare with Google's Travel Impact Model (TIM), an independent model that covers
-the same scope up to version 2.
+How our results compare with Google's Travel Impact Model (TIM). The comparison uses its version
+2.0.0, which covers the same scope as ours.
 
 The numbers are in `engine/test/tim-2.0.0.json`. Tests repeat the comparison on every change
 (`engine/test/calibration.test.ts`): the median difference on long-haul routes has to stay within
@@ -10,10 +10,11 @@ The numbers are in `engine/test/tim-2.0.0.json`. Tests repeat the comparison on 
 - **Same scope:** burning and producing the fuel, without high-altitude effects. TIM 4.0.0
   (2026-12-09) added nitrogen and sulfur oxides, water vapor and soot, so version 2.0.0 is the
   like-for-like one.
-- **Not independent everywhere:** seats, cargo share, load factor and fuel come from their own
-  sources, but the default aircraft were chosen by comparison with TIM
-  ([architecture.md](architecture.md), A9). The row for 3,700–4,500 km is therefore a fit, not a
-  check.
+- **Not independent everywhere:** seats and fuel come from sources of their own. The CO₂ factors and
+  the space of a seat are the same as in TIM, the load factor is the default of TIM 4.0.0 (83%), and
+  the cargo share is our own calculation, but from the same US traffic statistics. The default
+  aircraft were chosen by comparison with TIM ([architecture.md](architecture.md), A9), so the row
+  for 3,700–4,500 km is a fit, not a check.
 - **Left out:** LHR–IST, which narrow-body and wide-body aircraft both fly.
 
 ## Results per passenger
