@@ -66,6 +66,10 @@ export default function AddFlight({ locale, trip }: Props) {
 
   return (
     <div class="rp-add-flight">
+      <span role="status">
+        {message}
+        {isAdded && <> <a href={`/${locale}/my-flights`}>{t('add.show')}</a></>}
+      </span>
       {isOpen ? (
         <form class="rp-date-form" aria-label={t('add.button')} onSubmit={add}>
           <DateField
@@ -83,17 +87,15 @@ export default function AddFlight({ locale, trip }: Props) {
               onChange={setChosenBack}
             />
           )}
-          <button class="rp-btn" type="submit">{t('add.submit')}</button>
-          <button class="rp-btn rp-btn-ghost" type="button" onClick={() => toggle(false)}>{t('form.cancel')}</button>
+          <div class="rp-form-buttons">
+            <button class="rp-btn rp-btn-ghost" type="button" onClick={() => toggle(false)}>{t('form.cancel')}</button>
+            <button class="rp-btn" type="submit">{t('add.submit')}</button>
+          </div>
           <p class="rp-hint">{t('add.hint')}</p>
         </form>
       ) : (
         <button id="add-flight" class="rp-btn rp-btn-ghost" type="button" onClick={() => toggle(true)}>{t('add.button')}</button>
       )}
-      <span role="status">
-        {message}
-        {isAdded && <> <a href={`/${locale}/my-flights`}>{t('add.show')}</a></>}
-      </span>
     </div>
   );
 }

@@ -191,8 +191,25 @@ export default function Result({
           {notes.map((note) => <p key={note} class="rp-hint">{note}</p>)}
 
           <div class="rp-actions">
-            <Share locale={locale} link={linkTo(trip)} />
             <AddFlight key={`${legsText(trip)} ${trip.cabin}`} locale={locale} trip={trip} />
+            <Share
+              locale={locale}
+              link={linkTo(trip)}
+              codes={trip.airports}
+              airports={data.reference.airports}
+              texts={{
+                // The codes are on the globe.
+                route: trip.airports.map((code) => placeOf(code).replace(/ \([A-Z]{3}\)$/, '')).join(trip.isReturn ? ' ⇄ ' : ' → '),
+                mass,
+                scope: `${t(trip.isReturn ? 'result.perPassengerReturn' : 'result.perPassenger')} · ${t(`cabin.${trip.cabin}`)}`,
+                range: [
+                  t('share.range', { range: formatMassRange(range.low, range.high, locale) }),
+                  ...(current === values.recommended ? []
+                    : [`${t('result.nonCo2')} – ${t(current === values.low ? 'nonCo2.low' : 'nonCo2.high')}`]),
+                ].join(' · '),
+                headline,
+              }}
+            />
           </div>
           <details id="explain" class="rp-explain" open={isExplained}>
             <summary>{t('result.explain')}</summary>

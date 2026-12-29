@@ -294,7 +294,8 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 - **Locale** is in the path only; the same link in another language gives identical numbers.
 - **Privacy:** the URL holds trip inputs only, no personal data and no tracking parameters.
 - **Social previews:** v1 uses a generic preview image and title. Per-result previews (route map
-  + number) need server rendering and come with the backend (section 8).
+  + number, wanted since 2026-12-29) need server rendering and come with the backend (section 8),
+  together with the public API (section 7), as both run the engine on a server.
 - **Short links** (`/s/<id>`) are not needed for v1, as links stay short; possible later with
   Firestore.
 
@@ -330,7 +331,7 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
 | 3 | Rail and bus comparison | `mode: rail`; transit router behind a `Router` interface. Candidates: Transitous (community MOTIS deployment, Europe-wide) or self-hosted MOTIS / OpenTripPlanner on GTFS. Rail factors per country electricity mix. |
 | 3 | Car | `mode: road`; road router (Valhalla, GraphHopper or OSRM). Vehicle type and occupancy as parameters. |
 | 4 | Trip planner on the map | Multi-modal itinerary comparison using the same engine and trace. |
-| Later | Public computation API (e.g. for Locus Map) | Same engine behind an HTTP endpoint (serverless/edge function); request = `Trip`, response = `Result` with trace. |
+| Later (wanted, 2026-12-29) | Public computation API (e.g. for Locus Map), usable with one simple `GET` address like a shared link | Same engine behind an HTTP endpoint (serverless/edge function); request = `Trip`, response = `Result` with trace. |
 | 5 | Any routing system (GraphHopper, Mapbox, Valhalla, MOTIS, …) | One `Router` adapter per provider; provider chosen per mode and region. Check each provider's terms on caching and displaying results on third-party maps. |
 | 5 | Live flight and train offers | `OfferSource` adapters (flight search APIs, rail operator APIs) return candidate itineraries with real schedules, aircraft types and prices. Server-side only (API keys, caching, rate limits). |
 | 6 | Carbon-optimised trip planner | Planner layer: routers + offer sources → candidate itineraries → engine → ranking. Shows the trade-off set (CO2e vs. time vs. price), not a single "greenest" answer. |

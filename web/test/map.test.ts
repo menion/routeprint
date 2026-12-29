@@ -4,6 +4,7 @@ import { geoArea, geoDistance } from 'd3-geo';
 import { describe, expect, it } from 'vitest';
 import { coversMap, decode, drawRoute, HEIGHT, prepare, WIDTH } from '../src/map/draw';
 import type { World } from '../src/map/draw';
+import { isInWindow } from '../src/map/parts';
 import { DATA_VERSION } from '../src/versions';
 
 function json<T>(path: string): T {
@@ -55,6 +56,15 @@ describe('map of a route', () => {
       expect(x + radius, route).toBeLessThan(WIDTH);
     });
     expect(draw('PRG-VIE').horizon.radius).toBeGreaterThan(WIDTH);
+  });
+
+  it.each([
+    ['PRG-JFK', false],
+    ['LHR-SYD', false],
+    ['PRG-VIE', true],
+    ['BOG-CGK-SYD', true],
+  ])('puts %s in a window only when the globe does not fit', (route, isExpected) => {
+    expect(isInWindow(draw(route), WIDTH)).toBe(isExpected);
   });
 
   it('raises every flight above its way on the ground', () => {

@@ -7,6 +7,7 @@ import { calculateTrip, estimateNotes, loadCalculationData, nonCo2Values } from 
 import { dateFormatter, formatChange, formatMass, formatMassRange } from '../src/format';
 import { LOCALES } from '../src/i18n/locales';
 import { EXAMPLE_STOPS, tripLevers } from '../src/levers';
+import { wrap } from '../src/picture';
 import { parseTripLink, tripUrl } from '../src/trip';
 import type { TripInput } from '../src/trip';
 import { DATA_VERSION, METHODOLOGY_VERSION } from '../src/versions';
@@ -19,6 +20,19 @@ const versions = `m=${METHODOLOGY_VERSION}&d=${DATA_VERSION}`;
 function file(path: string): string {
   return readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 }
+
+describe('picture of a trip', () => {
+  const widthOf = (line: string) => line.length;
+
+  it('breaks a text into lines within the limit', () => {
+    expect(wrap('This trip uses your climate budget', 14, widthOf))
+      .toEqual(['This trip uses', 'your climate', 'budget']);
+  });
+
+  it('keeps a long word whole and a number with its unit', () => {
+    expect(wrap('Klimabudgets für 1,2\u00a0t', 9, widthOf)).toEqual(['Klimabudgets', 'für 1,2\u00a0t']);
+  });
+});
 
 describe('trip links', () => {
   it.each<[string, TripInput, number | undefined]>([

@@ -215,12 +215,12 @@ export default function TripForm({ locale, submitLabel, onSubmit, onCancel }: Pr
           </div>
         )}
         {airportInput('to')}
-        <button class="rp-btn" type="submit" disabled={!isReady}>
-          {isSubmitting ? t('form.loading') : submitLabel ?? t('form.submit')}
-        </button>
         {onCancel && (
           <button class="rp-btn rp-btn-ghost" type="button" onClick={onCancel}>{t('form.cancel')}</button>
         )}
+        <button class="rp-btn" type="submit" disabled={!isReady}>
+          {isSubmitting ? t('form.loading') : submitLabel ?? t('form.submit')}
+        </button>
       </div>
       {hasLoadFailed && <p class="rp-error" role="alert">{t('form.loadFailed')}</p>}
       <div class="rp-form-links">
