@@ -3,7 +3,7 @@
 A review of existing flight-footprint calculators, why their numbers diverge, and where Routeprint
 fits.
 
-Survey date: 2026-11-05, updated 2026-12-25. Owner: Menion. Project: Routeprint.
+Survey date: 2026-11-05, updated 2026-12-25; a snapshot, not kept up to date. Owner: Menion.
 
 **Verdict:** no existing site combines trustworthy sourcing, exposed assumptions and decision-oriented
 usability. The best data foundation (Google TIM) has a deliberately minimal UI and omits contrails;
@@ -126,29 +126,4 @@ Nobody currently does these:
 5. **Mode comparison** (plane vs train vs car) with the same rigour — currently only
    TravelAndClimate.org, which is clunky and Sweden-centric.
 
-### Suggested foundation
-
-Superseded in part by [architecture.md](architecture.md) section 4: Routeprint runs its own engine
-(needed for the step-by-step trace) on open fuel tables from the Poll–Schumann model, because the
-EEA Tier 3 data's EUROCONTROL licence forbids that use; Google TIM is the comparison and CI
-cross-check.
-
-- **Google TIM as reference:** open methodology, free API, aircraft-specific, ICCT-governed.
-  Licence: repository CC BY 4.0; API figures CC BY-SA 4.0 (share-alike).
-- **Non-CO2 layer:** own, parameterised, citing Lee et al. 2021 and Teoh et al. 2024, defaulting to
-  the UK Government 1.7 central estimate.
-- **Scope extras** (luggage, in-flight services, airport/aircraft LCA): follow ATP-DEC's published
-  method if you want the full picture; it is the best-documented comprehensive scope available.
-- **Watch:** EU Flight Emissions Label as participation grows — real airline data beats any model.
-
-## Decisions (2026-11-05)
-
-| Topic | Decision | Status |
-|---|---|---|
-| Project name | **Routeprint** — mode-agnostic, map-oriented. "Wayprint" rejected: a live travel product already uses it (wayprnt.com). | Final |
-| Non-CO2 default | **1.7** (UK Government central estimate), shown as a visible, sourced toggle next to CO2-only and a high-end value. | Provisional — revisit with the methodology work |
-| Scope of v1 | **Flights only**, full well-to-wake plus non-CO2. Aircraft and airport life cycle follow in a later phase. | Final |
-| Rail / transit comparison | **Later phase.** Needs a public-transit router from the start of that phase, so it is kept out of v1 and the architecture leaves room for it. | Final |
-| Language | **English first**, every user-facing string and methodology text prepared for translation from day one. | Final |
-
-See [architecture.md](architecture.md) and [design.md](design.md).
+What became of it: [architecture.md](architecture.md) and [design.md](design.md).

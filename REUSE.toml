@@ -66,7 +66,7 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2026 Menion", "OurAirports contributors", "Wikidata contributors"]
 SPDX-License-Identifier = "CC0-1.0"
 
-# Enable with the first route files (see docs/architecture.md, "Reference data"); verify each
+# Enable with the first route files (see docs/roadmap.md, "Calculation"); verify each
 # source's licence and SPDX id at that point.
 #
 # Route files: Google TIM API figures (CC BY-SA 4.0) + Teoh et al. distance statistics (CC BY 4.0).
