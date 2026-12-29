@@ -1,5 +1,6 @@
 ---
 title: Jak to funguje
+pageTitle: Jak se počítá uhlíková stopa letu
 lead: Routeprint odhadne, kolik paliva váš let spálí, spočítá váš podíl a sečte, co to udělá s klimatem.
 ---
 

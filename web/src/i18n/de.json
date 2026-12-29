@@ -1,6 +1,8 @@
 {
   "site.name": "Routeprint",
-  "site.description": "Wie stark ein Flug das Klima erwärmt. Zu jeder Zahl ist die Quelle angegeben.",
+  "site.description": "Wie stark ein Flug das Klima erwärmt. Zu jeder Zahl ist die Quelle oder die Begründung angegeben.",
+  "home.pageTitle": "CO₂-Rechner für Flüge",
+  "planner.pageTitle": "Die Klimawirkung Ihres Fluges",
   "theme.toDark": "Zum dunklen Design wechseln",
   "theme.toLight": "Zum hellen Design wechseln",
   "language.title": "Sprache",

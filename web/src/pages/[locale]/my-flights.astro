@@ -8,7 +8,7 @@ export const getStaticPaths = localePaths;
 
 const { locale, t } = useTranslations(Astro.currentLocale);
 ---
-<Page title={t('flights.title')}>
+<Page title={t('flights.title')} description={t('flights.lead')}>
   <Messages slot="head" />
   <div class="rp-wrap rp-planner">
     <h1 id="my-flights-title" class="rp-planner-title" tabindex="-1">{t('flights.title')}</h1>

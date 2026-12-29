@@ -1,5 +1,7 @@
 # Texts of the Sources page: use and license of each entry in sources/bibliography.json.
 title: Sources
+pageTitle: Sources du calcul de l’empreinte d’un vol
+description: Les publications et les jeux de données derrière les valeurs de notre calcul, et nos propres choix, expliqués.
 lead: >-
   Chaque valeur de notre calcul vient de l’une de ces publications ou de l’un de ces jeux de
   données, ou résulte d’une décision que nous expliquons. Les sources de la carte, des noms de

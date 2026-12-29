@@ -1,5 +1,6 @@
 ---
 title: Cómo funciona
+pageTitle: Cómo se calcula la huella de carbono de un vuelo
 lead: Routeprint estima cuánto combustible quema tu vuelo, calcula qué parte te corresponde y suma lo que eso supone para el clima.
 ---
 

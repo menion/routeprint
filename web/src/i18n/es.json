@@ -1,6 +1,8 @@
 {
   "site.name": "Routeprint",
-  "site.description": "Cuánto calienta un vuelo el clima, con la fuente de cada cifra.",
+  "site.description": "Cuánto calienta un vuelo el clima, con la fuente o el motivo de cada cifra.",
+  "home.pageTitle": "Calculadora de la huella de carbono de un vuelo",
+  "planner.pageTitle": "El impacto climático de tu vuelo",
   "theme.toDark": "Cambiar al tema oscuro",
   "theme.toLight": "Cambiar al tema claro",
   "language.title": "Idioma",

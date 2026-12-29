@@ -3,12 +3,15 @@ import Page from './Page.astro';
 
 interface Props {
   title: string;
+  pageTitle?: string | undefined;
   lead: string;
+  /** For search results, when the lead is too long. */
+  description?: string;
 }
 
-const { title, lead } = Astro.props;
+const { title, pageTitle = title, lead, description = lead } = Astro.props;
 ---
-<Page title={title}>
+<Page title={title} pageTitle={pageTitle} description={description}>
   <article class="rp-wrap rp-article">
     <h1>{title}</h1>
     <p class="rp-lead">{lead}</p>

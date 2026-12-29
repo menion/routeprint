@@ -1,5 +1,6 @@
 ---
 title: So funktioniert’s
+pageTitle: So wird der CO₂-Fußabdruck eines Fluges berechnet
 lead: Routeprint schätzt, wie viel Treibstoff Ihr Flug verbrennt, berechnet Ihren Anteil daran und rechnet zusammen, wie sich das auf das Klima auswirkt.
 ---
 

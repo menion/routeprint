@@ -1,5 +1,7 @@
 # Texts of the Sources page: use and license of each entry in sources/bibliography.json.
 title: Fontes
+pageTitle: Fontes do cálculo da pegada de um voo
+description: As publicações e os conjuntos de dados por trás dos valores do nosso cálculo, e as nossas próprias decisões, explicadas.
 lead: >-
   Cada valor do nosso cálculo vem de uma destas publicações ou de um destes conjuntos de dados, ou é
   uma decisão que explicamos. As fontes do mapa, dos nomes de lugares e dos

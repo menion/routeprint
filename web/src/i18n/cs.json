@@ -1,6 +1,8 @@
 {
   "site.name": "Routeprint",
-  "site.description": "Jak moc let ohřívá klima. U každého čísla je uvedený zdroj.",
+  "site.description": "Jak moc let ohřívá klima. U každého čísla je uvedený zdroj nebo důvod.",
+  "home.pageTitle": "Kalkulačka uhlíkové stopy letu",
+  "planner.pageTitle": "Dopad vašeho letu na klima",
   "theme.toDark": "Přepnout na tmavý vzhled",
   "theme.toLight": "Přepnout na světlý vzhled",
   "language.title": "Jazyk",

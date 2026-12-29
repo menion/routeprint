@@ -2,6 +2,8 @@ import type { MarkdownInstance } from 'astro';
 
 interface Header {
   title: string;
+  /** For search results, where the title says too little. */
+  pageTitle?: string;
   lead: string;
 }
 

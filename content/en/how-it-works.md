@@ -1,5 +1,6 @@
 ---
 title: How it works
+pageTitle: How the carbon footprint of a flight is calculated
 lead: Routeprint estimates how much fuel your flight burns, works out your share of it, and adds up what that does to the climate.
 ---
 
