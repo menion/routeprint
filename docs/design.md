@@ -78,7 +78,7 @@ The calculator is split over two pages (D6): a light landing page and a separate
 | How it works | The methodology in plain words: steps, every value with its source, assumed aircraft, range, what is not counted, version history. Describes the current version |
 | Sources | Bibliography: every paper, dataset and regulation used, with what it is used for and its licence (incl. the CC BY-SA notice for Google TIM figures) |
 | Learn | Short explainers: non-CO2 effects, why calculators disagree, class and aircraft impact, why short flights use more fuel per km |
-| About | Why, independence, how it is funded, who, licence, how to report a mistake |
+| About | Why (flying worldwide: its share of warming, passengers, cargo and private jets; one person's part; disagreeing calculators), with two bar charts and a source for every figure, independence, how it is funded, who, licence, how to report a mistake |
 | Privacy | What "No tracking" means (D7), what stays in the browser, what the hosting provider sees (the address of a result contains the trip), what we see of a supporter |
 
 The main navigation holds My flights, How it works, Sources and About; the footer repeats them and

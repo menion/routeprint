@@ -303,7 +303,7 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
   written so that no text needs a plural form (design.md). Units (kg, t, km) are still in the code:
   they are the same in all languages planned so far.
 - A page with components that run in the browser carries the texts of its own language as JSON
-  (`Messages.astro`, 5–6 KB gzip); no other language is downloaded.
+  (`Messages.astro`, 5–7 KB gzip); no other language is downloaded.
 - Locale-aware formatting through `Intl` (numbers, units, dates), except "1er" in French and
   "1º" in Portuguese, which `Intl` does not write (`format.ts`). Calculation is always metric;
   imperial is a display option only.

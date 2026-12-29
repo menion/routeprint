@@ -75,6 +75,28 @@ groups:
       edgar-2025:
         use: As emissões anuais médias por pessoa no mundo, página 21 e tabela 1.
         license: CC BY 4.0
+  - title: A aviação no mundo
+    sources:
+      easa-2025:
+        use: >-
+          A parte da aviação nas emissões mundiais de CO₂, na página “Sobre o projeto”. Do capítulo sobre mudança do clima.
+        license: Sem licença aberta; citamos apenas os valores
+      klower-2021:
+        use: >-
+          A parte da aviação no aquecimento global, na página “Sobre o projeto”.
+        license: CC BY 4.0
+      icct-2026:
+        use: >-
+          As emissões dos voos comerciais em 2023, divididas entre passageiros e carga, e o crescimento delas, na página “Sobre o projeto”: tabela 2 e página 9. O crescimento até 2024 é um dado da IATA citado no relatório.
+        license: Sem licença aberta; citamos apenas os valores
+      gossling-2024:
+        use: >-
+          As emissões dos jatos particulares em 2023 e o crescimento delas, na página “Sobre o projeto”. Nós as comparamos com o CO₂ dos voos comerciais segundo o ICCT, 851 Mt.
+        license: CC BY 4.0
+      gossling-humpe-2020:
+        use: >-
+          Quantas pessoas voam e quem causa a maior parte das emissões, na página “Sobre o projeto”. Uma estimativa para 2018, com poucos dados dos países mais pobres.
+        license: CC BY 4.0
   - title: Assentos dos aviões
     id: aircraft-seats
     sources:

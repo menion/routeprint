@@ -64,6 +64,28 @@ groups:
       edgar-2025:
         use: The yearly emissions of an average person worldwide, page 21 and Table 1.
         license: CC BY 4.0
+  - title: Flying worldwide
+    sources:
+      easa-2025:
+        use: >-
+          Aviation's share of the world's CO₂ emissions, on the About page. From the chapter on climate change.
+        license: No open license; we cite only the values
+      klower-2021:
+        use: >-
+          Aviation's share of global warming, on the About page.
+        license: CC BY 4.0
+      icct-2026:
+        use: >-
+          Emissions of commercial flights in 2023, divided between passengers and cargo, and how they grew, on the About page: Table 2 and page 9. The growth up to 2024 is a figure from IATA that the report quotes.
+        license: No open license; we cite only the values
+      gossling-2024:
+        use: >-
+          Emissions of private jets in 2023 and their growth, on the About page. We compared them with the CO₂ of commercial flights from the ICCT, 851 Mt.
+        license: CC BY 4.0
+      gossling-humpe-2020:
+        use: >-
+          How many people fly and who causes most of the emissions, on the About page. An estimate for 2018, with few data for poorer countries.
+        license: CC BY 4.0
   - title: Aircraft seats
     id: aircraft-seats
     sources:
