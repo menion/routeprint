@@ -18,13 +18,43 @@ worldAverage:
     All greenhouse gases of all countries (AR5 GWP-100), without land use; the 2026 report gives
     the same value for 2025.
 
-averageCar:
-  value: 0.2099
+averageSuv:
+  value: 0.24599
+  litersPer100Km: 9.2
   unit: kg CO2e per km
   source: uk-desnz-2026
   ref: >-
-    Cars (by size), average car, unknown fuel, sheets "Passenger vehicles" and
+    Cars (by market segment), dual purpose 4X4, petrol, sheets "Passenger vehicles" and
     "WTT- pass vehs & travel- land"
   rationale: >-
-    0.16591 from driving plus 0.04399 from producing the fuel, for the whole car, the same scope
-    as the flight without high-altitude effects.
+    0.19109 from driving plus 0.0549 from producing the gasoline, for the whole car. The segment is
+    what is sold as SUV, on UK roads, with real-world consumption. The liters are 0.19109 divided by
+    2.075 kg CO2e per liter of gasoline (sheet "Fuels").
+
+bathWater:
+  value: 73
+  unit: liters of warm water per bath
+  warmCelsius: 41
+  coldCelsius: 13
+  source: uk-hot-water-2026
+  ref: Section 6.4 with footnote 6, the table of fixed inputs and Table 2
+  rationale: >-
+    A standard bath, with a person in it. The cold water is the mean of the twelve monthly
+    temperatures of water from the mains.
+
+boilerEfficiency:
+  value: 0.73
+  unit: share of the energy in the gas (gross calorific value) that reaches the hot water
+  source: gastec-2009
+  ref: Section 7.2.3
+  rationale: >-
+    Mean of combination boilers in homes in summer, including some space heating, after the authors
+    raised the metered heat by 25%; single boilers were between less than 40% and more than 80%.
+    Boilers with a hot water tank delivered only about 40% to the taps.
+
+naturalGas:
+  value: 0.21252
+  unit: kg CO2e per kWh (gross calorific value)
+  source: uk-desnz-2026
+  ref: Natural gas, sheets "Fuels" and "WTT- fuels"
+  rationale: 0.18231 from burning plus 0.03021 from producing the gas.

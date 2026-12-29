@@ -40,6 +40,8 @@ data-pipeline/ ──> web/public/data/ ─────────────�
 - **`2026.1` is published (2026-12-29) and fixed.** A change that alters any output is a new
   version: a value, but also a formula, interpolation, fallback or rounding in the engine. Old
   versions stay available and keep their code path, and CI holds exact expected results for each.
+  Only the values of the SUV and the bath in `context.yaml` can be corrected in place: they change
+  neither a footprint nor the date the climate budget lasts to.
 
 | Parameter | Value in 2026.1 | Source |
 |---|---|---|

@@ -62,9 +62,7 @@ groups:
         license: CC BY 4.0 pour la documentation, CC BY-SA 4.0 pour les chiffres
       uk-desnz-2026:
         use: >-
-          La valeur centrale pour les effets en haute altitude, et les émissions d’une voiture
-          moyenne sur les routes du Royaume-Uni, y compris celles de la production de son carburant
-          (carburant inconnu, feuilles « Passenger vehicles » et « WTT- pass vehs & travel- land »).
+          La valeur centrale pour les effets en haute altitude, et les émissions d’un SUV essence moyen (ligne « Dual purpose 4X4 ») sur les routes du Royaume-Uni et du gaz naturel, y compris celles de la production du carburant et du gaz (feuilles « Passenger vehicles », « Fuels », « WTT- pass vehs & travel- land » et « WTT- fuels »).
         license: >-
           Contient des informations du secteur public sous licence Open Government Licence v3.0.
       lee-2021:
@@ -80,6 +78,18 @@ groups:
       edgar-2025:
         use: Les émissions annuelles moyennes par personne dans le monde, page 21 et tableau 1.
         license: CC BY 4.0
+      uk-hot-water-2026:
+        use: >-
+          L’eau d’un bain chaud et sa température, section 6.4 et tableau 2.
+        license: >-
+          Contient des informations du secteur public sous licence Open Government Licence v3.0.
+      gastec-2009:
+        use: >-
+          La part de l’énergie du gaz qui arrive dans l’eau chaude avec des chaudières
+          sans ballon d’eau chaude, section 7.2.3. Les auteurs ont corrigé les valeurs
+          mesurées, qui comprennent un peu de chauffage, et les chaudières diffèrent
+          beaucoup entre elles.
+        license: Pas de licence ouverte ; nous ne citons que la valeur
   - title: L’aviation dans le monde
     sources:
       easa-2025:

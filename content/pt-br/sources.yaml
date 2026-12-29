@@ -61,9 +61,10 @@ groups:
         license: CC BY 4.0 para a documentação, CC BY-SA 4.0 para os números
       uk-desnz-2026:
         use: >-
-          O valor central para os efeitos em grandes altitudes e as emissões médias de um carro nas
-          estradas do Reino Unido, incluindo as da produção do combustível (combustível
-          desconhecido, planilhas “Passenger vehicles” e “WTT- pass vehs & travel- land”).
+          O valor central para os efeitos em grandes altitudes e as emissões de um SUV
+          médio a gasolina (linha “Dual purpose 4X4”) nas estradas do Reino Unido e do gás
+          natural, incluindo as da produção do combustível (planilhas “Passenger
+          vehicles”, “Fuels”, “WTT- pass vehs & travel- land” e “WTT- fuels”).
         license: Contém informações do setor público licenciadas sob a Open Government Licence v3.0.
       lee-2021:
         use: >-
@@ -78,6 +79,16 @@ groups:
       edgar-2025:
         use: As emissões anuais médias por pessoa no mundo, página 21 e tabela 1.
         license: CC BY 4.0
+      uk-hot-water-2026:
+        use: >-
+          A água de um banho quente de banheira e sua temperatura, seção 6.4 e tabela 2.
+        license: Contém informações do setor público licenciadas sob a Open Government Licence v3.0.
+      gastec-2009:
+        use: >-
+          Quanto da energia do gás chega à água quente com aquecedores sem reservatório de
+          água quente, seção 7.2.3. Os autores corrigiram os valores medidos, que incluem
+          um pouco de aquecimento do ambiente, e há grandes diferenças entre os aparelhos.
+        license: Sem licença aberta; citamos apenas o valor
   - title: A aviação no mundo
     sources:
       easa-2025:

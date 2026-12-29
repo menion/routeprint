@@ -49,9 +49,10 @@ groups:
         license: CC BY 4.0 for the documentation, CC BY-SA 4.0 for the figures
       uk-desnz-2026:
         use: >-
-          The central value for high-altitude effects, and the emissions of an average car on UK
-          roads, including those from producing its fuel (unknown fuel, sheets "Passenger vehicles" and
-          "WTT- pass vehs & travel- land").
+          The central value for high-altitude effects, and the emissions of an average
+          gasoline SUV (the row "Dual purpose 4X4") on UK roads and of natural gas,
+          including those from producing the fuel (sheets "Passenger vehicles", "Fuels",
+          "WTT- pass vehs & travel- land" and "WTT- fuels").
         license: >-
           Contains public sector information licensed under the Open Government Licence v3.0.
       lee-2021:
@@ -67,6 +68,17 @@ groups:
       edgar-2025:
         use: The yearly emissions of an average person worldwide, page 21 and Table 1.
         license: CC BY 4.0
+      uk-hot-water-2026:
+        use: >-
+          The water of a hot bath and its temperature, section 6.4 and Table 2.
+        license: >-
+          Contains public sector information licensed under the Open Government Licence v3.0.
+      gastec-2009:
+        use: >-
+          How much of the energy in the gas reaches the hot water with boilers without a
+          hot water tank, section 7.2.3. The authors corrected the measured values, which
+          include some space heating, and single boilers differ a lot.
+        license: No open license; we cite only the value
   - title: Flying worldwide
     sources:
       easa-2025:

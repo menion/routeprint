@@ -2,9 +2,12 @@ import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
 import { EXAMPLE_TRIPS } from '../src/aboutCharts';
+import { hotBath } from '../src/analogy';
 import { budgetDate, budgetDays, budgetUse } from '../src/budget';
 import { calculateTrip, estimateNotes, loadCalculationData, nonCo2Values } from '../src/calculation';
-import { dateFormatter, formatChange, formatMass, formatMassRange } from '../src/format';
+import {
+  dailyDuration, dateFormatter, formatChange, formatMass, formatMassRange,
+} from '../src/format';
 import { LOCALES } from '../src/i18n/locales';
 import { EXAMPLE_STOPS, tripLevers } from '../src/levers';
 import { wrap } from '../src/picture';
@@ -186,6 +189,24 @@ describe('calculation in the page', () => {
     expect(highest.perPassenger.total).toBeCloseTo(recommended.range.high, 9);
     expect(highest.range).toEqual(recommended.range);
     expect(highest.trace.find((step) => step.id === 'nonCo2')!.sources).toEqual(['lee-2021']);
+  });
+
+  it('explains a footprint with kilometers in an SUV and hot baths', async () => {
+    const data = await load();
+    const { averageSuv, bathWater, boilerEfficiency, naturalGas } = data;
+    // 0.19109 kg for each kilometer from driving, 2.075 kg for each liter of gasoline.
+    expect(averageSuv.litersPer100Km).toBeCloseTo(0.19109 / 2.075 * 100, 1);
+    expect([bathWater.value, boilerEfficiency.value, naturalGas.value]).toEqual([73, 0.73, 0.21252]);
+    expect(hotBath(data).kWh).toBeCloseTo(2.373, 3);
+    expect(hotBath(data).kg).toBeCloseTo(0.691, 3);
+  });
+
+  it('says how long one bath a day takes, in the grammar of the language', () => {
+    expect(dailyDuration(1, 'en')).toBe('1\u00a0month');
+    expect(dailyDuration(230, 'en')).toBe('8\u00a0months');
+    expect(dailyDuration(1788, 'en')).toBe('4.9\u00a0years');
+    expect(dailyDuration(230, 'cs')).toBe('8\u00a0měsíců');
+    expect(dailyDuration(1788, 'cs')).toBe('4,9\u00a0roku');
   });
 
   it('has a label for every step of the trace', async () => {

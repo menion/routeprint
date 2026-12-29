@@ -15,8 +15,14 @@ export interface ReferencePoints {
   yearlyBudget: Parameter & { year: number };
   /** The footprint of an average person worldwide in a year. */
   worldAverage: Parameter & { year: number };
-  /** Driving an average car for one kilometer. */
-  averageCar: Parameter;
+  /** Driving an average gasoline SUV for one kilometer. */
+  averageSuv: Parameter & { litersPer100Km: number };
+  /** The water of one hot bath. */
+  bathWater: Parameter & { warmCelsius: number; coldCelsius: number };
+  /** The part of the energy in the gas that reaches the hot water. */
+  boilerEfficiency: Parameter;
+  /** Burning and producing gas for one kWh. */
+  naturalGas: Parameter;
 }
 
 export interface CalculationData extends ReferencePoints {

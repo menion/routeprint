@@ -76,9 +76,10 @@ Das ist keine völlig unabhängige Prüfung: Die üblichen Flugzeuge haben wir m
 |---|---|---|
 | Jährliches Klimabudget einer Person im Jahr {budgetYear}, wenn sich die Erde um höchstens 1,5&nbsp;°C erwärmen soll | {budget}&nbsp;kg CO₂e | {source.yearlyBudget} |
 | Weltweiter Durchschnitt pro Person, {worldYear} | {world}&nbsp;kg CO₂e pro Jahr | {source.worldAverage} |
-| Durchschnittliches Auto auf britischen Straßen, Verbrennung und Herstellung des Kraftstoffs | {car}&nbsp;kg CO₂e pro km | {source.averageCar} |
+| Durchschnittlicher Benzin-SUV auf britischen Straßen, Fahren und Herstellung des Benzins | {suv}&nbsp;kg CO₂e pro km | {source.averageSuv} |
+| Heißes Vollbad, {bathLiters}&nbsp;Liter, von {bathCold}&nbsp;°C auf {bathWarm}&nbsp;°C erwärmt mit einer Gasheizung ohne Warmwasserspeicher (Wirkungsgrad {boiler}) | {bath}&nbsp;kg CO₂e | {source.bathWater}, {source.boilerEfficiency}, {source.naturalGas} |
 
-Das Budget umfasst, was ein Haushalt verbraucht, zum Beispiel Essen, Wohnen und die gesamte Mobilität. Der weltweite Durchschnitt umfasst alle Treibhausgasemissionen ohne Landnutzung, geteilt durch die Zahl der Menschen. Keiner der drei Werte enthält Wirkungen in großer Höhe, ein Ergebnis dagegen schon, wenn Sie nicht „Nur CO₂“ wählen.
+Das Budget umfasst, was ein Haushalt verbraucht, zum Beispiel Essen, Wohnen und die gesamte Mobilität. Der weltweite Durchschnitt umfasst alle Treibhausgasemissionen ohne Landnutzung, geteilt durch die Zahl der Menschen. Keiner dieser Werte enthält Wirkungen in großer Höhe, ein Ergebnis dagegen schon, wenn Sie nicht „Nur CO₂“ wählen.
 
 ## Versionen
 

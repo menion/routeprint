@@ -76,9 +76,10 @@ Ce n’est pas une vérification entièrement indépendante&nbsp;: nous avons ch
 |---|---|---|
 | Budget climatique annuel d’une personne en {budgetYear}, pour que le réchauffement ne dépasse pas 1,5&nbsp;°C | {budget}&nbsp;kg de CO₂e | {source.yearlyBudget} |
 | Moyenne mondiale par personne, {worldYear} | {world}&nbsp;kg de CO₂e par an | {source.worldAverage} |
-| Voiture moyenne sur les routes du Royaume-Uni, combustion et production du carburant | {car}&nbsp;kg de CO₂e par km | {source.averageCar} |
+| SUV essence moyen sur les routes du Royaume-Uni, conduite et production de l’essence | {suv}&nbsp;kg de CO₂e par km | {source.averageSuv} |
+| Bain chaud, {bathLiters}&nbsp;litres chauffés de {bathCold}&nbsp;°C à {bathWarm}&nbsp;°C par une chaudière à gaz sans ballon d’eau chaude, avec un rendement de {boiler} | {bath}&nbsp;kg de CO₂e | {source.bathWater}, {source.boilerEfficiency}, {source.naturalGas} |
 
-Le budget comprend ce qu’un ménage consomme, comme l’alimentation, le logement et tous les déplacements. La moyenne mondiale comprend toutes les émissions de gaz à effet de serre, hors utilisation des terres, divisées par le nombre d’habitants. Aucune des trois valeurs ne comprend les effets en haute altitude, alors qu’un résultat les comprend, sauf si vous choisissez «&nbsp;CO₂ seul&nbsp;».
+Le budget comprend ce qu’un ménage consomme, comme l’alimentation, le logement et tous les déplacements. La moyenne mondiale comprend toutes les émissions de gaz à effet de serre, hors utilisation des terres, divisées par le nombre d’habitants. Aucune de ces valeurs ne comprend les effets en haute altitude, alors qu’un résultat les comprend, sauf si vous choisissez «&nbsp;CO₂ seul&nbsp;».
 
 ## Versions
 

@@ -76,9 +76,10 @@ It is not a fully independent check: we chose the typical aircraft with the help
 |---|---|---|
 | Yearly climate budget of one person in {budgetYear}, for staying within 1.5&nbsp;°C | {budget}&nbsp;kg CO₂e | {source.yearlyBudget} |
 | Average person worldwide, {worldYear} | {world}&nbsp;kg CO₂e per year | {source.worldAverage} |
-| Average car on UK roads, burning and producing the fuel | {car}&nbsp;kg CO₂e per km | {source.averageCar} |
+| Average gasoline SUV on UK roads, driving and producing the gasoline | {suv}&nbsp;kg CO₂e per km | {source.averageSuv} |
+| Hot bath, {bathLiters}&nbsp;liters warmed from {bathCold}&nbsp;°C to {bathWarm}&nbsp;°C by a gas boiler without a hot water tank, with an efficiency of {boiler} | {bath}&nbsp;kg CO₂e | {source.bathWater}, {source.boilerEfficiency}, {source.naturalGas} |
 
-The budget covers what a household consumes, such as food, housing and all travel. The world average covers all greenhouse gas emissions, without land use, divided by the number of people. None of the three values includes high-altitude effects, while a result includes them unless you choose "CO₂ only".
+The budget covers what a household consumes, such as food, housing and all travel. The world average covers all greenhouse gas emissions, without land use, divided by the number of people. None of these values includes high-altitude effects, while a result includes them unless you choose "CO₂ only".
 
 ## Versions
 

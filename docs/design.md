@@ -74,6 +74,7 @@ keeps the phone busy after the result shows at 1.6–2.3 s.
 | Part | Rule |
 |---|---|
 | Number | The largest thing on the page, with unit, "per passenger" and one way or return; a line below says what CO₂e means |
+| "How much is that?" | A button that opens two everyday examples, see below |
 | Sentence | Compares it with the yearly climate budget: until which day it lasts, or how many budgets the trip takes |
 | Range | From CO₂ only to the high estimate, never hidden |
 | Year | Twelve months, filled up to that day |
@@ -119,12 +120,25 @@ Values are in `methodology/<version>/context.yaml`, so they are versioned with t
 |---|---|---|
 | One person's yearly climate budget for 1.5 °C, 2030 | 1.7 t CO₂e | Hot or Cool Institute 2025, Fig. ES3 and p. 29: everything a household consumes |
 | Average person worldwide, 2024 | 6.6 t CO₂e | EDGAR 2025: all greenhouse gases, without land use |
-| Driving alone in an average car | 0.21 kg CO₂e per km, burning and producing the fuel | UK Government 2026 |
 
 - Only sourced comparisons, each with its year. The "?" says where the scopes differ: these values
   leave out high-altitude effects, our number includes them.
-- The car is a distance in words, not a bar, as it is not a yearly footprint.
 - No trees, phone charges or meals: their values vary too much to defend.
+
+### How much is that?
+
+A button right below the number, for people whom tonnes tell nothing. It opens two examples:
+
+| Example | Value | Source |
+|---|---|---|
+| Driving an average gasoline SUV | 0.246 kg CO₂e per km, 9.2 liters per 100 km | UK Government 2026 |
+| A hot bath, water heated with gas | 0.69 kg CO₂e: 73 liters from 13 to 41 °C, boiler without a hot water tank, with an efficiency of 73% | UK Government 2026, GASTEC at CRE 2009 |
+
+- Two, not more: one for people who drive, one for everybody. In a longer list, people compare the
+  examples instead of understanding their flight.
+- Never a time of driving ("6 months"), as everybody drives a different distance.
+- The boiler is the weakest value: an estimate from a field trial with large differences between
+  homes. With a hot water tank, a bath takes much more gas, so fewer baths equal a flight.
 
 ### Calculation
 
@@ -240,7 +254,7 @@ every number.
 | D0 | Name | Routeprint, as it fits every kind of travel. "Wayprint" was rejected: a travel product uses it (2026-11-05) |
 | D1 | One way or return by default | One way; return is one tap away |
 | D2 | kg or t | kg below 1,000, else t, after rounding to two figures |
-| D3 | What to compare with | Climate budget for 1.5 °C, average person, average car (2026-12-25) |
+| D3 | What to compare with | Climate budget for 1.5 °C and average person (2026-12-25); a gasoline SUV and a hot bath behind a button instead of the average car, as tonnes said nothing to the first test user (2026-12-29) |
 | D4 | Name of the 3.0 value | "High", explained behind the "?" |
 | D5 | Look | "Above the clouds" with Hanken Grotesk (2026-12-29) |
 | D6 | One page or two | Two: a light landing page and a result page, which is the one people share (2026-11-14) |
