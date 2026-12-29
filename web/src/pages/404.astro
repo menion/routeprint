@@ -1,12 +1,60 @@
 ---
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import Sky from '../components/Sky.astro';
 import { useTranslations } from '../i18n';
-import Page from '../layouts/Page.astro';
+import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales';
+import { allowScript, THEME_SCRIPT } from '../inlineScript';
+import '../styles/global.css';
 
-const { t } = useTranslations(Astro.currentLocale);
+const { t: tDefault } = useTranslations(DEFAULT_LOCALE);
+const siteName = tDefault('site.name');
+const themeScript = allowScript(Astro, THEME_SCRIPT);
+/** The hosting has one page for all wrong addresses: it shows the language the address starts with. */
+const script = allowScript(Astro, `const texts = [...document.querySelectorAll('main > div')];
+// Without the region, as on the start page: also for /pt-BR and /pt.
+const languageOf = (code) => code.toLowerCase().split('-')[0];
+const wanted = languageOf(location.pathname.split('/')[1]);
+const text = texts.find(({ id }) => languageOf(id) === wanted);
+if (text) {
+  texts.forEach((other) => {
+    other.hidden = other !== text;
+  });
+  text.querySelector('a').href = '/' + text.id;
+  document.documentElement.lang = text.lang;
+  document.title = text.querySelector('h1').textContent + ' – ${siteName}';
+}`);
 ---
-<Page title={t('notFound.title')}>
-  <section class="rp-wrap rp-hero">
-    <h1>{t('notFound.title')}</h1>
-    <p>{t('notFound.text')} <a href="/">{t('notFound.home')}</a></p>
-  </section>
-</Page>
+<!doctype html>
+<html lang={DEFAULT_LOCALE}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{tDefault('notFound.title')} – {siteName}</title>
+    <script is:inline set:html={themeScript}></script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <Sky isTall />
+    <main class="rp-wrap rp-hero">
+      {Object.entries(LOCALES).map(([code, { isReviewed }]) => {
+        const { t } = useTranslations(code);
+        return (
+          <div id={code} lang={code} hidden={code !== DEFAULT_LOCALE}>
+            <h1>{t('notFound.title')}</h1>
+            <p>{t('notFound.text')}</p>
+            {/* Also for addresses without a language: "/" opens the one the visitor chose. */}
+            <p><a class="rp-btn" href={code === DEFAULT_LOCALE ? '/' : `/${code}`}>{t('notFound.home')}</a></p>
+            {!isReviewed && (
+              <p>
+                {t('translation.note')}{' '}
+                <a href={`/${DEFAULT_LOCALE}`} hreflang={DEFAULT_LOCALE}>{t('translation.original')}</a>
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </main>
+    <script is:inline set:html={script}></script>
+  </body>
+</html>

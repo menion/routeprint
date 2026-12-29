@@ -33,6 +33,20 @@ Node 26. From the repository root:
 | `npm run dev` | Website on http://localhost:4321 |
 | `npm test`, `npm run typecheck`, `npm run build` | What CI runs, besides the REUSE licence check |
 
+## Publishing
+
+The site is served by Firebase Hosting ([firebase.json](firebase.json)). With the
+[Firebase CLI](https://firebase.google.com/docs/cli), from the repository root:
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds the site into `web/dist` |
+| `firebase emulators:start --only hosting --project demo-routeprint` | The built site on http://localhost:5000 with the redirects and headers of the hosting; needs no account |
+| `firebase hosting:channel:deploy preview --project <project id>` | Puts it on a temporary address to try it |
+| `firebase deploy --only hosting --project <project id>` | Publishes it |
+
+`npm run dev` has no security policy, so a new script or style has to be tried in a build.
+
 ## Licence
 
 - Code: [Apache-2.0](LICENSE)

@@ -9,6 +9,7 @@ import Sky from '../components/Sky.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import { useTranslations } from '../i18n';
 import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales';
+import { allowScript, THEME_SCRIPT } from '../inlineScript';
 import { LOGO } from '../shapes';
 import '../styles/global.css';
 import { DATA_VERSION, METHODOLOGY_VERSION } from '../versions';
@@ -26,9 +27,9 @@ const { locale, t } = useTranslations(Astro.currentLocale);
 /** Only Czech has letters outside the first part of the font on every page. */
 const fonts = locale === 'cs' ? [latinFont, latinExtFont] : [latinFont];
 const path = Astro.url.pathname.replace(/\/$/, '');
-/** The same page in another language; the page for wrong addresses exists only once. */
-const isLocalized = path.startsWith(`/${locale}`);
-const page = (isLocalized && path.slice(locale.length + 1)) || '/';
+/** The same page in another language. */
+const page = path.slice(locale.length + 1);
+const themeScript = allowScript(Astro, THEME_SCRIPT);
 const pathIn = (other: string): string => `/${other}${page}`;
 const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as const).map((name) => ({
   href: `/${locale}/${name}`, text: t(`nav.${name}`),
@@ -41,19 +42,11 @@ const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as 
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{title} – {t('site.name')}</title>
     <meta name="description" content={t('site.description')}>
-    <SocialTags title={sharedTitle ?? title} path={sharedTitle || !isLocalized ? undefined : pathIn(locale)} />
+    <SocialTags title={sharedTitle ?? title} path={sharedTitle ? undefined : pathIn(locale)} />
     {fonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    {isLocalized && <Alternates page={page} />}
-    <!-- Before the first paint, so the page does not flash in the other theme. -->
-    <script is:inline>
-      try {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'light' || theme === 'dark') {
-          document.documentElement.dataset.theme = theme;
-        }
-      } catch {}
-    </script>
+    <Alternates page={page} />
+    <script is:inline set:html={themeScript}></script>
     <slot name="head" />
   </head>
   <body>
@@ -61,7 +54,7 @@ const links = (['my-flights', 'how-it-works', 'sources', 'about', 'privacy'] as 
     <a class="rp-skip" href="#content">{t('skip')}</a>
     <header class="rp-header">
       <div class="rp-wrap rp-header-in">
-        <a class="rp-brand" href={isLocalized ? `/${locale}/` : '/'}>
+        <a class="rp-brand" href={`/${locale}`}>
           <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="19" r="3"></circle><circle cx="21" cy="7" r="3"></circle><path d={LOGO} stroke-linecap="round" stroke-dasharray="2 3"></path></svg>
           <span>{t('site.name')}</span>
         </a>

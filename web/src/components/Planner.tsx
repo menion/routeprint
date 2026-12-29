@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { afterPaint } from '../afterPaint';
 import { loadAirportLabels } from '../airports';
 import { loadCalculationData, nonCo2Values } from '../calculation';
 import type { CalculationData } from '../calculation';
@@ -81,7 +82,7 @@ export default function Planner({ locale }: { locale: string }) {
   const isNaming = hasTrip && data !== undefined && !labels;
   useEffect(() => {
     if (isNaming) {
-      loadAirportLabels(locale).then(setLabels, () => undefined);
+      afterPaint().then(() => loadAirportLabels(locale)).then(setLabels, () => undefined);
     }
     // After a failed load, every change of the trip or the form is a chance to try again.
   }, [isNaming, link, isEditing]);

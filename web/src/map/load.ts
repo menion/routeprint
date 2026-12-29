@@ -1,3 +1,4 @@
+import { afterPaint } from '../afterPaint';
 import { fetchJson, withTimeLimit } from '../fetchJson';
 import type { Outlines, World } from './draw';
 import worldUrl from './world.json?url';
@@ -14,8 +15,13 @@ let loading: Promise<MapData> | undefined;
  * remember that the code failed until the page is reloaded.
  */
 export function loadMap(): Promise<MapData> {
-  loading ??= withTimeLimit(Promise.all([import('./draw'), fetchJson<World>(worldUrl)]))
-    .then(([code, world]) => ({ code, outlines: code.prepare(world) }))
+  loading ??= afterPaint()
+    .then(() => withTimeLimit(Promise.all([import('./draw'), fetchJson<World>(worldUrl)])))
+    .then(async ([code, world]) => {
+      const outlines = code.prepare(world);
+      await afterPaint();
+      return { code, outlines };
+    })
     .catch((error: unknown) => {
       loading = undefined;
       throw error;

@@ -64,6 +64,11 @@ emissions", not "non-CO2 ERF multiplier". Technical terms appear from layer 3 on
 | Fonts | One variable font, loaded in parts by alphabet |
 | Lighthouse performance and accessibility | ≥ 95 |
 
+Measured with Lighthouse 13.9.1 on a simulated phone in the Firebase emulator (2026-12-29):
+accessibility 100 on all pages tried, performance 100 on the landing page, About and My flights. The
+result page reaches 78–86, held back by preparing and drawing the map; to be measured again on the
+real hosting, as the emulator has no HTTP/2.
+
 ## Information architecture
 
 The site is multipage by nature (Astro), and will grow: learn, blog, later accounts.
@@ -144,9 +149,10 @@ Notes (numbers illustrative: TIM economy PRG→JFK 417.5 kg WTW as read in Novem
   v1: no open data makes the result depend on it.
 - Defaults are announced, not hidden: "Aircraft: typical for this distance (Boeing 787-9)",
   following the default aircraft per distance band (architecture A9).
-- Footer on every page carries the trust line "Methodology 2026.1 · data version 2026.12 · No
-  offsets · No tracking" and links to the Privacy page, so the versions behind every number and
-  the meaning of "No tracking" are always one click away.
+- Footer on every page, except the short one for wrong addresses, carries the trust line
+  "Methodology 2026.1 · data version 2026.12 · No offsets · No tracking" and links to the Privacy
+  page, so the versions behind every number and the meaning of "No tracking" are always one click
+  away.
 
 ## Result anatomy
 
@@ -295,8 +301,8 @@ one way, 620 kg:
 
 "Above the clouds" (2026-12-29, chosen from three directions; replaces the calm navy look):
 
-- **A bright sky** on top of every page, tall on the landing page and the planner, at night in the
-  dark theme, with stars. White cards with large round corners lie on it.
+- **A bright sky** on top of every page, tall on the landing page, the planner and the page for wrong
+  addresses, at night in the dark theme, with stars. White cards with large round corners lie on it.
 - **One picture per page:** the globe with the flight. The number of a result is the largest thing
   on its page.
 - **Facts stay factual:** no red-alarm colors and no guilt; coral marks the flight and the
@@ -384,7 +390,7 @@ offset-seller sponsor would undermine trust in every number on the site.
 
 | Placement | Content |
 |---|---|
-| Footer, every page | "Support Routeprint" link to that part of About, same weight as other footer links |
+| Footer, every page except the one for wrong addresses | "Support Routeprint" link to that part of About, same weight as other footer links |
 | About → "How Routeprint is funded" | Who pays, the individual-only policy, the only link to our Ko-fi page; running costs and income once the site is published |
 | End of the explain view | One line: "This calculation is free, and its methodology is public. Support Routeprint" |
 
