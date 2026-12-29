@@ -6,6 +6,7 @@ import type { CalculationData } from '../calculation';
 import {
   changeFlights, flightKey, loadFlights, mergeFlights, parseFlights, serializeFlights, tripOf,
 } from '../flights';
+import { download } from '../download';
 import type { Flight } from '../flights';
 import { dateFormatter, formatMass, formatMassRange, formatNumber, toTwoFigures } from '../format';
 import { useTranslations } from '../i18n';
@@ -172,12 +173,7 @@ export default function MyFlights({ locale }: { locale: string }) {
   }
 
   function exportFile(): void {
-    const url = URL.createObjectURL(new Blob([serializeFlights(flights!)], { type: 'application/json' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'routeprint-flights.json';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    download(new Blob([serializeFlights(flights!)], { type: 'application/json' }), 'routeprint-flights.json');
   }
 
   async function importFile(input: HTMLInputElement): Promise<void> {
@@ -254,11 +250,13 @@ export default function MyFlights({ locale }: { locale: string }) {
               setEdited({ key, date });
               clearMessage();
             }} />
-            <button class="rp-btn" type="submit">{t('flights.save')}</button>
-            <button class="rp-btn rp-btn-ghost" type="button" onClick={() => {
-              clearMessage();
-              closeEdit(flight);
-            }}>{t('form.cancel')}</button>
+            <div class="rp-form-buttons">
+              <button class="rp-btn rp-btn-ghost" type="button" onClick={() => {
+                clearMessage();
+                closeEdit(flight);
+              }}>{t('form.cancel')}</button>
+              <button class="rp-btn" type="submit">{t('flights.save')}</button>
+            </div>
           </form>
         ) : (
           <div class="rp-flight-actions">
@@ -371,8 +369,8 @@ export default function MyFlights({ locale }: { locale: string }) {
           <h2 id="flights-keep">{t('flights.keep')}</h2>
           <p>{t('flights.keepText')}</p>
           <div class="rp-flights-files">
-            {hasFlights && <button class="rp-btn" type="button" onClick={exportFile}>{t('flights.export')}</button>}
             <button class="rp-btn rp-btn-ghost" type="button" onClick={() => document.getElementById('import-file')!.click()}>{t('flights.import')}</button>
+            {hasFlights && <button class="rp-btn" type="button" onClick={exportFile}>{t('flights.export')}</button>}
             <input id="import-file" type="file" accept=".json,application/json" hidden onChange={(event) => void importFile(event.currentTarget)} />
           </div>
         </section>

@@ -1,5 +1,6 @@
 ---
 import Alternates from '../components/Alternates.astro';
+import SocialTags from '../components/SocialTags.astro';
 import { useTranslations } from '../i18n';
 import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales';
 
@@ -22,6 +23,7 @@ const { t } = useTranslations(DEFAULT_LOCALE);
     </script>
     <title>{t('site.name')}</title>
     <meta name="description" content={t('site.description')}>
+    <SocialTags title={t('site.name')} path="/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <Alternates page="/" />
     <noscript><meta http-equiv="refresh" content={`0; url=/${DEFAULT_LOCALE}/`}></noscript>

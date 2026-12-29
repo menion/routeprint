@@ -21,7 +21,7 @@ const points = ['range', 'sources', 'independent'] as const;
     <HeroGlobe />
     <section class="rp-points" aria-label={t('home.points')}>
       {points.map((point) => (
-        <div>
+        <div class="rp-card">
           <h2>{t(`home.${point}.title`)}</h2>
           <p>{t(`home.${point}.text`)}</p>
         </div>

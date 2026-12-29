@@ -119,7 +119,7 @@ Planner page (desktop; mobile order in brackets):
 | Jan ... Dec  yearly budget          | Business   2.5 t +300%  |
 | [CO₂ only | Recommended | High]     | Return     1.2 t +100%  |
 | ████████ ███ ██████  breakdown      +-------------------------+
-| [Share] [Add to my flights]         | (5) IN CONTEXT          |
+|         [Add to my flights] [Share] | (5) IN CONTEXT          |
 | > How is this calculated?           |                         |
 +-------------------------------------+-------------------------+
 ```
@@ -189,17 +189,27 @@ calculation" in its "?". Generated from the engine trace; one row per step, in c
 Every result can be shared as a link that reopens the page with the same inputs, assumptions and
 result. Link format and versioning: [architecture.md](architecture.md), "Shareable links".
 
-- **Share button** below the result: native share sheet on touch devices (Web Share API), copy to
-  clipboard with a short confirmation on desktop. The address bar always holds the same link, so
-  copying it directly works too.
+- **Share button** below the result opens a window with a picture of the trip (1080 × 1350 px, always
+  in the light theme): address of the site, route, number with cabin and range, the headline and the
+  globe. When the choice for high-altitude effects is not the recommended one, the picture says so.
+  The browser draws it (`web/src/picture.ts`), so nothing about the trip is sent anywhere.
+- Two buttons in it: the picture and the link. On touch devices whose browser can do it, both open
+  the share menu of the system, the picture together with the link; elsewhere the picture is saved
+  as a file and the link is copied. The address bar always holds the same link, so copying it
+  directly works too.
 - **Opening a shared link** shows the trip in the summary bar and the result with the same assumption
   switch position. Nothing to click to see the number.
 - **Deep link to the explain view:** `#explain` opens the derivation directly, for citing in
   articles and discussions.
 - **Older methodology:** a calm notice, not a warning: "Calculated with methodology 2026.1. With
   the current version 2026.3: 640 kg (−3%). Show current."
-- **Previews** in chat apps and social media: generic Routeprint card in v1; a per-result card
-  (route + number) once server rendering exists.
+- **Previews** in chat apps and social networks: the title and one picture for all pages
+  (`web/public/preview.png`, 1200 × 630 px, made with `web/src/previewPicture.ts`). The
+  page with a trip has a title for whoever gets the link and no `og:url`, as a network would then
+  share it without the trip.
+- **Later, previews with the route and the number** (wanted, 2026-12-29). Networks read only the HTML
+  they get from the server, so this needs the backend of [architecture.md](architecture.md),
+  section 8.
 
 ## Levers ("What changes this")
 
@@ -271,7 +281,9 @@ one way, 620 kg:
 - A drawn globe without zoom: coastlines, large lakes and borders from Natural Earth (architecture
   A8). A map people can move and zoom comes with the trip planner.
 - We look at the globe from the south of the route, so that the horizon and the sky are behind it.
-  A shorter flight comes closer, and the picture is then in the window of an airplane. A route that does not fit on one side of the globe is on a flat map in the same colors.
+  A shorter flight comes closer, and the picture is then in the window of an airplane. A route
+  that does not fit on one side of the globe is on a flat map in the same colors, also in the window
+  when the edge of the map would be cut off.
 - The raised curve is a drawing, the shadow below it is the shortest way. The caption gives the
   shortest distance and says that aircraft usually fly a little farther.
 - Recognized borders are solid lines, disputed ones dashed. Which are which follows the ISO view of
@@ -293,6 +305,14 @@ one way, 620 kg:
 - **Contrast first:** text meets WCAG AA (4.5:1) on the sky as well as on the cards. The exact
   colors are the tokens in `web/src/styles/global.css`.
 
+### Alignment
+
+- What is in one card or window has the same left and right edges, icons included.
+- Buttons that act on a card, form or window are at its right edge, the main one last. A single
+  button that answers a message, such as "Calculate a flight", stays below its text.
+- The "?" of the texts next to a big number are in one column; after a short label it stays next to
+  the label.
+
 ### Motion
 
 | What | Where | How long |
@@ -301,6 +321,7 @@ one way, 620 kg:
 | The flight is drawn; then the airplane flies there and back and the clouds drift | Landing page | Until paused with the button on the globe, or out of view |
 | One page fades into the next; back to the landing page, the globe moves into its place | Where the browser supports it | As the browser has it; the globe 0.5 s |
 | The number rises | Result | Once, 0.5 s |
+| The picture for sharing rises | Share window | Once, 0.4 s |
 
 The motion itself is CSS, and none of it runs when the system asks for less motion.
 

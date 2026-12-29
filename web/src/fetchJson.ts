@@ -9,3 +9,10 @@ export async function fetchJson<T>(path: string): Promise<T> {
   }
   return await response.json() as T;
 }
+
+/** For work without a time limit of its own, such as import() and fonts. */
+export function withTimeLimit<T>(work: Promise<T>, limit = TIME_LIMIT): Promise<T> {
+  return Promise.race([work, new Promise<never>((_, reject) => {
+    setTimeout(() => reject(new Error('This took too long')), limit);
+  })]);
+}

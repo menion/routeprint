@@ -1,9 +1,8 @@
 import type { LatLon } from '@routeprint/engine';
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { fetchJson, TIME_LIMIT } from '../fetchJson';
 import { useTranslations } from '../i18n';
-import type { Outlines, World } from '../map/draw';
-import worldUrl from '../map/world.json?url';
+import { loadMap } from '../map/load';
+import type { MapData } from '../map/load';
 import Globe from './Globe';
 import Help from './Help';
 import SourceLinks from './SourceLinks';
@@ -18,33 +17,6 @@ interface Props {
   caption: string;
   /** Source ids of the distance in the caption. */
   sources: string[];
-}
-
-interface MapData {
-  code: typeof import('../map/draw');
-  outlines: Outlines;
-}
-
-let loading: Promise<MapData> | undefined;
-
-/**
- * Loads code and outlines once. The next call after a failed load tries again, but older browsers
- * remember that the code failed until the page is reloaded.
- */
-function loadMap(): Promise<MapData> {
-  loading ??= Promise.race([
-    Promise.all([import('../map/draw'), fetchJson<World>(worldUrl)]),
-    // import() has no time limit of its own.
-    new Promise<never>((_, reject) => {
-      setTimeout(() => reject(new Error('Loading the map took too long')), TIME_LIMIT);
-    }),
-  ])
-    .then(([code, world]) => ({ code, outlines: code.prepare(world) }))
-    .catch((error: unknown) => {
-      loading = undefined;
-      throw error;
-    });
-  return loading;
 }
 
 /** The route on a map. Its code and outlines load after the result, which does not need them. */
