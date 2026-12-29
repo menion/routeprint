@@ -380,11 +380,12 @@ Hosting on Google Cloud:
 - **Cloud Run** runs the Astro Node adapter for the few server routes and the API; Firebase
   Hosting rewrites `/api/**` and the account pages to it. Scales to zero, so it costs nothing
   while unused.
-- **Counters of views** (design.md D7) are log-based metrics of Cloud Logging. The filter that
-  excludes the request logs from storage comes first, and only then the link between Hosting and
-  Cloud Logging: otherwise Google stores each request with IP address and trip for 30 days, and the
-  Privacy page is untrue. The counters get only the path without its query, and the language.
-  Only addresses of existing pages count, or whatever someone types would become a counter.
+- **Counters of views** (design.md D7), later: log-based metrics of Cloud Logging. They need a billing
+  account, are free at our size (150 MiB a month), and keep their numbers for only 6 weeks. The
+  filter that excludes the request logs from storage comes first, and only then the link between
+  Hosting and Cloud Logging: otherwise Google stores each request with IP address and trip for 30
+  days. The counters get only the path without its query, and the language. Only addresses of
+  existing pages count, or whatever someone types would become a counter.
 - Firestore and Firebase Auth are pay-per-use with free tiers; no always-on database instance.
 
 Rule for v1 so the growth path stays cheap: keep the engine pure, keep reference data in static

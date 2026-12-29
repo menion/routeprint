@@ -23,8 +23,6 @@ Web běží na Firebase Hosting, službě společnosti Google. Aby mohla stránk
 
 Google uvádí, že Firebase Hosting používá IP adresy k odhalování zneužití a k tomu, aby provozovatelům webů, tedy nám, poskytl rozbor používání webu, a že je uchovává několik měsíců. Viz [Privacy and Security in Firebase](https://firebase.google.com/support/privacy) (anglicky).
 
-Požadavky na načtení stránek využíváme jen k jedné věci: počítáme, kolikrát se která stránka otevřela a v jakém jazyce. V počítadlech nejsou IP adresy, cesty ani nic o vašem prohlížeči a samotné požadavky neukládáme.
-
 ## Odkazy
 
 - Když sdílíte výsledek, cestu uvidí každý, kdo má odkaz nebo obrázek. Obrázek kreslí váš prohlížeč, k nám se nedostane.
