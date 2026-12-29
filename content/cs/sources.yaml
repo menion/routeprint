@@ -45,7 +45,7 @@ groups:
           CO₂ ze spalování paliva a emise z jeho výroby, podíl obsazených sedadel a údaje, se kterými
           naše výsledky porovnáváme.
         license: CC BY 4.0 pro dokumentaci, CC BY-SA 4.0 pro údaje
-      uk-desnz-2025:
+      uk-desnz-2026:
         use: >-
           Střední hodnota účinků ve velké výšce a emise průměrného auta na britských silnicích včetně
           výroby paliva (neznámé palivo, listy „Passenger vehicles“ a „WTT- pass vehs & travel- land“).
@@ -112,7 +112,7 @@ groups:
     sources:
       natural-earth:
         use: >-
-          Pobřeží, velká jezera a hranice na mapě trasy. Hranice, které jsou sporné nebo nejsou všeobecně
+          Pobřeží, velká jezera a hranice na zeměkouli nebo mapě s trasou a pevnina na úvodní stránce. Hranice, které jsou sporné nebo nejsou všeobecně
           uznávané, jsou čárkované. Které to jsou, určuje mezinárodní pohled (ISO) v datech Natural Earth
           spolu s několika čarami z jejich dat o sporných územích. Mapa výpočet neovlivňuje.
         license: Volné dílo (public domain)

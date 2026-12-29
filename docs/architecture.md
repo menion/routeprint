@@ -54,7 +54,8 @@ Status: draft, updated 2026-12-28. Owner: Menion. Background:
 - `sources/bibliography.json` is the bibliography (CSL-JSON): one entry per paper, dataset or
   regulation. A test checks that every source id used has an entry. What each entry is used for
   and its license are in `content/<locale>/sources.yaml`; a test checks that both lists match.
-- Versioned (`2026.1`, `2026.2`). Any value change is a new version with a changelog entry. Old
+- Versioned (`2026.1`, `2026.2`). Any value change is a new version with a changelog entry; a
+  version that was never published is a draft and can still change in place (`2026.1` until launch). Old
   versions stay loadable so shared links remain reproducible.
 
 Initial flight parameters (v1):
@@ -249,7 +250,7 @@ independent check, shown to users and enforced in CI.
 - State in the URL: every result is a shareable, reproducible link (see "Shareable links" below).
 - Map: an SVG drawn with d3-geo from Natural Earth outlines (`web/src/map/world.json`, built by
   `data-pipeline/map/`), 79 KB gzip in one file (A8). It is not part of a data version, because it
-  does not affect a result. Flights are great-circle arcs.
+  does not affect a result. The line on the ground is the great circle; the raised arc is a drawing.
 - The explain view is generated from the engine trace, so it can never drift from the calculation.
 
 #### Shareable links

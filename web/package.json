@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
     "@routeprint/engine": "^0.1.0",
     "astro": "^7.5.3",
     "d3-geo": "^3.1.2",

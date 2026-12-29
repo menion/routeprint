@@ -47,6 +47,26 @@ describe('map of a route', () => {
     expect(land + line).not.toMatch(/NaN/);
   });
 
+  it('has the edge of the globe in the picture on a long flight only', () => {
+    ['PRG-JFK', 'LHR-JFK', 'CDG-YYZ', 'LHR-SYD', 'LIS-YYZ-BOG', 'LHR-LOS-DXB', 'LAX-JFK-UIO'].forEach((route) => {
+      const { x, y, radius } = draw(route).horizon;
+      expect(y - radius, route).toBeGreaterThan(0);
+      expect(x - radius, route).toBeGreaterThan(0);
+      expect(x + radius, route).toBeLessThan(WIDTH);
+    });
+    expect(draw('PRG-VIE').horizon.radius).toBeGreaterThan(WIDTH);
+  });
+
+  it('raises every flight above its way on the ground', () => {
+    const { arcs, points, route } = draw('PRG-JFK');
+    const [, y0, , control, , y1] = arcs[0]!.match(/-?[\d.]+/g)!.map(Number);
+    expect(y0).toBeCloseTo(points[0]!.y, 0);
+    expect(y1).toBeCloseTo(points[1]!.y, 0);
+    const heights = route.match(/-?[\d.]+/g)!.map(Number).filter((_, i) => i % 2 === 1);
+    expect((y0! + 2 * control! + y1!) / 4).toBeLessThan(Math.min(...heights) - 20);
+    expect(draw('PRG-FRA-JFK').arcs).toHaveLength(2);
+  });
+
   it('has north at the top', () => {
     const [north, south] = draw('PRG-VIE').points;
     expect(north!.y).toBeLessThan(south!.y);

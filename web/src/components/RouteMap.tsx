@@ -2,8 +2,9 @@ import type { LatLon } from '@routeprint/engine';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { fetchJson, TIME_LIMIT } from '../fetchJson';
 import { useTranslations } from '../i18n';
-import type { Outlines, Point, World } from '../map/draw';
+import type { Outlines, World } from '../map/draw';
 import worldUrl from '../map/world.json?url';
+import Globe from './Globe';
 import Help from './Help';
 import SourceLinks from './SourceLinks';
 
@@ -65,34 +66,20 @@ export default function RouteMap({ locale, codes, airports, route, caption, sour
     return map?.code.drawRoute(map.outlines, codes.map((code) => airports[code]!));
   }, [map, key, airports]);
 
-  /** Above or below the airport, away from the nearest other one, so that codes do not overlap. */
-  function codePlace(points: Point[], index: number) {
-    const { x, y } = points[index]!;
-    const nearest = points
-      .filter((_, i) => codes[i] !== codes[index])
-      .sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0]!;
-    return y <= nearest.y ? { y: y - 9 } : { y: y + 9, 'dominant-baseline': 'hanging' };
-  }
-
   return (
-    <section class="rp-card rp-map-card" aria-labelledby="map-title">
-      <h2 id="map-title" class="rp-side-title">{t('map.title')}</h2>
+    <section class="rp-map-part" aria-labelledby="map-title">
+      <h2 id="map-title" class="rp-sr">{t('map.title')}</h2>
       <div class="rp-map">
         {map && drawing && (
-          <svg viewBox={`0 0 ${map.code.WIDTH} ${map.code.HEIGHT}`} role="img" aria-label={t('map.label', { route })}>
-            <path class="rp-map-globe" d={drawing.globe} />
-            <path class="rp-map-land" d={drawing.land} />
-            <path class="rp-map-lake" d={drawing.lakes} />
-            <path class="rp-map-border" d={drawing.borders} />
-            <path class="rp-map-border is-disputed" d={drawing.disputed} />
-            <path key={key} class="rp-map-route" d={drawing.route} pathLength="1" />
-            {drawing.points.map(({ x, y }, i) => (
-              <g key={i}>
-                <circle cx={x} cy={y} r="4" />
-                <text x={x} {...codePlace(drawing.points, i)}>{codes[i]}</text>
-              </g>
-            ))}
-          </svg>
+          <Globe
+            // Another route starts its flight from the beginning.
+            key={key}
+            drawing={drawing}
+            width={map.code.WIDTH}
+            height={map.code.HEIGHT}
+            codes={codes}
+            label={t('map.label', { route })}
+          />
         )}
         <p class="rp-hint" role="status">{map ? '' : t(hasFailed ? 'map.failed' : 'map.loading')}</p>
       </div>

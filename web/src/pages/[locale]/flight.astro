@@ -14,7 +14,7 @@ const critical = [
   `/data/${DATA_VERSION}/aircraft.json`,
 ];
 ---
-<Page title={t('planner.title')}>
+<Page title={t('planner.title')} hasTallSky>
   <Fragment slot="head">
     <Messages />
     {critical.map((href) => <link rel="preload" as="fetch" href={href} crossorigin="anonymous">)}

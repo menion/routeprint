@@ -1,0 +1,22 @@
+---
+interface Props {
+  /** The landing page and the planner have more sky than a page to read. */
+  isTall: boolean;
+}
+
+const { isTall } = Astro.props;
+const clouds = isTall ? ['is-near', 'is-far', 'is-low'] : ['is-far'];
+/** Positions of the stars in the dark theme, in percent. */
+const stars = [[4, 12], [11, 34], [17, 8], [24, 22], [31, 44], [38, 14], [46, 30], [53, 7], [59, 38], [66, 18], [72, 9], [79, 28], [85, 13], [91, 36], [96, 20]];
+---
+<div class:list={['rp-sky', { 'is-tall': isTall }]} aria-hidden="true">
+  <svg class="rp-stars" viewBox="0 0 100 50" preserveAspectRatio="none">
+    {stars.map(([x, y]) => <path d={`M${x} ${y}h0`}></path>)}
+  </svg>
+  {clouds.map((cloud) => (
+    <svg class={`rp-cloud ${cloud}`} viewBox="0 0 208 72">
+      <path d="M0 60C-10 34 26 22 44 34 52 4 104-4 122 24 146 8 184 22 182 46 204 44 212 60 204 70H10C4 70 1 66 0 60Z"></path>
+      <path class="rp-cloud-shade" d="M2 62C44 54 70 66 104 60 140 54 170 64 207 58 208 64 208 68 204 70H10C5 70 2 67 2 62Z"></path>
+    </svg>
+  ))}
+</div>

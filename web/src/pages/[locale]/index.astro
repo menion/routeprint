@@ -1,4 +1,5 @@
 ---
+import HeroGlobe from '../../components/HeroGlobe.astro';
 import TripForm from '../../components/TripForm';
 import { localePaths, useTranslations } from '../../i18n';
 import Messages from '../../i18n/Messages.astro';
@@ -9,14 +10,15 @@ export const getStaticPaths = localePaths;
 const { locale, t } = useTranslations(Astro.currentLocale);
 const points = ['range', 'sources', 'independent'] as const;
 ---
-<Page title={t('home.title')}>
+<Page title={t('home.title')} hasTallSky>
   <Messages slot="head" />
-  <div class="rp-wrap">
+  <div class="rp-wrap rp-landing">
     <section class="rp-hero">
       <h1>{t('home.title')}</h1>
       <p>{t('home.lead')}</p>
     </section>
     <TripForm client:load locale={locale} />
+    <HeroGlobe />
     <section class="rp-points" aria-label={t('home.points')}>
       {points.map((point) => (
         <div>

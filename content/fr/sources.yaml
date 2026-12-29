@@ -58,7 +58,7 @@ groups:
           Le CO₂ de la combustion du carburant et les émissions de sa production, la part de sièges
           occupés et les chiffres auxquels nous comparons nos résultats.
         license: CC BY 4.0 pour la documentation, CC BY-SA 4.0 pour les chiffres
-      uk-desnz-2025:
+      uk-desnz-2026:
         use: >-
           La valeur centrale pour les effets en haute altitude, et les émissions d’une voiture
           moyenne sur les routes du Royaume-Uni, y compris celles de la production de son carburant
@@ -125,7 +125,7 @@ groups:
     sources:
       natural-earth:
         use: >-
-          Côtes, grands lacs et frontières sur la carte d’un itinéraire. Les frontières contestées
+          Côtes, grands lacs et frontières sur le globe ou la carte avec un itinéraire, et les terres sur la page d’accueil. Les frontières contestées
           ou qui ne sont pas généralement reconnues sont en pointillé. Pour déterminer lesquelles,
           la carte suit le point de vue international (ISO) de Natural Earth, avec quelques lignes
           de ses données sur les zones contestées. La carte n’influence pas le calcul.

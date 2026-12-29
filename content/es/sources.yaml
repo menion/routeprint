@@ -46,7 +46,7 @@ groups:
           El CO₂ de la quema del combustible y las emisiones de su producción, la proporción de
           asientos ocupados y las cifras con las que comparamos nuestros resultados.
         license: CC BY 4.0 para la documentación, CC BY-SA 4.0 para las cifras
-      uk-desnz-2025:
+      uk-desnz-2026:
         use: >-
           El valor central para los efectos a gran altitud y las emisiones de un automóvil medio en las
           carreteras del Reino Unido, incluidas las de producir su combustible (combustible
@@ -113,7 +113,7 @@ groups:
     sources:
       natural-earth:
         use: >-
-          Costas, grandes lagos y fronteras en el mapa de una ruta. Las fronteras en disputa o sin
+          Costas, grandes lagos y fronteras en el globo terráqueo o el mapa con una ruta, y la tierra firme en la página de inicio. Las fronteras en disputa o sin
           reconocimiento general se dibujan con línea discontinua. Para determinar cuáles
           son, se sigue la visión internacional (ISO) de Natural Earth, con algunas líneas de sus datos
           sobre zonas en disputa. El mapa no afecta al cálculo.

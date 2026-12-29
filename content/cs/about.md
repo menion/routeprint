@@ -46,6 +46,7 @@ Routeprint je osobní projekt, jehož autorem je Menion. Vzniká veřejně [na G
 - Kód lze volně používat podle [Apache License 2.0](https://github.com/menion/routeprint/blob/main/LICENSE).
 - Naše texty lze volně používat podle [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): jako zdroj uveďte Routeprint.
 - Data z cizích zdrojů mají vlastní licenci, uvedenou ve [Zdrojích](/cs/sources).
+- Písmo je Hanken Grotesk s licencí [SIL Open Font License](/hanken-grotesk-license.txt).
 
 ## Našli jste chybu?
 
