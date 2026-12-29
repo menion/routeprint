@@ -1,5 +1,5 @@
 import type { CalculationData } from '../calculation';
-import { formatMass, formatNumber, toTwoFigures } from '../format';
+import { formatMass } from '../format';
 import { useTranslations } from '../i18n';
 import Bars, { referenceRows } from './Bars';
 import Help from './Help';
@@ -15,15 +15,14 @@ interface Props {
   data: CalculationData;
 }
 
-/** The footprint next to yearly footprints of a person, and as a distance by car. */
+/** The footprint next to yearly footprints of a person. */
 export default function Comparisons({ locale, kind, kg, passengers, data }: Props) {
   const { t } = useTranslations(locale);
-  const { yearlyBudget, worldAverage, averageCar } = data;
+  const { yearlyBudget, worldAverage } = data;
   const rows = [
     { id: 'trip', color: 'trip' as const, name: kind, value: kg },
     ...referenceRows(t, data),
   ];
-  const distance = formatNumber(toTwoFigures(kg / averageCar.value), locale);
 
   return (
     <section class="rp-card" aria-labelledby="context-title">
@@ -37,13 +36,6 @@ export default function Comparisons({ locale, kind, kg, passengers, data }: Prop
       </div>
       <Bars rows={rows.map((row) => ({ ...row, text: formatMass(row.value, locale) }))} />
       {passengers > 1 && <p class="rp-hint">{t('context.perPassenger')}</p>}
-      <div class="rp-with-help">
-        <p>{t('context.car', { distance })}</p>
-        <Help id="help-car" label={t('help.car')}>
-          <p>{t('help.carText', { factor: formatNumber(averageCar.value, locale) })}</p>
-          <SourceLinks locale={locale} ids={[averageCar.source]} />
-        </Help>
-      </div>
     </section>
   );
 }

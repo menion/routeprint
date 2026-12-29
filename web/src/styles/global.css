@@ -107,11 +107,15 @@ button { font: inherit; color: inherit; }
 .rp-languages a { display: flex; align-items: center; min-height: 44px; min-width: 140px; padding-inline: var(--rp-s3); border-radius: 5px; color: var(--rp-ink); text-decoration: none; }
 .rp-languages a:hover { background: var(--rp-surface-2); }
 .rp-languages a[aria-current] { font-weight: 650; background: var(--rp-accent-soft); }
-/* Browsers without popovers would always show the menu on top of the page: a plain list in the header. */
+/*
+ * Browsers without popovers always show their content: the menu becomes a plain list in the header, and
+ * the button below the number is hidden, as its text is there already.
+ */
 @supports not selector(:popover-open) {
   .rp-language { display: none; }
   .rp-languages { position: static; display: flex; flex-wrap: wrap; margin-inline-end: var(--rp-s2); padding: 0; border: 0; box-shadow: none; }
   .rp-languages a { min-width: 0; }
+  .rp-answer-text > .rp-btn { display: none; }
 }
 .rp-footer { margin-top: 56px; background: var(--rp-surface); }
 .rp-footer-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--rp-s3) var(--rp-s5); padding-block: var(--rp-s5); font-size: var(--rp-t-sm); color: var(--rp-ink-3); }
@@ -188,6 +192,7 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 .rp-number { font-size: var(--rp-t-lg); font-weight: 600; }
 .rp-number strong { display: block; font-size: var(--rp-t-num); font-weight: 800; line-height: 1.1; letter-spacing: -0.05em; font-variant-numeric: normal; }
 .rp-group { align-self: flex-start; margin-block: var(--rp-s1) var(--rp-s2); padding: var(--rp-s2) var(--rp-s4); border-radius: var(--rp-radius-sm); background: var(--rp-surface); font-size: var(--rp-t-lg); font-weight: 750; line-height: 1.3; }
+.rp-answer-text > .rp-btn { align-self: flex-start; margin-bottom: var(--rp-s2); background: var(--rp-surface); }
 .rp-range { font-size: var(--rp-t-md); font-weight: 500; max-width: 44ch; }
 .rp-with-help { display: flex; align-items: center; gap: var(--rp-s2); }
 /* Below each other next to texts of different lengths. */
@@ -212,7 +217,9 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 .rp-help::after { content: ""; position: absolute; inset: -11px; }
 .rp-help:hover { background: var(--rp-accent-soft); color: var(--rp-ink); }
 .rp-popover { width: min(380px, calc(100vw - 32px)); padding: var(--rp-s4); border: 1px solid var(--rp-border); border-radius: var(--rp-radius); background: var(--rp-surface); color: var(--rp-ink); box-shadow: var(--rp-shadow); font-size: var(--rp-t-sm); font-weight: 400; line-height: 1.5; }
+.rp-popover:popover-open { max-height: calc(100dvh - 24px); }
 .rp-popover p { margin-bottom: var(--rp-s2); }
+.rp-popover .rp-analogy { margin-bottom: 0; font-size: var(--rp-t-lg); font-weight: 750; line-height: 1.3; }
 .rp-popover::backdrop { background: rgb(15 26 42 / 35%); }
 .rp-sources { display: flex; flex-wrap: wrap; gap: 0 var(--rp-s3); font-size: var(--rp-t-xs); }
 .rp-sources a { display: inline-flex; align-items: center; min-height: 24px; }
@@ -251,7 +258,6 @@ a.rp-btn { display: inline-flex; align-items: center; color: var(--rp-on-accent)
 .rp-bars-trip { background: var(--rp-cat-1); }
 .rp-bars-budget { background: var(--rp-cat-2); }
 .rp-bars-world { background: var(--rp-ink-3); }
-.rp-side .rp-with-help p { font-size: var(--rp-t-sm); }
 
 /* Globe */
 .rp-map-part { min-width: 0; }

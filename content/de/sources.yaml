@@ -50,9 +50,11 @@ groups:
         license: CC BY 4.0 für die Dokumentation, CC BY-SA 4.0 für die Zahlen
       uk-desnz-2026:
         use: >-
-          Der mittlere Wert für die Wirkungen in großer Höhe und die Emissionen eines durchschnittlichen
-          Autos auf britischen Straßen, einschließlich der Emissionen aus der Herstellung seines
-          Kraftstoffs (Kraftstoff unbekannt, Tabellenblätter „Passenger vehicles“ und „WTT- pass vehs & travel- land“).
+          Der mittlere Wert für die Wirkungen in großer Höhe und die Emissionen eines
+          durchschnittlichen Benzin-SUV (Zeile „Dual purpose 4X4“) auf britischen Straßen
+          und von Erdgas, einschließlich der Herstellung des Kraftstoffs und des Gases
+          (Tabellenblätter „Passenger vehicles“, „Fuels“, „WTT- pass vehs & travel- land“
+          und „WTT- fuels“).
         license: >-
           Enthält Informationen des öffentlichen Sektors, lizenziert unter der Open Government Licence v3.0.
       lee-2021:
@@ -68,6 +70,19 @@ groups:
       edgar-2025:
         use: Die jährlichen Emissionen pro Person im weltweiten Durchschnitt, Seite 21 und Tabelle 1.
         license: CC BY 4.0
+      uk-hot-water-2026:
+        use: >-
+          Die Wassermenge eines heißen Vollbads und ihre Temperatur, Abschnitt 6.4 und
+          Tabelle 2.
+        license: >-
+          Enthält Informationen des öffentlichen Sektors, lizenziert unter der Open Government Licence v3.0.
+      gastec-2009:
+        use: >-
+          Wie viel der Energie des Gases bei Heizungen ohne Warmwasserspeicher im warmen
+          Wasser ankommt, Abschnitt 7.2.3. Die Messwerte wurden von den Autoren korrigiert
+          und enthalten etwas Raumheizung, und einzelne Heizungen unterscheiden sich
+          stark.
+        license: Keine offene Lizenz; wir nennen nur den Wert
   - title: Fliegen weltweit
     sources:
       easa-2025:

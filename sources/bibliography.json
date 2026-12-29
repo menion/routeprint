@@ -144,6 +144,44 @@
     "URL": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
   },
   {
+    "id": "uk-hot-water-2026",
+    "type": "report",
+    "title": "Hot water usage assumptions in the Home Energy Model: FHS assessment (HEMFHS-TP-04)",
+    "title-short": "UK Government hot water assumptions 2026",
+    "author": [
+      {
+        "literal": "Department for Energy Security and Net Zero"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://assets.publishing.service.gov.uk/media/69c293aacfa346b9d4704b85/hemfhs-tp-04-fhs-domestic-hot-water-assumptions.pdf"
+  },
+  {
+    "id": "gastec-2009",
+    "type": "report",
+    "title": "In-situ monitoring of efficiencies of condensing boilers and use of secondary heating",
+    "title-short": "GASTEC at CRE 2009",
+    "author": [
+      {
+        "literal": "GASTEC at CRE, AECOM, EA Technology"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "URL": "https://assets.publishing.service.gov.uk/media/5a75149be5274a3cb28697f7/In-situ_monitoring_of_condensing_boilers_final_report.pdf"
+  },
+  {
     "id": "lee-2021",
     "type": "article-journal",
     "title": "The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018",

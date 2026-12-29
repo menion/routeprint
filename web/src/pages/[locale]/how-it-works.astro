@@ -1,8 +1,9 @@
 ---
 import { AIRPORTS_SOURCE } from '@routeprint/engine';
+import { hotBath } from '../../analogy';
 import { nonCo2Values } from '../../calculation';
 import { readPage } from '../../content';
-import { formatExact, formatPercent } from '../../format';
+import { formatExact, formatPercent, formatRounded } from '../../format';
 import { localePaths, useTranslations } from '../../i18n';
 import Article from '../../layouts/Article.astro';
 import { readMethodology } from '../../methodology';
@@ -65,7 +66,12 @@ const values: Record<string, string> = {
   budget: exact(context.yearlyBudget.value),
   worldYear: String(context.worldAverage.year),
   world: exact(context.worldAverage.value),
-  car: exact(context.averageCar.value),
+  suv: exact(context.averageSuv.value),
+  bath: formatRounded(hotBath(context).kg, locale),
+  bathLiters: exact(context.bathWater.value),
+  bathWarm: exact(context.bathWater.warmCelsius),
+  bathCold: exact(context.bathWater.coldCelsius),
+  boiler: percent(context.boilerEfficiency.value),
 };
 const html = (await compiledContent()).replace(/\{([\w.]+)\}/g, (_, name: string) => {
   if (values[name] === undefined) {

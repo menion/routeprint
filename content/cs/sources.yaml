@@ -49,8 +49,10 @@ groups:
         license: CC BY 4.0 pro dokumentaci, CC BY-SA 4.0 pro údaje
       uk-desnz-2026:
         use: >-
-          Střední hodnota účinků ve velké výšce a emise průměrného auta na britských silnicích včetně
-          výroby paliva (neznámé palivo, listy „Passenger vehicles“ a „WTT- pass vehs & travel- land“).
+          Střední hodnota účinků ve velké výšce a emise průměrného benzinového SUV (řádek
+          „Dual purpose 4X4“) na britských silnicích a zemního plynu, včetně výroby paliva
+          (listy „Passenger vehicles“, „Fuels“, „WTT- pass vehs & travel- land“ a „WTT-
+          fuels“).
         license: >-
           <span lang="en">Contains public sector information licensed under the Open Government Licence
           v3.0.</span> (Obsahuje informace veřejného sektoru zpřístupněné pod touto licencí.)
@@ -67,6 +69,18 @@ groups:
       edgar-2025:
         use: Roční emise na osobu ve světovém průměru, strana 21 a tabulka 1.
         license: CC BY 4.0
+      uk-hot-water-2026:
+        use: >-
+          Množství vody na horkou koupel a její teplota, část 6.4 a tabulka 2.
+        license: >-
+          <span lang="en">Contains public sector information licensed under the Open Government Licence
+          v3.0.</span> (Obsahuje informace veřejného sektoru zpřístupněné pod touto licencí.)
+      gastec-2009:
+        use: >-
+          Kolik energie z plynu se dostane do teplé vody u kotlů bez zásobníku teplé vody,
+          část 7.2.3. Autoři naměřené hodnoty opravili, zahrnují i trochu vytápění a
+          jednotlivé kotle se hodně liší.
+        license: Bez otevřené licence; uvádíme jen hodnotu
   - title: Létání ve světě
     sources:
       easa-2025:

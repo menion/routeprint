@@ -81,5 +81,5 @@ affiliate terms, the page says so and the ranking stays public and blind to comm
 
 ## Not planned
 
-Offsets of any kind, advertising, company sponsorship, and equivalents such as trees or phone
-charges.
+Offsets of any kind, advertising, company sponsorship, and equivalents whose values vary too much to
+defend, such as trees or phone charges.

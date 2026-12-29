@@ -50,6 +50,11 @@ export function formatChange(value: number, locale: string): string {
   return format.format(Math.abs(value) < 1 ? value : toTwoFigures(value)).replace('-', '−');
 }
 
+/** A value for reading, in two significant figures: "5,000", "0.69". */
+export function formatRounded(value: number, locale: string): string {
+  return formatNumber(toTwoFigures(value), locale);
+}
+
 /** A value as cited, not rounded like results. */
 export function formatExact(value: number, locale: string): string {
   return new Intl.NumberFormat(locale, { maximumFractionDigits: 6 }).format(value);
@@ -57,4 +62,17 @@ export function formatExact(value: number, locale: string): string {
 
 export function formatPercent(value: number, locale: string): string {
   return new Intl.NumberFormat(locale, { style: 'percent', maximumSignificantDigits: 3 }).format(value);
+}
+
+/** How long something done once a day takes: "76 days", "8 months", "4.9 years". */
+export function dailyDuration(times: number, locale: string): string {
+  const years = times / 365;
+  let [value, unit] = [toTwoFigures(years), 'year'];
+  if (times < 90) {
+    [value, unit] = [toTwoFigures(times), 'day'];
+  } else if (years < 1) {
+    [value, unit] = [Math.round(years * 12), 'month'];
+  }
+  return new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'long' })
+    .format(value).replace(/ /g, '\u00a0');
 }

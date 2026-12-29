@@ -8,7 +8,7 @@ import {
 } from '../flights';
 import { download } from '../download';
 import type { Flight } from '../flights';
-import { dateFormatter, formatMass, formatMassRange, formatNumber, toTwoFigures } from '../format';
+import { dateFormatter, formatMass, formatMassRange, formatRounded } from '../format';
 import { useTranslations } from '../i18n';
 import type { MessageKey } from '../i18n';
 import { AIRCRAFT_NAMES, tripUrl } from '../trip';
@@ -216,7 +216,7 @@ export default function MyFlights({ locale }: { locale: string }) {
       days,
       text: t(`flights.${id}`, {
         year: String(year),
-        times: formatNumber(toTwoFigures(times), locale),
+        times: formatRounded(times, locale),
         date: budgetDate(days, yearlyBudget.year, locale),
       }),
     };

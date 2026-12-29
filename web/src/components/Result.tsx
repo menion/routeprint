@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { budgetDate, budgetUse } from '../budget';
 import { calculateTrip, estimateNotes, nonCo2Values, sumSteps } from '../calculation';
 import type { CalculationData } from '../calculation';
-import { formatMass, formatMassRange, formatNumber, toTwoFigures } from '../format';
+import { formatMass, formatMassRange, formatNumber, formatRounded } from '../format';
 import { useTranslations } from '../i18n';
 import { AIRCRAFT_NAMES, legsText } from '../trip';
 import type { TripInput } from '../trip';
 import AddFlight from './AddFlight';
+import Analogy from './Analogy';
 import BudgetYear from './BudgetYear';
 import Calculation from './Calculation';
 import Comparisons from './Comparisons';
@@ -48,7 +49,7 @@ export default function Result({
   const kind = t(trip.isReturn || trip.airports.length > 2 ? 'result.trip' : 'result.flight');
   const headline = t(`result.${use}`, {
     kind,
-    times: formatNumber(toTwoFigures(times), locale),
+    times: formatRounded(times, locale),
     date: budgetDate(days, yearlyBudget.year, locale),
   });
 
@@ -106,6 +107,7 @@ export default function Result({
               <SourceLinks locale={locale} ids={['routeprint-methodology']} />
             </Help>
           </div>
+          <Analogy locale={locale} kg={perPassenger.total} passengers={trip.passengers} data={data} />
           {trip.passengers > 1 && (
             <p class="rp-group">{t('result.all', { count: String(trip.passengers), mass: formatMass(result.trip.total, locale) })}</p>
           )}

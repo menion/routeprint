@@ -40,6 +40,9 @@ data-pipeline/ ──> web/public/data/ ─────────────�
 - **`2026.1` is published (2026-12-29) and fixed.** A change that alters any output is a new
   version: a value, but also a formula, interpolation, fallback or rounding in the engine. Old
   versions stay available and keep their code path, and CI holds exact expected results for each.
+  Only the values of the SUV and the bath in `context.yaml` can be corrected in place: they change
+  neither a footprint nor the date the climate budget lasts to. They replaced an average car
+  right after the publication.
 
 | Parameter | Value in 2026.1 | Source |
 |---|---|---|
@@ -156,8 +159,8 @@ https://routeprint.org/en/flight?legs=PRG-JFK,JFK-PRG&cabin=J&pax=2&m=2026.1&d=2
   is the reference. Tests check that every language has all texts, values, sources and links.
 - A visitor gets one language only: pages are built per language, and those with components carry
   its texts (5–7 KB).
-- Numbers and dates through `Intl`, except "1er" and "1º" (`format.ts`). The units kg, t and km are
-  written in the code and the texts.
+- Numbers, dates, days, months and years through `Intl`, except "1er" and "1º" (`format.ts`). The
+  units kg, t, km, liters and kWh are written in the code and the texts.
 - **A new language needs** both text folders, `cities/` and `regions/` files, an entry in
   `web/src/i18n/locales.ts`, and in `web/src/airports.ts` its usual country names, articles and
   words for island and region.
