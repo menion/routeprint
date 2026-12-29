@@ -23,6 +23,8 @@ Die Website liegt bei Firebase Hosting, einem Dienst von Google. Um eine Seite a
 
 Google gibt an, dass Firebase Hosting IP-Adressen verwendet, um Missbrauch zu erkennen und um Betreibern von Websites, hier uns, eine Auswertung der Nutzung zu geben, und dass die IP-Adressen einige Monate lang gespeichert werden. Siehe [Privacy and Security in Firebase](https://firebase.google.com/support/privacy) (auf Englisch).
 
+Wir nutzen die Anfragen nur für eines: Wir zählen, wie oft jede Seite in welcher Sprache geöffnet wird. Die Zähler enthalten keine IP-Adressen, keine Reisen und nichts über Ihren Browser, und die Anfragen selbst speichern wir nicht.
+
 ## Links
 
 - Wenn Sie ein Ergebnis teilen, können alle, die den Link oder das Bild haben, die Reise sehen. Das Bild zeichnet Ihr Browser; wir erhalten es nicht.

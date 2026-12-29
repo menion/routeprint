@@ -23,6 +23,8 @@ El sitio web está alojado en Firebase Hosting, un servicio de Google. Para entr
 
 Google indica que Firebase Hosting usa las direcciones IP para detectar abusos y para ofrecer a los propietarios de sitios web, en este caso nosotros, un análisis de cómo se usa el sitio, y que las conserva durante unos meses. Consulta [Privacy and Security in Firebase](https://firebase.google.com/support/privacy) (en inglés).
 
+Usamos las solicitudes solo para una cosa: contar cuántas veces se abre cada página y en qué idioma. Los contadores no contienen direcciones IP, viajes ni nada sobre tu navegador, y no guardamos las solicitudes.
+
 ## Enlaces
 
 - Cuando compartes un resultado, todas las personas que tengan el enlace o la imagen pueden ver el viaje. La imagen la dibuja tu navegador; nosotros no la recibimos.

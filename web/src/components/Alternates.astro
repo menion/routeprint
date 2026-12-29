@@ -2,7 +2,7 @@
 import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales';
 
 interface Props {
-  /** Address of the page after its language, "/" for the first page. */
+  /** Address of the page after its language, empty for the first page. */
   page: string;
 }
 
@@ -17,4 +17,4 @@ const urlOf = (path: string) => new URL(path, Astro.site);
   <link rel="alternate" hreflang={locale.split('-')[0]} href={urlOf(`/${locale}${page}`)}>
 ))}
 <!-- For any other language; only the first page has an address that chooses one. -->
-<link rel="alternate" hreflang="x-default" href={urlOf(page === '/' ? '/' : `/${DEFAULT_LOCALE}${page}`)}>
+<link rel="alternate" hreflang="x-default" href={urlOf(page === '' ? '/' : `/${DEFAULT_LOCALE}${page}`)}>

@@ -23,6 +23,8 @@ Le site est hébergé par Firebase Hosting, un service de Google. Pour livrer un
 
 Google indique que Firebase Hosting utilise les adresses IP pour détecter les abus et pour fournir aux propriétaires de sites, en l’occurrence nous, une analyse de l’utilisation du site, et qu’il les conserve pendant quelques mois. Voir [Privacy and Security in Firebase](https://firebase.google.com/support/privacy) (en anglais).
 
+Nous n’utilisons les requêtes que pour une chose : compter combien de fois chaque page est ouverte, et dans quelle langue. Les compteurs ne contiennent ni adresses IP, ni voyages, ni informations sur votre navigateur, et nous ne conservons pas les requêtes.
+
 ## Liens
 
 - Quand vous partagez un résultat, toute personne qui a le lien ou l’image peut voir le voyage. C’est votre navigateur qui crée l’image ; nous ne la recevons pas.

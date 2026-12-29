@@ -247,6 +247,12 @@ independent check, shown to users and enforced in CI.
 ### 5. Web app
 
 - Static site, client-side calculation, deployable to any CDN. No accounts in v1.
+- Security: Astro writes a Content Security Policy into every page, with the hashes of its own
+  scripts and styles. A script written into a page (`is:inline`) needs `allowScript`. The other
+  headers and the caching are in `firebase.json`.
+- Addresses have no slash at the end; the hosting redirects those that do.
+- To check on the preview address before the first deploy: which caching rule wins under `/_astro`,
+  and that an error page there is not kept for a year (the emulator ignores the rule for `404.html`).
 - The domain `routeprint.org` has to be registered before the first public deploy: every shared
   picture and every preview of a link names it, and pictures already sent cannot be corrected.
 - State in the URL: every result is a shareable, reproducible link (see "Shareable links" below).
@@ -320,10 +326,9 @@ Business class, two passengers, return; the default non-CO2 setting is omitted.
   country names that `Intl` does not give, its articles and its words for island and region, in
   `web/src/airports.ts`.
 - Layout tolerant of longer strings and RTL (logical CSS properties).
-- Locale in the URL path (`/en/`, `/cs/`, `/de/`, `/es/`, `/fr/`, `/pt-br/`) for shareable, indexable
-  pages, which point to each other with `hreflang`, `/pt-br/` also for Portuguese without a region.
-  One set of page files in `web/src/pages/[locale]/`
-  serves all languages.
+- Locale in the URL path (`/en`, `/cs`, `/de`, `/es`, `/fr`, `/pt-br`) for shareable, indexable
+  pages, which point to each other with `hreflang`, `/pt-br` also for Portuguese without a region.
+  One set of page files in `web/src/pages/[locale]/` serves all languages.
 
 ### 7. Later phases — room left in the design
 
@@ -374,6 +379,10 @@ Hosting on Google Cloud:
 - **Cloud Run** runs the Astro Node adapter for the few server routes and the API; Firebase
   Hosting rewrites `/api/**` and the account pages to it. Scales to zero, so it costs nothing
   while unused.
+- **Counters of views** (design.md D7) are log-based metrics of Cloud Logging. The filter that
+  excludes the request logs from storage comes first, and only then the link between Hosting and
+  Cloud Logging: otherwise Google stores each request with IP address and trip for 30 days, and the
+  Privacy page is untrue. The counters get only the path without its query, and the language.
 - Firestore and Firebase Auth are pay-per-use with free tiers; no always-on database instance.
 
 Rule for v1 so the growth path stays cheap: keep the engine pure, keep reference data in static
